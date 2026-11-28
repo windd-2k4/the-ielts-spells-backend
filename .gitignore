@@ -8,6 +8,8 @@ logs/
 data/uploads/
 runtime/certs/*.pem
 runtime/metrics/*.json
+data/dict-staging/
+data/dictionary/*.sqlite
 *.log
 /ielts-backend-staging.tar
 /deploy/*.tar.gz

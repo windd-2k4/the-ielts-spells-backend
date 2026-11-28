@@ -71,7 +71,7 @@ app:
   student-app-url: ${STUDENT_APP_URL:http://localhost:3000}
   public-api-base-url: ${PUBLIC_API_BASE_URL:}
   cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3002,http://localhost:5173}
   access-approval:
     admin-email: ${ADMIN_APPROVAL_EMAIL:}
     mail-from: ${MAIL_FROM:${MAIL_USERNAME:}}
@@ -116,6 +116,12 @@ app:
     max-duration-seconds: ${SPEAKING_AUDIO_MAX_DURATION_SECONDS:180}
   adaptive-learning:
     enabled: ${ADAPTIVE_LEARNING_ENABLED:false}
+  dictionary:
+    seed-path: ${DICTIONARY_SEED_PATH:./data/dictionary/dictionary_entries.jsonl.gz}
+    sqlite-bundle-path: ${DICTIONARY_SQLITE_BUNDLE_PATH:./data/dictionary/ielts_dict.sqlite}
+    libretranslate-url: ${LIBRETRANSLATE_URL:http://localhost:5000}
+    libretranslate-api-key: ${LIBRETRANSLATE_API_KEY:}
+    seed-on-startup: ${DICTIONARY_SEED_ON_STARTUP:true}
   ai:
     connect-timeout-seconds: ${AI_CONNECT_TIMEOUT_SECONDS:10}
     import-timeout-seconds: ${AI_IMPORT_TIMEOUT_SECONDS:${AI_READ_TIMEOUT_SECONDS:120}}
