@@ -74,13 +74,17 @@ public class StudentEconomyController {
 
     @PostMapping("/pvp-result")
     @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "Ghi nhận kết quả trận PvP (giao hữu hoặc xếp hạng) và nhận Kim cương thưởng")
+    @Operation(summary = "Ghi nhận kết quả trận PvP (giao hữu, đầu hàng hoặc xếp hạng) và kết toán cược bạn bè")
     public StudentEconomyService.WalletResponse recordPvpResult(
             @RequestBody Map<String, Object> body,
             @AuthenticationPrincipal Jwt jwt
     ) {
         boolean isVictory = Boolean.TRUE.equals(body.get("isVictory"));
         boolean isRankedMatch = Boolean.TRUE.equals(body.get("isRankedMatch"));
-        return service.recordPvpMatch(UUID.fromString(jwt.getSubject()), isVictory, isRankedMatch);
+        boolean isSurrender = Boolean.TRUE.equals(body.get("isSurrender"));
+        String roomCode = body.get("roomCode") != null ? body.get("roomCode").toString() : null;
+        Integer myScore = body.get("myScore") instanceof Number n ? n.intValue() : null;
+        return service.recordPvpMatch(
+                UUID.fromString(jwt.getSubject()), isVictory, isRankedMatch, isSurrender, roomCode, myScore);
     }
 }

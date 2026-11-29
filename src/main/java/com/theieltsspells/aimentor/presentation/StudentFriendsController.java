@@ -82,6 +82,16 @@ public class StudentFriendsController {
         return service.getRealLeaderboard();
     }
 
+    @GetMapping("/xp-leaderboard")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Bảng xếp hạng XP toàn trung tâm hoặc theo lớp học")
+    public Map<String, Object> xpLeaderboard(
+            @RequestParam(defaultValue = "GLOBAL") String scope,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return service.getXpLeaderboard(UUID.fromString(jwt.getSubject()), scope);
+    }
+
     @GetMapping("/challenges")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Danh sách lời mời thách đấu 1v1 đang mở")

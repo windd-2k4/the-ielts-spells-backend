@@ -46,6 +46,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.YearMonth;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -82,6 +83,16 @@ public class StudentPortalController {
             @AuthenticationPrincipal Jwt jwt
     ) {
         return service.activity(studentId(jwt), month);
+    }
+
+    @PostMapping("/activity")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Ghi nhận kết quả Mini-Game / hoạt động Mobile lên Backend mà không ảnh hưởng GET /activity của Web")
+    public Map<String, Object> recordMobileActivity(
+            @RequestBody Map<String, Object> request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return service.recordMobileActivity(studentId(jwt), request);
     }
 
     @GetMapping("/courses")

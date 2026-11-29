@@ -24,6 +24,7 @@ import java.time.YearMonth;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -78,6 +79,72 @@ public class StudentPortalService {
                 rs.getInt("total_attempts"),
                 rs.getLong("duration_seconds")
         ), studentId, monthStart, nextMonthStart);
+    }
+
+    /** Additive Mobile activity/XP logging endpoint; leaves Web test_attempts & GET /activity untouched. */
+    @Transactional
+    public Map<String, Object> recordMobileActivity(UUID studentId, Map<String, Object> payload) {
+        String activityType = payload != null && payload.get("gameType") != null
+                ? payload.get("gameType").toString().trim()
+                : "MINI_GAME";
+        if (activityType.isBlank()) activityType = "MINI_GAME";
+        int score = payload != null && payload.get("score") instanceof Number n ? Math.max(0, n.intValue()) : 0;
+        int maxCombo = payload != null && payload.get("maxCombo") instanceof Number n ? Math.max(0, n.intValue()) : 0;
+        int durationSeconds = payload != null && payload.get("timeSpentSeconds") instanceof Number n
+                ? Math.max(0, n.intValue())
+                : 0;
+        int xpEarned = payload != null && payload.get("xpEarned") instanceof Number n
+                ? Math.max(0, Math.min(200, n.intValue()))
+                : Math.max(10, 25 + (maxCombo * 2));
+
+        String metaJson = "{}";
+        try {
+            if (payload != null) {
+                metaJson = objectMapper.writeValueAsString(payload);
+            }
+        } catch (JsonProcessingException ignored) {}
+
+        LocalDate today = LocalDate.now(BUSINESS_TIME_ZONE);
+        LocalDate yesterday = today.minusDays(1);
+        jdbc.update("""
+                insert into public.student_wallets (student_id, gems)
+                values (?, 30)
+                on conflict (student_id) do nothing
+                """, studentId);
+
+        jdbc.update("""
+                insert into public.student_mobile_activities
+                  (student_id, activity_type, score, max_combo, duration_seconds, xp_earned, metadata)
+                values (?, ?, ?, ?, ?, ?, ?::jsonb)
+                """, studentId, activityType, score, maxCombo, durationSeconds, xpEarned, metaJson);
+
+        jdbc.update("""
+                update public.student_wallets
+                set total_xp = greatest(0, total_xp + ?),
+                    streak_days = case
+                      when last_active_date = ? then streak_days
+                      when last_active_date = ? then streak_days + 1
+                      else greatest(streak_days, 1)
+                    end,
+                    longest_streak = greatest(
+                      longest_streak,
+                      case
+                        when last_active_date = ? then streak_days
+                        when last_active_date = ? then streak_days + 1
+                        else greatest(streak_days, 1)
+                      end
+                    ),
+                    last_active_date = ?,
+                    updated_at = now()
+                where student_id = ?
+                """, xpEarned, today, yesterday, today, yesterday, today, studentId);
+
+        return Map.of(
+                "recorded", true,
+                "activityType", activityType,
+                "xpEarned", xpEarned,
+                "isStreakUpdated", true
+        );
     }
 
     public List<StudentCourseResponse> courses(UUID studentId) {

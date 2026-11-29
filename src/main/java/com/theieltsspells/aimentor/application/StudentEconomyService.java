@@ -289,14 +289,28 @@ public class StudentEconomyService {
 
     @Transactional
     public WalletResponse recordPvpMatch(UUID studentId, boolean isVictory, boolean isRankedMatch) {
+        return recordPvpMatch(studentId, isVictory, isRankedMatch, false, null, null);
+    }
+
+    /** Records ranked/friendly PvP outcome (including surrender penalty & friend challenge wagerGems settlement). */
+    @Transactional
+    public WalletResponse recordPvpMatch(
+            UUID studentId,
+            boolean isVictory,
+            boolean isRankedMatch,
+            boolean isSurrender,
+            String roomCode,
+            Integer myScore
+    ) {
         ensureWalletExists(studentId);
-        int deltaRp = isRankedMatch ? (isVictory ? 25 : -10) : 0;
-        int winInc = (isRankedMatch && isVictory) ? 1 : 0;
-        int lossInc = (isRankedMatch && !isVictory) ? 1 : 0;
-        int bonusGems = isRankedMatch ? (isVictory ? 15 : 5) : (isVictory ? 5 : 2);
+        boolean effectiveVictory = !isSurrender && isVictory;
+        int deltaRp = isRankedMatch ? (effectiveVictory ? 25 : -10) : 0;
+        int winInc = (isRankedMatch && effectiveVictory) ? 1 : 0;
+        int lossInc = (isRankedMatch && !effectiveVictory) ? 1 : 0;
+        int bonusGems = isSurrender ? 0 : (isRankedMatch ? (effectiveVictory ? 15 : 5) : (effectiveVictory ? 5 : 2));
 
         WalletResponse current = getWallet(studentId);
-        if (current.doubleGemActive()) bonusGems *= 2;
+        if (current.doubleGemActive() && bonusGems > 0) bonusGems *= 2;
 
         jdbc.update("""
                 update public.student_wallets
@@ -308,11 +322,65 @@ public class StudentEconomyService {
                 where student_id = ?
                 """, bonusGems, deltaRp, winInc, lossInc, studentId);
 
-        String note = isRankedMatch
-                ? (isVictory ? "Thắng trận Đấu trường Xếp hạng" : "Hoàn thành Đấu trường Xếp hạng")
-                : "Đấu giao hữu 1v1";
-        logTx(studentId, bonusGems, isRankedMatch ? "PVP_RANKED" : "PVP_FRIENDLY", note);
+        if (bonusGems > 0) {
+            String note = isRankedMatch
+                    ? (effectiveVictory ? "Thắng trận Đấu trường Xếp hạng" : "Hoàn thành Đấu trường Xếp hạng")
+                    : "Đấu giao hữu 1v1";
+            logTx(studentId, bonusGems, isRankedMatch ? "PVP_RANKED" : "PVP_FRIENDLY", note);
+        }
+
+        if (roomCode != null && !roomCode.isBlank()) {
+            settleChallengeWagerIfApplicable(studentId, effectiveVictory, roomCode.trim(), myScore);
+        }
         return getWallet(studentId);
+    }
+
+    private void settleChallengeWagerIfApplicable(UUID studentId, boolean isVictory, String roomCode, Integer myScore) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                select id, challenger_id, opponent_id, wager_gems, status
+                from public.pvp_challenges
+                where room_code = ?
+                  and (challenger_id = ? or opponent_id = ?)
+                order by created_at desc
+                limit 1
+                """, roomCode, studentId, studentId);
+        if (rows.isEmpty()) return;
+
+        Map<String, Object> ch = rows.getFirst();
+        UUID challengeId = (UUID) ch.get("id");
+        UUID challengerId = (UUID) ch.get("challenger_id");
+        UUID opponentId = (UUID) ch.get("opponent_id");
+        String status = String.valueOf(ch.get("status"));
+        int wager = ch.get("wager_gems") instanceof Number n ? Math.max(0, n.intValue()) : 0;
+
+        if (myScore != null) {
+            if (studentId.equals(challengerId)) {
+                jdbc.update("update public.pvp_challenges set challenger_score = ? where id = ?", myScore, challengeId);
+            } else {
+                jdbc.update("update public.pvp_challenges set opponent_score = ? where id = ?", myScore, challengeId);
+            }
+        }
+
+        if (!"ACCEPTED".equals(status) && !"PENDING".equals(status)) return;
+        UUID winnerId = isVictory ? studentId : (studentId.equals(challengerId) ? opponentId : challengerId);
+        UUID loserId = winnerId.equals(challengerId) ? opponentId : challengerId;
+
+        int settled = jdbc.update("""
+                update public.pvp_challenges
+                set status = 'COMPLETED', winner_id = ?
+                where id = ? and status in ('ACCEPTED', 'PENDING')
+                """, winnerId, challengeId);
+
+        if (settled > 0 && wager > 0) {
+            addGems(winnerId, wager, "PVP_WAGER_WIN", "Thắng cược thách đấu " + roomCode);
+            ensureWalletExists(loserId);
+            jdbc.update("""
+                    update public.student_wallets
+                    set gems = greatest(0, gems - ?), updated_at = now()
+                    where student_id = ?
+                    """, wager, loserId);
+            logTx(loserId, -wager, "PVP_WAGER_LOSS", "Cược thách đấu " + roomCode);
+        }
     }
 
     @Transactional

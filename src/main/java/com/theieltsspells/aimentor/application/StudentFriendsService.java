@@ -6,7 +6,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -276,6 +278,100 @@ public class StudentFriendsService {
                         "NONE",
                         null
                 ));
+    }
+
+    /** Returns multi-student XP leaderboard for GLOBAL or current student's COURSE scope. */
+    @Transactional(readOnly = true)
+    public Map<String, Object> getXpLeaderboard(UUID meId, String scope) {
+        String normalizedScope = "COURSE".equalsIgnoreCase(scope) ? "COURSE" : "GLOBAL";
+        String courseCode = null;
+        String courseName = null;
+        UUID courseId = null;
+
+        if ("COURSE".equals(normalizedScope)) {
+            List<Map<String, Object>> enrollments = jdbc.queryForList("""
+                    select c.id, c.code, c.name
+                    from public.enrollments e
+                    join public.courses c on c.id = e.course_id
+                    where e.student_id = ? and e.status <> 'WITHDRAWN'
+                    order by e.enrolled_at desc nulls last
+                    limit 1
+                    """, meId);
+            if (!enrollments.isEmpty()) {
+                courseId = (UUID) enrollments.getFirst().get("id");
+                courseCode = enrollments.getFirst().get("code") != null
+                        ? enrollments.getFirst().get("code").toString() : null;
+                courseName = enrollments.getFirst().get("name") != null
+                        ? enrollments.getFirst().get("name").toString() : null;
+            }
+        }
+
+        List<Map<String, Object>> rows;
+        if ("COURSE".equals(normalizedScope) && courseId != null) {
+            rows = jdbc.queryForList("""
+                    select p.id as user_id,
+                           coalesce(p.full_name, 'Học viên') as full_name,
+                           p.avatar_path,
+                           coalesce(w.total_xp, 0) as total_xp,
+                           coalesce(w.streak_days, 0) as streak_days
+                    from public.enrollments e
+                    join public.profiles p on p.id = e.student_id
+                    left join public.student_wallets w on w.student_id = p.id
+                    where e.course_id = ?
+                      and e.status <> 'WITHDRAWN'
+                      and p.is_active = true
+                    order by coalesce(w.total_xp, 0) desc, coalesce(w.streak_days, 0) desc, p.full_name asc
+                    limit 50
+                    """, courseId);
+        } else if ("GLOBAL".equals(normalizedScope)) {
+            rows = jdbc.queryForList("""
+                    select p.id as user_id,
+                           coalesce(p.full_name, 'Học viên') as full_name,
+                           p.avatar_path,
+                           coalesce(w.total_xp, 0) as total_xp,
+                           coalesce(w.streak_days, 0) as streak_days
+                    from public.profiles p
+                    left join public.student_profiles sp on sp.user_id = p.id
+                    left join public.student_companion_profiles scp on scp.student_id = p.id
+                    left join public.student_wallets w on w.student_id = p.id
+                    where p.is_active = true
+                      and (sp.user_id is not null or scp.student_id is not null or w.student_id is not null)
+                    order by coalesce(w.total_xp, 0) desc, coalesce(w.streak_days, 0) desc, p.full_name asc
+                    limit 50
+                    """);
+        } else {
+            rows = List.of();
+        }
+
+        List<Map<String, Object>> entries = new ArrayList<>();
+        int myRank = 1;
+        int rank = 1;
+        for (Map<String, Object> row : rows) {
+            Object rawUid = row.get("user_id");
+            boolean isMe = meId.equals(rawUid);
+            if (isMe) myRank = rank;
+            entries.add(Map.of(
+                    "rank", rank,
+                    "userId", rawUid != null ? rawUid.toString() : "",
+                    "name", row.get("full_name") != null ? row.get("full_name").toString() : "Học viên",
+                    "xp", row.get("total_xp") instanceof Number n ? n.intValue() : 0,
+                    "streak", row.get("streak_days") instanceof Number n ? n.intValue() : 0,
+                    "avatarUrl", row.get("avatar_path") != null ? row.get("avatar_path").toString() : "",
+                    "isMe", isMe
+            ));
+            rank++;
+        }
+
+        Map<String, Object> out = new java.util.LinkedHashMap<>();
+        out.put("scope", normalizedScope);
+        out.put("courseId", courseCode != null ? courseCode : (courseId != null ? courseId.toString() : "enrolled_class"));
+        out.put("courseName", courseName != null ? courseName
+                : (courseCode != null ? "Lớp " + courseCode : "Chưa tham gia lớp học nào"));
+        out.put("hasEnrolledClass", courseId != null);
+        out.put("weekStartDate", LocalDate.now().toString());
+        out.put("myRank", myRank);
+        out.put("leaderboard", entries);
+        return out;
     }
 
     @Transactional
