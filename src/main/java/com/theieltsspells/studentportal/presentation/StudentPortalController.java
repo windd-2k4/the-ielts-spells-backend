@@ -6,9 +6,15 @@ import com.theieltsspells.studentportal.application.dto.StudentCourseSessionResp
 import com.theieltsspells.studentportal.application.dto.StudentExamPlanResponse;
 import com.theieltsspells.studentportal.application.dto.StudentPortalOverviewResponse;
 import com.theieltsspells.studentportal.application.dto.StudentPortfolioResponse;
+import com.theieltsspells.studentportal.application.dto.StudentPreferencesResponse;
 import com.theieltsspells.studentportal.application.dto.StudentTargetBandResponse;
 import com.theieltsspells.studentportal.application.dto.UpdateStudentExamPlanRequest;
+import com.theieltsspells.studentportal.application.dto.UpdateStudentPreferencesRequest;
 import com.theieltsspells.studentportal.application.dto.UpdateStudentTargetBandRequest;
+import com.theieltsspells.identity.application.ProfileAvatarApplicationService;
+import com.theieltsspells.identity.application.StudentProfileApplicationService;
+import com.theieltsspells.identity.application.dto.StudentProfileResponse;
+import com.theieltsspells.identity.application.dto.UpdateStudentProfileRequest;
 import com.theieltsspells.progress.application.StudentProgressApplicationService;
 import com.theieltsspells.progress.application.dto.StudentProgressTaskResponse;
 import com.theieltsspells.progress.application.dto.UpdateChecklistRequest;
@@ -18,6 +24,7 @@ import com.theieltsspells.assignment.application.dto.ReflectionRequest;
 import com.theieltsspells.assignment.application.dto.StudentSubmissionRequest;
 import com.theieltsspells.assignment.application.dto.StudentSubmissionResponse;
 import com.theieltsspells.assignment.application.dto.StudentSubmissionRevisionResponse;
+import com.theieltsspells.shared.web.PublicApiUrlBuilder;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -60,12 +67,51 @@ public class StudentPortalController {
     private final com.theieltsspells.studentportal.application.StudentCourseWorkspaceService workspaceService;
     private final StudentProgressApplicationService progressService;
     private final AssignmentApplicationService assignmentService;
+    private final StudentProfileApplicationService profileService;
+    private final ProfileAvatarApplicationService avatarService;
+    private final PublicApiUrlBuilder publicApiUrlBuilder;
 
     @GetMapping("/overview")
     @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
     @Operation(summary = "Lấy dữ liệu tổng hợp thật cho góc học tập")
     public StudentPortalOverviewResponse overview(@AuthenticationPrincipal Jwt jwt) {
         return service.overview(studentId(jwt));
+    }
+
+    @PatchMapping("/profile")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.update')")
+    @Operation(summary = "Học viên cập nhật thông tin hồ sơ")
+    public StudentProfileResponse updateProfile(
+            @Valid @RequestBody UpdateStudentProfileRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        return profileService.update(studentId(jwt), request.fullName(), request.phone());
+    }
+
+    @GetMapping("/preferences")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
+    @Operation(summary = "Lấy tùy chọn hồ sơ, quyền riêng tư và luyện thi của học viên")
+    public StudentPreferencesResponse preferences(@AuthenticationPrincipal Jwt jwt) {
+        return service.preferences(studentId(jwt));
+    }
+
+    @PatchMapping("/preferences")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.update')")
+    @Operation(summary = "Cập nhật tùy chọn hồ sơ, quyền riêng tư và luyện thi của học viên")
+    public StudentPreferencesResponse updatePreferences(
+            @Valid @RequestBody UpdateStudentPreferencesRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.updatePreferences(studentId(jwt), request);
+    }
+
+    @PostMapping(value = "/profile/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.update')")
+    @Operation(summary = "Học viên cập nhật ảnh đại diện")
+    public StudentProfileResponse updateAvatar(
+            @RequestParam("file") MultipartFile file,
+            @AuthenticationPrincipal Jwt jwt) {
+        String filename = avatarService.uploadStudent(file);
+        String avatarPath = publicApiUrlBuilder.url("/public/student-avatars/{filename}", filename);
+        return profileService.updateAvatar(studentId(jwt), avatarPath);
     }
 
     @GetMapping("/attempts")

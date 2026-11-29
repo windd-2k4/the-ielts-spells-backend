@@ -28,15 +28,14 @@ public class SpeakingEvaluationService {
         String transcript = responses.stream().filter(value -> value.transcript() != null && !value.transcript().isBlank())
                 .map(value -> value.questionKey() + ": " + value.transcript().trim())
                 .reduce((left, right) -> left + "\n\n" + right).orElse("");
-        String firstAudio = responses.stream().map(ResponseSource::audioUrl)
-                .filter(value -> value != null && !value.isBlank()).findFirst().orElse(null);
         jdbc.update("""
-                insert into public.speaking_evaluations(attempt_id, student_id, question_key, audio_url,
+                insert into public.speaking_evaluations(attempt_id, student_id, question_key,
                   transcript, status, rubric_version, prompt_version)
-                values (?, ?, ?, ?, ?, 'NOT_ELIGIBLE', 'ielts-speaking-public-v1', 'speaking-evaluator-v2')
+                values (?, ?, ?, ?, 'NOT_ELIGIBLE', ?, ?)
                 on conflict (attempt_id, question_key) do update set transcript=excluded.transcript,
-                  audio_url=excluded.audio_url, updated_at=now()
-                """, attemptId, studentId, ATTEMPT_KEY, firstAudio, transcript);
+                  audio_url=null, updated_at=now()
+                """, attemptId, studentId, ATTEMPT_KEY, transcript,
+                SpeakingAiEvaluator.RUBRIC_VERSION, SpeakingAiEvaluator.PROMPT_VERSION);
     }
 
     @Transactional
@@ -94,21 +93,53 @@ public class SpeakingEvaluationService {
     }
 
     public List<ResponseSource> responseSources(UUID attemptId) {
+        var examinerSources = jdbc.query("""
+                select turn.id::text question_key, turn.transcript, turn.answer_storage_key,
+                  turn.duration_ms
+                from public.speaking_exam_turns turn
+                join public.speaking_exam_sessions session on session.id=turn.session_id
+                where session.attempt_id=? and turn.submitted_at is not null and turn.part_no is not null
+                order by turn.sequence_no
+                """, (rs, ignored) -> new ResponseSource(rs.getString("question_key"),
+                rs.getString("transcript"), rs.getString("answer_storage_key"), null,
+                rs.getObject("duration_ms", Integer.class)), attemptId);
+        if (!examinerSources.isEmpty()) return examinerSources;
         return jdbc.query("""
-                select question_key, answer::text from public.test_attempt_responses
-                where attempt_id=? and question_type='SPEAKING_QUESTION' order by answered_at, question_key
+                select response.question_key, response.answer::text,
+                  asset.duration_ms
+                from public.test_attempt_responses response
+                left join public.speaking_audio_assets asset
+                  on asset.storage_key=response.answer->>'storageKey'
+                 and asset.attempt_id=response.attempt_id
+                 and asset.question_key=response.question_key
+                where response.attempt_id=? and response.question_type='SPEAKING_QUESTION'
+                order by response.answered_at, response.question_key
                 """, (rs, ignored) -> {
             try {
                 Map<String, Object> answer = objectMapper.readValue(rs.getString("answer"), new TypeReference<>() {});
                 return new ResponseSource(rs.getString("question_key"), text(answer.get("transcript")),
-                        text(answer.get("audioUrl")));
+                        text(answer.get("storageKey")), text(answer.get("audioUrl")),
+                        rs.getObject("duration_ms", Integer.class));
             } catch (Exception exception) {
-                return new ResponseSource(rs.getString("question_key"), null, null);
+                return new ResponseSource(rs.getString("question_key"), null, null, null, null);
             }
         }, attemptId);
     }
 
+    @Transactional
+    public void refreshRegisteredTranscript(UUID attemptId) {
+        String transcript = responseSources(attemptId).stream()
+                .filter(value -> value.transcript() != null && !value.transcript().isBlank())
+                .map(value -> value.questionKey() + ": " + value.transcript().trim())
+                .reduce((left, right) -> left + "\n\n" + right).orElse("");
+        jdbc.update("""
+                update public.speaking_evaluations set transcript=?, updated_at=now()
+                where attempt_id=? and question_key=?
+                """, transcript, attemptId, ATTEMPT_KEY);
+    }
+
     private String text(Object value) { return value == null || value.toString().isBlank() ? null : value.toString(); }
-    public record ResponseSource(String questionKey, String transcript, String audioUrl) {}
+    public record ResponseSource(String questionKey, String transcript, String storageKey,
+                                 String legacyAudioUrl, Integer durationMs) {}
     private record Entitlement(boolean unlimited, Integer monthlyLimit) {}
 }

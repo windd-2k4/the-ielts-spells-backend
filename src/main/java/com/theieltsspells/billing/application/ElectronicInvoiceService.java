@@ -119,6 +119,11 @@ public class ElectronicInvoiceService {
      */
     @Transactional
     public ElectronicInvoice initOrGetInvoice(PaymentTransaction transaction, Order order) {
+        return initOrGetInvoice(transaction, order, false);
+    }
+
+    @Transactional
+    public ElectronicInvoice initOrGetInvoice(PaymentTransaction transaction, Order order, boolean requiresReview) {
         if (transaction == null || transaction.getId() == null) {
             throw new BusinessRuleException("Không thể lập hóa đơn khi giao dịch thanh toán chưa được lưu");
         }
@@ -129,12 +134,23 @@ public class ElectronicInvoiceService {
         }
         if (existing.isPresent()) {
             ElectronicInvoice invoice = existing.get();
+            boolean changed = false;
             if (order != null && invoice.getOrderId() == null) {
                 invoice.setOrderId(order.getId());
                 if (invoice.getBuyerEmail() == null || invoice.getBuyerEmail().isBlank()) {
                     invoice.setBuyerEmail(order.getInvoiceEmail() != null && !order.getInvoiceEmail().isBlank()
                             ? order.getInvoiceEmail() : order.getCustomerEmail());
                 }
+                changed = true;
+            }
+            if (requiresReview
+                    && (invoice.getStatus() == InvoiceStatus.DRAFT
+                    || (invoice.getStatus() == InvoiceStatus.PENDING_ISSUE && invoice.getCreateTrackingCode() == null))) {
+                invoice.setIsDraft(true);
+                invoice.setReconciliationStatus(ReconciliationStatus.REQUIRES_REVIEW);
+                changed = true;
+            }
+            if (changed) {
                 invoice.setUpdatedAt(OffsetDateTime.now());
                 return invoiceRepository.save(invoice);
             }
@@ -152,17 +168,19 @@ public class ElectronicInvoiceService {
         invoice.setReferenceCode("PAY-" + transaction.getId());
         invoice.setProductName("Đóng học phí đào tạo IELTS");
         invoice.setStatus(InvoiceStatus.PENDING_ISSUE);
-        invoice.setReconciliationStatus(ReconciliationStatus.NOT_REQUIRED);
-        invoice.setIsDraft(false);
+        invoice.setReconciliationStatus(requiresReview
+                ? ReconciliationStatus.REQUIRES_REVIEW : ReconciliationStatus.NOT_REQUIRED);
+        invoice.setIsDraft(requiresReview);
         invoice.setBuyerType(order != null && order.getBuyerType() == InvoiceBuyerType.BUSINESS
                 ? "enterprise" : "personal");
-        // Với giao dịch ngân hàng, nội dung chuyển khoản là dữ liệu gốc dùng để
-        // đối soát và phải được giữ nguyên trên hóa đơn. `payerName` chỉ là giá
-        // trị đã bóc tách để tìm kiếm/hiển thị nội bộ, không dùng làm tên người mua.
-        String transferContent = transaction.getTransferContent();
-        invoice.setBuyerName(transferContent != null && !transferContent.isBlank()
-                ? transferContent : (transaction.getPayerName() != null && !transaction.getPayerName().isBlank()
-                ? transaction.getPayerName() : "Người nộp học phí"));
+        // Nội dung chuyển khoản vẫn được giữ nguyên trong PaymentTransaction để đối soát.
+        // Tên trên hóa đơn phải là tên khách đã khai báo, hoặc tên đã bóc tách từ
+        // nội dung ngân hàng đối với khoản thu QR tĩnh.
+        String buyerName = order != null && order.getCustomerName() != null && !order.getCustomerName().isBlank()
+                ? order.getCustomerName().trim()
+                : transaction.getPayerName();
+        invoice.setBuyerName(buyerName != null && !buyerName.isBlank()
+                ? buyerName.trim() : "Cần đối soát");
         invoice.setBuyerLegalName(order != null ? order.getInvoiceCompanyName() : null);
         invoice.setBuyerTaxCode(order != null ? order.getInvoiceTaxCode() : null);
         invoice.setBuyerAddress(order != null && order.getInvoiceAddress() != null && !order.getInvoiceAddress().isBlank()
@@ -496,6 +514,10 @@ public class ElectronicInvoiceService {
             throw new BusinessRuleException("Chỉ có thể phát hành hóa đơn đang ở trạng thái Nháp (DRAFT). Trạng thái hiện tại: " + invoice.getStatus());
         }
 
+        if (PayerNameResolver.isReviewName(invoice.getBuyerName())) {
+            throw new BusinessRuleException("Chưa thể phát hành: cần xác định tên người mua trước khi phát hành hóa đơn.");
+        }
+
         BillingSetting settings = billingSettingRepository.findLatest().orElseGet(BillingSetting::new);
         Order order = invoice.getOrderId() != null
                 ? orderRepository.findById(invoice.getOrderId()).orElse(null)
@@ -542,14 +564,26 @@ public class ElectronicInvoiceService {
                 : null;
 
         try {
-            SepayEInvoiceClient.InvoiceDetailResult preCheck = sepayEInvoiceClient.getInvoiceDetail(settings, invoice.getReferenceCode());
-            if (preCheck != null && preCheck.success()
-                    && ("issued".equalsIgnoreCase(preCheck.status()) || "signed".equalsIgnoreCase(preCheck.status()))) {
-                synchronizeFromDetail(invoice, order, preCheck);
+            SepayEInvoiceClient.InvoiceDetailResult preCheck =
+                    sepayEInvoiceClient.getInvoiceDetail(settings, invoice.getReferenceCode());
+            if (preCheck != null && preCheck.success()) {
+                if (isExplicitlyIssuedStatus(preCheck.status())) {
+                    synchronizeFromDetail(invoice, order, preCheck);
+                    return;
+                }
+                if (!isDraftLikeStatus(preCheck.status())) {
+                    deferQueuedDraftIssue(invoice, "SePay chưa xác nhận bản nháp đã sẵn sàng");
+                    return;
+                }
+            } else {
+                // Do not POST /issue while the async create request is still
+                // invisible at SePay; that race caused false "draft not found" errors.
+                deferQueuedDraftIssue(invoice, "Chưa đọc được bản nháp từ SePay; sẽ kiểm tra lại");
                 return;
             }
-        } catch (Exception ignored) {
-            // A failed detail lookup must not prevent the queued issue request.
+        } catch (Exception ex) {
+            deferQueuedDraftIssue(invoice, "Lỗi kiểm tra bản nháp trước phát hành: " + ex.getMessage());
+            return;
         }
 
         try {
@@ -607,10 +641,33 @@ public class ElectronicInvoiceService {
             invoiceRepository.save(invoice);
             return;
         }
+
+        // Provider-side terminal failures require a human decision (usually fix the
+        // issue date/data and create a new invoice). Do not poll SePay every minute
+        // or accidentally issue a replacement from the old record.
+        if (invoice.getStatus() == InvoiceStatus.FAILED
+                && (invoice.getErrorCategory() == InvoiceErrorCategory.REQUIRES_ACTION
+                || invoice.getErrorCategory() == InvoiceErrorCategory.NON_RETRYABLE
+                || invoice.getErrorCategory() == InvoiceErrorCategory.UNDETERMINED)) {
+            invoice.setNextRetryAt(null);
+            invoiceRepository.save(invoice);
+            return;
+        }
         Order order = invoice.getOrderId() != null
                 ? orderRepository.findById(invoice.getOrderId()).orElse(null)
                 : null;
         BillingSetting settings = billingSettingRepository.findLatest().orElseGet(BillingSetting::new);
+
+        // A failed create request has the authoritative error on the async
+        // tracking endpoint. Do not hide it behind the generic invoice detail
+        // endpoint, which can still return DRAFT after a failed export.
+        if (invoice.getStatus() == InvoiceStatus.FAILED && hasCreateTrackingCode(invoice)) {
+            queueCreateStatusCheck(invoice, now);
+            invoiceRepository.save(invoice);
+            checkAndAdvanceInvoice(invoice.getId());
+            return;
+        }
+
         invoice.setLastStatusCheckedAt(now);
         try {
             SepayEInvoiceClient.InvoiceDetailResult detail = sepayEInvoiceClient.getInvoiceDetail(settings, invoice.getReferenceCode());
@@ -708,7 +765,9 @@ public class ElectronicInvoiceService {
                 if (checkResult.success()) {
                     if (checkResult.isDraft() || Boolean.TRUE.equals(invoice.getIsDraft())) {
                         invoice.setStatus(InvoiceStatus.DRAFT);
-                        invoice.setReconciliationStatus(ReconciliationStatus.RECONCILED);
+                        if (invoice.getReconciliationStatus() != ReconciliationStatus.REQUIRES_REVIEW) {
+                            invoice.setReconciliationStatus(ReconciliationStatus.RECONCILED);
+                        }
                         invoice.setInvoiceNumber(checkResult.invoiceNumber());
                         invoice.setInvoiceSeries(checkResult.invoiceSeries());
                         invoice.setPdfUrl(checkResult.pdfUrl());
@@ -724,11 +783,14 @@ public class ElectronicInvoiceService {
                             if (checkResult.pdfUrl() != null) invoice.setPdfUrl(checkResult.pdfUrl());
                             if (checkResult.xmlUrl() != null) invoice.setXmlUrl(checkResult.xmlUrl());
                             invoice.setStatus(InvoiceStatus.ISSUED);
-                            invoice.setReconciliationStatus(ReconciliationStatus.RECONCILED);
+                            boolean hasCqtCode = invoice.getCqtCode() != null && !invoice.getCqtCode().isBlank();
+                            invoice.setReconciliationStatus(hasCqtCode
+                                    ? ReconciliationStatus.RECONCILED
+                                    : ReconciliationStatus.PENDING);
                             invoice.setIssuedAt(OffsetDateTime.now());
                             invoice.setErrorLog(null);
                             invoice.setErrorCategory(null);
-                            invoice.setNextRetryAt(null);
+                            invoice.setNextRetryAt(hasCqtCode ? null : OffsetDateTime.now().plusMinutes(1));
                             invoice.setUpdatedAt(OffsetDateTime.now());
                             recordAudit(invoice.getId(), "INVOICE_ISSUED", "SYSTEM",
                                     String.format("Phát hành thành công: Số HĐ=%s, Ký hiệu=%s, CQT=%s",
@@ -747,11 +809,16 @@ public class ElectronicInvoiceService {
                         }
                     }
                 } else {
+                    InvoiceErrorCategory errorCategory = determineErrorCategory(checkResult.errorCode(), checkResult.errorMessage());
                     invoice.setStatus(InvoiceStatus.FAILED);
                     invoice.setErrorLog(checkResult.errorMessage());
                     invoice.setProviderErrorCode(checkResult.errorCode());
                     invoice.setProviderErrorMessage(checkResult.errorMessage());
-                    invoice.setErrorCategory(determineErrorCategory(checkResult.errorCode(), checkResult.errorMessage()));
+                    invoice.setErrorCategory(errorCategory);
+                    invoice.setNextRetryAt(errorCategory == InvoiceErrorCategory.REQUIRES_ACTION
+                            || errorCategory == InvoiceErrorCategory.NON_RETRYABLE
+                            || errorCategory == InvoiceErrorCategory.UNDETERMINED
+                            ? null : OffsetDateTime.now().plusSeconds(30));
                     invoice.setUpdatedAt(OffsetDateTime.now());
                     recordAudit(invoice.getId(), "CREATE_FAILED", "SYSTEM", checkResult.errorMessage(), null);
                 }
@@ -788,11 +855,14 @@ public class ElectronicInvoiceService {
                         if (checkResult.pdfUrl() != null) invoice.setPdfUrl(checkResult.pdfUrl());
                         if (checkResult.xmlUrl() != null) invoice.setXmlUrl(checkResult.xmlUrl());
                         invoice.setStatus(InvoiceStatus.ISSUED);
-                        invoice.setReconciliationStatus(ReconciliationStatus.RECONCILED);
+                        boolean hasCqtCode = invoice.getCqtCode() != null && !invoice.getCqtCode().isBlank();
+                        invoice.setReconciliationStatus(hasCqtCode
+                                ? ReconciliationStatus.RECONCILED
+                                : ReconciliationStatus.PENDING);
                         invoice.setIssuedAt(OffsetDateTime.now());
                         invoice.setErrorLog(null);
                         invoice.setErrorCategory(null);
-                        invoice.setNextRetryAt(null);
+                        invoice.setNextRetryAt(hasCqtCode ? null : OffsetDateTime.now().plusMinutes(1));
                         invoice.setUpdatedAt(OffsetDateTime.now());
                         recordAudit(invoice.getId(), "INVOICE_ISSUED", "SYSTEM",
                                 String.format("Phát hành thành công: Số HĐ=%s, Ký hiệu=%s, CQT=%s",
@@ -810,11 +880,16 @@ public class ElectronicInvoiceService {
                         reconcileInvoiceDetail(invoice, order, settings);
                     }
                 } else {
+                    InvoiceErrorCategory errorCategory = determineErrorCategory(checkResult.errorCode(), checkResult.errorMessage());
                     invoice.setStatus(InvoiceStatus.FAILED);
                     invoice.setErrorLog(checkResult.errorMessage());
                     invoice.setProviderErrorCode(checkResult.errorCode());
                     invoice.setProviderErrorMessage(checkResult.errorMessage());
-                    invoice.setErrorCategory(determineErrorCategory(checkResult.errorCode(), checkResult.errorMessage()));
+                    invoice.setErrorCategory(errorCategory);
+                    invoice.setNextRetryAt(errorCategory == InvoiceErrorCategory.REQUIRES_ACTION
+                            || errorCategory == InvoiceErrorCategory.NON_RETRYABLE
+                            || errorCategory == InvoiceErrorCategory.UNDETERMINED
+                            ? null : OffsetDateTime.now().plusSeconds(30));
                     invoice.setUpdatedAt(OffsetDateTime.now());
                     recordAudit(invoice.getId(), "ISSUE_FAILED", "SYSTEM", checkResult.errorMessage(), null);
                 }
@@ -895,17 +970,40 @@ public class ElectronicInvoiceService {
         invoice.setInvoiceTemplate(series != null ? (templateCode + " - " + series) : templateCode);
         invoice.setTemplateCode(templateCode);
         invoice.setInvoiceSeries(series);
+        invoice.setProviderErrorCode(null);
+        invoice.setProviderErrorMessage(null);
         if (detail.invoiceNumber() != null) invoice.setInvoiceNumber(detail.invoiceNumber());
         if (detail.cqtCode() != null) invoice.setCqtCode(detail.cqtCode());
         if (detail.lookupCode() != null) invoice.setLookupCode(detail.lookupCode());
         if (detail.pdfUrl() != null) invoice.setPdfUrl(detail.pdfUrl());
         if (detail.xmlUrl() != null) invoice.setXmlUrl(detail.xmlUrl());
 
+        if (isProviderFailedStatus(detail.status())) {
+            String errorCode = detail.errorCode() != null && !detail.errorCode().isBlank()
+                    ? detail.errorCode() : "PROVIDER_STATUS_FAILED";
+            String errorMessage = detail.errorMessage() != null && !detail.errorMessage().isBlank()
+                    ? detail.errorMessage() : "SePay trả về trạng thái hóa đơn thất bại; cần kiểm tra log nhà cung cấp";
+            invoice.setStatus(InvoiceStatus.FAILED);
+            invoice.setIsDraft(true);
+            invoice.setProviderErrorCode(errorCode);
+            invoice.setProviderErrorMessage(errorMessage);
+            invoice.setErrorLog(errorMessage);
+            invoice.setErrorCategory(determineErrorCategory(errorCode, errorMessage));
+            invoice.setReconciliationStatus(ReconciliationStatus.REQUIRES_REVIEW);
+            invoice.setNextRetryAt(null);
+            invoice.setUpdatedAt(OffsetDateTime.now());
+            recordAudit(invoice.getId(), "PROVIDER_EXPORT_FAILED", "SYSTEM", errorMessage,
+                    Map.of("provider_error_code", errorCode, "provider_status", detail.status()));
+            return invoiceRepository.save(invoice);
+        }
+
         if (isDraftLikeStatus(detail.status())
                 || (Boolean.TRUE.equals(invoice.getIsDraft()) && !isExplicitlyIssuedStatus(detail.status()))) {
             invoice.setStatus(InvoiceStatus.DRAFT);
             invoice.setIsDraft(true);
-            invoice.setReconciliationStatus(ReconciliationStatus.RECONCILED);
+            if (invoice.getReconciliationStatus() != ReconciliationStatus.REQUIRES_REVIEW) {
+                invoice.setReconciliationStatus(ReconciliationStatus.RECONCILED);
+            }
             invoice.setErrorLog(null);
             invoice.setErrorCategory(null);
             invoice.setNextRetryAt(null);
@@ -988,6 +1086,17 @@ public class ElectronicInvoiceService {
                 || "not_sent_to_tax_authority".equals(normalized);
     }
 
+    private static boolean isProviderFailedStatus(String status) {
+        if (status == null || status.isBlank()) return false;
+        String normalized = status.trim().toLowerCase(java.util.Locale.ROOT)
+                .replace('-', '_').replace(' ', '_');
+        return "failed".equals(normalized)
+                || "error".equals(normalized)
+                || "rejected".equals(normalized)
+                || "export_failed".equals(normalized)
+                || "cqt_rejected".equals(normalized);
+    }
+
     @Transactional
     public void deleteDraftInvoice(UUID invoiceId) {
         ElectronicInvoice invoice = invoiceRepository.findById(invoiceId)
@@ -1022,7 +1131,7 @@ public class ElectronicInvoiceService {
         if (errorCode != null && !errorCode.isBlank()) {
             return switch (errorCode.toUpperCase()) {
                 case "EINVOICE_DOCUMENT_EXISTED" -> InvoiceErrorCategory.RECONCILABLE;
-                case "QUOTA_HAS_BEEN_USERD_UP", "REGISTRATION_NOT_TAX_APPROVED", "REGISTRATION_NOT_COMPLETE", "BILLING_IS_UNPAID", "VALIDATION_ERROR" -> InvoiceErrorCategory.REQUIRES_ACTION;
+                case "QUOTA_HAS_BEEN_USERD_UP", "REGISTRATION_NOT_TAX_APPROVED", "REGISTRATION_NOT_COMPLETE", "BILLING_IS_UNPAID", "VALIDATION_ERROR", "PROVIDER_STATUS_FAILED", "MATBAO_ERROR" -> InvoiceErrorCategory.REQUIRES_ACTION;
                 case "UNDETERMINED" -> InvoiceErrorCategory.UNDETERMINED;
                 case "INVALID_CONFIG", "PERMISSION_DENIED" -> InvoiceErrorCategory.NON_RETRYABLE;
                 default -> InvoiceErrorCategory.RETRYABLE;
@@ -1067,6 +1176,15 @@ public class ElectronicInvoiceService {
             }
         }
 
+        if (invoice != null && (invoice.getErrorCategory() == InvoiceErrorCategory.NON_RETRYABLE
+                || invoice.getErrorCategory() == InvoiceErrorCategory.UNDETERMINED)) {
+            throw new BusinessRuleException(
+                    "Hóa đơn chưa đủ điều kiện để thử lại: "
+                            + (invoice.getProviderErrorMessage() != null
+                            ? invoice.getProviderErrorMessage() : invoice.getErrorLog())
+            );
+        }
+
         Order order;
         if (invoice != null) {
             order = invoice.getOrderId() != null
@@ -1095,6 +1213,28 @@ public class ElectronicInvoiceService {
                 invoice.setUpdatedAt(OffsetDateTime.now());
                 invoiceRepository.save(invoice);
                 return toAdminDto(invoice, order);
+            }
+        }
+
+        // Resolve the previous asynchronous request before retrying. A pending
+        // or already-created document must never be submitted again.
+        if (invoice.getStatus() == InvoiceStatus.FAILED && hasCreateTrackingCode(invoice)) {
+            queueCreateStatusCheck(invoice, OffsetDateTime.now());
+            invoiceRepository.save(invoice);
+            checkAndAdvanceInvoice(invoice.getId());
+            invoice = invoiceRepository.findById(invoice.getId()).orElse(invoice);
+
+            if (invoice.getStatus() != InvoiceStatus.FAILED) {
+                return toAdminDto(invoice, order);
+            }
+            if (invoice.getErrorCategory() == InvoiceErrorCategory.REQUIRES_ACTION
+                    || invoice.getErrorCategory() == InvoiceErrorCategory.NON_RETRYABLE
+                    || invoice.getErrorCategory() == InvoiceErrorCategory.UNDETERMINED) {
+                throw new BusinessRuleException(
+                        "Hóa đơn chưa thể thử lại: "
+                                + (invoice.getProviderErrorMessage() != null
+                                ? invoice.getProviderErrorMessage() : invoice.getErrorLog())
+                );
             }
         }
 
@@ -1134,6 +1274,18 @@ public class ElectronicInvoiceService {
 
         recordAudit(invoice.getId(), "MANUAL_STATUS_CHECK", "ADMIN", "Kế toán kiểm tra lại trạng thái với SePay", null);
 
+        // Prefer the create-status endpoint whenever a tracking code exists.
+        // This is the only endpoint that returns the original async failure
+        // code/message; GET /invoices/{reference} may only expose DRAFT.
+        if ((invoice.getStatus() == InvoiceStatus.FAILED || invoice.getStatus() == InvoiceStatus.DRAFT)
+                && hasCreateTrackingCode(invoice)) {
+            queueCreateStatusCheck(invoice, OffsetDateTime.now());
+            invoiceRepository.save(invoice);
+            checkAndAdvanceInvoice(invoice.getId());
+            ElectronicInvoice refreshed = invoiceRepository.findById(invoice.getId()).orElse(invoice);
+            return toAdminDto(refreshed, order);
+        }
+
         invoice.setLastStatusCheckedAt(OffsetDateTime.now());
         SepayEInvoiceClient.InvoiceDetailResult detail = sepayEInvoiceClient.getInvoiceDetail(settings, invoice.getReferenceCode());
         if (detail.success()) {
@@ -1157,6 +1309,33 @@ public class ElectronicInvoiceService {
         }
 
         return toAdminDto(invoice, order);
+    }
+
+    private static boolean hasCreateTrackingCode(ElectronicInvoice invoice) {
+        return invoice.getCreateTrackingCode() != null && !invoice.getCreateTrackingCode().isBlank();
+    }
+
+    private void queueCreateStatusCheck(ElectronicInvoice invoice, OffsetDateTime now) {
+        invoice.setStatus(InvoiceStatus.PROCESSING);
+        // checkAndAdvanceInvoice must reach the create-status branch instead
+        // of the detail-only reconciliation branch.
+        if (invoice.getReconciliationStatus() == ReconciliationStatus.PENDING) {
+            invoice.setReconciliationStatus(ReconciliationStatus.RECONCILED);
+        }
+        invoice.setNextRetryAt(now);
+        invoice.setLastStatusCheckedAt(now);
+        invoice.setUpdatedAt(now);
+    }
+
+    private void deferQueuedDraftIssue(ElectronicInvoice invoice, String message) {
+        invoice.setErrorLog(null);
+        invoice.setErrorCategory(null);
+        invoice.setProviderErrorCode(null);
+        invoice.setProviderErrorMessage(null);
+        invoice.setNextRetryAt(OffsetDateTime.now().plusSeconds(30));
+        invoice.setUpdatedAt(OffsetDateTime.now());
+        recordAudit(invoice.getId(), "ISSUE_DEFERRED", "SYSTEM", message, null);
+        invoiceRepository.save(invoice);
     }
 
     @Transactional
@@ -1378,7 +1557,7 @@ public class ElectronicInvoiceService {
                 orderCode,
                 invoice.getReferenceCode(),
                 invoice.getProductName(),
-                invoice.getBuyerName() != null ? invoice.getBuyerName() : (order != null ? order.getCustomerName() : "Người nộp học phí"),
+                invoice.getBuyerName() != null ? invoice.getBuyerName() : (order != null ? order.getCustomerName() : "Cần đối soát"),
                 order != null ? order.getCustomerEmail() : invoice.getBuyerEmail(),
                 invoice.getTotalAmount(),
                 buyerType,
