@@ -3,17 +3,24 @@ name: backend-ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, wind, yami]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - name: Guard immutable Flyway migrations
+        shell: pwsh
+        env:
+          MIGRATION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: ./scripts/check-flyway-migrations.ps1
       - name: Test and verify modules
         run: mvn -B verify
