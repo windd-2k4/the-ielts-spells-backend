@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 @RequiredArgsConstructor
@@ -30,7 +32,8 @@ public class StudentFriendsService {
             int totalMatches,
             int streakDays,
             String status, // NONE | PENDING_OUT | PENDING_IN | ACCEPTED
-            UUID friendshipId
+            UUID friendshipId,
+            String activityStatus // ONLINE | IN_MATCH | IN_PRACTICE | BUSY | OFFLINE
     ) {}
 
     public record ChallengeDto(
@@ -48,12 +51,58 @@ public class StudentFriendsService {
             OffsetDateTime expiresAt
     ) {}
 
+    private record PresenceState(String activity, Instant updatedAt) {}
+
+    private static final int CHALLENGE_INVITE_COOLDOWN_SECONDS = 15;
+    private static final long ONLINE_PRESENCE_TTL_SECONDS = 90;
+    private static final long BUSY_PRESENCE_TTL_SECONDS = 180;
+    private static final String DEFAULT_DECLINE_REASON = "Xin lỗi tôi bận rồi, để lần sau nhé!";
+
+    private final Map<UUID, PresenceState> presenceByUser = new ConcurrentHashMap<>();
+
     private final JdbcTemplate jdbc;
     private final PersonalizedNotificationService notificationService;
     private final StudentEconomyService economyService;
 
+    public void updatePresence(UUID userId, String rawActivity) {
+        if (userId == null) return;
+        String norm = rawActivity == null ? "ONLINE" : rawActivity.trim().toUpperCase(Locale.ROOT);
+        if (!"IN_MATCH".equals(norm) && !"IN_PRACTICE".equals(norm) && !"BUSY".equals(norm)) {
+            norm = "ONLINE";
+        }
+        presenceByUser.put(userId, new PresenceState(norm, Instant.now()));
+    }
+
+    public void heartbeatPoll(UUID userId) {
+        if (userId == null) return;
+        Instant now = Instant.now();
+        presenceByUser.compute(userId, (k, prev) -> {
+            if (prev == null) return new PresenceState("ONLINE", now);
+            boolean busy = !"ONLINE".equals(prev.activity());
+            long ttl = busy ? BUSY_PRESENCE_TTL_SECONDS : ONLINE_PRESENCE_TTL_SECONDS;
+            if (prev.updatedAt().plusSeconds(ttl).isBefore(now)) {
+                return new PresenceState("ONLINE", now);
+            }
+            return new PresenceState(prev.activity(), now);
+        });
+    }
+
+    public String getEffectiveActivity(UUID userId) {
+        if (userId == null) return "OFFLINE";
+        PresenceState state = presenceByUser.get(userId);
+        if (state == null) return "OFFLINE";
+        boolean busy = !"ONLINE".equals(state.activity());
+        long ttl = busy ? BUSY_PRESENCE_TTL_SECONDS : ONLINE_PRESENCE_TTL_SECONDS;
+        if (state.updatedAt().plusSeconds(ttl).isBefore(Instant.now())) {
+            presenceByUser.remove(userId, state);
+            return "OFFLINE";
+        }
+        return state.activity();
+    }
+
     @Transactional(readOnly = true)
     public List<FriendSummary> getFriendsAndRequests(UUID meId) {
+        heartbeatPoll(meId);
         return jdbc.query("""
                 select f.id as friendship_id,
                        case when f.requester_id = ? then f.addressee_id else f.requester_id end as peer_id,
@@ -81,20 +130,24 @@ public class StudentFriendsService {
                   and f.status in ('ACCEPTED', 'PENDING')
                 order by f.updated_at desc
                 """,
-                (rs, rowNum) -> new FriendSummary(
-                        rs.getObject("peer_id", UUID.class),
-                        rs.getString("full_name"),
-                        rs.getString("student_code"),
-                        rs.getString("mascot_type"),
-                        rs.getString("equipped_skin"),
-                        rs.getString("equipped_title"),
-                        rs.getInt("rank_points"),
-                        rs.getInt("win_count"),
-                        rs.getInt("total_matches"),
-                        rs.getInt("streak_days"),
-                        rs.getString("rel_status"),
-                        rs.getObject("friendship_id", UUID.class)
-                ),
+                (rs, rowNum) -> {
+                    UUID peerId = rs.getObject("peer_id", UUID.class);
+                    return new FriendSummary(
+                            peerId,
+                            rs.getString("full_name"),
+                            rs.getString("student_code"),
+                            rs.getString("mascot_type"),
+                            rs.getString("equipped_skin"),
+                            rs.getString("equipped_title"),
+                            rs.getInt("rank_points"),
+                            rs.getInt("win_count"),
+                            rs.getInt("total_matches"),
+                            rs.getInt("streak_days"),
+                            rs.getString("rel_status"),
+                            rs.getObject("friendship_id", UUID.class),
+                            getEffectiveActivity(peerId)
+                    );
+                },
                 meId, meId, meId, meId, meId);
     }
 
@@ -141,20 +194,24 @@ public class StudentFriendsService {
                 order by coalesce(w.pvp_rank_points, 120) desc, p.full_name asc
                 limit 25
                 """,
-                (rs, rowNum) -> new FriendSummary(
-                        rs.getObject("peer_id", UUID.class),
-                        rs.getString("full_name"),
-                        rs.getString("student_code"),
-                        rs.getString("mascot_type"),
-                        rs.getString("equipped_skin"),
-                        rs.getString("equipped_title"),
-                        rs.getInt("rank_points"),
-                        rs.getInt("win_count"),
-                        rs.getInt("total_matches"),
-                        rs.getInt("streak_days"),
-                        rs.getString("rel_status"),
-                        rs.getObject("friendship_id", UUID.class)
-                ),
+                (rs, rowNum) -> {
+                    UUID peerId = rs.getObject("peer_id", UUID.class);
+                    return new FriendSummary(
+                            peerId,
+                            rs.getString("full_name"),
+                            rs.getString("student_code"),
+                            rs.getString("mascot_type"),
+                            rs.getString("equipped_skin"),
+                            rs.getString("equipped_title"),
+                            rs.getInt("rank_points"),
+                            rs.getInt("win_count"),
+                            rs.getInt("total_matches"),
+                            rs.getInt("streak_days"),
+                            rs.getString("rel_status"),
+                            rs.getObject("friendship_id", UUID.class),
+                            getEffectiveActivity(peerId)
+                    );
+                },
                 meId, meId, meId, meId, clean, like, like, like);
     }
 
@@ -264,20 +321,24 @@ public class StudentFriendsService {
                 order by coalesce(w.pvp_rank_points, 120) desc, coalesce(w.pvp_wins, 0) desc, p.full_name asc
                 limit 50
                 """,
-                (rs, rowNum) -> new FriendSummary(
-                        rs.getObject("peer_id", UUID.class),
-                        rs.getString("full_name"),
-                        rs.getString("student_code"),
-                        rs.getString("mascot_type"),
-                        rs.getString("equipped_skin"),
-                        rs.getString("equipped_title"),
-                        rs.getInt("rank_points"),
-                        rs.getInt("win_count"),
-                        rs.getInt("total_matches"),
-                        rs.getInt("streak_days"),
-                        "NONE",
-                        null
-                ));
+                (rs, rowNum) -> {
+                    UUID peerId = rs.getObject("peer_id", UUID.class);
+                    return new FriendSummary(
+                            peerId,
+                            rs.getString("full_name"),
+                            rs.getString("student_code"),
+                            rs.getString("mascot_type"),
+                            rs.getString("equipped_skin"),
+                            rs.getString("equipped_title"),
+                            rs.getInt("rank_points"),
+                            rs.getInt("win_count"),
+                            rs.getInt("total_matches"),
+                            rs.getInt("streak_days"),
+                            "NONE",
+                            null,
+                            getEffectiveActivity(peerId)
+                    );
+                });
     }
 
     /** Returns multi-student XP leaderboard for GLOBAL or current student's COURSE scope. */
@@ -379,6 +440,8 @@ public class StudentFriendsService {
         if (challengerId.equals(opponentId)) {
             throw new IllegalArgumentException("Không thể tự thách đấu chính mình");
         }
+
+        OffsetDateTime now = OffsetDateTime.now();
         int safeWager = Math.max(0, Math.min(100, wagerGems));
         if (safeWager > 0) {
             var wallet = economyService.getWallet(challengerId);
@@ -386,6 +449,79 @@ public class StudentFriendsService {
                 throw new IllegalStateException("Bạn không đủ Kim cương để đặt cược " + safeWager + " 💎");
             }
         }
+
+        // Prevent mutual duplicate rooms: if opponent already has an active PENDING invite to us, auto-merge!
+        List<Map<String, Object>> reversePending = jdbc.queryForList("""
+                select id, wager_gems
+                from public.pvp_challenges
+                where challenger_id = ? and opponent_id = ?
+                  and status = 'PENDING'
+                  and expires_at > now()
+                order by created_at desc
+                limit 1
+                """, opponentId, challengerId);
+        if (!reversePending.isEmpty()) {
+            UUID incomingId = (UUID) reversePending.getFirst().get("id");
+            int incomingWager = reversePending.getFirst().get("wager_gems") instanceof Number n
+                    ? Math.max(0, n.intValue()) : 0;
+            if (incomingWager != safeWager) {
+                throw new IllegalStateException(
+                        incomingWager > 0
+                                ? "Bạn ấy đang mời bạn đấu cược " + incomingWager + " 💎. Hãy chấp nhận hoặc từ chối lời mời đang chờ!"
+                                : "Bạn ấy đang có lời mời giao hữu chờ bạn phản hồi. Hãy chấp nhận hoặc từ chối trước!"
+                );
+            }
+            return respondChallenge(challengerId, incomingId, true, null);
+        }
+
+        // Layer 1 Busy Check: immediately notify Challenger A if Opponent B is in Ranked/PvP or Speaking/Practice!
+        String opponentActivity = getEffectiveActivity(opponentId);
+        if ("IN_MATCH".equals(opponentActivity)
+                || "IN_PRACTICE".equals(opponentActivity)
+                || "BUSY".equals(opponentActivity)) {
+            List<String> names = jdbc.query(
+                    "select coalesce(full_name, 'Người bạn này') from public.profiles where id = ?",
+                    (rs, rowNum) -> rs.getString(1),
+                    opponentId);
+            String oppName = names.isEmpty() ? "Người bạn này" : names.getFirst();
+            String busyDetail = switch (opponentActivity) {
+                case "IN_MATCH" -> oppName + " hiện đang bận trong một trận đấu khác. Vui lòng thử mời lại sau!";
+                case "IN_PRACTICE" -> oppName + " đang bận luyện nói / làm bài tập. Vui lòng thử mời lại sau!";
+                default -> oppName + " hiện đang không rảnh để nhận lời mời. Vui lòng thử lại sau!";
+            };
+            throw new IllegalStateException(busyDetail);
+        }
+
+        List<OffsetDateTime> recentCreated = jdbc.query(
+                """
+                select created_at from public.pvp_challenges
+                where challenger_id = ? and opponent_id = ?
+                  and status in ('PENDING', 'DECLINED', 'ACCEPTED')
+                order by created_at desc
+                limit 1
+                """,
+                (rs, rowNum) -> rs.getObject("created_at", OffsetDateTime.class),
+                challengerId, opponentId
+        );
+        if (!recentCreated.isEmpty() && recentCreated.getFirst() != null) {
+            long elapsedSec = java.time.Duration.between(recentCreated.getFirst(), now).getSeconds();
+            if (elapsedSec >= 0 && elapsedSec < CHALLENGE_INVITE_COOLDOWN_SECONDS) {
+                long remaining = CHALLENGE_INVITE_COOLDOWN_SECONDS - elapsedSec;
+                throw new IllegalStateException(
+                        "Bạn vừa gửi lời mời cho người bạn này. Vui lòng đợi " + remaining + " giây nữa để gửi lại!");
+            }
+        }
+
+        // Expire older unresolved PENDING invites between the same pair after cooldown has elapsed
+        jdbc.update(
+                """
+                update public.pvp_challenges
+                set status = 'EXPIRED'
+                where challenger_id = ? and opponent_id = ? and status = 'PENDING'
+                """,
+                challengerId, opponentId
+        );
+
         String mode = (gameMode == null || gameMode.isBlank()) ? "SPEED_VOCAB" : gameMode.toUpperCase(Locale.ROOT);
         String diff = (difficulty == null || difficulty.isBlank()) ? "MEDIUM" : difficulty.toUpperCase(Locale.ROOT);
         UUID id = UUID.randomUUID();
@@ -393,8 +529,8 @@ public class StudentFriendsService {
 
         jdbc.update("""
                 insert into public.pvp_challenges
-                  (id, challenger_id, opponent_id, game_mode, difficulty, wager_gems, status, room_code)
-                values (?, ?, ?, ?, ?, ?, 'PENDING', ?)
+                  (id, challenger_id, opponent_id, game_mode, difficulty, wager_gems, status, room_code, expires_at)
+                values (?, ?, ?, ?, ?, ?, 'PENDING', ?, now() + interval '2 minutes')
                 """, id, challengerId, opponentId, mode, diff, safeWager, roomCode);
 
         String challengerName = jdbc.queryForObject(
@@ -414,6 +550,7 @@ public class StudentFriendsService {
 
     @Transactional(readOnly = true)
     public List<ChallengeDto> listMyChallenges(UUID meId) {
+        heartbeatPoll(meId);
         return jdbc.query("""
                 select c.id, c.challenger_id, cp.full_name as challenger_name,
                        c.opponent_id, op.full_name as opponent_name,
@@ -447,12 +584,53 @@ public class StudentFriendsService {
 
     @Transactional
     public ChallengeDto respondChallenge(UUID meId, UUID challengeId, boolean accept) {
+        return respondChallenge(meId, challengeId, accept, null);
+    }
+
+    @Transactional(readOnly = true)
+    public ChallengeDto getChallengeForUser(UUID meId, UUID challengeId) {
+        ChallengeDto challenge = getChallengeById(challengeId);
+        if (!challenge.challengerId().equals(meId) && !challenge.opponentId().equals(meId)) {
+            throw new IllegalStateException("Bạn không có quyền xem lời mời thách đấu này");
+        }
+        return challenge;
+    }
+
+    @Transactional
+    public void cancelChallenge(UUID meId, UUID challengeId) {
+        jdbc.update("""
+                update public.pvp_challenges
+                set status = 'EXPIRED'
+                where id = ?
+                  and (challenger_id = ? or opponent_id = ?)
+                  and status in ('PENDING', 'ACCEPTED')
+                """, challengeId, meId, meId);
+    }
+
+    @Transactional
+    public ChallengeDto respondChallenge(UUID meId, UUID challengeId, boolean accept, String declineReason) {
         ChallengeDto challenge = getChallengeById(challengeId);
         if (!challenge.opponentId().equals(meId)) {
             throw new IllegalStateException("Bạn không phải người được thách đấu");
         }
+        if (!"PENDING".equals(challenge.status())
+                || (challenge.expiresAt() != null && challenge.expiresAt().isBefore(OffsetDateTime.now()))) {
+            throw new IllegalStateException("Lời mời thách đấu đã hết hạn hoặc bị người gửi hủy.");
+        }
+        if (accept && challenge.wagerGems() > 0) {
+            var wallet = economyService.getWallet(meId);
+            if (wallet.gems() < challenge.wagerGems()) {
+                throw new IllegalStateException(
+                        "Bạn không đủ Kim cương (" + challenge.wagerGems() + " 💎) để nhận trận đấu cược này!");
+            }
+        }
         String nextStatus = accept ? "ACCEPTED" : "DECLINED";
-        jdbc.update("update public.pvp_challenges set status = ? where id = ?", nextStatus, challengeId);
+        int updated = jdbc.update(
+                "update public.pvp_challenges set status = ? where id = ? and status = 'PENDING'",
+                nextStatus, challengeId);
+        if (updated == 0) {
+            throw new IllegalStateException("Lời mời thách đấu đã được xử lý trước đó.");
+        }
 
         if (accept) {
             notificationService.sendDirectNotice(
@@ -462,6 +640,22 @@ public class StudentFriendsService {
                     "Vào ngay Đấu trường 1v1 phòng " + challenge.roomCode() + " để so tài!",
                     String.format("{\"challengeId\":\"%s\",\"roomCode\":\"%s\",\"targetAction\":\"PVP_CHALLENGE\"}",
                             challengeId, challenge.roomCode())
+            );
+        } else {
+            String safeReason = (declineReason == null || declineReason.isBlank())
+                    ? DEFAULT_DECLINE_REASON
+                    : declineReason.trim();
+            if (safeReason.length() > 160) {
+                safeReason = safeReason.substring(0, 160);
+            }
+            String escapedReason = safeReason.replace("\\", "\\\\").replace("\"", "\\\"");
+            notificationService.sendDirectNotice(
+                    challenge.challengerId(),
+                    "PVP_CHALLENGE_DECLINED",
+                    challenge.opponentName() + " tạm từ chối thách đấu",
+                    "\"" + safeReason + "\"",
+                    String.format("{\"challengeId\":\"%s\",\"reason\":\"%s\",\"targetAction\":\"FRIENDS\"}",
+                            challengeId, escapedReason)
             );
         }
         return getChallengeById(challengeId);

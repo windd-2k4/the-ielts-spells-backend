@@ -72,6 +72,17 @@ public class StudentEconomyController {
         }
     }
 
+    @PostMapping("/use-hint")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Sử dụng 1 Gợi ý 50/50 trong Đấu trường PvP hoặc Mini-Game")
+    public ResponseEntity<?> useHint(@AuthenticationPrincipal Jwt jwt) {
+        try {
+            return ResponseEntity.ok(service.useArenaHint(UUID.fromString(jwt.getSubject())));
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
+        }
+    }
+
     @PostMapping("/pvp-result")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Ghi nhận kết quả trận PvP (giao hữu, đầu hàng hoặc xếp hạng) và kết toán cược bạn bè")
@@ -82,9 +93,10 @@ public class StudentEconomyController {
         boolean isVictory = Boolean.TRUE.equals(body.get("isVictory"));
         boolean isRankedMatch = Boolean.TRUE.equals(body.get("isRankedMatch"));
         boolean isSurrender = Boolean.TRUE.equals(body.get("isSurrender"));
+        boolean isDraw = Boolean.TRUE.equals(body.get("isDraw"));
         String roomCode = body.get("roomCode") != null ? body.get("roomCode").toString() : null;
         Integer myScore = body.get("myScore") instanceof Number n ? n.intValue() : null;
         return service.recordPvpMatch(
-                UUID.fromString(jwt.getSubject()), isVictory, isRankedMatch, isSurrender, roomCode, myScore);
+                UUID.fromString(jwt.getSubject()), isVictory, isRankedMatch, isSurrender, isDraw, roomCode, myScore);
     }
 }

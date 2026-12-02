@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -93,6 +94,7 @@ public class StudentEconomyService {
     @Transactional
     public WalletResponse getWallet(UUID studentId) {
         ensureWalletExists(studentId);
+        syncStreakWithFreezeShields(jdbc, studentId, VN_ZONE);
         String todayKey = LocalDate.now(VN_ZONE).toString();
         return jdbc.query("""
                 select gems, freeze_shields, double_gem_until, arena_hints,
@@ -168,14 +170,14 @@ public class StudentEconomyService {
                     streak_days = case
                       when last_active_date = ? then streak_days
                       when last_active_date = ? then streak_days + 1
-                      else greatest(streak_days, 1)
+                      else 1
                     end,
                     longest_streak = greatest(
                       longest_streak,
                       case
                         when last_active_date = ? then streak_days
                         when last_active_date = ? then streak_days + 1
-                        else greatest(streak_days, 1)
+                        else 1
                       end
                     ),
                     last_active_date = ?,
@@ -262,6 +264,85 @@ public class StudentEconomyService {
     }
 
     @Transactional
+    public WalletResponse useArenaHint(UUID studentId) {
+        ensureWalletExists(studentId);
+        int updated = jdbc.update("""
+                update public.student_wallets
+                set arena_hints = arena_hints - 1, updated_at = now()
+                where student_id = ? and arena_hints > 0
+                """, studentId);
+        if (updated == 0) {
+            throw new IllegalStateException("Bạn đã hết Gợi Ý Đấu Trường! Hãy ghé Cửa Hàng để mua thêm.");
+        }
+        logTx(studentId, 0, "ARENA_HINT_USED", "Dùng 1 Gợi ý 50/50 loại bỏ 2 đáp án sai");
+        return getWallet(studentId);
+    }
+
+    /**
+     * Evaluates missed calendar days against Freeze Shields so shields are actually consumed when
+     * protecting an active streak, and streaks break cleanly if shields are insufficient.
+     */
+    public static void syncStreakWithFreezeShields(JdbcTemplate jdbc, UUID studentId, ZoneId zone) {
+        if (jdbc == null || studentId == null) return;
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                select streak_days, freeze_shields, last_active_date
+                from public.student_wallets
+                where student_id = ?
+                """, studentId);
+        if (rows == null || rows.isEmpty()) return;
+
+        Map<String, Object> row = rows.getFirst();
+        int streakDays = row.get("streak_days") instanceof Number n ? n.intValue() : 0;
+        int shields = row.get("freeze_shields") instanceof Number n ? Math.max(0, n.intValue()) : 0;
+        LocalDate lastActive = parseLocalDate(row.get("last_active_date"));
+        if (streakDays <= 0 || lastActive == null) return;
+
+        LocalDate today = LocalDate.now(zone != null ? zone : VN_ZONE);
+        LocalDate yesterday = today.minusDays(1);
+        if (!lastActive.isBefore(yesterday)) return;
+
+        long missedDays = ChronoUnit.DAYS.between(lastActive, today) - 1;
+        if (missedDays <= 0) return;
+
+        if (shields >= missedDays) {
+            int remaining = shields - (int) missedDays;
+            jdbc.update("""
+                    update public.student_wallets
+                    set freeze_shields = ?, last_active_date = ?, updated_at = now()
+                    where student_id = ?
+                    """, remaining, yesterday, studentId);
+            jdbc.update("""
+                    insert into public.gem_transactions (student_id, amount, source, note)
+                    values (?, 0, 'FREEZE_SHIELD_USED', ?)
+                    """, studentId, "Tự động dùng " + missedDays + " Khiên Đóng Băng bảo vệ chuỗi " + streakDays + " ngày");
+        } else {
+            jdbc.update("""
+                    update public.student_wallets
+                    set streak_days = 0, freeze_shields = 0, last_active_date = null, updated_at = now()
+                    where student_id = ?
+                    """, studentId);
+            String note = shields > 0
+                    ? "Đã dùng hết " + shields + " khiên nhưng nghỉ " + missedDays + " ngày nên chuỗi " + streakDays + " ngày bị đứt"
+                    : "Nghỉ " + missedDays + " ngày không có khiên bảo vệ nên chuỗi " + streakDays + " ngày bị đứt";
+            jdbc.update("""
+                    insert into public.gem_transactions (student_id, amount, source, note)
+                    values (?, 0, 'STREAK_BROKEN', ?)
+                    """, studentId, note);
+        }
+    }
+
+    private static LocalDate parseLocalDate(Object raw) {
+        if (raw == null) return null;
+        if (raw instanceof LocalDate ld) return ld;
+        if (raw instanceof java.sql.Date sd) return sd.toLocalDate();
+        try {
+            return LocalDate.parse(raw.toString().trim().substring(0, 10));
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    @Transactional
     public WalletResponse equipItem(UUID studentId, String itemId) {
         ensureWalletExists(studentId);
         WalletResponse wallet = getWallet(studentId);
@@ -302,11 +383,26 @@ public class StudentEconomyService {
             String roomCode,
             Integer myScore
     ) {
+        return recordPvpMatch(studentId, isVictory, isRankedMatch, isSurrender, false, roomCode, myScore);
+    }
+
+    /** Records PvP outcome with explicit draw support so tied wager matches preserve both wallets. */
+    @Transactional
+    public WalletResponse recordPvpMatch(
+            UUID studentId,
+            boolean isVictory,
+            boolean isRankedMatch,
+            boolean isSurrender,
+            boolean isDraw,
+            String roomCode,
+            Integer myScore
+    ) {
         ensureWalletExists(studentId);
-        boolean effectiveVictory = !isSurrender && isVictory;
-        int deltaRp = isRankedMatch ? (effectiveVictory ? 25 : -10) : 0;
+        boolean effectiveDraw = !isSurrender && isDraw;
+        boolean effectiveVictory = !isSurrender && !effectiveDraw && isVictory;
+        int deltaRp = isRankedMatch ? (effectiveVictory ? 25 : (effectiveDraw ? 0 : -10)) : 0;
         int winInc = (isRankedMatch && effectiveVictory) ? 1 : 0;
-        int lossInc = (isRankedMatch && !effectiveVictory) ? 1 : 0;
+        int lossInc = (isRankedMatch && !effectiveVictory && !effectiveDraw) ? 1 : 0;
         int bonusGems = isSurrender ? 0 : (isRankedMatch ? (effectiveVictory ? 15 : 5) : (effectiveVictory ? 5 : 2));
 
         WalletResponse current = getWallet(studentId);
@@ -330,12 +426,18 @@ public class StudentEconomyService {
         }
 
         if (roomCode != null && !roomCode.isBlank()) {
-            settleChallengeWagerIfApplicable(studentId, effectiveVictory, roomCode.trim(), myScore);
+            settleChallengeWagerIfApplicable(studentId, effectiveVictory, effectiveDraw, roomCode.trim(), myScore);
         }
         return getWallet(studentId);
     }
 
-    private void settleChallengeWagerIfApplicable(UUID studentId, boolean isVictory, String roomCode, Integer myScore) {
+    private void settleChallengeWagerIfApplicable(
+            UUID studentId,
+            boolean isVictory,
+            boolean isDraw,
+            String roomCode,
+            Integer myScore
+    ) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 select id, challenger_id, opponent_id, wager_gems, status
                 from public.pvp_challenges
@@ -362,6 +464,14 @@ public class StudentEconomyService {
         }
 
         if (!"ACCEPTED".equals(status) && !"PENDING".equals(status)) return;
+        if (isDraw) {
+            jdbc.update("""
+                    update public.pvp_challenges
+                    set status = 'COMPLETED', winner_id = null
+                    where id = ? and status in ('ACCEPTED', 'PENDING')
+                    """, challengeId);
+            return;
+        }
         UUID winnerId = isVictory ? studentId : (studentId.equals(challengerId) ? opponentId : challengerId);
         UUID loserId = winnerId.equals(challengerId) ? opponentId : challengerId;
 

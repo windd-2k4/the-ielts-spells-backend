@@ -92,6 +92,18 @@ public class StudentFriendsController {
         return service.getXpLeaderboard(UUID.fromString(jwt.getSubject()), scope);
     }
 
+    @PostMapping("/presence")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Cập nhật trạng thái hoạt động hiện tại (ONLINE / IN_MATCH / IN_PRACTICE)")
+    public ResponseEntity<?> updatePresence(
+            @RequestBody(required = false) Map<String, String> body,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        String activity = body != null ? body.get("activity") : "ONLINE";
+        service.updatePresence(UUID.fromString(jwt.getSubject()), activity);
+        return ResponseEntity.ok(Map.of("ok", true));
+    }
+
     @GetMapping("/challenges")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Danh sách lời mời thách đấu 1v1 đang mở")
@@ -118,6 +130,31 @@ public class StudentFriendsController {
         }
     }
 
+    @GetMapping("/challenges/{id}")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Kiểm tra trạng thái một lời mời thách đấu")
+    public ResponseEntity<?> getChallengeStatus(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        try {
+            return ResponseEntity.ok(service.getChallengeForUser(UUID.fromString(jwt.getSubject()), id));
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
+        }
+    }
+
+    @PostMapping("/challenges/{id}/cancel")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Hủy lời mời thách đấu khi rời phòng chờ")
+    public ResponseEntity<?> cancelChallenge(
+            @PathVariable UUID id,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        service.cancelChallenge(UUID.fromString(jwt.getSubject()), id);
+        return ResponseEntity.ok(Map.of("cancelled", true));
+    }
+
     @PostMapping("/challenges/{id}/respond")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Chấp nhận hoặc từ chối lời mời thách đấu 1v1")
@@ -128,8 +165,9 @@ public class StudentFriendsController {
     ) {
         try {
             boolean accept = Boolean.TRUE.equals(body.get("accept"));
-            return ResponseEntity.ok(service.respondChallenge(UUID.fromString(jwt.getSubject()), id, accept));
-        } catch (IllegalStateException ex) {
+            String reason = body.get("reason") != null ? body.get("reason").toString() : null;
+            return ResponseEntity.ok(service.respondChallenge(UUID.fromString(jwt.getSubject()), id, accept, reason));
+        } catch (IllegalArgumentException | IllegalStateException ex) {
             return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
         }
     }

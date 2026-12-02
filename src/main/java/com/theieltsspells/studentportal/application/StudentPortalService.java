@@ -188,6 +188,8 @@ public class StudentPortalService {
                 values (?, 30)
                 on conflict (student_id) do nothing
                 """, studentId);
+        com.theieltsspells.aimentor.application.StudentEconomyService
+                .syncStreakWithFreezeShields(jdbc, studentId, BUSINESS_TIME_ZONE);
 
         jdbc.update("""
                 insert into public.student_mobile_activities
@@ -201,14 +203,14 @@ public class StudentPortalService {
                     streak_days = case
                       when last_active_date = ? then streak_days
                       when last_active_date = ? then streak_days + 1
-                      else greatest(streak_days, 1)
+                      else 1
                     end,
                     longest_streak = greatest(
                       longest_streak,
                       case
                         when last_active_date = ? then streak_days
                         when last_active_date = ? then streak_days + 1
-                        else greatest(streak_days, 1)
+                        else 1
                       end
                     ),
                     last_active_date = ?,

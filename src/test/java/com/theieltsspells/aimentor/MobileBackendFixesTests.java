@@ -167,4 +167,195 @@ class MobileBackendFixesTests {
         assertThat(list.get(0).get("name")).isEqualTo("Top Student");
         assertThat(list.get(1).get("isMe")).isEqualTo(true);
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void friendsChallengeEnforcesCooldownAndSendsPoliteDeclineNotice() {
+        JdbcTemplate jdbc = mock(JdbcTemplate.class);
+        var notice = mock(PersonalizedNotificationService.class);
+        var friends = new StudentFriendsService(jdbc, notice, mock(StudentEconomyService.class));
+
+        UUID me = UUID.randomUUID();
+        UUID peer = UUID.randomUUID();
+        when(jdbc.query(contains("select created_at from public.pvp_challenges"), any(RowMapper.class), eq(me), eq(peer)))
+                .thenReturn(List.of(java.time.OffsetDateTime.now().minusSeconds(3)));
+
+        assertThatThrownBy(() -> friends.createChallenge(me, peer, "SPEED_VOCAB", "MEDIUM", 0))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("Vui lòng đợi");
+
+        UUID challengeId = UUID.randomUUID();
+        var pending = new StudentFriendsService.ChallengeDto(
+                challengeId, peer, "Bạn A", me, "Bạn B",
+                "SPEED_VOCAB", "MEDIUM", 0, "PENDING", "duel_12345678",
+                java.time.OffsetDateTime.now(), java.time.OffsetDateTime.now().plusMinutes(15)
+        );
+        var declined = new StudentFriendsService.ChallengeDto(
+                challengeId, peer, "Bạn A", me, "Bạn B",
+                "SPEED_VOCAB", "MEDIUM", 0, "DECLINED", "duel_12345678",
+                java.time.OffsetDateTime.now(), java.time.OffsetDateTime.now().plusMinutes(15)
+        );
+        when(jdbc.query(contains("where c.id = ?"), any(RowMapper.class), eq(challengeId)))
+                .thenReturn(List.of(pending), List.of(declined));
+        when(jdbc.update(contains("update public.pvp_challenges set status = ? where id = ? and status = 'PENDING'"),
+                any(), eq(challengeId))).thenReturn(1);
+
+        var res = friends.respondChallenge(me, challengeId, false, "Xin lỗi tôi bận rồi, để lần sau nhé!");
+        assertThat(res.status()).isEqualTo("DECLINED");
+        verify(notice).sendDirectNotice(
+                eq(peer),
+                eq("PVP_CHALLENGE_DECLINED"),
+                contains("tạm từ chối"),
+                contains("Xin lỗi tôi bận rồi"),
+                contains("\"reason\":\"Xin lỗi tôi bận rồi, để lần sau nhé!\"")
+        );
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void mutualChallengeMergesRoomRejectsLowWagerWalletAndProtectsDraw() {
+        JdbcTemplate jdbc = mock(JdbcTemplate.class);
+        var notice = mock(PersonalizedNotificationService.class);
+        var economy = mock(StudentEconomyService.class);
+        var friends = new StudentFriendsService(jdbc, notice, economy);
+
+        UUID u1 = UUID.randomUUID();
+        UUID u2 = UUID.randomUUID();
+        UUID existingId = UUID.randomUUID();
+        when(economy.getWallet(u1)).thenReturn(new StudentEconomyService.WalletResponse(
+                50, 0, 0, false, null, 0, null, null, List.of(), 120, 0, 0, 1, 1, List.of(), List.of()
+        ));
+        when(economy.getWallet(u2)).thenReturn(new StudentEconomyService.WalletResponse(
+                5, 0, 0, false, null, 0, null, null, List.of(), 120, 0, 0, 1, 1, List.of(), List.of()
+        ));
+
+        // 1. Reverse PENDING invite with matching wager -> auto-merges into ACCEPTED on existing room
+        when(jdbc.queryForList(contains("where challenger_id = ? and opponent_id = ?"), eq(u2), eq(u1)))
+                .thenReturn(List.of(Map.of("id", existingId, "wager_gems", 20)));
+        var pending = new StudentFriendsService.ChallengeDto(
+                existingId, u2, "Bạn B", u1, "Bạn A",
+                "SPEED_VOCAB", "MEDIUM", 20, "PENDING", "duel_merged1",
+                java.time.OffsetDateTime.now(), java.time.OffsetDateTime.now().plusMinutes(2)
+        );
+        var accepted = new StudentFriendsService.ChallengeDto(
+                existingId, u2, "Bạn B", u1, "Bạn A",
+                "SPEED_VOCAB", "MEDIUM", 20, "ACCEPTED", "duel_merged1",
+                java.time.OffsetDateTime.now(), java.time.OffsetDateTime.now().plusMinutes(2)
+        );
+        when(jdbc.query(contains("where c.id = ?"), any(RowMapper.class), eq(existingId)))
+                .thenReturn(List.of(pending), List.of(accepted));
+        when(jdbc.update(contains("update public.pvp_challenges set status = ? where id = ? and status = 'PENDING'"),
+                any(), eq(existingId))).thenReturn(1);
+
+        var merged = friends.createChallenge(u1, u2, "SPEED_VOCAB", "MEDIUM", 20);
+        assertThat(merged.status()).isEqualTo("ACCEPTED");
+        assertThat(merged.roomCode()).isEqualTo("duel_merged1");
+
+        // 2. Opponent with insufficient gems cannot accept 20-gem wager
+        UUID chLow = UUID.randomUUID();
+        var wagerPending = new StudentFriendsService.ChallengeDto(
+                chLow, u1, "Bạn A", u2, "Bạn B",
+                "SPEED_VOCAB", "MEDIUM", 20, "PENDING", "duel_wager99",
+                java.time.OffsetDateTime.now(), java.time.OffsetDateTime.now().plusMinutes(2)
+        );
+        when(jdbc.query(contains("where c.id = ?"), any(RowMapper.class), eq(chLow)))
+                .thenReturn(List.of(wagerPending));
+        assertThatThrownBy(() -> friends.respondChallenge(u2, chLow, true, null))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("không đủ Kim cương");
+
+        // 3. Tied wager match preserves wallets and sets winner_id = null
+        var wallet = new StudentEconomyService.WalletResponse(
+                50, 0, 0, false, null, 0, null, null, List.of(), 120, 0, 0, 1, 1, List.of(), List.of()
+        );
+        when(jdbc.query(contains("from public.student_wallets"), any(RowMapper.class), any(Object[].class)))
+                .thenReturn(List.of(wallet));
+        when(jdbc.queryForList(contains("from public.pvp_challenges"), eq("duel_draw777"), any(), any()))
+                .thenReturn(List.of(Map.of(
+                        "id", chLow,
+                        "challenger_id", u1,
+                        "opponent_id", u2,
+                        "wager_gems", 20,
+                        "status", "ACCEPTED"
+                )));
+        var economySvc = new StudentEconomyService(jdbc, new ObjectMapper());
+        economySvc.recordPvpMatch(u1, false, false, false, true, "duel_draw777", 80);
+
+        var sqlUpdates = org.mockito.Mockito.mockingDetails(jdbc).getInvocations().stream()
+                .filter(inv -> "update".equals(inv.getMethod().getName()))
+                .map(inv -> inv.getArgument(0).toString())
+                .toList();
+        assertThat(sqlUpdates).anyMatch(sql -> sql.contains("winner_id = null"));
+        assertThat(sqlUpdates).noneMatch(sql -> sql.contains("gems = greatest(0, gems - ?)"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void friendsServiceBlocksInvitingBusyOpponentWithClearReason() {
+        JdbcTemplate jdbc = mock(JdbcTemplate.class);
+        var friends = new StudentFriendsService(
+                jdbc, mock(PersonalizedNotificationService.class), mock(StudentEconomyService.class)
+        );
+
+        UUID me = UUID.randomUUID();
+        UUID peer = UUID.randomUUID();
+        when(jdbc.query(contains("select coalesce(full_name"), any(RowMapper.class), eq(peer)))
+                .thenReturn(List.of("Đức Võ"));
+
+        friends.updatePresence(peer, "IN_MATCH");
+        assertThat(friends.getEffectiveActivity(peer)).isEqualTo("IN_MATCH");
+        assertThatThrownBy(() -> friends.createChallenge(me, peer, "SPEED_VOCAB", "MEDIUM", 0))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("Đức Võ hiện đang bận trong một trận đấu khác");
+
+        friends.updatePresence(peer, "IN_PRACTICE");
+        assertThatThrownBy(() -> friends.createChallenge(me, peer, "SPEED_VOCAB", "MEDIUM", 0))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("đang bận luyện nói / làm bài tập");
+
+        friends.updatePresence(peer, "ONLINE");
+        assertThat(friends.getEffectiveActivity(peer)).isEqualTo("ONLINE");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void economyConsumesFreezeShieldsOnMissedDayAndUsesArenaHint() {
+        JdbcTemplate jdbc = mock(JdbcTemplate.class);
+        var economy = new StudentEconomyService(jdbc, new ObjectMapper());
+        UUID uid = UUID.randomUUID();
+        java.time.ZoneId vn = java.time.ZoneId.of("Asia/Ho_Chi_Minh");
+        java.time.LocalDate twoDaysAgo = java.time.LocalDate.now(vn).minusDays(2);
+
+        // 1. Missed 1 full day with 3 shields -> automatically consumes 1 shield, preserves streak
+        when(jdbc.queryForList(contains("select streak_days, freeze_shields, last_active_date"), eq(uid)))
+                .thenReturn(List.of(Map.of(
+                        "streak_days", 9,
+                        "freeze_shields", 3,
+                        "last_active_date", twoDaysAgo
+                )));
+        StudentEconomyService.syncStreakWithFreezeShields(jdbc, uid, vn);
+        verify(jdbc).update(
+                contains("set freeze_shields = ?, last_active_date = ?"),
+                eq(2),
+                eq(java.time.LocalDate.now(vn).minusDays(1)),
+                eq(uid)
+        );
+
+        // 2. Missed 2 days with only 1 shield -> breaks streak to 0 and clears shields
+        java.time.LocalDate threeDaysAgo = java.time.LocalDate.now(vn).minusDays(3);
+        when(jdbc.queryForList(contains("select streak_days, freeze_shields, last_active_date"), eq(uid)))
+                .thenReturn(List.of(Map.of(
+                        "streak_days", 9,
+                        "freeze_shields", 1,
+                        "last_active_date", threeDaysAgo
+                )));
+        StudentEconomyService.syncStreakWithFreezeShields(jdbc, uid, vn);
+        verify(jdbc).update(contains("set streak_days = 0, freeze_shields = 0"), eq(uid));
+
+        // 3. Using Arena Hint atomically decrements or throws when empty
+        when(jdbc.update(contains("set arena_hints = arena_hints - 1"), eq(uid))).thenReturn(0);
+        assertThatThrownBy(() -> economy.useArenaHint(uid))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("hết Gợi Ý");
+    }
 }
