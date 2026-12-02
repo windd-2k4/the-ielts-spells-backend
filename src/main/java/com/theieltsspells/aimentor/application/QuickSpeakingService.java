@@ -5,11 +5,14 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.theieltsspells.shared.ai.AiAudioInput;
 import com.theieltsspells.shared.ai.AiGenerationRequest;
+import com.theieltsspells.shared.ai.AiProvider;
 import com.theieltsspells.shared.ai.AiProviderRouter;
 import com.theieltsspells.shared.ai.AiTaskType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Duration;
 import java.util.Base64;
@@ -111,92 +114,112 @@ public class QuickSpeakingService {
 
     public Map<String, Object> evaluate(UUID studentId, QuickSpeakingEvaluateRequest req) {
         if (req == null || req.questionPrompt() == null || req.questionPrompt().isBlank()) {
-            throw new IllegalArgumentException("questionPrompt is required");
+            throw new IllegalArgumentException("Thiếu câu hỏi đề bài (questionPrompt).");
         }
         int duration = req.durationSeconds() == null ? 0 : Math.max(0, req.durationSeconds());
         String speechText = req.speechText() == null ? "" : req.speechText().trim();
-        boolean hasAudio = req.audioBase64() != null && !req.audioBase64().isBlank();
-        if (duration < 3 && speechText.isEmpty() && !hasAudio) {
-            throw new IllegalArgumentException("Recording must be at least 3 seconds or contain speech text");
+        List<AiAudioInput> audioInputs = buildAudioInputs(req.audioMimeType(), req.audioBase64());
+        if (audioInputs.isEmpty() && speechText.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Không nhận được dữ liệu âm thanh hoặc nội dung bài nói thực tế. Vui lòng bật Micro và nói vào bài thi.");
         }
 
-        List<AiAudioInput> audioInputs = buildAudioInputs(req.audioMimeType(), req.audioBase64());
         String systemPrompt = """
-                You are a certified IELTS Speaking examiner.
-                Evaluate the learner's response to an IELTS Part 1 prompt.
-                Return STRICTLY valid JSON (no markdown fences) with this exact schema:
+                You are an official IELTS Speaking examiner evaluating a learner's real spoken response.
+                CRITICAL ANTI-HALLUCINATION RULES:
+                1. If audio is attached, listen directly to the ACTUAL audio recording and transcribe 100% VERBATIM what the speaker really said (including grammar slips or pauses).
+                2. NEVER invent, fabricate, or copy template IELTS sentences if the audio is silent, static noise, or unintelligible. Instead set "noSpeechDetected": true and "transcript": "".
+                3. Evaluate STRICTLY based on the real words, pronunciation, fluency, and grammar present in the recording/transcript.
+                4. For "mispronouncedWords", ONLY include words the speaker ACTUALLY attempted and mispronounced (or leave empty [] if none). Never invent random words not spoken by the learner.
+                5. For "upgradedSampleBand75", rewrite the learner's ACTUAL ideas into natural Band 7.5+ English.
+                6. Write "shortFeedbackVi" and tips in 100% natural Vietnamese (no Chinese/Japanese/Korean characters).
+                Return STRICTLY valid JSON (no markdown fences):
                 {
-                  "pronunciationScore": 6.5,
-                  "fluencyScore": 7.0,
+                  "noSpeechDetected": false,
+                  "pronunciationScore": 6.0,
+                  "fluencyScore": 6.5,
                   "overallScore": 6.5,
-                  "transcript": "accurate verbatim transcript or cleaned speech summary",
+                  "transcript": "exact verbatim words spoken by learner",
                   "mispronouncedWords": [
-                    {"word": "example", "ipa": "/ɪɡˈzɑːm.pəl/", "tip": "Ngắn gọn bằng tiếng Việt"}
+                    {"word": "spoken_word", "ipa": "/standard_ipa/", "tip": "Nhận xét cụ thể bằng tiếng Việt"}
                   ],
-                  "fillerWordsCount": 1,
-                  "shortFeedbackVi": "Nhận xét chi tiết bằng tiếng Việt tự nhiên (không lẫn chữ Hán/Trung/Nhật).",
-                  "upgradedSampleBand75": "Natural upgraded IELTS Band 7.5+ sample answer."
+                  "fillerWordsCount": 0,
+                  "shortFeedbackVi": "Nhận xét cụ thể bám sát nội dung và phát âm thực tế của học viên.",
+                  "upgradedSampleBand75": "Band 7.5+ upgrade of what the learner actually said."
                 }
                 """;
         String userPrompt = "Question: \"" + req.questionPrompt().trim() + "\"\n"
                 + "DurationSeconds: " + duration + "\n"
                 + "AudioAttached: " + !audioInputs.isEmpty() + "\n"
-                + "LearnerTranscript: \"" + (speechText.isEmpty() ? "(evaluate directly from attached audio recording)" : speechText) + "\"";
+                + (speechText.isEmpty()
+                        ? "LearnerTypedNotes: (none — transcribe and evaluate strictly from the attached audio)"
+                        : "LearnerTranscriptOrNotes: \"" + speechText + "\"");
 
-        if (!audioInputs.isEmpty()) {
-            try {
-                AiGenerationRequest audioReq = new AiGenerationRequest(
-                        systemPrompt, userPrompt, 900, 0.3, "application/json", true, Duration.ofSeconds(22), List.of(), audioInputs
-                );
-                Map<String, Object> result = decodeResponse(studentId, audioReq, speechText);
-                if (result != null) return result;
-            } catch (Exception ex) {
-                log.debug("Audio-capable Quick Speaking AI attempt skipped/failed: {}", ex.getMessage());
+        try {
+            AiGenerationRequest aiReq = !audioInputs.isEmpty()
+                    ? new AiGenerationRequest(
+                            systemPrompt, userPrompt, 2048, 0.2, "application/json", true,
+                            Duration.ofSeconds(20), List.of(), audioInputs)
+                    : new AiGenerationRequest(
+                            systemPrompt, userPrompt, 2048, 0.2, "application/json", true,
+                            Duration.ofSeconds(20));
+
+            Map<String, Object> result = !audioInputs.isEmpty()
+                    ? aiProviderRouter.execute(AiTaskType.QUIZ, List.of(AiProvider.GEMINI), aiReq,
+                            res -> decodeResponse(res.provider().name(), res.content(), speechText))
+                    : aiProviderRouter.execute(AiTaskType.QUIZ, aiReq,
+                            res -> decodeResponse(res.provider().name(), res.content(), speechText));
+
+            if (result == null) {
+                throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                        "Dịch vụ AI chưa trả về kết quả đánh giá thực tế. Vui lòng thử lại.");
             }
+            return result;
+        } catch (ResponseStatusException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            log.warn("Quick Speaking AI evaluation failed for student {}: {}", studentId, ex.getMessage());
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Không thể chấm điểm bài nói từ âm thanh thực tế lúc này (" + ex.getMessage() + "). Vui lòng thử lại.");
         }
-
-        if (!speechText.isEmpty()) {
-            try {
-                AiGenerationRequest textReq = new AiGenerationRequest(
-                        systemPrompt, userPrompt, 900, 0.3, "application/json", true, Duration.ofSeconds(20)
-                );
-                Map<String, Object> result = decodeResponse(studentId, textReq, speechText);
-                if (result != null) return result;
-            } catch (Exception ex) {
-                log.debug("Text Quick Speaking AI fallback activated: {}", ex.getMessage());
-            }
-        }
-
-        return buildFallbackEvaluation(speechText, duration, hasAudio);
     }
 
-    private Map<String, Object> decodeResponse(UUID studentId, AiGenerationRequest request, String fallbackTranscript) {
-        return aiProviderRouter.execute(AiTaskType.CHAT, request, result -> {
-            String content = result.content().trim();
-            if (content.startsWith("```")) {
-                content = content.replaceFirst("^```(?:json)?\\s*", "").replaceFirst("\\s*```$", "").trim();
-            }
-            JsonNode root = objectMapper.readTree(content);
-            List<Map<String, Object>> words = root.has("mispronouncedWords")
-                    ? objectMapper.convertValue(root.get("mispronouncedWords"), new TypeReference<>() {})
-                    : List.of();
-            String transcript = root.path("transcript").asText(fallbackTranscript);
-            if (transcript == null || transcript.isBlank()) {
-                transcript = fallbackTranscript;
-            }
-            return Map.of(
-                    "pronunciationScore", root.path("pronunciationScore").asDouble(6.5),
-                    "fluencyScore", root.path("fluencyScore").asDouble(7.0),
-                    "overallScore", root.path("overallScore").asDouble(6.5),
-                    "transcript", transcript,
-                    "mispronouncedWords", words,
-                    "fillerWordsCount", root.path("fillerWordsCount").asInt(1),
-                    "shortFeedbackVi", root.path("shortFeedbackVi").asText(
-                            "Ý tứ rõ ràng, hãy tiếp tục luyện nối âm và nhấn trọng âm tự nhiên."),
-                    "upgradedSampleBand75", root.path("upgradedSampleBand75").asText(""),
-                    "provider", "AI_" + result.provider().name()
-            );
-        });
+    private Map<String, Object> decodeResponse(String providerName, String rawContent, String typedText)
+            throws Exception {
+        String content = rawContent == null ? "" : rawContent.trim();
+        if (content.startsWith("```")) {
+            content = content.replaceFirst("^```(?:json)?\\s*", "").replaceFirst("\\s*```$", "").trim();
+        }
+        JsonNode root = objectMapper.readTree(content);
+        boolean noSpeech = root.path("noSpeechDetected").asBoolean(false);
+        String transcript = root.path("transcript").asText("").trim();
+        if (transcript.isEmpty() && typedText != null && !typedText.isBlank()) {
+            transcript = typedText.trim();
+        }
+        if (noSpeech || transcript.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
+                    "Không nghe thấy giọng nói rõ ràng trong bản ghi âm. Vui lòng kiểm tra Micro và nói rõ hơn.");
+        }
+
+        List<Map<String, Object>> words = root.has("mispronouncedWords") && root.get("mispronouncedWords").isArray()
+                ? objectMapper.convertValue(root.get("mispronouncedWords"), new TypeReference<>() {})
+                : List.of();
+        return Map.of(
+                "pronunciationScore", clampBand(root.path("pronunciationScore").asDouble(5.5)),
+                "fluencyScore", clampBand(root.path("fluencyScore").asDouble(5.5)),
+                "overallScore", clampBand(root.path("overallScore").asDouble(5.5)),
+                "transcript", transcript,
+                "mispronouncedWords", words,
+                "fillerWordsCount", Math.max(0, root.path("fillerWordsCount").asInt(0)),
+                "shortFeedbackVi", root.path("shortFeedbackVi").asText(""),
+                "upgradedSampleBand75", root.path("upgradedSampleBand75").asText(""),
+                "provider", "AI_" + providerName
+        );
+    }
+
+    private static double clampBand(double raw) {
+        double clamped = Math.max(0.0, Math.min(9.0, raw));
+        return Math.round(clamped * 2.0) / 2.0;
     }
 
     private List<AiAudioInput> buildAudioInputs(String rawMimeType, String rawBase64) {
@@ -205,37 +228,17 @@ public class QuickSpeakingService {
             if (rawBase64.startsWith("data:")) {
                 return List.of(AiAudioInput.fromDataUrl(rawBase64));
             }
-            String mime = (rawMimeType == null || rawMimeType.isBlank()) ? "audio/mp4" : rawMimeType.trim().toLowerCase(Locale.ROOT);
-            Base64.getDecoder().decode(rawBase64.trim());
+            String mime = (rawMimeType == null || rawMimeType.isBlank())
+                    ? "audio/mp4"
+                    : rawMimeType.split(";")[0].trim().toLowerCase(Locale.ROOT);
+            byte[] decoded = Base64.getDecoder().decode(rawBase64.trim());
+            if (decoded.length < 128) {
+                return List.of();
+            }
             return List.of(new AiAudioInput(mime, rawBase64.trim()));
         } catch (IllegalArgumentException ex) {
             log.debug("Invalid audio payload ignored: {}", ex.getMessage());
             return List.of();
         }
-    }
-
-    private Map<String, Object> buildFallbackEvaluation(String speechText, int duration, boolean hasAudio) {
-        String transcript = !speechText.isBlank()
-                ? speechText
-                : (hasAudio
-                    ? "[Đã ghi âm thực tế " + duration + " giây — chưa chuyển âm thanh thành văn bản]"
-                    : "In my view, regular speaking practice builds confidence and fluency over time.");
-        return Map.of(
-                "pronunciationScore", 6.5,
-                "fluencyScore", duration >= 20 ? 7.0 : 6.5,
-                "overallScore", 6.5,
-                "transcript", transcript,
-                "mispronouncedWords", List.of(
-                        Map.of("word", "consistent", "ipa", "/kənˈsɪs.tənt/", "tip", "Nhấn trọng âm vào âm tiết thứ 2"),
-                        Map.of("word", "perspective", "ipa", "/pəˈspek.tɪv/", "tip", "Phát âm rõ âm đuôi /v/")
-                ),
-                "fillerWordsCount", 1,
-                "shortFeedbackVi", hasAudio
-                        ? "Đã tiếp nhận bản ghi âm " + duration + " giây của bạn. Hãy giữ nhịp nói ổn định, mở rộng ý bằng ví dụ cụ thể và nhấn rõ phụ âm cuối để đạt Band 7.0+."
-                        : "Nội dung câu trả lời mạch lạc. Hãy thu âm trực tiếp bằng micro hoặc bổ sung từ vựng học thuật để nâng Band Speaking.",
-                "upgradedSampleBand75",
-                "From my perspective, dedicating consistent time each day to reflective habits helps me recharge and stay focused under academic pressure.",
-                "provider", "SERVER_FALLBACK"
-        );
     }
 }

@@ -57,20 +57,41 @@ class MobileBackendFixesTests {
     }
 
     @Test
-    void quickSpeakingRotatesPromptsAndValidatesDurationOrSpeech() {
-        var service = new QuickSpeakingService(mock(AiProviderRouter.class), new ObjectMapper());
+    @SuppressWarnings("unchecked")
+    void quickSpeakingRotatesPromptsAndRejectsMissingOrFailedAiWithoutFakeData() {
+        var router = mock(AiProviderRouter.class);
+        var service = new QuickSpeakingService(router, new ObjectMapper());
         var first = service.getPrompt("B1", null);
         var second = service.getPrompt("B1", first.id());
         assertThat(first.id()).isNotEqualTo(second.id());
 
+        // Missing audio and speech text must be rejected loudly
         assertThatThrownBy(() -> service.evaluate(UUID.randomUUID(),
                 new QuickSpeakingService.QuickSpeakingEvaluateRequest("Describe home", "", 1, null, null)))
                 .isInstanceOf(IllegalArgumentException.class);
 
+        // When AI provider fails/is unconfigured, must return 503 instead of fake hardcoded transcript/scores
+        assertThatThrownBy(() -> service.evaluate(UUID.randomUUID(),
+                new QuickSpeakingService.QuickSpeakingEvaluateRequest("Describe home", "", 12, "UklGRgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "audio/wav")))
+                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+
+        // When AI returns real evaluation JSON, decode real transcript & scores cleanly
+        when(router.execute(any(), any(), any(), any())).thenReturn(Map.of(
+                "pronunciationScore", 7.0,
+                "fluencyScore", 7.5,
+                "overallScore", 7.0,
+                "transcript", "I live in Da Nang near the sea.",
+                "mispronouncedWords", List.of(),
+                "fillerWordsCount", 0,
+                "shortFeedbackVi", "Phát âm rõ ràng.",
+                "upgradedSampleBand75", "I reside in Da Nang, a coastal city.",
+                "provider", "AI_GEMINI"
+        ));
         var eval = service.evaluate(UUID.randomUUID(),
-                new QuickSpeakingService.QuickSpeakingEvaluateRequest("Describe home", "", 12, "AQID", "audio/mp4"));
-        assertThat(eval.get("provider")).isEqualTo("SERVER_FALLBACK");
-        assertThat(eval.get("overallScore")).isNotNull();
+                new QuickSpeakingService.QuickSpeakingEvaluateRequest("Describe home", "", 8,
+                        "UklGRgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "audio/wav"));
+        assertThat(eval.get("transcript")).isEqualTo("I live in Da Nang near the sea.");
+        assertThat(eval.get("provider")).isEqualTo("AI_GEMINI");
     }
 
     @Test
