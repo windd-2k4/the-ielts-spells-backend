@@ -44,6 +44,20 @@ public class StudentEconomyController {
         return service.claimRoutineReward(UUID.fromString(jwt.getSubject()), body.get("stepKey"));
     }
 
+    @PostMapping("/achievements/claim")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Nhận thưởng Kim cương & Danh hiệu độc quyền khi đạt cột mốc Thành tựu")
+    public ResponseEntity<?> claimAchievement(
+            @RequestBody Map<String, String> body,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        try {
+            return ResponseEntity.ok(service.claimAchievementReward(UUID.fromString(jwt.getSubject()), body.get("milestoneId")));
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
+        }
+    }
+
     @PostMapping("/shop/buy")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Mua Khiên Đóng Băng, Boost hoặc Trang bị linh vật bằng Kim cương")
