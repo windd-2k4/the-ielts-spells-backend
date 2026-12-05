@@ -16,6 +16,7 @@ import java.util.List;
 public class AiRoutingProperties {
 
     private int connectTimeoutSeconds = 10;
+    private boolean allowPrivateCustomEndpoints = false;
     private int importTimeoutSeconds = 120;
     private int chatTimeoutSeconds = 30;
     private int quizTimeoutSeconds = 60;
@@ -26,20 +27,40 @@ public class AiRoutingProperties {
     private CircuitBreaker circuitBreaker = new CircuitBreaker();
     private Gemini gemini = new Gemini();
     private Nvidia nvidia = new Nvidia();
+    private Provider openai = endpoint("https://api.openai.com/v1");
+    private Provider anthropic = endpoint("https://api.anthropic.com/v1");
+    private Provider openrouter = endpoint("https://openrouter.ai/api/v1");
+
+    private static Provider endpoint(String url) {
+        Provider provider = new Provider();
+        provider.setBaseUrl(url);
+        return provider;
+    }
+
+    public Provider provider(AiProvider provider) {
+        return switch (provider.name()) {
+            case "GEMINI" -> gemini;
+            case "NVIDIA" -> nvidia;
+            case "OPENAI" -> openai;
+            case "ANTHROPIC" -> anthropic;
+            case "OPENROUTER" -> openrouter;
+            default -> new Provider();
+        };
+    }
 
     public List<AiProvider> providersFor(AiTaskType taskType) {
         return switch (taskType) {
             case IMPORT -> List.copyOf(importProviders);
-            case CHAT -> List.copyOf(chatProviders);
+            case CHAT, WRITING, SPEAKING, DICTIONARY, SPEAKING_FOLLOW_UP -> List.copyOf(chatProviders);
             case QUIZ -> List.copyOf(quizProviders);
         };
     }
 
     public List<String> modelsFor(AiProvider provider, AiTaskType taskType) {
-        Provider providerProperties = provider == AiProvider.GEMINI ? gemini : nvidia;
+        Provider providerProperties = provider(provider);
         List<String> configured = switch (taskType) {
             case IMPORT -> providerProperties.getImportModels();
-            case CHAT -> providerProperties.getChatModels();
+            case CHAT, WRITING, SPEAKING, DICTIONARY, SPEAKING_FOLLOW_UP -> providerProperties.getChatModels();
             case QUIZ -> providerProperties.getQuizModels();
         };
         return configured.stream().map(String::trim).filter(value -> !value.isBlank()).distinct().toList();
@@ -48,7 +69,7 @@ public class AiRoutingProperties {
     public Duration timeoutFor(AiTaskType taskType) {
         int seconds = switch (taskType) {
             case IMPORT -> importTimeoutSeconds;
-            case CHAT -> chatTimeoutSeconds;
+            case CHAT, WRITING, SPEAKING, DICTIONARY, SPEAKING_FOLLOW_UP -> chatTimeoutSeconds;
             case QUIZ -> quizTimeoutSeconds;
         };
         return Duration.ofSeconds(Math.max(1, Math.min(seconds, 600)));

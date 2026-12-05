@@ -7,5 +7,10 @@ import java.util.UUID;
 public record EnrollStudentRequest(
         @NotNull UUID courseId,
         @NotNull UUID studentId,
-        @Size(max = 2000) String notes
-) {}
+        @Size(max = 2000) String notes,
+        com.theieltsspells.shared.persistence.enums.EnrollmentStatus status
+) {
+    public EnrollStudentRequest(UUID courseId, UUID studentId, String notes) {
+        this(courseId, studentId, notes, null);
+    }
+}

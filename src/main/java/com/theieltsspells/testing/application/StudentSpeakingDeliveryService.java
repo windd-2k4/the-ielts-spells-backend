@@ -257,7 +257,7 @@ public class StudentSpeakingDeliveryService {
                 overallBandAvailable,
                 attempt.submittedAt(),
                 attempt.showResult(),
-                attempt.showResult() && evaluationService.isAiEligible(studentId),
+                attempt.showResult() && evaluationService.isAiEligible(studentId, attempt.id()),
                 parts,
                 responses,
                 evaluations

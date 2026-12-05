@@ -142,6 +142,15 @@ public class StudentSpeakingTestController {
         return turnService.submit(sessionId, request, studentId(jwt));
     }
 
+    @PostMapping("/exam-sessions/{sessionId}/support-prompts")
+    public SpeakingExaminerSessionResponse requestExaminerSupportPrompt(
+            @PathVariable UUID sessionId,
+            @Valid @RequestBody SpeakingSupportPromptRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return turnService.requestSupport(sessionId, request, studentId(jwt));
+    }
+
     @PostMapping("/exam-sessions/{sessionId}/part-2/ready")
     public SpeakingExaminerSessionResponse partTwoReady(
             @PathVariable UUID sessionId,
@@ -176,6 +185,15 @@ public class StudentSpeakingTestController {
             @AuthenticationPrincipal Jwt jwt
     ) {
         return examinerAudioResponse(examSessionService.promptAudio(sessionId, turnId, studentId(jwt)));
+    }
+
+    @GetMapping("/exam-sessions/{sessionId}/turns/{turnId}/support-audio")
+    public ResponseEntity<InputStreamResource> examinerSupportPromptAudio(
+            @PathVariable UUID sessionId,
+            @PathVariable UUID turnId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return examinerAudioResponse(examSessionService.supportPromptAudio(sessionId, turnId, studentId(jwt)));
     }
 
     @PostMapping("/attempts/{attemptId}/ai-evaluation")

@@ -401,7 +401,7 @@ public class DictionaryApplicationService {
         try {
             AiGenerationRequest req = new AiGenerationRequest(
                     systemPrompt, userPrompt, 900, 0.2, "application/json", true, Duration.ofSeconds(15));
-            return Optional.of(aiProviderRouter.execute(AiTaskType.CHAT, req, result -> {
+            return Optional.of(aiProviderRouter.execute(AiTaskType.DICTIONARY, req, result -> {
                 JsonNode root = objectMapper.readTree(stripJsonFences(result.content()));
                 List<DictionaryLookupResponse.MeaningGroup> meanings = root.has("meanings")
                         ? objectMapper.convertValue(root.get("meanings"), new TypeReference<>() {})
@@ -448,7 +448,7 @@ public class DictionaryApplicationService {
         try {
             AiGenerationRequest req = new AiGenerationRequest(
                     systemPrompt, userPrompt, 1200, 0.2, "application/json", true, Duration.ofSeconds(20));
-            return Optional.of(aiProviderRouter.execute(AiTaskType.CHAT, req, result -> {
+            return Optional.of(aiProviderRouter.execute(AiTaskType.DICTIONARY, req, result -> {
                 JsonNode root = objectMapper.readTree(stripJsonFences(result.content()));
                 List<TranslateTextResponse.KeyVocabHighlight> highlights = root.has("keyVocabulary")
                         ? objectMapper.convertValue(root.get("keyVocabulary"), new TypeReference<>() {})

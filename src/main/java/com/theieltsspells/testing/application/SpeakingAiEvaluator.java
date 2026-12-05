@@ -55,8 +55,8 @@ public class SpeakingAiEvaluator {
                 .map(value -> value.questionKey() + ": " + value.transcript())
                 .reduce((left, right) -> left + "\n\n" + right).orElse("Không có transcript");
         var request = new AiGenerationRequest(systemPrompt(variant), "TRANSCRIPT THEO TỪNG CÂU:\n" + transcript,
-                3200, 0.1, "application/json", true, router.timeoutFor(AiTaskType.CHAT), List.of(), audio);
-        return router.execute(AiTaskType.CHAT, request,
+                3200, 0.1, "application/json", true, router.timeoutFor(AiTaskType.SPEAKING), List.of(), audio);
+        return router.execute(AiTaskType.SPEAKING, request,
                 value -> decode(value.provider().name(), value.model(), value.content(), sources, variant));
     }
 

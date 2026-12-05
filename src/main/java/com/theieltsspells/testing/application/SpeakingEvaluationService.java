@@ -21,6 +21,7 @@ public class SpeakingEvaluationService {
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
     private final AcademicMembershipService memberships;
+    private final com.theieltsspells.identity.StudentPlanService access;
 
     @Transactional
     public void registerAttempt(UUID attemptId, UUID studentId) {
@@ -66,9 +67,7 @@ public class SpeakingEvaluationService {
                 where attempt_id=? and question_key=? and status in ('NOT_ELIGIBLE','FAILED') for update
                 """, UUID.class, attemptId, ATTEMPT_KEY);
         if (requestable.isEmpty()) return 0;
-        if (!isAiEligible(studentId)) {
-            throw new BusinessRuleException("Bạn chưa được cấp lượt chấm Speaking bằng TIS hoặc đã dùng hết ngân sách tháng này");
-        }
+        access.consume(studentId,com.theieltsspells.identity.StudentPlanService.Feature.SPEAKING_EVALUATION,attemptId);
         return jdbc.update("""
                 update public.speaking_evaluations set status='QUEUED', error_message=null,
                   ai_requested_at=now(), processing_token=null, processing_started_at=null, updated_at=now()
@@ -77,19 +76,10 @@ public class SpeakingEvaluationService {
     }
 
     public boolean isAiEligible(UUID studentId) {
-        var rows = jdbc.query("""
-                select unlimited, monthly_limit from public.speaking_ai_entitlements
-                where student_id=? and enabled and active_from <= now()
-                  and (expires_at is null or expires_at > now())
-                """, (rs, ignored) -> new Entitlement(rs.getBoolean("unlimited"),
-                rs.getObject("monthly_limit", Integer.class)), studentId);
-        if (rows.isEmpty()) return false;
-        if (rows.getFirst().unlimited()) return true;
-        Long used = jdbc.queryForObject("""
-                select count(*) from public.speaking_evaluations
-                where student_id=? and question_key=? and ai_requested_at >= date_trunc('month', now())
-                """, Long.class, studentId, ATTEMPT_KEY);
-        return used != null && rows.getFirst().monthlyLimit() != null && used < rows.getFirst().monthlyLimit();
+        return access.available(studentId,com.theieltsspells.identity.StudentPlanService.Feature.SPEAKING_EVALUATION);
+    }
+    public boolean isAiEligible(UUID studentId, UUID attemptId) {
+        return access.availableFor(studentId,com.theieltsspells.identity.StudentPlanService.Feature.SPEAKING_EVALUATION,attemptId);
     }
 
     public List<ResponseSource> responseSources(UUID attemptId) {
@@ -126,6 +116,15 @@ public class SpeakingEvaluationService {
         }, attemptId);
     }
 
+    boolean hasSufficientData(List<ResponseSource> sources) {
+        int recognizedWords = sources.stream()
+                .map(ResponseSource::transcript)
+                .filter(value -> value != null && !value.isBlank())
+                .mapToInt(value -> value.trim().split("\\s+").length)
+                .sum();
+        return recognizedWords >= 6;
+    }
+
     @Transactional
     public void refreshRegisteredTranscript(UUID attemptId) {
         String transcript = responseSources(attemptId).stream()
@@ -141,5 +140,4 @@ public class SpeakingEvaluationService {
     private String text(Object value) { return value == null || value.toString().isBlank() ? null : value.toString(); }
     public record ResponseSource(String questionKey, String transcript, String storageKey,
                                  String legacyAudioUrl, Integer durationMs) {}
-    private record Entitlement(boolean unlimited, Integer monthlyLimit) {}
 }

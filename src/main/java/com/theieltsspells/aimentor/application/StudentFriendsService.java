@@ -64,13 +64,29 @@ public class StudentFriendsService {
     private final PersonalizedNotificationService notificationService;
     private final StudentEconomyService economyService;
 
-    public void updatePresence(UUID userId, String rawActivity) {
-        if (userId == null) return;
-        String norm = rawActivity == null ? "ONLINE" : rawActivity.trim().toUpperCase(Locale.ROOT);
-        if (!"IN_MATCH".equals(norm) && !"IN_PRACTICE".equals(norm) && !"BUSY".equals(norm)) {
+    @Transactional
+    public void updatePresence(UUID user, String activity) {
+        if (user == null) return;
+        String norm = activity == null ? "ONLINE" : activity.trim().toUpperCase(Locale.ROOT);
+        if (!"IN_MATCH".equals(norm) && !"IN_PRACTICE".equals(norm) && !"BUSY".equals(norm) && !"OFFLINE".equals(norm)) {
             norm = "ONLINE";
         }
-        presenceByUser.put(userId, new PresenceState(norm, Instant.now()));
+        int changed = jdbc.update("""
+                insert into public.student_presence(student_id,activity,last_seen_at)
+                select id,?,now() from public.profiles where id=? and is_active=true
+                on conflict(student_id) do update set activity=excluded.activity,last_seen_at=excluded.last_seen_at
+                """, norm, user);
+        if (changed == 0) {
+            List<Boolean> statuses = jdbc.query(
+                    "select is_active from public.profiles where id = ?",
+                    (rs, rowNum) -> rs.getBoolean(1),
+                    user);
+            if (!statuses.isEmpty() && !Boolean.TRUE.equals(statuses.getFirst())) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.FORBIDDEN, "Tài khoản không hoạt động.");
+            }
+        }
+        presenceByUser.put(user, new PresenceState(norm, Instant.now()));
     }
 
     public void heartbeatPoll(UUID userId) {
@@ -90,14 +106,24 @@ public class StudentFriendsService {
     public String getEffectiveActivity(UUID userId) {
         if (userId == null) return "OFFLINE";
         PresenceState state = presenceByUser.get(userId);
-        if (state == null) return "OFFLINE";
-        boolean busy = !"ONLINE".equals(state.activity());
-        long ttl = busy ? BUSY_PRESENCE_TTL_SECONDS : ONLINE_PRESENCE_TTL_SECONDS;
-        if (state.updatedAt().plusSeconds(ttl).isBefore(Instant.now())) {
+        if (state != null) {
+            boolean busy = !"ONLINE".equals(state.activity());
+            long ttl = busy ? BUSY_PRESENCE_TTL_SECONDS : ONLINE_PRESENCE_TTL_SECONDS;
+            if (!state.updatedAt().plusSeconds(ttl).isBefore(Instant.now())) {
+                return state.activity();
+            }
             presenceByUser.remove(userId, state);
-            return "OFFLINE";
         }
-        return state.activity();
+        try {
+            List<String> rows = jdbc.query(
+                    "select activity from public.student_presence where student_id = ? and last_seen_at > now() - interval '90 seconds'",
+                    (rs, rowNum) -> rs.getString(1),
+                    userId);
+            if (!rows.isEmpty() && rows.getFirst() != null) {
+                return rows.getFirst();
+            }
+        } catch (Exception ignored) {}
+        return "OFFLINE";
     }
 
     @Transactional(readOnly = true)
@@ -119,35 +145,34 @@ public class StudentFriendsService {
                          when f.status = 'ACCEPTED' then 'ACCEPTED'
                          when f.requester_id = ? then 'PENDING_OUT'
                          else 'PENDING_IN'
-                       end as rel_status
+                       end as rel_status,
+                       case when presence.last_seen_at>now()-interval '90 seconds' then presence.activity else 'OFFLINE' end as activity_status
                 from public.student_friendships f
                 join public.profiles p
                   on p.id = case when f.requester_id = ? then f.addressee_id else f.requester_id end
                 left join public.student_profiles sp on sp.user_id = p.id
                 left join public.student_companion_profiles scp on scp.student_id = p.id
                 left join public.student_wallets w on w.student_id = p.id
+                left join public.student_presence presence on presence.student_id = p.id
                 where (f.requester_id = ? or f.addressee_id = ?)
                   and f.status in ('ACCEPTED', 'PENDING')
                 order by f.updated_at desc
                 """,
-                (rs, rowNum) -> {
-                    UUID peerId = rs.getObject("peer_id", UUID.class);
-                    return new FriendSummary(
-                            peerId,
-                            rs.getString("full_name"),
-                            rs.getString("student_code"),
-                            rs.getString("mascot_type"),
-                            rs.getString("equipped_skin"),
-                            rs.getString("equipped_title"),
-                            rs.getInt("rank_points"),
-                            rs.getInt("win_count"),
-                            rs.getInt("total_matches"),
-                            rs.getInt("streak_days"),
-                            rs.getString("rel_status"),
-                            rs.getObject("friendship_id", UUID.class),
-                            getEffectiveActivity(peerId)
-                    );
-                },
+                (rs, rowNum) -> new FriendSummary(
+                        rs.getObject("peer_id", UUID.class),
+                        rs.getString("full_name"),
+                        rs.getString("student_code"),
+                        rs.getString("mascot_type"),
+                        rs.getString("equipped_skin"),
+                        rs.getString("equipped_title"),
+                        rs.getInt("rank_points"),
+                        rs.getInt("win_count"),
+                        rs.getInt("total_matches"),
+                        rs.getInt("streak_days"),
+                        rs.getString("rel_status"),
+                        rs.getObject("friendship_id", UUID.class),
+                        rs.getString("activity_status")
+                ),
                 meId, meId, meId, meId, meId);
     }
 
@@ -175,11 +200,13 @@ public class StudentFriendsService {
                          end,
                          'NONE'
                        ) as rel_status,
-                       f.id as friendship_id
+                       f.id as friendship_id,
+                       case when presence.last_seen_at>now()-interval '90 seconds' then presence.activity else 'OFFLINE' end as activity_status
                 from public.profiles p
                 left join public.student_profiles sp on sp.user_id = p.id
                 left join public.student_companion_profiles scp on scp.student_id = p.id
                 left join public.student_wallets w on w.student_id = p.id
+                left join public.student_presence presence on presence.student_id = p.id
                 left join public.student_friendships f
                   on least(f.requester_id, f.addressee_id) = least(?, p.id)
                  and greatest(f.requester_id, f.addressee_id) = greatest(?, p.id)
@@ -194,24 +221,21 @@ public class StudentFriendsService {
                 order by coalesce(w.pvp_rank_points, 120) desc, p.full_name asc
                 limit 25
                 """,
-                (rs, rowNum) -> {
-                    UUID peerId = rs.getObject("peer_id", UUID.class);
-                    return new FriendSummary(
-                            peerId,
-                            rs.getString("full_name"),
-                            rs.getString("student_code"),
-                            rs.getString("mascot_type"),
-                            rs.getString("equipped_skin"),
-                            rs.getString("equipped_title"),
-                            rs.getInt("rank_points"),
-                            rs.getInt("win_count"),
-                            rs.getInt("total_matches"),
-                            rs.getInt("streak_days"),
-                            rs.getString("rel_status"),
-                            rs.getObject("friendship_id", UUID.class),
-                            getEffectiveActivity(peerId)
-                    );
-                },
+                (rs, rowNum) -> new FriendSummary(
+                        rs.getObject("peer_id", UUID.class),
+                        rs.getString("full_name"),
+                        rs.getString("student_code"),
+                        rs.getString("mascot_type"),
+                        rs.getString("equipped_skin"),
+                        rs.getString("equipped_title"),
+                        rs.getInt("rank_points"),
+                        rs.getInt("win_count"),
+                        rs.getInt("total_matches"),
+                        rs.getInt("streak_days"),
+                        rs.getString("rel_status"),
+                        rs.getObject("friendship_id", UUID.class),
+                        rs.getString("activity_status")
+                ),
                 meId, meId, meId, meId, clean, like, like, like);
     }
 
@@ -311,34 +335,33 @@ public class StudentFriendsService {
                        coalesce(w.pvp_rank_points, 120) as rank_points,
                        coalesce(w.pvp_wins, 0) as win_count,
                        coalesce(w.pvp_wins, 0) + coalesce(w.pvp_losses, 0) as total_matches,
-                       coalesce(w.streak_days, 0) as streak_days
+                       coalesce(w.streak_days, 0) as streak_days,
+                       case when presence.last_seen_at>now()-interval '90 seconds' then presence.activity else 'OFFLINE' end as activity_status
                 from public.profiles p
                 left join public.student_profiles sp on sp.user_id = p.id
                 left join public.student_companion_profiles scp on scp.student_id = p.id
                 left join public.student_wallets w on w.student_id = p.id
+                left join public.student_presence presence on presence.student_id = p.id
                 where p.is_active = true
                   and (sp.user_id is not null or scp.student_id is not null or w.student_id is not null)
                 order by coalesce(w.pvp_rank_points, 120) desc, coalesce(w.pvp_wins, 0) desc, p.full_name asc
                 limit 50
                 """,
-                (rs, rowNum) -> {
-                    UUID peerId = rs.getObject("peer_id", UUID.class);
-                    return new FriendSummary(
-                            peerId,
-                            rs.getString("full_name"),
-                            rs.getString("student_code"),
-                            rs.getString("mascot_type"),
-                            rs.getString("equipped_skin"),
-                            rs.getString("equipped_title"),
-                            rs.getInt("rank_points"),
-                            rs.getInt("win_count"),
-                            rs.getInt("total_matches"),
-                            rs.getInt("streak_days"),
-                            "NONE",
-                            null,
-                            getEffectiveActivity(peerId)
-                    );
-                });
+                (rs, rowNum) -> new FriendSummary(
+                        rs.getObject("peer_id", UUID.class),
+                        rs.getString("full_name"),
+                        rs.getString("student_code"),
+                        rs.getString("mascot_type"),
+                        rs.getString("equipped_skin"),
+                        rs.getString("equipped_title"),
+                        rs.getInt("rank_points"),
+                        rs.getInt("win_count"),
+                        rs.getInt("total_matches"),
+                        rs.getInt("streak_days"),
+                        "NONE",
+                        null,
+                        rs.getString("activity_status")
+                ));
     }
 
     /** Returns multi-student XP leaderboard for GLOBAL or current student's COURSE scope. */
@@ -524,6 +547,11 @@ public class StudentFriendsService {
 
         String mode = (gameMode == null || gameMode.isBlank()) ? "SPEED_VOCAB" : gameMode.toUpperCase(Locale.ROOT);
         String diff = (difficulty == null || difficulty.isBlank()) ? "MEDIUM" : difficulty.toUpperCase(Locale.ROOT);
+        if (!"SPEED_VOCAB".equals(mode) || !List.of("EASY", "MEDIUM", "HARD").contains(diff)) {
+            throw new IllegalArgumentException("Chế độ hoặc trình độ thách đấu không hợp lệ.");
+        }
+        Integer activePeer = jdbc.queryForObject("select count(*) from public.profiles where id=? and is_active=true", Integer.class, opponentId);
+        if (activePeer == null || activePeer != 1) throw new IllegalArgumentException("Không tìm thấy người chơi đang hoạt động.");
         UUID id = UUID.randomUUID();
         String roomCode = "duel_" + id.toString().substring(0, 8);
 
@@ -587,34 +615,16 @@ public class StudentFriendsService {
         return respondChallenge(meId, challengeId, accept, null);
     }
 
-    @Transactional(readOnly = true)
-    public ChallengeDto getChallengeForUser(UUID meId, UUID challengeId) {
-        ChallengeDto challenge = getChallengeById(challengeId);
-        if (!challenge.challengerId().equals(meId) && !challenge.opponentId().equals(meId)) {
-            throw new IllegalStateException("Bạn không có quyền xem lời mời thách đấu này");
-        }
-        return challenge;
-    }
-
-    @Transactional
-    public void cancelChallenge(UUID meId, UUID challengeId) {
-        jdbc.update("""
-                update public.pvp_challenges
-                set status = 'EXPIRED'
-                where id = ?
-                  and (challenger_id = ? or opponent_id = ?)
-                  and status in ('PENDING', 'ACCEPTED')
-                """, challengeId, meId, meId);
-    }
-
     @Transactional
     public ChallengeDto respondChallenge(UUID meId, UUID challengeId, boolean accept, String declineReason) {
+        jdbc.queryForList("select id from public.pvp_challenges where id=? for update", UUID.class, challengeId);
         ChallengeDto challenge = getChallengeById(challengeId);
         if (!challenge.opponentId().equals(meId)) {
             throw new IllegalStateException("Bạn không phải người được thách đấu");
         }
+        if (accept && "ACCEPTED".equals(challenge.status())) return challenge;
         if (!"PENDING".equals(challenge.status())
-                || (challenge.expiresAt() != null && challenge.expiresAt().isBefore(OffsetDateTime.now()))) {
+                || (challenge.expiresAt() != null && !challenge.expiresAt().isAfter(OffsetDateTime.now()))) {
             throw new IllegalStateException("Lời mời thách đấu đã hết hạn hoặc bị người gửi hủy.");
         }
         if (accept && challenge.wagerGems() > 0) {
@@ -659,6 +669,33 @@ public class StudentFriendsService {
             );
         }
         return getChallengeById(challengeId);
+    }
+
+    @Transactional(readOnly = true)
+    public ChallengeDto getChallenge(UUID meId, UUID id) {
+        Integer count = jdbc.queryForObject("select count(*) from public.pvp_challenges where id=? and (challenger_id=? or opponent_id=?)",
+                Integer.class, id, meId, meId);
+        if (count == null || count == 0) throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.NOT_FOUND, "Không tìm thấy lời mời của bạn.");
+        return getChallengeById(id);
+    }
+
+    @Transactional
+    public ChallengeDto cancelChallenge(UUID meId, UUID id) {
+        jdbc.queryForObject("select pg_advisory_xact_lock(126001)", Object.class);
+        ChallengeDto current = getChallenge(meId, id);
+        if ("EXPIRED".equals(current.status())) return current;
+        int changed = jdbc.update("""
+                update public.pvp_challenges set status='EXPIRED' where id=? and status in ('PENDING','ACCEPTED')
+                  and not exists (select 1 from public.mobile_pvp_matches where challenge_id=? and player_b is not null and settled_at is null)
+                """, id, id);
+        if (changed == 0) throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT, "Trận đã bắt đầu hoặc lời mời đã được xử lý.");
+        jdbc.update("""
+                update public.mobile_pvp_matches set settled_at=now(),expires_at=now()
+                where challenge_id=? and player_b is null and settled_at is null
+                """, id);
+        return getChallengeById(id);
     }
 
     private ChallengeDto getChallengeById(UUID id) {

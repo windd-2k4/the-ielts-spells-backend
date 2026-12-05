@@ -14,6 +14,9 @@ import com.theieltsspells.shared.persistence.enums.ClassStatus;
 import java.util.UUID;
 
 public interface CourseRepository extends JpaRepository<Course, UUID> {
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select c from Course c where c.id=:id")
+    Optional<Course> findForEnrollment(@Param("id") UUID id);
 
     Optional<Course> findByCodeIgnoreCase(String code);
 

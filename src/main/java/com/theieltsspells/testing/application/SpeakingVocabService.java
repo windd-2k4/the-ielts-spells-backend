@@ -34,11 +34,11 @@ public class SpeakingVocabService {
                 0.2,
                 "application/json",
                 true,
-                router.timeoutFor(AiTaskType.CHAT)
+                router.timeoutFor(AiTaskType.DICTIONARY)
         );
 
         try {
-            return router.execute(AiTaskType.CHAT, aiRequest, result -> decode(cleanQuery, direction, result.content()));
+            return router.execute(AiTaskType.DICTIONARY, aiRequest, result -> decode(cleanQuery, direction, result.content()));
         } catch (Exception e) {
             log.warn("Speaking vocab lookup failed for '{}' ({}): {}", cleanQuery, direction, e.getMessage());
             return fallbackResponse(cleanQuery, direction);

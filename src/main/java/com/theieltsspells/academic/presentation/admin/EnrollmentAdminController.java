@@ -26,7 +26,7 @@ public class EnrollmentAdminController {
     private final EnrollmentApplicationService service;
 
     @PostMapping
-    @PreAuthorize("@permissionPolicy.has(authentication, 'enrollment.create')")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'enrollment.create') and (#request.status() == null or #request.status().name() != 'ACTIVE' or @permissionPolicy.has(authentication, 'enrollment.status.manage'))")
     @Operation(summary = "Ghi danh học viên vào lớp")
     public ResponseEntity<EnrollmentResponse> enroll(@Valid @RequestBody EnrollStudentRequest request) {
         var result = service.enroll(request);

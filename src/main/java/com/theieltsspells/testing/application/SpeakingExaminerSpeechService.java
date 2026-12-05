@@ -94,6 +94,21 @@ public class SpeakingExaminerSpeechService {
                 value.mimeType(), value.sizeBytes());
     }
 
+    public AudioContent openSupportPrompt(UUID sessionId, UUID turnId, UUID studentId) {
+        var values = jdbc.query("""
+                select asset.cache_key, asset.storage_key, asset.mime_type, asset.size_bytes
+                from public.speaking_exam_turns turn
+                join public.speaking_exam_sessions session on session.id=turn.session_id
+                join public.speaking_examiner_tts_assets asset on asset.cache_key=turn.support_prompt_audio_cache_key
+                where session.id=? and turn.id=? and session.student_id=?
+                """, (rs, ignored) -> new PromptAudio(rs.getString("cache_key"), rs.getString("storage_key"),
+                rs.getString("mime_type"), rs.getLong("size_bytes")), sessionId, turnId, studentId);
+        if (values.isEmpty()) throw new ResourceNotFoundException("Không tìm thấy audio lời nhắc examiner");
+        PromptAudio value = values.getFirst();
+        return new AudioContent(storage.openFromBucket(storageBucket, value.storageKey()),
+                value.mimeType(), value.sizeBytes());
+    }
+
     public String modelVersion() {
         return "speaches:stt=" + properties.getSttModel() + ";tts=" + properties.getTtsModel()
                 + ";voice=" + properties.getTtsVoice();
@@ -101,6 +116,10 @@ public class SpeakingExaminerSpeechService {
 
     public static String audioPath(UUID sessionId, UUID turnId) {
         return "/student/speaking/exam-sessions/" + sessionId + "/turns/" + turnId + "/audio";
+    }
+
+    public static String supportAudioPath(UUID sessionId, UUID turnId) {
+        return "/student/speaking/exam-sessions/" + sessionId + "/turns/" + turnId + "/support-audio";
     }
 
     private PromptAudio find(String cacheKey) {

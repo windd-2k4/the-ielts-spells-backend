@@ -93,8 +93,8 @@ class WritingAiEvaluatorTests {
                 List.of(), List.of(), List.of(), null, mapper.createObjectNode());
         when(mediaAssets.readImage(assetId, 10L * 1024 * 1024))
                 .thenReturn(new MediaAssetContentReader.ImageContent("image/png", new byte[]{1, 2, 3}));
-        when(router.timeoutFor(AiTaskType.CHAT)).thenReturn(Duration.ofSeconds(5));
-        when(router.execute(eq(AiTaskType.CHAT), any(AiGenerationRequest.class), any())).thenReturn(expected);
+        when(router.timeoutFor(AiTaskType.WRITING)).thenReturn(Duration.ofSeconds(5));
+        when(router.execute(eq(AiTaskType.WRITING), any(AiGenerationRequest.class), any())).thenReturn(expected);
 
         var actual = evaluator.evaluate("academic_task_1",
                 "This answer contains more than twenty words and describes the chart with a clear overview plus several relevant comparisons for assessment.",
@@ -102,7 +102,7 @@ class WritingAiEvaluatorTests {
 
         assertSame(expected, actual);
         var request = org.mockito.ArgumentCaptor.forClass(AiGenerationRequest.class);
-        verify(router).execute(eq(AiTaskType.CHAT), request.capture(), any());
+        verify(router).execute(eq(AiTaskType.WRITING), request.capture(), any());
         assertEquals(1, request.getValue().images().size());
         assertEquals("image/png", request.getValue().images().getFirst().mimeType());
     }

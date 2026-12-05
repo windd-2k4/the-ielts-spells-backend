@@ -8,6 +8,9 @@ import com.theieltsspells.adaptivelearning.application.dto.AdaptiveKnowledgeGrap
 import com.theieltsspells.adaptivelearning.application.dto.AdaptiveLearningOverviewResponse;
 import com.theieltsspells.adaptivelearning.application.dto.AdaptiveRecommendationResponse;
 import com.theieltsspells.adaptivelearning.application.dto.UpsertAdaptiveContentMappingRequest;
+import com.theieltsspells.adaptivelearning.application.dto.AdaptiveInterventionRequest;
+import com.theieltsspells.adaptivelearning.application.dto.AdaptiveStartResponse;
+import com.theieltsspells.testing.AdaptiveReadingPractice;
 import com.theieltsspells.adaptivelearning.domain.MasteryUpdatePolicy;
 import com.theieltsspells.shared.application.ConflictException;
 import com.theieltsspells.shared.application.ReadingAttemptGradedEvent;
@@ -35,13 +38,14 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AdaptiveLearningApplicationService {
-    private static final BigDecimal INITIAL_MASTERY = new BigDecimal("0.5000");
-    private static final String MODEL_VERSION = "weighted-average-v1";
+    private static final String MODEL_VERSION = MasteryUpdatePolicy.MODEL_VERSION;
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
+    private final AdaptiveReadingPractice readingPractice;
+    private final AdaptiveStudioService studio;
 
-    @Value("${app.adaptive-learning.enabled:false}")
+    @Value("${app.adaptive-learning.enabled:true}")
     private boolean enabled;
 
     // ponytail: in-process after-commit delivery keeps submissions isolated;
@@ -53,6 +57,7 @@ public class AdaptiveLearningApplicationService {
         if (!enabled || !"READING".equals(event.skill())) {
             return;
         }
+        lockLearner(event.learnerId());
         int inserted = jdbc.update("""
                 insert into public.adaptive_learning_events(
                   id, source_event_id, event_type, learner_id, attempt_id, occurred_at, payload
@@ -64,8 +69,19 @@ public class AdaptiveLearningApplicationService {
             return;
         }
 
+        applyEvidence(event);
+        completePractice(event);
+        createRecommendation(event, "AUTOMATIC", null);
+        jdbc.update("""
+                update public.adaptive_learning_events set processed_at = now()
+                where source_event_id = ?
+                """, event.attemptId());
+    }
+
+    private void applyEvidence(ReadingAttemptGradedEvent event) {
         Map<String, String> explicitMappings = explicitMappings(event.testVersionId());
         Map<String, String> typeMappings = typeMappings();
+        Map<String, java.util.ArrayList<Boolean>> outcomes = new java.util.LinkedHashMap<>();
         for (var evidence : event.evidence()) {
             if (!evidence.answered() || evidence.correct() == null) {
                 continue;
@@ -75,14 +91,10 @@ public class AdaptiveLearningApplicationService {
                 componentCode = typeMappings.get(evidence.questionType());
             }
             if (componentCode != null) {
-                updateState(event, componentCode, evidence.correct());
+                outcomes.computeIfAbsent(componentCode, ignored -> new java.util.ArrayList<>()).add(evidence.correct());
             }
         }
-        createRecommendation(event);
-        jdbc.update("""
-                update public.adaptive_learning_events set processed_at = now()
-                where source_event_id = ?
-                """, event.attemptId());
+        outcomes.forEach((componentCode, answers) -> updateState(event, componentCode, answers));
     }
 
     public Optional<AdaptiveRecommendationResponse> currentRecommendation(UUID learnerId) {
@@ -129,16 +141,178 @@ public class AdaptiveLearningApplicationService {
                 rs.getObject("last_evidence_at", java.time.OffsetDateTime.class)
         ), learnerId) : List.of();
         List<AdaptiveLearnerProfileResponse.Recommendation> recommendations = enabled ? jdbc.query("""
-                select id, component_code, title, reason, status, source_attempt_id, model_version, created_at
+                select id, component_code, title, reason, status, source_attempt_id, model_version, created_at,
+                  href, decision_source, accepted_at, practice_attempt_id, completed_at,
+                  coalesce(mastery_before_start, mastery_at_decision) mastery_before, mastery_after
                 from public.adaptive_recommendations where learner_id = ?
                 order by created_at desc limit 20
                 """, (rs, ignored) -> new AdaptiveLearnerProfileResponse.Recommendation(
                 rs.getObject("id", UUID.class), rs.getString("component_code"), rs.getString("title"),
                 rs.getString("reason"), rs.getString("status"),
                 rs.getObject("source_attempt_id", UUID.class), rs.getString("model_version"),
-                rs.getObject("created_at", java.time.OffsetDateTime.class)
+                rs.getObject("created_at", java.time.OffsetDateTime.class), rs.getString("href"),
+                rs.getString("decision_source"), rs.getObject("accepted_at", java.time.OffsetDateTime.class),
+                rs.getObject("practice_attempt_id", UUID.class),
+                rs.getObject("completed_at", java.time.OffsetDateTime.class),
+                rs.getBigDecimal("mastery_before"), rs.getBigDecimal("mastery_after")
         ), learnerId) : List.of();
-        return new AdaptiveLearnerProfileResponse(enabled, learnerId, states, recommendations);
+        List<AdaptiveLearnerProfileResponse.Mistake> mistakes = enabled ? jdbc.query("""
+                select event.attempt_id, event.payload->>'title' test_title,
+                  evidence->>'questionKey' question_key, evidence->>'questionType' question_type,
+                  event.occurred_at
+                from public.adaptive_learning_events event
+                cross join lateral jsonb_array_elements(event.payload->'evidence') evidence
+                where event.learner_id = ? and event.processed_at is not null
+                  and evidence->>'answered' = 'true' and evidence->>'correct' = 'false'
+                order by event.occurred_at desc, event.attempt_id, evidence->>'questionKey'
+                limit 20
+                """, (rs, ignored) -> new AdaptiveLearnerProfileResponse.Mistake(
+                rs.getObject("attempt_id", UUID.class), rs.getString("test_title"),
+                rs.getString("question_key"), rs.getString("question_type"),
+                rs.getObject("occurred_at", java.time.OffsetDateTime.class)
+        ), learnerId) : List.of();
+        return new AdaptiveLearnerProfileResponse(enabled, learnerId, states, recommendations, mistakes);
+    }
+
+    @Transactional
+    public AdaptiveLearnerProfileResponse synchronize(UUID learnerId) {
+        if (!enabled) return learnerProfile(learnerId);
+        lockLearner(learnerId);
+        var known = new java.util.HashSet<>(jdbc.query(
+                "select attempt_id from public.adaptive_learning_events where learner_id = ?",
+                (rs, ignored) -> rs.getObject(1, UUID.class), learnerId));
+        var missing = readingPractice.evidence(learnerId, known);
+        for (var event : missing) {
+            jdbc.update("""
+                    insert into public.adaptive_learning_events(
+                      id, source_event_id, event_type, learner_id, attempt_id, occurred_at, payload
+                    ) values (?, ?, 'READING_ATTEMPT_GRADED', ?, ?, ?, cast(? as jsonb))
+                    on conflict (source_event_id) do nothing
+                    """, UUID.randomUUID(), event.attemptId(), learnerId, event.attemptId(), event.submittedAt(), json(event));
+        }
+        if (!missing.isEmpty()) rebuild(learnerId, "AUTOMATIC", null);
+        return learnerProfile(learnerId);
+    }
+
+    @Transactional
+    public AdaptiveStartResponse startRecommendation(UUID recommendationId, UUID learnerId) {
+        requireEnabled();
+        lockLearner(learnerId);
+        var targets = jdbc.query("""
+                select recommendation.practice_attempt_id, recommendation.component_code,
+                  mapping.target_type, mapping.target_id, mapping.href
+                from public.adaptive_recommendations recommendation
+                join public.adaptive_content_mappings mapping on mapping.id = recommendation.content_mapping_id
+                join public.adaptive_knowledge_components component on component.code = mapping.component_code
+                where recommendation.id = ? and recommendation.learner_id = ?
+                  and recommendation.status = 'ACTIVE' and mapping.active and component.active
+                """, (rs, ignored) -> new PracticeTarget(rs.getObject("practice_attempt_id", UUID.class),
+                rs.getString("component_code"), rs.getString("target_type"),
+                rs.getObject("target_id", UUID.class), rs.getString("href")), recommendationId, learnerId);
+        if (targets.isEmpty()) throw new ResourceNotFoundException("Đề xuất không còn khả dụng. Hãy tải lại đánh giá học tập.");
+        var target = targets.getFirst();
+        UUID attemptId = target.attemptId();
+        if (attemptId != null) {
+            if (!readingPractice.isInProgress(attemptId, learnerId)) throw new ConflictException("Bài luyện đã kết thúc. Hãy cập nhật đánh giá để nhận đề xuất mới.");
+        } else if ("PRACTICE_FILTER".equals(target.type()) || "TEST_VERSION".equals(target.type())) {
+            UUID versionId = readingPractice.resolveVersion(learnerId, target.type(), target.versionId(), target.href());
+            attemptId = readingPractice.start(versionId, learnerId);
+            jdbc.update("""
+                    update public.adaptive_recommendations
+                    set practice_attempt_id = ?, accepted_at = now(), updated_at = now(),
+                      mastery_before_start = (select mastery_probability from public.adaptive_learner_knowledge_states
+                        where learner_id = ? and component_code = ?)
+                    where id = ?
+                    """, attemptId, learnerId, target.componentCode(), recommendationId);
+        } else {
+            if (!target.href().startsWith("/student/") && !target.href().matches("https?://.+")) {
+                throw new ConflictException("Học liệu chưa có đường dẫn phù hợp. Vui lòng liên hệ giáo viên.");
+            }
+            acceptRecommendation(recommendationId, learnerId);
+            return new AdaptiveStartResponse(null, target.href());
+        }
+        return new AdaptiveStartResponse(attemptId, "/student/reading/attempts/" + attemptId);
+    }
+
+    private void completePractice(ReadingAttemptGradedEvent event) {
+        jdbc.update("""
+                update public.adaptive_recommendations recommendation
+                set status = 'COMPLETED', completed_at = ?, updated_at = now(),
+                  mastery_after = (select mastery_probability from public.adaptive_learner_knowledge_states state
+                    where state.learner_id = recommendation.learner_id and state.component_code = recommendation.component_code)
+                where recommendation.practice_attempt_id = ? and recommendation.learner_id = ?
+                """, event.submittedAt(), event.attemptId(), event.learnerId());
+    }
+
+    @Transactional
+    public AdaptiveLearnerProfileResponse recalculate(UUID learnerId, UUID actorId) {
+        requireEnabled();
+        lockLearner(learnerId);
+        synchronize(learnerId);
+        rebuild(learnerId, "RECALCULATED", actorId);
+        return learnerProfile(learnerId);
+    }
+
+    private void rebuild(UUID learnerId, String decisionSource, UUID actorId) {
+        List<ReadingAttemptGradedEvent> events = jdbc.query("""
+                select payload::text from public.adaptive_learning_events
+                where learner_id = ? order by occurred_at, attempt_id
+                """, (rs, ignored) -> readEvent(rs.getString(1)), learnerId);
+        if (events.isEmpty()) {
+            throw new ConflictException("Chưa có bằng chứng Reading đã lưu để tính lại");
+        }
+        jdbc.update("delete from public.adaptive_learner_knowledge_states where learner_id = ?", learnerId);
+        for (var event : events) {
+            applyEvidence(event);
+            completePractice(event);
+        }
+        supersedeRecommendations(learnerId);
+        createRecommendation(events.getLast(), decisionSource, actorId);
+        jdbc.update("update public.adaptive_learning_events set processed_at = now() where learner_id = ?", learnerId);
+    }
+
+    @Transactional
+    public AdaptiveLearnerProfileResponse intervene(UUID learnerId, AdaptiveInterventionRequest request, UUID actorId) {
+        requireEnabled();
+        lockLearner(learnerId);
+        List<Candidate> candidates = jdbc.query("""
+                select state.component_code, component.name component_name,
+                  state.mastery_probability, state.confidence, state.evidence_count,
+                  mapping.id content_mapping_id, mapping.title, mapping.href,
+                  mapping.duration_minutes, mapping.difficulty
+                from public.adaptive_learner_knowledge_states state
+                join public.adaptive_knowledge_components component on component.code = state.component_code
+                join public.adaptive_content_mappings mapping on mapping.component_code = state.component_code
+                where state.learner_id = ? and mapping.id = ? and mapping.active and component.active
+                """, (rs, ignored) -> candidate(rs), learnerId, request.contentMappingId());
+        if (candidates.isEmpty()) {
+            throw new ConflictException("Chọn học liệu đang hoạt động cho kỹ năng học viên đã có bằng chứng");
+        }
+        UUID sourceAttempt = jdbc.query("""
+                select attempt_id from public.adaptive_learning_events
+                where learner_id = ? and processed_at is not null order by occurred_at desc, attempt_id desc limit 1
+                """, (rs, ignored) -> rs.getObject(1, UUID.class), learnerId).stream().findFirst()
+                .orElseThrow(() -> new ConflictException("Chưa có bài Reading đã xử lý để tạo đề xuất"));
+        saveRecommendation(learnerId, sourceAttempt, candidates.getFirst(),
+                "Hướng dẫn từ giáo viên: " + request.reason().trim(), "MANUAL", actorId);
+        return learnerProfile(learnerId);
+    }
+
+    private void requireEnabled() {
+        if (!enabled) throw new ConflictException("Học tập thích ứng đang tạm tắt");
+    }
+
+    private void lockLearner(UUID learnerId) {
+        jdbc.query("select pg_advisory_xact_lock(hashtextextended(?, 0))",
+                (RowCallbackHandler) rs -> { }, learnerId.toString());
+    }
+
+    private ReadingAttemptGradedEvent readEvent(String payload) {
+        try {
+            return objectMapper.readValue(payload, ReadingAttemptGradedEvent.class);
+        } catch (JsonProcessingException exception) {
+            throw new IllegalStateException("Không thể đọc bằng chứng học tập đã lưu", exception);
+        }
     }
 
     public AdaptiveLearningOverviewResponse overview() {
@@ -234,7 +408,7 @@ public class AdaptiveLearningApplicationService {
     }
 
     @Transactional
-    public AdaptiveContentMappingsResponse.Mapping createContentMapping(UpsertAdaptiveContentMappingRequest request) {
+    public AdaptiveContentMappingsResponse.Mapping createContentMapping(UpsertAdaptiveContentMappingRequest request, UUID actor) {
         UUID id = UUID.randomUUID();
         validateContentMapping(null, request);
         jdbc.update("""
@@ -246,13 +420,16 @@ public class AdaptiveLearningApplicationService {
                 request.title().trim(), request.href().trim(), request.durationMinutes(),
                 request.difficulty(), request.priority() == null ? 0 : request.priority(),
                 request.active() == null || request.active());
-        return contentMapping(id);
+        var saved = contentMapping(id);
+        studio.audit(actor, "CREATE", "ACTIVITY", id.toString(), "Thêm hoạt động: " + saved.title(), null, saved);
+        return saved;
     }
 
     @Transactional
     public AdaptiveContentMappingsResponse.Mapping updateContentMapping(
-            UUID id, UpsertAdaptiveContentMappingRequest request
+            UUID id, UpsertAdaptiveContentMappingRequest request, UUID actor
     ) {
+        var previous = contentMapping(id);
         validateContentMapping(id, request);
         int updated = jdbc.update("""
                 update public.adaptive_content_mappings
@@ -266,7 +443,9 @@ public class AdaptiveLearningApplicationService {
         if (updated == 0) {
             throw new ResourceNotFoundException("Không tìm thấy content mapping");
         }
-        return contentMapping(id);
+        var saved = contentMapping(id);
+        studio.audit(actor, "UPDATE", "ACTIVITY", id.toString(), "Cập nhật hoạt động: " + saved.title(), previous, saved);
+        return saved;
     }
 
     private void validateContentMapping(UUID id, UpsertAdaptiveContentMappingRequest request) {
@@ -354,7 +533,7 @@ public class AdaptiveLearningApplicationService {
         return values;
     }
 
-    private void updateState(ReadingAttemptGradedEvent event, String componentCode, boolean correct) {
+    private void updateState(ReadingAttemptGradedEvent event, String componentCode, List<Boolean> answers) {
         jdbc.update("""
                 insert into public.adaptive_learner_knowledge_states(
                   learner_id, component_code, mastery_probability, confidence, evidence_count,
@@ -373,19 +552,25 @@ public class AdaptiveLearningApplicationService {
         if (state == null) {
             throw new IllegalStateException("Adaptive learner state was not initialized");
         }
-        int evidenceCount = state.evidenceCount() + 1;
+        int evidenceCount = state.evidenceCount() + answers.size();
+        BigDecimal mastery = state.mastery();
+        int correctCount = state.correctCount();
+        for (boolean correct : answers) {
+            mastery = MasteryUpdatePolicy.update(mastery, correct);
+            if (correct) correctCount++;
+        }
         jdbc.update("""
                 update public.adaptive_learner_knowledge_states
                 set mastery_probability = ?, confidence = ?, evidence_count = ?, correct_count = ?,
                   model_version = ?, last_evidence_at = ?, updated_at = now()
                 where learner_id = ? and component_code = ?
-                """, MasteryUpdatePolicy.update(state.mastery(), correct),
+                """, mastery,
                 MasteryUpdatePolicy.confidence(evidenceCount), evidenceCount,
-                state.correctCount() + (correct ? 1 : 0), MODEL_VERSION, event.submittedAt(),
+                correctCount, MODEL_VERSION, event.submittedAt(),
                 event.learnerId(), componentCode);
     }
 
-    private void createRecommendation(ReadingAttemptGradedEvent event) {
+    private void createRecommendation(ReadingAttemptGradedEvent event, String decisionSource, UUID actorId) {
         List<Candidate> candidates = jdbc.query("""
                 select state.component_code, component.name component_name,
                   state.mastery_probability, state.confidence, state.evidence_count,
@@ -395,35 +580,47 @@ public class AdaptiveLearningApplicationService {
                 join public.adaptive_knowledge_components component on component.code = state.component_code
                 join public.adaptive_content_mappings mapping
                   on mapping.component_code = state.component_code and mapping.active = true
-                where state.learner_id = ? and component.active = true
+                where state.learner_id = ? and component.active = true and state.mastery_probability < ?
                 order by state.mastery_probability, mapping.priority desc, mapping.created_at
                 limit 1
-                """, (rs, ignored) -> new Candidate(
-                rs.getString("component_code"), rs.getString("component_name"),
-                rs.getBigDecimal("mastery_probability"), rs.getBigDecimal("confidence"),
-                rs.getInt("evidence_count"), rs.getObject("content_mapping_id", UUID.class),
-                rs.getString("title"), rs.getString("href"),
-                rs.getObject("duration_minutes", Integer.class), rs.getString("difficulty")
-        ), event.learnerId());
+                """, (rs, ignored) -> candidate(rs), event.learnerId(), MasteryUpdatePolicy.MASTERY_THRESHOLD);
         if (candidates.isEmpty()) {
+            supersedeRecommendations(event.learnerId());
             return;
         }
         Candidate candidate = candidates.getFirst();
+        saveRecommendation(event.learnerId(), event.attemptId(), candidate, reason(candidate), decisionSource, actorId);
+    }
+
+    private Candidate candidate(java.sql.ResultSet rs) throws java.sql.SQLException {
+        return new Candidate(rs.getString("component_code"), rs.getString("component_name"),
+                rs.getBigDecimal("mastery_probability"), rs.getBigDecimal("confidence"),
+                rs.getInt("evidence_count"), rs.getObject("content_mapping_id", UUID.class),
+                rs.getString("title"), rs.getString("href"),
+                rs.getObject("duration_minutes", Integer.class), rs.getString("difficulty"));
+    }
+
+    private void supersedeRecommendations(UUID learnerId) {
         jdbc.update("""
                 update public.adaptive_recommendations
                 set status = 'SUPERSEDED', updated_at = now()
                 where learner_id = ? and status = 'ACTIVE'
-                """, event.learnerId());
+                """, learnerId);
+    }
+
+    private void saveRecommendation(UUID learnerId, UUID attemptId, Candidate candidate,
+                                    String reason, String decisionSource, UUID actorId) {
+        supersedeRecommendations(learnerId);
         jdbc.update("""
                 insert into public.adaptive_recommendations(
                   id, learner_id, component_code, content_mapping_id, source_attempt_id,
                   title, href, reason, duration_minutes, difficulty,
-                  mastery_at_decision, confidence_at_decision, model_version
-                ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, UUID.randomUUID(), event.learnerId(), candidate.componentCode(),
-                candidate.contentMappingId(), event.attemptId(), candidate.title(), candidate.href(),
-                reason(candidate), candidate.durationMinutes(), candidate.difficulty(),
-                candidate.mastery(), candidate.confidence(), MODEL_VERSION);
+                  mastery_at_decision, confidence_at_decision, model_version, decision_source, created_by
+                ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, UUID.randomUUID(), learnerId, candidate.componentCode(),
+                candidate.contentMappingId(), attemptId, candidate.title(), candidate.href(),
+                reason, candidate.durationMinutes(), candidate.difficulty(),
+                candidate.mastery(), candidate.confidence(), MODEL_VERSION, decisionSource, actorId);
     }
 
     static String reason(Candidate candidate) {
@@ -443,6 +640,9 @@ public class AdaptiveLearningApplicationService {
     }
 
     private record State(BigDecimal mastery, int evidenceCount, int correctCount) {
+    }
+
+    private record PracticeTarget(UUID attemptId, String componentCode, String type, UUID versionId, String href) {
     }
 
     record Candidate(

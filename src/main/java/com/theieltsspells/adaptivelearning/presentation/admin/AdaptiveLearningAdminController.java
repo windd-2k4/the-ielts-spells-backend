@@ -6,6 +6,9 @@ import com.theieltsspells.adaptivelearning.application.dto.AdaptiveContentMappin
 import com.theieltsspells.adaptivelearning.application.dto.AdaptiveKnowledgeGraphResponse;
 import com.theieltsspells.adaptivelearning.application.dto.AdaptiveLearningOverviewResponse;
 import com.theieltsspells.adaptivelearning.application.dto.UpsertAdaptiveContentMappingRequest;
+import com.theieltsspells.adaptivelearning.application.dto.AdaptiveInterventionRequest;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -55,9 +58,9 @@ public class AdaptiveLearningAdminController {
     @PreAuthorize("@permissionPolicy.has(authentication, 'adaptive_learning.manage')")
     @Operation(summary = "Tạo content mapping cho Adaptive Learning")
     public AdaptiveContentMappingsResponse.Mapping createContentMapping(
-            @Valid @RequestBody UpsertAdaptiveContentMappingRequest request
+            @Valid @RequestBody UpsertAdaptiveContentMappingRequest request, @AuthenticationPrincipal Jwt jwt
     ) {
-        return service.createContentMapping(request);
+        return service.createContentMapping(request, UUID.fromString(jwt.getSubject()));
     }
 
     @PutMapping("/content-mappings/{id}")
@@ -65,9 +68,9 @@ public class AdaptiveLearningAdminController {
     @Operation(summary = "Cập nhật content mapping của Adaptive Learning")
     public AdaptiveContentMappingsResponse.Mapping updateContentMapping(
             @PathVariable UUID id,
-            @Valid @RequestBody UpsertAdaptiveContentMappingRequest request
+            @Valid @RequestBody UpsertAdaptiveContentMappingRequest request, @AuthenticationPrincipal Jwt jwt
     ) {
-        return service.updateContentMapping(id, request);
+        return service.updateContentMapping(id, request, UUID.fromString(jwt.getSubject()));
     }
 
     @GetMapping("/learners/{learnerId}")
@@ -75,6 +78,30 @@ public class AdaptiveLearningAdminController {
     @Operation(summary = "Xem trạng thái năng lực và lịch sử đề xuất của một học viên")
     public AdaptiveLearnerProfileResponse learner(@PathVariable UUID learnerId) {
         return service.learnerProfile(learnerId);
+    }
+
+    @PostMapping("/learners/{learnerId}/refresh")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'student.profile.read')")
+    @Operation(summary = "Đồng bộ bằng chứng từ lịch sử Reading đã chấm và công bố")
+    public AdaptiveLearnerProfileResponse refresh(@PathVariable UUID learnerId) {
+        return service.synchronize(learnerId);
+    }
+
+    @PostMapping("/learners/{learnerId}/recalculate")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'adaptive_learning.manage')")
+    @Operation(summary = "Tính lại năng lực từ bằng chứng Reading đã lưu; giữ lịch sử đề xuất")
+    public AdaptiveLearnerProfileResponse recalculate(@PathVariable UUID learnerId,
+                                                     @AuthenticationPrincipal Jwt jwt) {
+        return service.recalculate(learnerId, UUID.fromString(jwt.getSubject()));
+    }
+
+    @PostMapping("/learners/{learnerId}/interventions")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'adaptive_learning.manage')")
+    @Operation(summary = "Ưu tiên một học liệu cho kỹ năng đã có bằng chứng của học viên")
+    public AdaptiveLearnerProfileResponse intervene(@PathVariable UUID learnerId,
+                                                   @Valid @RequestBody AdaptiveInterventionRequest request,
+                                                   @AuthenticationPrincipal Jwt jwt) {
+        return service.intervene(learnerId, request, UUID.fromString(jwt.getSubject()));
     }
 }
 

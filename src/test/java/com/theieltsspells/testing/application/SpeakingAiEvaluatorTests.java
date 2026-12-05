@@ -39,7 +39,7 @@ class SpeakingAiEvaluatorTests {
 
     @BeforeEach
     void setUp() {
-        when(router.timeoutFor(AiTaskType.CHAT)).thenReturn(Duration.ofSeconds(60));
+        when(router.timeoutFor(AiTaskType.SPEAKING)).thenReturn(Duration.ofSeconds(60));
         evaluator = new SpeakingAiEvaluator(router, objectMapper, audioService);
     }
 
@@ -80,7 +80,7 @@ class SpeakingAiEvaluatorTests {
         when(audioService.openStored("test-audio.webm"))
                 .thenReturn(new ByteArrayInputStream(new byte[]{1, 2, 3, 4}));
 
-        when(router.execute(eq(AiTaskType.CHAT), any(AiGenerationRequest.class), any()))
+        when(router.execute(eq(AiTaskType.SPEAKING), any(AiGenerationRequest.class), any()))
                 .thenAnswer(invocation -> {
                     AiResultDecoder<SpeakingAiEvaluator.Result> decoder = invocation.getArgument(2);
                     return decoder.decode(new AiGenerationResult(AiProvider.GEMINI, "gemini-1.5-flash", jsonPayload));
@@ -144,7 +144,7 @@ class SpeakingAiEvaluatorTests {
         when(audioService.openStored("test-audio.webm"))
                 .thenReturn(new ByteArrayInputStream(new byte[]{1, 2, 3, 4}));
 
-        when(router.execute(eq(AiTaskType.CHAT), any(AiGenerationRequest.class), any()))
+        when(router.execute(eq(AiTaskType.SPEAKING), any(AiGenerationRequest.class), any()))
                 .thenAnswer(invocation -> {
                     AiResultDecoder<SpeakingAiEvaluator.Result> decoder = invocation.getArgument(2);
                     return decoder.decode(new AiGenerationResult(AiProvider.GEMINI, "gemini-1.5-flash", jsonPayloadWithoutMetrics));

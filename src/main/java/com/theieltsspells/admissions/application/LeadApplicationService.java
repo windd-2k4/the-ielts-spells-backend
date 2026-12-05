@@ -1,6 +1,7 @@
 package com.theieltsspells.admissions.application;
 
 import com.theieltsspells.admissions.application.dto.ConvertLeadRequest;
+import com.theieltsspells.admissions.application.dto.CreateConsultationRequest;
 import com.theieltsspells.admissions.application.dto.LeadResponse;
 import com.theieltsspells.admissions.application.dto.UpdateLeadStatusRequest;
 import com.theieltsspells.admissions.domain.Lead;
@@ -33,6 +34,29 @@ public class LeadApplicationService {
 
     private final LeadRepository leads;
     private final StudentAccessService students;
+
+    @Transactional
+    public UUID createConsultation(CreateConsultationRequest request) {
+        var lead = new Lead();
+        lead.setFullName(request.fullName().trim());
+        lead.setPhone(request.phone());
+        lead.setEmail(request.email() == null || request.email().isBlank() ? null : request.email().trim());
+        // A self-reported range is not an IELTS score; keep currentBand unset.
+        lead.setCurrentLevel(request.currentLevel());
+        lead.setTargetBand(request.targetBand());
+        lead.setInterestedProgram(switch (request.interestedProgram()) {
+            case "stepping-stone" -> "Khoá Stepping Stone (24 buổi)";
+            case "foundation-lr" -> "Khoá Xây nền LR - Đầu vào 4.0+ (12 buổi)";
+            case "sw-intensive" -> "Khoá Chuyên sâu SW (22 buổi)";
+            case "lr-intensive" -> "Khoá Chuyên sâu LR (18 buổi)";
+            default -> throw new BusinessRuleException("Khóa học quan tâm không hợp lệ");
+        });
+        lead.setNotes(request.notes() == null || request.notes().isBlank() ? null : request.notes().trim());
+        lead.setSource("Website");
+        lead.setUtmData(Map.of());
+        lead.setStatus(LeadStatus.NEW);
+        return leads.saveAndFlush(lead).getId();
+    }
 
     public Page<LeadResponse> list(String rawQuery, LeadStatus status, Pageable pageable) {
         String query = rawQuery == null ? "" : rawQuery.trim();
@@ -75,6 +99,7 @@ public class LeadApplicationService {
     private LeadResponse toResponse(Lead lead) {
         return new LeadResponse(lead.getId(), lead.getFullName(), lead.getPhone(), lead.getEmail(), lead.getCurrentBand(),
                 lead.getTargetBand(), lead.getInterestedCourseId(), lead.getPreferredContactAt(), lead.getSource(),
-                lead.getStatus(), lead.getConvertedStudentId(), lead.getCreatedAt(), lead.getUpdatedAt());
+                lead.getStatus(), lead.getConvertedStudentId(), lead.getCreatedAt(), lead.getUpdatedAt(),
+                lead.getCurrentLevel(), lead.getInterestedProgram(), lead.getNotes());
     }
 }

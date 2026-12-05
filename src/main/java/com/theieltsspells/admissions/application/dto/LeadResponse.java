@@ -19,6 +19,9 @@ public record LeadResponse(
         LeadStatus status,
         UUID convertedStudentId,
         OffsetDateTime createdAt,
-        OffsetDateTime updatedAt
+        OffsetDateTime updatedAt,
+        String currentLevel,
+        String interestedProgram,
+        String notes
 ) {
 }

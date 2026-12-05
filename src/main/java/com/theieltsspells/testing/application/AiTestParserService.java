@@ -928,7 +928,7 @@ public class AiTestParserService {
     }
 
     private String providerLabel(AiProvider provider) {
-        return provider == AiProvider.GEMINI ? "Gemini" : "NVIDIA";
+        return provider.custom() ? "AI tùy chỉnh" : provider.name();
     }
 
     private String safeProviderMessage(Exception exception) {

@@ -28,12 +28,14 @@ import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.never;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@org.springframework.test.context.ContextConfiguration(classes = com.theieltsspells.NonFinancialIntegrationApplication.class)
 @SpringBootTest(properties = {
         "spring.task.scheduling.enabled=false",
         "app.speaking-evaluation.enabled=true",
@@ -121,6 +123,26 @@ class SpeakingEvaluationAnalyticsIntegrationTests {
                 .andExpect(jsonPath("$.answerUpgrades[0].upgradedText").value("I have a keen interest in reading."));
     }
 
+    @Test
+    void workerMarksInsufficientSpeechWithoutInventingAZeroScore() {
+        jdbc.update("""
+                update public.test_attempt_responses
+                set answer=jsonb_set(answer, '{transcript}', to_jsonb(''::text))
+                where attempt_id=? and question_key='part1_q1'
+                """, attemptId);
+
+        worker.processNext();
+
+        assertThat(jdbc.queryForObject("""
+                select status from public.speaking_evaluations where id=?
+                """, String.class, evaluationId)).isEqualTo("INSUFFICIENT_DATA");
+        assertThat(jdbc.queryForObject("""
+                select overall_band is null and speech_metrics = '{}'::jsonb
+                from public.speaking_evaluations where id=?
+                """, Boolean.class, evaluationId)).isTrue();
+        verify(evaluator, never()).evaluate(anyList(), any());
+    }
+
     private SpeakingAiEvaluator.Result result() {
         var criterion = new SpeakingAiEvaluator.Criterion(new BigDecimal("6.5"), "Nhận xét có bằng chứng.");
         var metrics = new SpeechMetrics(128, 3, true, Map.of("um", 2),
@@ -146,6 +168,7 @@ class SpeakingEvaluationAnalyticsIntegrationTests {
                   student_id, enabled, unlimited, active_from, source, note)
                 values (?, true, true, now(), 'INTEGRATION_TEST', 'Worker to API contract')
                 """, studentId);
+        jdbc.update("insert into public.student_access_plans(student_id,plan,weekly_limit) values (?,'PRO',7)", studentId);
         jdbc.update("insert into public.tests(id, title, duration_minutes, status, created_by) " +
                 "values (?, 'Speaking analytics', 15, cast('DRAFT' as public.publish_status), ?)", testId, studentId);
         jdbc.update("""
@@ -175,12 +198,13 @@ class SpeakingEvaluationAnalyticsIntegrationTests {
                 insert into public.test_attempt_responses(
                   attempt_id, question_key, question_type, answer, normalized_answer, max_score, client_revision)
                 values (?, 'part1_q1', 'SPEAKING_QUESTION', cast(? as jsonb), '[]'::jsonb, 9, 1)
-                """, attemptId, "{\"storageKey\":\"" + storageKey + "\",\"transcript\":\"Um, I like books.\"}");
+                """, attemptId, "{\"storageKey\":\"" + storageKey
+                + "\",\"transcript\":\"Um, I really like reading books.\"}");
         jdbc.update("""
                 insert into public.speaking_evaluations(
                   id, attempt_id, student_id, question_key, transcript, status, ai_requested_at,
                   rubric_version, prompt_version)
-                values (?, ?, ?, ?, 'part1_q1: Um, I like books.', 'QUEUED', now(), ?, ?)
+                values (?, ?, ?, ?, 'part1_q1: Um, I really like reading books.', 'QUEUED', now(), ?, ?)
                 """, evaluationId, attemptId, studentId, SpeakingEvaluationService.ATTEMPT_KEY,
                 SpeakingAiEvaluator.RUBRIC_VERSION, SpeakingAiEvaluator.PROMPT_VERSION);
     }

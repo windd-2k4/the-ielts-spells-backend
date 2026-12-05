@@ -30,6 +30,23 @@ public class AcademicMembershipService implements CourseMembershipLookup {
         return courses.existsById(courseId);
     }
 
+    public List<ClassSession> zoomSessions(String meetingId) { return sessions.findByZoomMeetingId(meetingId); }
+    public Optional<ClassSession> zoomSession(String uuid) { return sessions.findByZoomMeetingUuid(uuid); }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void linkZoom(UUID courseId, UUID sessionId, String meetingId, String meetingUuid) {
+        var session = lockAttendanceSession(courseId, sessionId).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy buổi học"));
+        if (meetingUuid != null && zoomSession(meetingUuid).filter(s -> !s.getId().equals(sessionId)).isPresent())
+            throw new com.theieltsspells.shared.application.ConflictException("Lần họp này đã gắn với buổi học khác.");
+        session.setZoomMeetingId(meetingId); session.setZoomMeetingUuid(meetingUuid);
+        sessions.saveAndFlush(session);
+    }
+
+    /** Serialize attendance commands, including first-time sheet creation. Requires a caller transaction. */
+    public Optional<ClassSession> lockAttendanceSession(UUID courseId, UUID sessionId) {
+        return sessions.lockForAttendance(sessionId, courseId);
+    }
+
     public List<UUID> sessionIds(UUID courseId) {
         return sessions.findByCourseIdOrderBySessionNo(courseId).stream().map(ClassSession::getId).toList();
     }

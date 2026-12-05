@@ -36,6 +36,9 @@ public class AttendanceImport {
     @Column(name = "source", nullable = false)
     private String source;
 
+    @Column(name = "file_hash")
+    private String fileHash;
+
     @Column(name = "source_file_path")
     private String sourceFilePath;
 

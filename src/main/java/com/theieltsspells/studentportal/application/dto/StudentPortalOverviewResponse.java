@@ -100,7 +100,8 @@ public record StudentPortalOverviewResponse(
             BigDecimal score,
             BigDecimal maxScore,
             Integer correctCount,
-            Integer totalQuestions
+            Integer totalQuestions,
+            java.util.Map<String, Object> coverImage
     ) {
     }
 

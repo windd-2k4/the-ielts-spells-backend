@@ -9,7 +9,8 @@ public record AdaptiveLearnerProfileResponse(
         boolean enabled,
         UUID learnerId,
         List<KnowledgeState> knowledgeStates,
-        List<Recommendation> recommendations
+        List<Recommendation> recommendations,
+        List<Mistake> recentMistakes
 ) {
     public record KnowledgeState(
             String componentCode,
@@ -32,8 +33,19 @@ public record AdaptiveLearnerProfileResponse(
             String status,
             UUID sourceAttemptId,
             String modelVersion,
-            OffsetDateTime createdAt
+            OffsetDateTime createdAt,
+            String href,
+            String decisionSource,
+            OffsetDateTime acceptedAt,
+            UUID practiceAttemptId,
+            OffsetDateTime completedAt,
+            BigDecimal masteryBefore,
+            BigDecimal masteryAfter
     ) {
+    }
+
+    public record Mistake(UUID attemptId, String testTitle, String questionKey,
+                          String questionType, OffsetDateTime submittedAt) {
     }
 }
 

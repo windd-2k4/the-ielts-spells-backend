@@ -68,6 +68,15 @@ springdoc:
     persist-authorization: true
 
 app:
+  zoom:
+    mode: ${ZOOM_MODE:CLOUD}
+    enabled: ${ZOOM_ENABLED:false}
+    account-id: ${ZOOM_ACCOUNT_ID:}
+    client-id: ${ZOOM_CLIENT_ID:}
+    client-secret: ${ZOOM_CLIENT_SECRET:}
+    webhook-secret: ${ZOOM_WEBHOOK_SECRET:}
+    download-hosts: ${ZOOM_DOWNLOAD_HOSTS:zoom.us,zoom.com}
+    poll-millis: ${ZOOM_POLL_MILLIS:20000}
   student-app-url: ${STUDENT_APP_URL:http://localhost:3000}
   public-api-base-url: ${PUBLIC_API_BASE_URL:}
   cors:
@@ -95,6 +104,8 @@ app:
     adaptive-follow-up-enabled: ${AI_SPEAKING_ADAPTIVE_FOLLOW_UP_ENABLED:true}
     max-adaptive-follow-ups: ${AI_SPEAKING_MAX_ADAPTIVE_FOLLOW_UPS:2}
     adaptive-follow-up-timeout-ms: ${AI_SPEAKING_ADAPTIVE_TIMEOUT_MS:6000}
+    support-prompts-enabled: ${AI_SPEAKING_SUPPORT_PROMPTS_ENABLED:true}
+    max-support-prompts: ${AI_SPEAKING_MAX_SUPPORT_PROMPTS:3}
     background-transcription-enabled: ${AI_SPEAKING_BACKGROUND_TRANSCRIPTION_ENABLED:true}
     transcription-poll-millis: ${AI_SPEAKING_TRANSCRIPTION_POLL_MILLIS:500}
     transcription-initial-delay-millis: ${AI_SPEAKING_TRANSCRIPTION_INITIAL_DELAY_MILLIS:500}
@@ -115,7 +126,7 @@ app:
     max-upload-bytes: ${SPEAKING_AUDIO_MAX_UPLOAD_BYTES:10485760}
     max-duration-seconds: ${SPEAKING_AUDIO_MAX_DURATION_SECONDS:180}
   adaptive-learning:
-    enabled: ${ADAPTIVE_LEARNING_ENABLED:false}
+    enabled: ${ADAPTIVE_LEARNING_ENABLED:true}
   dictionary:
     seed-path: ${DICTIONARY_SEED_PATH:./data/dictionary/dictionary_entries.jsonl.gz}
     sqlite-bundle-path: ${DICTIONARY_SQLITE_BUNDLE_PATH:./data/dictionary/ielts_dict.sqlite}
@@ -149,6 +160,15 @@ app:
       import-models: ${NVIDIA_IMPORT_MODELS:${NVIDIA_MODEL:nvidia/nemotron-3-super-120b-a12b,nvidia/nemotron-3.5-lightning-30b-a3b,mistralai/mistral-nemotron}}
       chat-models: ${NVIDIA_CHAT_MODELS:nvidia/nemotron-3-super-120b-a12b,nvidia/nemotron-3.5-lightning-30b-a3b,mistralai/mistral-nemotron}
       quiz-models: ${NVIDIA_QUIZ_MODELS:nvidia/nemotron-3-super-120b-a12b,nvidia/nemotron-3.5-lightning-30b-a3b,mistralai/mistral-nemotron}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      base-url: ${ANTHROPIC_BASE_URL:https://api.anthropic.com/v1}
+    openrouter:
+      api-key: ${OPENROUTER_API_KEY:}
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
 
 logging:
   level:
