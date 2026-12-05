@@ -131,16 +131,6 @@ public class StudentPortalController {
         return service.activity(studentId(jwt), month);
     }
 
-    @PostMapping("/activity")
-    @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "Ghi nhận kết quả Mini-Game / hoạt động Mobile lên Backend mà không ảnh hưởng GET /activity của Web")
-    public Map<String, Object> recordMobileActivity(
-            @RequestBody Map<String, Object> request,
-            @AuthenticationPrincipal Jwt jwt
-    ) {
-        return service.recordMobileActivity(studentId(jwt), request);
-    }
-
     @GetMapping("/courses")
     @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
     @Operation(summary = "Lấy danh sách khóa học hiển thị cho học viên")
