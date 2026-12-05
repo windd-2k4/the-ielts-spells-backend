@@ -34,10 +34,18 @@ public class EnrollmentApplicationService {
 
     private final EnrollmentRepository enrollments;
     private final CourseRepository courses;
+    private final com.theieltsspells.identity.StudentAccessService students;
 
     @Transactional
     public EnrollmentResponse enroll(EnrollStudentRequest request) {
-        var targetCourse = courses.findById(request.courseId())
+        var initialStatus = request.status() == null ? EnrollmentStatus.PENDING : request.status();
+        if (initialStatus != EnrollmentStatus.PENDING && initialStatus != EnrollmentStatus.ACTIVE) {
+            throw new BusinessRuleException("Ghi danh mới chỉ chấp nhận trạng thái Đang học hoặc Chờ xác nhận");
+        }
+        if (request.status() != null && !students.isActive(request.studentId())) {
+            throw new BusinessRuleException("Học viên không tồn tại hoặc hồ sơ đã ngừng hoạt động");
+        }
+        var targetCourse = (request.status() == null ? courses.findById(request.courseId()) : courses.findForEnrollment(request.courseId()))
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy khóa học: " + request.courseId()));
         if (!Boolean.TRUE.equals(targetCourse.getIsActive())
                 || targetCourse.getStatus() == com.theieltsspells.shared.persistence.enums.ClassStatus.COMPLETED
@@ -55,7 +63,8 @@ public class EnrollmentApplicationService {
         var value = new Enrollment();
         value.setCourseId(request.courseId());
         value.setStudentId(request.studentId());
-        value.setStatus(EnrollmentStatus.PENDING);
+        value.setStatus(initialStatus);
+        if (initialStatus == EnrollmentStatus.ACTIVE) value.setStartedOn(LocalDate.now());
         value.setNotes(request.notes());
         return AcademicMapper.toResponse(enrollments.save(value));
     }

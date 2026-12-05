@@ -48,12 +48,15 @@ public class StudentEconomyService {
             int streakDays,
             int longestStreak,
             List<String> claimedRoutineKeysToday,
-            List<ShopItem> catalog
+            List<ShopItem> catalog,
+            int rankShields,
+            int maxRankShields
     ) {}
 
     private static final ZoneId VN_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
     private static final List<ShopItem> CATALOG = List.of(
+            new ShopItem("RANK_SHIELD", "Khiên Bảo Vệ Rank", "Bảo vệ điểm cho một trận thua, không áp dụng đầu hàng.", "UTILITY", 60, true, "🛡️"),
             new ShopItem("FREEZE_SHIELD", "Khiên Đóng Băng",
                     "Tự động bảo vệ chuỗi ngày học nếu bạn lỡ bận 1 ngày (tối đa 3 khiên).",
                     "UTILITY", 50, true, "🛡️"),
@@ -63,15 +66,25 @@ public class StudentEconomyService {
             new ShopItem("ARENA_HINT_PACK", "Gói 3 Gợi Ý Đấu Trường",
                     "Loại bỏ 2 đáp án nhiễu trong Đấu trường PvP & Mini-Game.",
                     "UTILITY", 30, true, "🔍"),
-            new ShopItem("SCHOLAR_HAT", "Mũ Phù Thủy Học Giả",
+            new ShopItem("SCHOLAR_HAT", "Mũ Học Giả Hoàng Kim",
                     "Phụ kiện học thuật gắn trực tiếp lên Ignis/Spellie trong mọi màn hình.",
                     "SKIN", 80, false, "🎓"),
-            new ShopItem("FLAME_CAPE", "Huy Hiệu Tinh Tú Hoàng Gia",
-                    "Khung viền & huy hiệu tỏa sáng cho bạn đồng hành ở Home & AI Chat.",
+            new ShopItem("FLAME_CAPE", "Áo Choàng Tinh Tú Hoàng Gia",
+                    "Áo choàng nhung tím thêu sao vàng, ôm theo chuyển động của Spellie và Ignis.",
                     "SKIN", 120, false, "✨"),
+            new ShopItem("CYBER_VISOR", "Kính Tri Thức Pha Lê",
+                    "Gọng vàng và tròng pha lê trong trẻo dành cho Spellie và Ignis.", "SKIN", 150, false, "👓"),
+            new ShopItem("ACADEMIC_QUILL", "Bút Lông Học Thuật",
+                    "Ngòi bút ánh hồng cùng linh vật ghi lại từng điều mới học.", "SKIN", 140, false, "🪶"),
+            new ShopItem("WING_AURA", "Đôi Cánh Khai Sáng",
+                    "Đôi cánh ánh tím vàng ôm theo chuyển động tự nhiên của linh vật.", "SKIN", 260, false, "🪽"),
+            new ShopItem("STAR_STAFF", "Trượng Chấm Bài Ánh Sao",
+                    "Trượng ngôi sao với pha lê tím, vừa vặn trong từng tư thế.", "SKIN", 300, false, "🪄"),
+            new ShopItem("ARCHMAGE_ROBE", "Lễ Phục Pháp Sư Tối Thượng",
+                    "Lễ phục nhung đỏ viền vàng và cổ lông mềm mại cho hai linh vật.", "SKIN", 330, false, "🧥"),
             new ShopItem("CROWN_85", "Vương Miện Band 8.5+",
                     "Vương miện danh dự hiển thị trên đầu linh vật và Bảng xếp hạng.",
-                    "SKIN", 150, false, "👑"),
+                    "SKIN", 200, false, "👑"),
             new ShopItem("TITLE_VOCAB_MASTER", "Danh hiệu: Thợ Săn Từ Vựng",
                     "Danh hiệu hiển thị dưới tên bạn ở Mục Bạn Bè & Đấu Trường 1v1.",
                     "TITLE", 90, false, "📜"),
@@ -99,7 +112,7 @@ public class StudentEconomyService {
                        equipped_skin, equipped_title, owned_items::text as owned_json,
                        pvp_rank_points, pvp_wins, pvp_losses,
                        daily_routine_claims::text as claims_json,
-                       streak_days, longest_streak
+                       streak_days, longest_streak, rank_shields
                 from public.student_wallets
                 where student_id = ?
                 """,
@@ -124,7 +137,9 @@ public class StudentEconomyService {
                             rs.getInt("streak_days"),
                             rs.getInt("longest_streak"),
                             claims.getOrDefault(todayKey, List.of()),
-                            CATALOG
+                            CATALOG,
+                            rs.getInt("rank_shields"),
+                            5
                     );
                 },
                 studentId).getFirst();
@@ -198,6 +213,7 @@ public class StudentEconomyService {
     @Transactional
     public WalletResponse buyItem(UUID studentId, String itemId) {
         ensureWalletExists(studentId);
+        jdbc.queryForObject("select gems from public.student_wallets where student_id=? for update", Integer.class, studentId);
         ShopItem item = CATALOG_MAP.get(itemId);
         if (item == null) {
             throw new IllegalArgumentException("Vật phẩm không tồn tại");
@@ -216,6 +232,10 @@ public class StudentEconomyService {
                     set gems = gems - ?, freeze_shields = freeze_shields + 1, updated_at = now()
                     where student_id = ?
                     """, item.priceGems(), studentId);
+        } else if ("RANK_SHIELD".equals(item.id())) {
+            if (wallet.rankShields() >= 5) throw new IllegalStateException("Đã đạt tối đa 5 Khiên Bảo Vệ Rank.");
+            jdbc.update("update public.student_wallets set gems=gems-?,rank_shields=rank_shields+1,updated_at=now() where student_id=?",
+                    item.priceGems(), studentId);
         } else if ("DOUBLE_GEM_15M".equals(item.id())) {
             jdbc.update("""
                     update public.student_wallets
@@ -288,12 +308,19 @@ public class StudentEconomyService {
     }
 
     @Transactional
-    public WalletResponse recordPvpMatch(UUID studentId, boolean isVictory, boolean isRankedMatch) {
+    WalletResponse applyVerifiedPvpResult(UUID studentId, boolean isVictory, boolean isRankedMatch,
+                                          boolean isDraw, boolean isSurrender, boolean participated) {
         ensureWalletExists(studentId);
-        int deltaRp = isRankedMatch ? (isVictory ? 25 : -10) : 0;
-        int winInc = (isRankedMatch && isVictory) ? 1 : 0;
-        int lossInc = (isRankedMatch && !isVictory) ? 1 : 0;
+        int deltaRp = isRankedMatch && !isDraw ? (isVictory ? 25 : -10) : 0;
+        if (isVictory && !participated) deltaRp = 0;
+        int winInc = (isRankedMatch && isVictory && participated) ? 1 : 0;
+        int lossInc = (isRankedMatch && !isVictory && !isDraw) ? 1 : 0;
         int bonusGems = isRankedMatch ? (isVictory ? 15 : 5) : (isVictory ? 5 : 2);
+        if (isSurrender || isDraw || !participated) bonusGems = 0;
+        Integer shields = jdbc.queryForObject("select rank_shields from public.student_wallets where student_id=? for update",
+                Integer.class, studentId);
+        boolean consumeShield = deltaRp < 0 && !isSurrender && shields != null && shields > 0;
+        if (consumeShield) deltaRp = 0;
 
         WalletResponse current = getWallet(studentId);
         if (current.doubleGemActive()) bonusGems *= 2;
@@ -304,9 +331,10 @@ public class StudentEconomyService {
                     pvp_rank_points = greatest(0, pvp_rank_points + ?),
                     pvp_wins = pvp_wins + ?,
                     pvp_losses = pvp_losses + ?,
+                    rank_shields = rank_shields - ?,
                     updated_at = now()
                 where student_id = ?
-                """, bonusGems, deltaRp, winInc, lossInc, studentId);
+                """, bonusGems, deltaRp, winInc, lossInc, consumeShield ? 1 : 0, studentId);
 
         String note = isRankedMatch
                 ? (isVictory ? "Thắng trận Đấu trường Xếp hạng" : "Hoàn thành Đấu trường Xếp hạng")

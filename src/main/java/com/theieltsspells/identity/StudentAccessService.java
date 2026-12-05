@@ -15,4 +15,8 @@ public class StudentAccessService {
     public boolean exists(UUID studentId) {
         return students.existsById(studentId);
     }
+    public boolean isActive(UUID studentId) {
+        return students.findByIdWithProfile(studentId)
+                .map(student -> Boolean.TRUE.equals(student.getUserRef().getIsActive())).orElse(false);
+    }
 }

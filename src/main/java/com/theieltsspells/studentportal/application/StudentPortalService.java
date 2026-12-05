@@ -1016,7 +1016,7 @@ public class StudentPortalService {
     public List<StudentPortalOverviewResponse.RecentAttempt> attemptHistory(UUID studentId) {
         return jdbc.query("""
                 select attempt.id attempt_id, assignment.id assignment_id, attempt.attempt_origin,
-                  version.title,
+                  version.title, version.builder_content::text builder_content,
                   version.primary_skill, attempt.status::text attempt_status,
                   attempt.started_at, attempt.submitted_at,
                   coalesce(attempt.final_score, attempt.auto_score) score,
@@ -1030,7 +1030,7 @@ public class StudentPortalService {
                 left join public.test_attempt_responses response
                   on response.attempt_id = attempt.id and response.question_key = question.question_key
                 where attempt.student_id = ?
-                group by attempt.id, assignment.id, attempt.attempt_origin, version.title, version.primary_skill
+                group by attempt.id, assignment.id, attempt.attempt_origin, version.id
                 order by coalesce(attempt.submitted_at, attempt.last_saved_at, attempt.started_at) desc
                 """, (rs, ignored) -> {
             var score = rs.getBigDecimal("score");
@@ -1047,9 +1047,21 @@ public class StudentPortalService {
                     score,
                     rs.getBigDecimal("max_score"),
                     submittedAt == null ? null : rs.getInt("correct_count"),
-                    rs.getInt("total_questions")
+                    rs.getInt("total_questions"),
+                    attemptCover(rs.getString("primary_skill"), rs.getString("builder_content"))
             );
         }, studentId);
+    }
+
+    private java.util.Map<String, Object> attemptCover(String skill, String content) {
+        if (content == null) return java.util.Map.of();
+        try {
+            return com.theieltsspells.testing.PublishedTestCover.resolve(
+                    com.theieltsspells.shared.persistence.enums.SkillType.valueOf(skill),
+                    objectMapper.readValue(content, new com.fasterxml.jackson.core.type.TypeReference<java.util.Map<String, Object>>() { }));
+        } catch (JsonProcessingException exception) {
+            throw new BusinessRuleException("Không thể đọc ảnh minh họa của đề đã xuất bản");
+        }
     }
 
     private StudentPortalOverviewResponse.Metrics metrics(UUID studentId) {

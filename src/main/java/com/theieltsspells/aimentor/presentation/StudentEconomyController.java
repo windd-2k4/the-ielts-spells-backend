@@ -11,6 +11,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -67,7 +68,7 @@ public class StudentEconomyController {
     ) {
         try {
             return ResponseEntity.ok(service.equipItem(UUID.fromString(jwt.getSubject()), body.get("itemId")));
-        } catch (IllegalStateException ex) {
+        } catch (IllegalStateException | IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
         }
     }
@@ -79,8 +80,8 @@ public class StudentEconomyController {
             @RequestBody Map<String, Object> body,
             @AuthenticationPrincipal Jwt jwt
     ) {
-        boolean isVictory = Boolean.TRUE.equals(body.get("isVictory"));
-        boolean isRankedMatch = Boolean.TRUE.equals(body.get("isRankedMatch"));
-        return service.recordPvpMatch(UUID.fromString(jwt.getSubject()), isVictory, isRankedMatch);
+        throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT,
+                "Kết quả PvP phải được xác nhận qua trận đấu do máy chủ quản lý.");
     }
 }

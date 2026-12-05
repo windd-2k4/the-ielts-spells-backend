@@ -10,6 +10,8 @@ import com.theieltsspells.testing.application.dto.SpeakingExamMode;
 import com.theieltsspells.testing.application.dto.SpeakingExaminerSessionResponse;
 import com.theieltsspells.testing.application.dto.SpeakingExaminerTurnResponse;
 import com.theieltsspells.testing.application.dto.SpeakingExaminerTurnSubmissionResponse;
+import com.theieltsspells.testing.application.dto.SpeakingSupportPromptRequest;
+import com.theieltsspells.testing.application.dto.SpeakingSupportPromptType;
 import com.theieltsspells.testing.application.dto.SubmitSpeakingExaminerTurnRequest;
 import com.theieltsspells.testing.domain.SpeakingExamState;
 import com.theieltsspells.testing.domain.SpeakingExamStateMachine;
@@ -34,6 +36,7 @@ import java.util.UUID;
 @Slf4j
 @Transactional(readOnly = true)
 public class SpeakingExamSessionService {
+    private final com.theieltsspells.identity.StudentPlanService access;
     private final JdbcTemplate jdbc;
     private final SpeakingAudioService audioService;
     private final SpeakingExaminerQuestionPlanner planner;
@@ -56,6 +59,10 @@ public class SpeakingExamSessionService {
     private boolean adaptiveFollowUpEnabled;
     @Value("${app.speaking-examiner.max-adaptive-follow-ups:2}")
     private int maxAdaptiveFollowUps;
+    @Value("${app.speaking-examiner.support-prompts-enabled:true}")
+    private boolean supportPromptsEnabled;
+    @Value("${app.speaking-examiner.max-support-prompts:3}")
+    private int maxSupportPrompts;
 
     @Transactional
     public SpeakingExaminerSessionResponse createOrResume(UUID attemptId, UUID studentId) {
@@ -76,6 +83,7 @@ public class SpeakingExamSessionService {
             throw new CodedApiException(HttpStatus.UNPROCESSABLE_ENTITY, "SPEAKING_PART_3_DISABLED",
                     "Luyện riêng Part 3 chưa được bật trên môi trường này");
         }
+        access.requirePro(studentId);
         AttemptRow attempt = loadAttempt(attemptId, studentId, true);
         var existing = sessionsByAttempt(attemptId, studentId);
         if (!existing.isEmpty()) {
@@ -87,6 +95,7 @@ public class SpeakingExamSessionService {
             throw new BusinessRuleException("Bài làm đã hoàn thành hoặc hết hạn");
         }
 
+        access.consume(studentId,com.theieltsspells.identity.StudentPlanService.Feature.SPEAKING_EXAMINER,attemptId);
         var plan = planner.plan(attempt.builderContent(), variant);
         SpeakingExamStateMachine.requireTransition(variant, SpeakingExamState.CREATED, SpeakingExamState.MIC_CHECK);
         UUID sessionId = UUID.randomUUID();
@@ -120,6 +129,10 @@ public class SpeakingExamSessionService {
         if (!accepted.isEmpty()) {
             return TurnPreparation.accepted(acceptedResponse(session, accepted.getFirst()));
         }
+        TurnRow supported = supportedTurn(sessionId, request.clientTurnId());
+        if (supported != null) {
+            return TurnPreparation.accepted(supportSubmissionResponse(session, supported));
+        }
         if (session.stateVersion() != request.stateVersion() || !isAnswerState(session.state())) throw stateConflict();
         if (!"IN_PROGRESS".equals(session.attemptStatus())) throw stateConflict();
 
@@ -127,11 +140,80 @@ public class SpeakingExamSessionService {
         if (current == null || !current.id().equals(request.examinerTurnId())) throw stateConflict();
         int durationMs = audioService.durationMsForOwnedStorageKey(
                 session.attemptId(), studentId, request.storageKey(), current.id().toString());
-        SpeakingAdaptiveFollowUpService.Context adaptiveContext = buildAdaptiveContext(session, current);
+        boolean supportAvailable = supportAvailable(session, current);
+        SpeakingAdaptiveFollowUpService.Context adaptiveContext = buildConversationContext(
+                session, current, supportAvailable);
         TranscriptionMode transcriptionMode = current.partNo() == null
                 ? TranscriptionMode.NOT_REQUIRED
                 : adaptiveContext == null ? TranscriptionMode.DEFERRED : TranscriptionMode.SYNCHRONOUS;
-        return new TurnPreparation(null, durationMs, adaptiveContext, transcriptionMode);
+        return new TurnPreparation(null, durationMs, adaptiveContext, transcriptionMode, supportAvailable);
+    }
+
+    @Transactional(readOnly = true)
+    public SupportPreparation prepareSupport(UUID sessionId,
+                                             SpeakingSupportPromptRequest request,
+                                             UUID studentId) {
+        requireEnabled();
+        SessionRow session = loadSession(sessionId, studentId, false);
+        TurnRow supported = supportedTurn(sessionId, request.clientPromptId());
+        if (supported != null) return SupportPreparation.accepted(response(session));
+        if (session.stateVersion() != request.stateVersion() || !isAnswerState(session.state())) {
+            throw stateConflict();
+        }
+        TurnRow current = currentTurn(sessionId, session.state());
+        if (current == null || !current.id().equals(request.examinerTurnId())) throw stateConflict();
+        if (!supportAvailable(session, current)) throw supportLimitReached();
+        if (request.type() != SpeakingSupportPromptType.SILENCE_REMINDER
+                && request.type() != SpeakingSupportPromptType.REPEAT_REQUEST) {
+            throw new CodedApiException(HttpStatus.UNPROCESSABLE_ENTITY, "SPEAKING_SUPPORT_TYPE_INVALID",
+                    "Loại lời nhắc này chỉ được hệ thống xác định sau khi xử lý câu trả lời");
+        }
+        return new SupportPreparation(null,
+                supportPromptText(request.type(), session.state(), current.promptText()));
+    }
+
+    @Transactional
+    public SpeakingExaminerSessionResponse commitRequestedSupport(UUID sessionId,
+                                                                  SpeakingSupportPromptRequest request,
+                                                                  UUID studentId,
+                                                                  String promptText,
+                                                                  String audioCacheKey) {
+        SessionRow session = loadSession(sessionId, studentId, true);
+        TurnRow supported = supportedTurn(sessionId, request.clientPromptId());
+        if (supported != null) return response(session);
+        if (session.stateVersion() != request.stateVersion() || !isAnswerState(session.state())) {
+            throw stateConflict();
+        }
+        TurnRow current = currentTurn(sessionId, session.state());
+        if (current == null || !current.id().equals(request.examinerTurnId())
+                || !supportAvailable(session, current)) throw stateConflict();
+        persistSupport(session, current, request.clientPromptId(), request.type(), promptText, audioCacheKey,
+                null, null, null);
+        return response(loadSession(sessionId, studentId, false));
+    }
+
+    @Transactional
+    public SpeakingExaminerTurnSubmissionResponse commitAnswerSupport(UUID sessionId,
+                                                                      SubmitSpeakingExaminerTurnRequest request,
+                                                                      UUID studentId,
+                                                                      int durationMs,
+                                                                      String transcript,
+                                                                      SpeakingSupportPromptType type,
+                                                                      String promptText,
+                                                                      String audioCacheKey) {
+        SessionRow session = loadSession(sessionId, studentId, true);
+        TurnRow supported = supportedTurn(sessionId, request.clientTurnId());
+        if (supported != null) return supportSubmissionResponse(session, supported);
+        if (session.stateVersion() != request.stateVersion() || !isAnswerState(session.state())) {
+            throw stateConflict();
+        }
+        TurnRow current = currentTurn(sessionId, session.state());
+        if (current == null || !current.id().equals(request.examinerTurnId())
+                || !supportAvailable(session, current)) throw stateConflict();
+        persistSupport(session, current, request.clientTurnId(), type, promptText, audioCacheKey,
+                request.storageKey(), transcript, durationMs);
+        SessionRow refreshed = loadSession(sessionId, studentId, false);
+        return supportSubmissionResponse(refreshed, currentTurn(sessionId, refreshed.state()));
     }
 
     @Transactional
@@ -233,7 +315,7 @@ public class SpeakingExamSessionService {
         var latency = new SpeakingExaminerTurnSubmissionResponse.LatencyMetrics(
                 storageReadMs, sttProcessingMs, followUpGenerationMs, ttsProcessingMs, totalTurnMs);
         return new SpeakingExaminerTurnSubmissionResponse(sessionId, studentTurnId, nextState, nextVersion,
-                refreshed.adaptiveFollowUpsUsed(), nextTurnResponse, completed, latency,
+                refreshed.adaptiveFollowUpsUsed(), nextTurnResponse, completed, false, latency,
                 refreshed.part2PrepDeadlineAt(), refreshed.part2PrepRemainingSeconds());
     }
 
@@ -307,6 +389,13 @@ public class SpeakingExamSessionService {
     public SpeakingExaminerSpeechService.AudioContent promptAudio(UUID sessionId, UUID turnId, UUID studentId) {
         requireEnabled();
         return speechService.openPrompt(sessionId, turnId, studentId);
+    }
+
+    public SpeakingExaminerSpeechService.AudioContent supportPromptAudio(UUID sessionId,
+                                                                         UUID turnId,
+                                                                         UUID studentId) {
+        requireEnabled();
+        return speechService.openSupportPrompt(sessionId, turnId, studentId);
     }
 
     private void move(SessionRow session, long expectedVersion, SpeakingExamState target) {
@@ -429,6 +518,7 @@ public class SpeakingExamSessionService {
     }
 
     private SessionRow loadSession(UUID sessionId, UUID studentId, boolean lock) {
+        access.requirePro(studentId);
         var values = jdbc.query(sessionSelect() + " where exam_session.id=? and exam_session.student_id=?"
                         + (lock ? " for update of exam_session, attempt" : ""),
                 this::mapSession, sessionId, studentId);
@@ -436,14 +526,18 @@ public class SpeakingExamSessionService {
         return values.getFirst();
     }
 
-    private SpeakingAdaptiveFollowUpService.Context buildAdaptiveContext(SessionRow session, TurnRow current) {
-        if (!adaptiveFollowUpEnabled || maxAdaptiveFollowUps <= 0 || session.state() != SpeakingExamState.PART_3) {
+    private SpeakingAdaptiveFollowUpService.Context buildConversationContext(SessionRow session,
+                                                                              TurnRow current,
+                                                                              boolean supportAvailable) {
+        boolean adaptiveAvailable = adaptiveFollowUpEnabled && maxAdaptiveFollowUps > 0
+                && session.state() == SpeakingExamState.PART_3;
+        boolean partThreeSupportAnalysis = supportAvailable
+                && session.state() == SpeakingExamState.PART_3;
+        if (!adaptiveAvailable && !partThreeSupportAnalysis) {
             return null;
         }
-        int remaining = maxAdaptiveFollowUps - session.adaptiveFollowUpsUsed();
-        if (remaining <= 0 || !sequenceSlotFree(session.id(), current.sequenceNo() + 1)) {
-            return null;
-        }
+        int remaining = adaptiveAvailable && sequenceSlotFree(session.id(), current.sequenceNo() + 1)
+                ? Math.max(0, maxAdaptiveFollowUps - session.adaptiveFollowUpsUsed()) : 0;
         String part2CuePrompt = null;
         String part2Transcript = null;
         var part2Rows = jdbc.query("""
@@ -480,6 +574,49 @@ public class SpeakingExamSessionService {
                 remaining);
     }
 
+    private boolean supportAvailable(SessionRow session, TurnRow current) {
+        return supportPromptsEnabled && Math.max(0, maxSupportPrompts) > session.supportPromptsUsed()
+                && current.partNo() != null && current.supportPromptType() == null;
+    }
+
+    private String supportPromptText(SpeakingSupportPromptType type,
+                                     SpeakingExamState state,
+                                     String question) {
+        return switch (type) {
+            case REPEAT_REQUEST -> question;
+            case SILENCE_REMINDER -> state == SpeakingExamState.PART_2_LONG_TURN
+                    ? "Take your time. You can begin speaking when you're ready."
+                    : "Take your time. " + question;
+            case UNCLEAR_RETRY -> "I couldn't hear that clearly. Please answer the question again when you're ready.";
+            case OFF_TOPIC_REDIRECT -> question;
+        };
+    }
+
+    private void persistSupport(SessionRow session,
+                                TurnRow current,
+                                UUID clientPromptId,
+                                SpeakingSupportPromptType type,
+                                String promptText,
+                                String audioCacheKey,
+                                String answerStorageKey,
+                                String transcript,
+                                Integer durationMs) {
+        int saved = jdbc.update("""
+                update public.speaking_exam_turns set support_prompt_type=?, support_prompt_text=?,
+                  support_prompt_audio_cache_key=?, support_client_turn_id=?, support_answer_storage_key=?,
+                  support_transcript=?, support_duration_ms=?, support_created_at=now()
+                where id=? and session_id=? and submitted_at is null and support_prompt_type is null
+                """, type.name(), promptText, audioCacheKey, clientPromptId, answerStorageKey, transcript,
+                durationMs, current.id(), session.id());
+        if (saved != 1) throw stateConflict();
+        int moved = jdbc.update("""
+                update public.speaking_exam_sessions set support_prompts_used=support_prompts_used+1,
+                  state_version=state_version+1, updated_at=now()
+                where id=? and state=? and state_version=? and support_prompts_used < ?
+                """, session.id(), session.state().name(), session.stateVersion(), Math.max(0, maxSupportPrompts));
+        if (moved != 1) throw stateConflict();
+    }
+
     private boolean sequenceSlotFree(UUID sessionId, int sequenceNo) {
         Integer count = jdbc.queryForObject("""
                 select count(*) from public.speaking_exam_turns where session_id=? and sequence_no=?
@@ -507,7 +644,7 @@ public class SpeakingExamSessionService {
     private String sessionSelect() {
         return """
                 select exam_session.id, exam_session.attempt_id, exam_session.state, exam_session.state_version,
-                  exam_session.variant, exam_session.adaptive_follow_ups_used,
+                  exam_session.variant, exam_session.adaptive_follow_ups_used, exam_session.support_prompts_used,
                   exam_session.part_2_prep_deadline_at,
                   case when exam_session.part_2_prep_deadline_at is null then null
                     else greatest(0, ceil(extract(epoch from (exam_session.part_2_prep_deadline_at - now()))))::int
@@ -524,7 +661,7 @@ public class SpeakingExamSessionService {
         return new SessionRow(rs.getObject("id", UUID.class), rs.getObject("attempt_id", UUID.class),
                 SpeakingSessionVariant.valueOf(rs.getString("variant")),
                 SpeakingExamState.valueOf(rs.getString("state")), rs.getLong("state_version"),
-                rs.getInt("adaptive_follow_ups_used"),
+                rs.getInt("adaptive_follow_ups_used"), rs.getInt("support_prompts_used"),
                 rs.getObject("part_2_prep_deadline_at", OffsetDateTime.class),
                 rs.getObject("part_2_prep_remaining_seconds", Integer.class),
                 rs.getString("prompt_version"), rs.getString("rubric_version"),
@@ -541,13 +678,15 @@ public class SpeakingExamSessionService {
         var values = excludeTurnId == null
                 ? jdbc.query("""
                         select id, session_id, sequence_no, exam_state, part_no, kind, topic_key, prompt_text,
-                          prompt_audio_cache_key, preparation_time_seconds, answer_time_seconds, is_adaptive_follow_up
+                          prompt_audio_cache_key, preparation_time_seconds, answer_time_seconds, is_adaptive_follow_up,
+                          support_prompt_type, support_prompt_text, support_client_turn_id
                         from public.speaking_exam_turns
                         where session_id=? and exam_state=? and submitted_at is null order by sequence_no limit 1
                         """, this::mapTurn, sessionId, state.name())
                 : jdbc.query("""
                         select id, session_id, sequence_no, exam_state, part_no, kind, topic_key, prompt_text,
-                          prompt_audio_cache_key, preparation_time_seconds, answer_time_seconds, is_adaptive_follow_up
+                          prompt_audio_cache_key, preparation_time_seconds, answer_time_seconds, is_adaptive_follow_up,
+                          support_prompt_type, support_prompt_text, support_client_turn_id
                         from public.speaking_exam_turns
                         where session_id=? and exam_state=? and submitted_at is null and id<>?
                         order by sequence_no limit 1
@@ -567,7 +706,9 @@ public class SpeakingExamSessionService {
         if (value == null) return null;
         return new SpeakingExaminerTurnResponse(value.id(), value.sequenceNo(), value.partNo(), value.kind(),
                 value.topicKey(), value.promptText(), SpeakingExaminerSpeechService.audioPath(value.sessionId(), value.id()),
-                value.preparationTimeSeconds(), value.answerTimeSeconds(), value.adaptiveFollowUp());
+                value.preparationTimeSeconds(), value.answerTimeSeconds(), value.adaptiveFollowUp(),
+                value.supportPromptType(), value.supportPromptText(), value.supportPromptType() == null ? null
+                        : SpeakingExaminerSpeechService.supportAudioPath(value.sessionId(), value.id()));
     }
 
     private TurnRow mapTurn(java.sql.ResultSet rs, int ignored) throws java.sql.SQLException {
@@ -577,7 +718,10 @@ public class SpeakingExamSessionService {
                 rs.getString("topic_key"), rs.getString("prompt_text"), rs.getString("prompt_audio_cache_key"),
                 rs.getObject("preparation_time_seconds", Integer.class),
                 rs.getObject("answer_time_seconds", Integer.class),
-                rs.getBoolean("is_adaptive_follow_up"));
+                rs.getBoolean("is_adaptive_follow_up"),
+                rs.getString("support_prompt_type") == null ? null
+                        : SpeakingSupportPromptType.valueOf(rs.getString("support_prompt_type")),
+                rs.getString("support_prompt_text"), rs.getObject("support_client_turn_id", UUID.class));
     }
 
     private List<AcceptedTurn> acceptedTurn(UUID sessionId, UUID clientTurnId) {
@@ -590,11 +734,28 @@ public class SpeakingExamSessionService {
                 sessionId, clientTurnId);
     }
 
+    private TurnRow supportedTurn(UUID sessionId, UUID clientPromptId) {
+        var values = jdbc.query("""
+                select id, session_id, sequence_no, exam_state, part_no, kind, topic_key, prompt_text,
+                  prompt_audio_cache_key, preparation_time_seconds, answer_time_seconds, is_adaptive_follow_up,
+                  support_prompt_type, support_prompt_text, support_client_turn_id
+                from public.speaking_exam_turns
+                where session_id=? and support_client_turn_id=?
+                """, this::mapTurn, sessionId, clientPromptId);
+        return values.isEmpty() ? null : values.getFirst();
+    }
+
     private SpeakingExaminerTurnSubmissionResponse acceptedResponse(SessionRow session, AcceptedTurn accepted) {
         boolean completed = accepted.state() == SpeakingExamState.EVALUATION_QUEUED;
         return new SpeakingExaminerTurnSubmissionResponse(session.id(), accepted.studentTurnId(), accepted.state(),
                 accepted.stateVersion(), session.adaptiveFollowUpsUsed(),
-                completed ? null : turn(loadTurn(accepted.nextTurnId())), completed, null,
+                completed ? null : turn(loadTurn(accepted.nextTurnId())), completed, false, null,
+                session.part2PrepDeadlineAt(), session.part2PrepRemainingSeconds());
+    }
+
+    private SpeakingExaminerTurnSubmissionResponse supportSubmissionResponse(SessionRow session, TurnRow turn) {
+        return new SpeakingExaminerTurnSubmissionResponse(session.id(), null, session.state(),
+                session.stateVersion(), session.adaptiveFollowUpsUsed(), turn(turn), false, true, null,
                 session.part2PrepDeadlineAt(), session.part2PrepRemainingSeconds());
     }
 
@@ -602,7 +763,8 @@ public class SpeakingExamSessionService {
         if (turnId == null) return null;
         var values = jdbc.query("""
                 select id, session_id, sequence_no, exam_state, part_no, kind, topic_key, prompt_text,
-                  prompt_audio_cache_key, preparation_time_seconds, answer_time_seconds, is_adaptive_follow_up
+                  prompt_audio_cache_key, preparation_time_seconds, answer_time_seconds, is_adaptive_follow_up,
+                  support_prompt_type, support_prompt_text, support_client_turn_id
                 from public.speaking_exam_turns where id=?
                 """, this::mapTurn, turnId);
         return values.isEmpty() ? null : values.getFirst();
@@ -632,12 +794,25 @@ public class SpeakingExamSessionService {
                 "Phiên Speaking đã được tạo với chế độ " + persistedVariant + "; không thể đổi chế độ khi tiếp tục");
     }
 
+    private CodedApiException supportLimitReached() {
+        return new CodedApiException(HttpStatus.UNPROCESSABLE_ENTITY, "SPEAKING_SUPPORT_LIMIT_REACHED",
+                "Lượt nhắc cho câu hỏi này đã được sử dụng; phiên thi sẽ tiếp tục theo chính sách hiện tại");
+    }
+
     public record TurnPreparation(SpeakingExaminerTurnSubmissionResponse alreadyAccepted,
                                   int durationMs,
                                   SpeakingAdaptiveFollowUpService.Context adaptiveContext,
-                                  TranscriptionMode transcriptionMode) {
+                                  TranscriptionMode transcriptionMode,
+                                  boolean supportAvailable) {
         static TurnPreparation accepted(SpeakingExaminerTurnSubmissionResponse response) {
-            return new TurnPreparation(response, 0, null, TranscriptionMode.NOT_REQUIRED);
+            return new TurnPreparation(response, 0, null, TranscriptionMode.NOT_REQUIRED, false);
+        }
+    }
+
+    public record SupportPreparation(SpeakingExaminerSessionResponse alreadyAccepted,
+                                     String promptText) {
+        static SupportPreparation accepted(SpeakingExaminerSessionResponse response) {
+            return new SupportPreparation(response, null);
         }
     }
 
@@ -655,6 +830,7 @@ public class SpeakingExamSessionService {
 
     private record SessionRow(UUID id, UUID attemptId, SpeakingSessionVariant variant,
                               SpeakingExamState state, long stateVersion, int adaptiveFollowUpsUsed,
+                              int supportPromptsUsed,
                               OffsetDateTime part2PrepDeadlineAt, Integer part2PrepRemainingSeconds,
                               String promptVersion, String rubricVersion, String speechModelVersion,
                               String featureExtractorVersion, OffsetDateTime startedAt, OffsetDateTime completedAt,
@@ -663,7 +839,8 @@ public class SpeakingExamSessionService {
     private record TurnRow(UUID id, UUID sessionId, int sequenceNo, SpeakingExamState state, Integer partNo,
                            SpeakingExaminerTurnResponse.Kind kind, String topicKey, String promptText,
                            String promptAudioCacheKey, Integer preparationTimeSeconds, Integer answerTimeSeconds,
-                           boolean adaptiveFollowUp) {}
+                           boolean adaptiveFollowUp, SpeakingSupportPromptType supportPromptType,
+                           String supportPromptText, UUID supportClientTurnId) {}
 
     private record AcceptedTurn(UUID studentTurnId, SpeakingExamState state, long stateVersion,
                                 UUID nextTurnId) {}

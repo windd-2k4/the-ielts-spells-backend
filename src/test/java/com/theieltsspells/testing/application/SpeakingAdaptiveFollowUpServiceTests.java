@@ -40,7 +40,7 @@ class SpeakingAdaptiveFollowUpServiceTests {
     @Test
     void returnsValidatedProposalFromRouterJson() {
         AiProviderRouter router = Mockito.mock(AiProviderRouter.class);
-        when(router.execute(eq(AiTaskType.CHAT), any(), any()))
+        when(router.execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any()))
                 .thenAnswer(invocation -> {
                     @SuppressWarnings("unchecked")
                     AiResultDecoder<?> decoder = invocation.getArgument(2);
@@ -64,14 +64,35 @@ class SpeakingAdaptiveFollowUpServiceTests {
     }
 
     @Test
-    void skipsRouterWhenTranscriptIsTooShortOrQuotaIsExhausted() {
+    void skipsRouterWhenTranscriptIsTooShort() {
         AiProviderRouter router = Mockito.mock(AiProviderRouter.class);
         var service = serviceWith(router);
 
         assertThat(service.propose(baseContext("Yes, I agree.", 2))).isEmpty();
-        assertThat(service.propose(baseContext(
-                "This is a sufficiently detailed candidate answer about urban development.", 0))).isEmpty();
         verifyNoInteractions(router);
+    }
+
+    @Test
+    void returnsNeutralRedirectOnlyForClearlyOffTopicAnswer() {
+        AiProviderRouter router = Mockito.mock(AiProviderRouter.class);
+        when(router.execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any()))
+                .thenAnswer(invocation -> {
+                    @SuppressWarnings("unchecked")
+                    AiResultDecoder<?> decoder = invocation.getArgument(2);
+                    return decoder.decode(new com.theieltsspells.shared.ai.AiGenerationResult(
+                            com.theieltsspells.shared.ai.AiProvider.GEMINI,
+                            "gemini-2.5-flash",
+                            """
+                            {"relevance":"OFF_TOPIC","redirectQuestion":"Let's focus on public spaces. How often do you use your local park?","shouldFollowUp":false,"questionText":"","rationale":"unrelated answer"}
+                            """));
+                });
+
+        var proposal = serviceWith(router).propose(baseContext(
+                "My favourite meal is noodle soup because my grandmother cooks it every Sunday.", 0));
+
+        assertThat(proposal).isPresent();
+        assertThat(proposal.get().type()).isEqualTo(SpeakingAdaptiveFollowUpService.ProposalType.REDIRECT);
+        assertThat(proposal.get().questionText()).contains("public spaces");
     }
 
     @Test
@@ -109,7 +130,7 @@ class SpeakingAdaptiveFollowUpServiceTests {
     @Test
     void fallsBackGracefullyWhenRouterThrowsOrTimesOut() {
         AiProviderRouter router = Mockito.mock(AiProviderRouter.class);
-        when(router.execute(eq(AiTaskType.CHAT), any(), any()))
+        when(router.execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any()))
                 .thenThrow(new RuntimeException("Simulated timeout"));
 
         var service = serviceWith(router);

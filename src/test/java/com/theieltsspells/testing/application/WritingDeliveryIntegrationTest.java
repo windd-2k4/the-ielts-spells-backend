@@ -30,6 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@org.springframework.test.context.ContextConfiguration(classes = com.theieltsspells.NonFinancialIntegrationApplication.class)
 @SpringBootTest(properties = {"spring.task.scheduling.enabled=false", "app.writing-evaluation.enabled=false"})
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
@@ -211,7 +212,7 @@ class WritingDeliveryIntegrationTest {
         var attempt = writingDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), student);
         writingDeliveryService.saveResponses(attempt.attemptId(), new SaveWritingResponsesRequest(List.of(new SaveWritingResponseItem("task-2", "Stored essay.", 1))), student);
         writingDeliveryService.submit(attempt.attemptId(), student);
-        jdbc.update("insert into public.writing_ai_entitlements(student_id, enabled, unlimited, active_from) values (?, true, true, now())", student);
+        jdbc.update("insert into public.student_access_plans(student_id,plan,weekly_limit) values (?,'PRO',7)", student);
         evaluationService.requestAi(attempt.attemptId(), student);
         return jdbc.queryForObject("select e.id from public.writing_evaluations e join public.test_attempt_responses r on r.id=e.test_attempt_response_id where r.attempt_id=?", UUID.class, attempt.attemptId());
     }
@@ -278,9 +279,9 @@ class WritingDeliveryIntegrationTest {
         assertFalse(submitted.aiEligible());
         assertTrue(submitted.tasks().getFirst().sampleBand8Answer().contains("reference answer"));
         assertFalse(submitted.tasks().getFirst().sampleBand8Answer().contains("<script"));
-        org.junit.jupiter.api.Assertions.assertThrows(com.theieltsspells.shared.application.BusinessRuleException.class,
+        org.junit.jupiter.api.Assertions.assertThrows(com.theieltsspells.shared.application.CodedApiException.class,
                 () -> evaluationService.requestAi(attempt.attemptId(), studentId));
-        jdbc.update("insert into public.writing_ai_entitlements(student_id, enabled, unlimited, monthly_limit, active_from) values (?, true, false, 1, now())", studentId);
+        jdbc.update("insert into public.student_access_plans(student_id,plan,weekly_limit) values (?,'PRO',1)", studentId);
         assertTrue(writingDeliveryService.getResult(attempt.attemptId(), studentId).aiEligible());
         // Submission remains passive even for entitled students.
         assertEquals("NOT_ELIGIBLE", writingDeliveryService.submit(attempt.attemptId(), studentId).evaluations().getFirst().aiStatus());

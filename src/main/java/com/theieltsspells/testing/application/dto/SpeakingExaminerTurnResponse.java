@@ -12,7 +12,10 @@ public record SpeakingExaminerTurnResponse(
         String audioUrl,
         Integer preparationTimeSeconds,
         Integer answerTimeSeconds,
-        boolean adaptiveFollowUp
+        boolean adaptiveFollowUp,
+        SpeakingSupportPromptType supportPromptType,
+        String supportPromptText,
+        String supportAudioUrl
 ) {
     public SpeakingExaminerTurnResponse(
             UUID turnId,
@@ -26,7 +29,7 @@ public record SpeakingExaminerTurnResponse(
             Integer answerTimeSeconds
     ) {
         this(turnId, sequenceNo, partNo, kind, topicKey, promptText, audioUrl,
-                preparationTimeSeconds, answerTimeSeconds, false);
+                preparationTimeSeconds, answerTimeSeconds, false, null, null, null);
     }
 
     public enum Kind {

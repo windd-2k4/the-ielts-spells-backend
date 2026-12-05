@@ -12,6 +12,6 @@ public interface AttendanceRecordRepository extends JpaRepository<AttendanceReco
 
     @Query("select record from AttendanceRecord record " +
             "join fetch record.studentRef student join fetch student.userRef profile " +
-            "where record.sessionId = :sessionId order by profile.fullName")
+            "where record.sessionId = :sessionId order by profile.fullName, record.studentId")
     List<AttendanceRecord> findRosterBySessionId(@Param("sessionId") UUID sessionId);
 }

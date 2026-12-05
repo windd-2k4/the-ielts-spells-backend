@@ -407,7 +407,7 @@ public class StudentReadingDeliveryService {
             finalized = true;
         }
         var completed = loadAttempt(attemptId, studentId, false);
-        if (finalized && "READING".equals(completed.skill())) {
+        if (finalized && "READING".equals(completed.skill()) && completed.showResultAfterSubmit()) {
             events.publishEvent(gradedEvent(completed));
         }
         return result(completed, false);
@@ -428,6 +428,28 @@ public class StudentReadingDeliveryService {
                 attempt.id(), attempt.studentId(), attempt.testVersionId(), attempt.skill(),
                 attempt.title(), attempt.submittedAt(), evidence
         );
+    }
+
+    /** Public application query for rebuilding the adaptive projection from persisted grades. */
+    public List<ReadingAttemptGradedEvent> adaptiveEvidence(UUID learnerId, java.util.Set<UUID> knownAttempts) {
+        return jdbc.query("""
+                select attempt.id
+                from public.test_attempts attempt
+                join public.test_versions version on version.id = attempt.test_version_id
+                left join public.test_assignments assignment on assignment.id = attempt.test_assignment_id
+                where attempt.student_id = ? and version.primary_skill = 'READING'
+                  and attempt.status in ('GRADED', 'EXPIRED') and attempt.submitted_at is not null
+                  and coalesce(assignment.show_result_after_submit, true)
+                  and (assignment.id is null or exists (
+                    select 1 from public.enrollments enrollment
+                    where enrollment.student_id = attempt.student_id
+                      and enrollment.course_id = assignment.course_id and enrollment.status = 'ACTIVE'
+                  ))
+                order by attempt.submitted_at, attempt.id
+                """, (rs, ignored) -> rs.getObject(1, UUID.class), learnerId).stream()
+                .filter(id -> !knownAttempts.contains(id))
+                .map(id -> gradedEvent(loadAttempt(id, learnerId, false)))
+                .toList();
     }
 
     public ReadingAttemptResultResponse getResult(UUID attemptId, UUID studentId) {

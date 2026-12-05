@@ -50,8 +50,8 @@ public class WritingAiEvaluator {
         input.put("imageAltText", context.path("imageAltText").asText(""));
         input.put("essay", essay);
         var request = new AiGenerationRequest(systemPrompt(taskType), objectMapper.writeValueAsString(input),
-                4000, 0.1, "application/json", true, router.timeoutFor(AiTaskType.CHAT), images);
-        return router.execute(AiTaskType.CHAT, request,
+                4000, 0.1, "application/json", true, router.timeoutFor(AiTaskType.WRITING), images);
+        return router.execute(AiTaskType.WRITING, request,
                 result -> decode(result.provider().name(), result.model(), result.content(), taskType, essay));
     }
 

@@ -30,6 +30,11 @@ public class GeminiAiModelClient extends AbstractHttpAiModelClient implements Ai
         return AiProvider.GEMINI;
     }
 
+    @Override public List<String> listModels(String apiKey) {
+        var headers=new HttpHeaders();headers.set("x-goog-api-key",apiKey);
+        return verifyModels(properties.getGemini().getBaseUrl(),headers,true);
+    }
+
     @Override
     public boolean isConfigured() {
         return !properties.getGemini().getApiKey().isBlank();
@@ -47,6 +52,11 @@ public class GeminiAiModelClient extends AbstractHttpAiModelClient implements Ai
 
     @Override
     public AiGenerationResult generate(String model, AiGenerationRequest request) {
+        return generate(model, request, properties.getGemini().getApiKey());
+    }
+
+    @Override
+    public AiGenerationResult generate(String model, AiGenerationRequest request, String apiKey) {
         Map<String, Object> generationConfig = new LinkedHashMap<>();
         if (request.responseMimeType() != null && !request.responseMimeType().isBlank()) {
             generationConfig.put("responseMimeType", request.responseMimeType());
@@ -72,7 +82,7 @@ public class GeminiAiModelClient extends AbstractHttpAiModelClient implements Ai
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(List.of(MediaType.APPLICATION_JSON));
-        headers.set("x-goog-api-key", properties.getGemini().getApiKey());
+        headers.set("x-goog-api-key", apiKey);
 
         String url = stripTrailingSlash(properties.getGemini().getBaseUrl())
                 + "/models/" + model + ":generateContent";

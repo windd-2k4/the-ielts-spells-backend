@@ -47,6 +47,9 @@ public class ClassSession {
     @Column(name = "zoom_meeting_id")
     private String zoomMeetingId;
 
+    @Column(name = "zoom_meeting_uuid")
+    private String zoomMeetingUuid;
+
     @Column(name = "zoom_url")
     private String zoomUrl;
 

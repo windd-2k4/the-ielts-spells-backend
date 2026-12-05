@@ -1,0 +1,5 @@
+19:00:01 From An to Everyone: A
+Giải thích dòng thứ hai của cùng tin nhắn.
+19:00:02 From An to Everyone: B
+19:00:03 From Bình to Everyone: C
+19:00:04 From An to Teacher: Tin riêng, không đếm.

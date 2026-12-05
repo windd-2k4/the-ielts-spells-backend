@@ -33,6 +33,7 @@ public class AttendanceApplicationService {
     private final AttendanceSheetRepository sheets;
     private final AttendanceSheetAuditRepository audits;
     private final AcademicMembershipService academic;
+    private final jakarta.persistence.EntityManager entityManager;
 
     public List<AttendanceSessionSummaryResponse> listSessions(UUID courseId) {
         var sessions = academic.sessions(courseId);
@@ -82,13 +83,15 @@ public class AttendanceApplicationService {
         synchronizeRoster(courseId, sessionId);
         var byStudent = records.findRosterBySessionId(sessionId).stream()
                 .collect(Collectors.toMap(AttendanceRecord::getStudentId, Function.identity()));
+        var changes = new ArrayList<String>();
         for (var entry : request.entries()) {
             var record = Optional.ofNullable(byStudent.get(entry.studentId()))
                     .orElseThrow(() -> new BusinessRuleException("Học viên không có trong danh sách điểm danh của buổi học"));
+            changes.add(changeDescription(record, entry));
             apply(record, entry, actorId);
             records.save(record);
         }
-        audit(sheet, "DRAFT_SAVED", actorId, request.entries().size() + " dòng được lưu");
+        audit(sheet, "DRAFT_SAVED", actorId, String.join("; ", changes));
         return sheetResponse(session, sheet);
     }
 
@@ -107,15 +110,18 @@ public class AttendanceApplicationService {
         });
         if (isNew) audit(sheet, "INITIALIZED", actorId, null);
         synchronizeRoster(courseId, sessionId);
+        requireEditableSheet(sessionId);
         var byStudent = records.findRosterBySessionId(sessionId).stream()
                 .collect(Collectors.toMap(AttendanceRecord::getStudentId, Function.identity()));
+        var changes = new ArrayList<String>();
         for (var entry : request.entries()) {
             var record = Optional.ofNullable(byStudent.get(entry.studentId()))
                     .orElseThrow(() -> new BusinessRuleException("Học viên không có trong danh sách điểm danh của buổi học"));
+            changes.add(changeDescription(record, entry));
             apply(record, entry, actorId);
         }
         var values = byStudent.values().stream().filter(this::hasStudent).toList();
-        boolean complete = values.stream().noneMatch(value -> value.getStatus() == AttendanceStatus.PENDING);
+        boolean complete = !values.isEmpty() && values.stream().noneMatch(value -> value.getStatus() == AttendanceStatus.PENDING);
         var now = OffsetDateTime.now();
         values.forEach(value -> {
             value.setIsConfirmed(complete);
@@ -127,7 +133,7 @@ public class AttendanceApplicationService {
         sheet.setLockedBy(complete ? actorId : null);
         sheet.setLockedAt(complete ? now : null);
         sheets.save(sheet);
-        audit(sheet, complete ? "LOCKED" : "DRAFT_SAVED", actorId, request.entries().size() + " dòng được lưu trực tiếp");
+        audit(sheet, complete ? "LOCKED" : "DRAFT_SAVED", actorId, String.join("; ", changes));
         return sheetResponse(session, sheet);
     }
 
@@ -163,11 +169,13 @@ public class AttendanceApplicationService {
             throw new BusinessRuleException("Bảng điểm danh chưa bị khóa");
         var now = OffsetDateTime.now();
         sheet.setStatus(AttendanceSheetStatus.DRAFT);
+        sheet.setLockedBy(null);
+        sheet.setLockedAt(null);
         sheet.setReopenedBy(actorId);
         sheet.setReopenedAt(now);
         sheet.setReopenReason(reason.trim());
         var values = records.findRosterBySessionId(sessionId);
-        values.forEach(value -> value.setIsConfirmed(false));
+        values.forEach(value -> { value.setIsConfirmed(false); value.setConfirmedBy(null); value.setConfirmedAt(null); });
         records.saveAll(values);
         sheets.save(sheet);
         audit(sheet, "REOPENED", actorId, reason.trim());
@@ -190,9 +198,12 @@ public class AttendanceApplicationService {
                 .orElseGet(AttendanceRecord::new);
         value.setSessionId(session.getId());
         value.setStudentId(request.studentId());
-        apply(value, new AttendanceEntryRequest(request.studentId(), request.status(), request.joinedAt(),
-                request.leftAt(), request.durationSeconds(), request.interactionCount(), request.adjustmentReason()), actorId);
+        var entry = new AttendanceEntryRequest(request.studentId(), request.status(), request.joinedAt(),
+                request.leftAt(), request.durationSeconds(), request.interactionCount(), request.adjustmentReason());
+        var change = changeDescription(value, entry);
+        apply(value, entry, actorId);
         records.save(value);
+        audit(sheet, "DRAFT_SAVED", actorId, change);
         return legacyResponse(value);
     }
 
@@ -211,7 +222,11 @@ public class AttendanceApplicationService {
                     value.setIsConfirmed(false);
                     return value;
                 }).toList();
-        if (!missing.isEmpty()) records.saveAll(missing);
+        if (!missing.isEmpty()) {
+            records.saveAllAndFlush(missing);
+            // DB defaults and read-only student references must be visible within the same import transaction.
+            missing.forEach(entityManager::refresh);
+        }
     }
 
     private void apply(AttendanceRecord value, AttendanceEntryRequest entry, UUID actorId) {
@@ -245,8 +260,8 @@ public class AttendanceApplicationService {
             return new AttendanceStudentRowResponse(value.getId(), value.getStudentId(), student.getStudentCode(),
                     profile.getFullName(), profile.getEmail(), profile.getAvatarPath(), value.getStatus(),
                     value.getJoinedAt(), value.getLeftAt(), value.getDurationSeconds(), value.getInteractionCount(),
-                    "zoom".equalsIgnoreCase(value.getMatchMethod()) ? "ZOOM" : "MANUAL",
-                    value.getAdjustmentReason());
+                    "zoom_file".equals(value.getMatchMethod()) ? "ZOOM_FILE" : "zoom".equalsIgnoreCase(value.getMatchMethod()) ? "ZOOM" : "MANUAL",
+                    value.getAdjustmentReason(), value.getUpdatedBy() == null && value.getStatus() == AttendanceStatus.PENDING && !Boolean.TRUE.equals(value.getIsConfirmed()));
         }).toList());
     }
 
@@ -279,7 +294,7 @@ public class AttendanceApplicationService {
     }
 
     private ClassSession requireSession(UUID courseId, UUID sessionId) {
-        return academic.session(courseId, sessionId)
+        return academic.lockAttendanceSession(courseId, sessionId)
                 .orElseThrow(() -> new ResourceNotFoundException("Buổi học không thuộc khóa học đã chọn"));
     }
 
@@ -296,6 +311,11 @@ public class AttendanceApplicationService {
     }
 
     private String blank(String value) { return value == null || value.isBlank() ? null : value.trim(); }
+
+    private String changeDescription(AttendanceRecord value, AttendanceEntryRequest entry) {
+        return value.getStudentId() + ": " + value.getStatus() + "/" + value.getInteractionCount()
+                + " -> " + entry.status() + "/" + entry.interactionCount();
+    }
 
     private void audit(AttendanceSheet sheet, String action, UUID actorId, String reason) {
         var value = new AttendanceSheetAudit();

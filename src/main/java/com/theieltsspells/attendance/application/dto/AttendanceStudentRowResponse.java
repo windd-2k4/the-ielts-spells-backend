@@ -18,5 +18,6 @@ public record AttendanceStudentRowResponse(
         Integer durationSeconds,
         Integer interactionCount,
         String source,
-        String note
+        String note,
+        boolean importEligible
 ) {}

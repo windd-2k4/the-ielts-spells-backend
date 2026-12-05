@@ -410,27 +410,7 @@ public class StudentPracticeCatalogService {
     }
 
     Map<String, Object> catalogCover(SkillType skill, Map<String, Object> content) {
-        if (skill == SkillType.WRITING) {
-            Object source = content.containsKey("tasks") ? content.get("tasks") : content.get("writingTasks");
-            List<Map<String, Object>> tasks = maps(source);
-            Map<String, Object> task = tasks.stream()
-                    .filter(item -> number(item.get("taskNo")) == 1)
-                    .findFirst()
-                    .orElse(tasks.isEmpty() ? Map.of() : tasks.getFirst());
-            String imageUrl = text(task.get("imageUrl"), "");
-            if (!imageUrl.isBlank()) {
-                return Map.of(
-                        "fileUrl", imageUrl,
-                        "altText", text(task.get("imageAltText"), "Ảnh minh họa Writing Task 1")
-                );
-            }
-        }
-        return coverMap(content.get("coverImage"));
-    }
-
-    @SuppressWarnings("unchecked")
-    private Map<String, Object> coverMap(Object value) {
-        return value instanceof Map<?, ?> values ? (Map<String, Object>) values : Map.of();
+        return com.theieltsspells.testing.PublishedTestCover.resolve(skill, content);
     }
 
     @SuppressWarnings("unchecked")

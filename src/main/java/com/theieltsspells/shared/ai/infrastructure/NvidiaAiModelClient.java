@@ -30,6 +30,11 @@ public class NvidiaAiModelClient extends AbstractHttpAiModelClient implements Ai
         return AiProvider.NVIDIA;
     }
 
+    @Override public List<String> listModels(String apiKey) {
+        var headers=new HttpHeaders();headers.setBearerAuth(apiKey);
+        return verifyModels(properties.getNvidia().getBaseUrl(),headers,false);
+    }
+
     @Override
     public boolean isConfigured() {
         return !properties.getNvidia().getApiKey().isBlank();
@@ -37,6 +42,11 @@ public class NvidiaAiModelClient extends AbstractHttpAiModelClient implements Ai
 
     @Override
     public AiGenerationResult generate(String model, AiGenerationRequest request) {
+        return generate(model, request, properties.getNvidia().getApiKey());
+    }
+
+    @Override
+    public AiGenerationResult generate(String model, AiGenerationRequest request, String apiKey) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("model", model);
         body.put("messages", List.of(
@@ -50,7 +60,7 @@ public class NvidiaAiModelClient extends AbstractHttpAiModelClient implements Ai
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(List.of(MediaType.APPLICATION_JSON));
-        headers.setBearerAuth(properties.getNvidia().getApiKey());
+        headers.setBearerAuth(apiKey);
 
         String url = stripTrailingSlash(properties.getNvidia().getBaseUrl()) + "/chat/completions";
         try {

@@ -43,6 +43,15 @@ public class Lead {
     @Column(name = "current_band")
     private BigDecimal currentBand;
 
+    @Column(name = "current_level")
+    private String currentLevel;
+
+    @Column(name = "interested_program")
+    private String interestedProgram;
+
+    @Column(name = "notes")
+    private String notes;
+
     @Column(name = "target_band")
     private BigDecimal targetBand;
 

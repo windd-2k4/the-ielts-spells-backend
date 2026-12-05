@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * Generates bounded, Part 3-scoped adaptive follow-up questions via AiProviderRouter.
+ * Assesses answer relevance and generates bounded adaptive follow-up questions via AiProviderRouter.
  * Always falls back to the banked route when AI is unconfigured, slow, or produces invalid output.
  */
 @Service
@@ -46,7 +46,7 @@ public class SpeakingAdaptiveFollowUpService {
     private long timeoutMs;
 
     public Optional<Proposal> propose(Context context) {
-        if (context == null || context.remainingFollowUps() <= 0) return Optional.empty();
+        if (context == null) return Optional.empty();
         String transcript = normalizeSpaces(context.studentTranscript());
         if (wordCount(transcript) < MIN_TRANSCRIPT_WORDS) {
             log.debug("event=speaking_adaptive_followup_skipped reason=short_transcript words={}",
@@ -66,8 +66,9 @@ public class SpeakingAdaptiveFollowUpService {
                     true,
                     timeout
             );
-            Optional<Proposal> decoded = router.execute(AiTaskType.CHAT, request,
-                    result -> decodeAndValidate(result.content(), context.existingPrompts()));
+            Optional<Proposal> decoded = router.execute(AiTaskType.SPEAKING_FOLLOW_UP, request,
+                    result -> decodeAndValidate(result.content(), context.existingPrompts(),
+                            context.remainingFollowUps()));
             long elapsedMs = (System.nanoTime() - started) / 1_000_000;
             if (decoded.isPresent()) {
                 log.info("event=speaking_adaptive_followup_generated elapsedMs={} questionLength={}",
@@ -85,13 +86,27 @@ public class SpeakingAdaptiveFollowUpService {
     }
 
     Optional<Proposal> decodeAndValidate(String rawContent, List<String> existingPrompts) {
+        return decodeAndValidate(rawContent, existingPrompts, 1);
+    }
+
+    Optional<Proposal> decodeAndValidate(String rawContent,
+                                         List<String> existingPrompts,
+                                         int remainingFollowUps) {
         try {
             JsonNode root = objectMapper.readTree(extractJson(rawContent));
-            if (!root.path("shouldFollowUp").asBoolean(false)) return Optional.empty();
+            String relevance = root.path("relevance").asText("ON_TOPIC").trim().toUpperCase(Locale.ROOT);
+            if ("OFF_TOPIC".equals(relevance)) {
+                String redirect = cleanQuestion(root.path("redirectQuestion").asText(""));
+                if (!isValidQuestion(redirect, List.of())) return Optional.empty();
+                String rationale = normalizeSpaces(root.path("rationale").asText(""));
+                return Optional.of(new Proposal(ProposalType.REDIRECT, redirect, rationale));
+            }
+            if (!"ON_TOPIC".equals(relevance) || remainingFollowUps <= 0
+                    || !root.path("shouldFollowUp").asBoolean(false)) return Optional.empty();
             String cleaned = cleanQuestion(root.path("questionText").asText(""));
             if (!isValidQuestion(cleaned, existingPrompts)) return Optional.empty();
             String rationale = normalizeSpaces(root.path("rationale").asText(""));
-            return Optional.of(new Proposal(cleaned, rationale));
+            return Optional.of(new Proposal(ProposalType.FOLLOW_UP, cleaned, rationale));
         } catch (Exception exception) {
             log.warn("event=speaking_adaptive_followup_invalid_json reason={}", exception.getMessage());
             return Optional.empty();
@@ -126,17 +141,19 @@ public class SpeakingAdaptiveFollowUpService {
 
     private String systemPrompt() {
         return """
-                You are an IELTS Speaking Part 3 Examiner conducting an academic two-way discussion.
-                Decide whether to ask ONE brief, natural follow-up question probing reasons, examples,
-                consequences, comparisons, or an alternative perspective directly connected to the candidate's
-                most recent answer (and Part 2 topic if present).
+                You are an IELTS Speaking Examiner. First assess whether the candidate's answer clearly addresses
+                the current question. Mark relevance OFF_TOPIC only when the mismatch is unambiguous; otherwise use
+                ON_TOPIC or UNCERTAIN. When OFF_TOPIC, provide one neutral redirect question focused on the original
+                question. For an ON_TOPIC Part 3 answer with remaining quota, optionally ask one natural follow-up.
                 Strict rules:
                 - Ask at most ONE concise open-ended question (6 to 28 words, <= 180 characters, ending with '?').
                 - Do NOT repeat or paraphrase any existing question in the session.
                 - Do NOT give praise, feedback, corrections, scores, or advice.
-                - If the candidate's answer is already exhausted or unclear, set shouldFollowUp to false.
+                - If the transcript is uncertain or unclear, use UNCERTAIN and do not redirect.
+                - If the candidate says they do not know, use ON_TOPIC and set shouldFollowUp to false.
                 Respond ONLY with JSON:
-                {"shouldFollowUp": true, "questionText": "...", "rationale": "brief reason"}
+                {"relevance":"ON_TOPIC|OFF_TOPIC|UNCERTAIN","redirectQuestion":"... or empty",
+                 "shouldFollowUp":true,"questionText":"... or empty","rationale":"brief reason"}
                 """;
     }
 
@@ -241,5 +258,7 @@ public class SpeakingAdaptiveFollowUpService {
         }
     }
 
-    public record Proposal(String questionText, String rationale) {}
+    public enum ProposalType { FOLLOW_UP, REDIRECT }
+
+    public record Proposal(ProposalType type, String questionText, String rationale) {}
 }

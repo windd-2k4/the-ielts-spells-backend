@@ -1,5 +1,115 @@
 # The IELTS Spells Backend
 
+## Flyway V126: trùng phiên bản giữa hai migration
+
+V126 đã áp dụng là `V126__expand_economy_and_achievements.sql` (checksum `-1988026479`), giữ nguyên từ `origin/yami`. Phần PvP mới dùng `V128__verified_mobile_pvp.sql`; V127 giữ nguyên. V128 không thêm lại `rank_shields` vì cột này đã được V126 tạo.
+
+Nếu gặp lỗi checksum, đối chiếu cả `script` và `checksum` trong `flyway_schema_history`: hai nội dung khác nhau có thể bị dùng chung số phiên bản. Không dùng `repair` để chấp nhận nhầm migration. Xóa bản sao **build** cũ `target/classes/db/migration/V126__verified_mobile_pvp.sql` nếu còn tồn tại, rồi đồng bộ resources trước khi Run; không xóa dữ liệu hay lịch sử Flyway. Với source hiện tại, lần khởi động tiếp theo sẽ áp dụng các migration còn pending theo thứ tự.
+
+## Khởi động báo không tìm thấy class entity
+
+Nếu Hibernate báo `Unable to load class` / `ClassNotFoundException` cho một entity vẫn tồn tại trong `src/main/java`, kiểm tra output/classpath trước khi sửa mapping hay database. Không chạy IDE và Maven clean/recompile cùng lúc trên `target/classes`: file class có thể mất giữa bước quét entity và bước nạp class.
+
+Dừng cấu hình Run/Debug, chờ các lượt Maven đang chạy kết thúc, dùng JDK 21 chạy `mvn clean compile`, đợi BUILD SUCCESS rồi mới Run lại `IeltsCenterApplication`. Với artifact JAR, build hoàn tất trước rồi chạy một bản JAR ổn định thay vì trỏ vào output đang bị build lại. Chỉ làm sạch thư mục build đã xác minh, không xóa dữ liệu hoặc thay migration để xử lý lỗi classpath.
+
+## Yêu cầu nâng cấp gói Pro (thủ công)
+
+Migration **V123** thêm yêu cầu nâng cấp thuộc identity, độc lập thanh toán. Học viên GET/POST `/api/v1/student/access-plan/upgrade-request`; Admin đọc `/api/v1/admin/student-plan-upgrade-requests` và POST `/{id}/reject`. Cấp Pro bằng API access-plan hiện có tự hoàn tất yêu cầu đang chờ trong cùng transaction. Yêu cầu trùng trả lại bản đang chờ, không tự cấp quyền. Chi tiết API, recovery và kiểm tra tại `../the-ielts-spells-frontend/docs/student-plan-upgrade.md`.
+
+Luồng tài chính/hóa đơn/thanh toán thực tế được bảo vệ theo `AGENTS.md` và `../AGENTS.md`; chỉ thay đổi khi người dùng yêu cầu rõ ràng cho thay đổi đó.
+
+### Kiểm thử tích hợp ngoài tài chính
+
+Các fixture tích hợp học vụ dùng `NonFinancialIntegrationApplication` trong `src/test`: loại component/entity/repository billing, bỏ migration V035–V044 và V087, không bật scheduling, giữ async và nhật ký sự kiện Spring Modulith. SQL còn lại được sao chép nguyên trạng vào thư mục tạm; không sửa migration production. Database do PostgreSQL 16 Testcontainers tạo riêng; runner kiểm tra không có bảng tài chính. Ví dụ chạy một nhóm: `mvn "-Dspring.config.import=" "-Dtest=ConsultationIntegrationTests,AttendanceImportIntegrationTests" test`. Chỉ chọn lớp/phương thức đã duyệt; không dùng lệnh chạy toàn bộ suite nếu phạm vi loại tài chính. Harness trình duyệt `AdaptiveStudioBrowserQaTests#serveBrowserWorkspace` vẫn là opt-in và cần driver QA xác nhận xong trước khi tạo marker `done`.
+
+## Zoom Basic: webhook vào/ra và chat từ máy giáo viên
+
+Đặt `ZOOM_MODE=BASIC`, `ZOOM_ENABLED=true`, account ID và webhook secret của ứng dụng Zoom trên backend. Basic không gọi Recording API hoặc Participants Report API. Migration **V115** bổ sung nguồn BASIC, sự kiện hiện diện và mã kết nối máy giáo viên. Các khóa OAuth không cần đưa xuống máy giáo viên.
+
+Trong cùng Event Subscription của ứng dụng Zoom, thêm `meeting.started`, `meeting.ended`, `meeting.participant_joined`, `meeting.participant_left`. Granular scopes cần có: `meeting:read:meeting:admin`, `meeting:read:participant:admin`. Giữ nguyên endpoint `/api/v1/webhooks/zoom`; xác minh HMAC, thời gian chữ ký và account được dùng chung. Tài liệu chính thức: [Meetings webhooks](https://developers.zoom.us/docs/api/meetings/events/). Việc có scope không thay thế kiểm thử sự kiện từ một cuộc họp thật do tài khoản đã kết nối làm host.
+
+Luồng sử dụng:
+
+1. Gắn mã Zoom vào đúng buổi học. Giáo viên tổ chức bằng Zoom desktop và bật **Meeting chat – Auto-save**; xem [hướng dẫn Zoom](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067312).
+2. Khi webhook tạo lần họp trong Điểm danh → Nhập file Zoom → Dữ liệu Zoom tự động, tải mã kết nối của đúng lần họp và chương trình `zoom_basic_sync.py`. Chương trình dùng Python 3 và thư viện chuẩn, không có gói bổ sung.
+3. Đặt hai file cạnh nhau. Chạy `python zoom_basic_sync.py --config zoom-connection.json`, chọn **thư mục của đúng lần họp**, chỉ có một file TXT. Hoặc truyền `--folder "<thư mục lần họp>"`. Không chọn thư mục Zoom gốc. Việc gắn folder/lần họp là bước xác nhận ban đầu bắt buộc vì chat TXT không chứng minh meeting UUID.
+4. Giữ chương trình chạy. Chương trình chờ webhook kết thúc thêm 60 giây và file ổn định 20 giây, tự gửi tổng số tin công khai. Không gửi nội dung chat, tin riêng hay đường dẫn file. Sự cố mạng/429/5xx được thử lại đến khi mã hết hạn. Mỗi lần chạy hoàn thành một snapshot rồi dừng; file rỗng hoặc nhiều TXT không bị đoán thành kết quả hợp lệ.
+5. Backend ghép các đoạn JOIN/LEAVE đã nhận, hợp thời gian vào lại và tự điền **nháp** cho học viên khớp duy nhất, chưa được sửa. Chưa có ngưỡng thì giữ PENDING. Không có chat không đồng nghĩa vắng; thiếu LEAVE không tự lấy giờ kết thúc thay thế. Tên trùng/không khớp giữ để giáo viên đối chiếu. Bảng đã khóa bị từ chối; các dòng đã sửa không ghi đè. Giáo viên duyệt và khóa cuối.
+
+Mã máy giáo viên có hạn 12 giờ, chỉ được đọc tiến trình/gửi số tương tác cho một job đã gắn buổi. Database chỉ giữ SHA-256; cấp mã mới thu hồi mã cũ, có nút thu hồi riêng. Đây là capability có hạn được giáo viên cấp, không phải tài khoản đăng nhập; muốn ngắt thiết bị phải thu hồi mã. Không gửi file mã kết nối lên chat/Git, xóa sau khi dùng. Chỉ cho HTTPS; localhost HTTP chỉ được bật với cờ kiểm thử `--allow-localhost`. Không chuyển tiếp mã khi HTTP redirect.
+
+Các lần họp bị ngắt rồi tạo lại bởi giới hạn Basic là các UUID riêng: cần chọn đúng từng lần, không tự suy luận một file thuộc lần khác. Hiện tự điền chỉ bảo vệ và điền dòng chưa có dữ liệu; không tự cộng các bản nháp đã nhập từ nhiều lần họp vào cùng học viên. Giáo viên cần đối chiếu các lần họp này trước khi chốt. Sự kiện đến sau khi đã điền nháp cập nhật bằng chứng và hiện cảnh báo, giữ nguyên điểm danh đã nhập. Webhook bị mất không thể suy lại đầy đủ thời lượng.
+
+API mới:
+
+- `POST /api/v1/admin/courses/{courseId}/attendance/sessions/{sessionId}/zoom/jobs/{id}/local-chat-ticket`: `attendance.mark` theo khóa, trả `{token,jobId,meetingUuid,meetingId,startedAt,expiresAt}` một lần. `DELETE` cùng đường dẫn thu hồi, trả 204.
+- `GET /api/v1/webhooks/zoom/local-chat/status`: header `X-Zoom-Sync-Token`, trả trạng thái/kết thúc/canUpload/received, không trả danh sách học viên.
+- `POST /api/v1/webhooks/zoom/local-chat`: cùng header, JSON `{people:[{name,messages}],privateMessages}` chỉ số đếm, tối đa 1.000 tên/100.000 tin. Chống snapshot trùng; đổi snapshot sau khi tự điền nháp bị từ chối. Trả `{accepted,duplicate,draftedStudents,reviewRequired}`.
+- `GET /api/v1/public/zoom-basic/sync.py`: tải chương trình không chứa secret.
+- Status Zoom hiện có bổ sung `mode`; job bổ sung `source`, `endedAt`, `autoDraftedAt`; trạng thái mới `LIVE`, `WAITING_CHAT`. CLOUD giữ luồng cũ khi `ZOOM_MODE=CLOUD`.
+
+Kiểm thử: `python scripts/test_zoom_basic_sync.py`; `mvn -Dtest=ZoomBasicSyncIntegrationTests,ZoomSyncIntegrationTests,ZoomApiClientTests,AttendanceImportIntegrationTests,ZoomFileParserTests,ModularityTests test`. PostgreSQL thử nghiệm riêng có thể truyền `-Dattendance.test.jdbc-url=jdbc:postgresql://127.0.0.1:55439/postgres` (user consultation_test), không dùng database vận hành. Test end-to-end chạy chính companion Python trên folder thật → HTTP server Spring Boot thật → PostgreSQL → bảng nháp, với webhook giả lập có chữ ký; chưa thay thế buổi học Zoom thật.
+
+Recovery: rollback ứng dụng và `ZOOM_MODE`, giữ nguyên V115 để bảo toàn bằng chứng; thu hồi mã thiết bị bằng DELETE hoặc cập nhật revoked qua quy trình vận hành. Không xóa/drop bảng để rollback.
+
+## Đồng bộ Zoom tự động (giai đoạn 4)
+
+Luồng đã triển khai: `recording.completed` → xác minh webhook → lưu job trong PostgreSQL → worker lấy chat + toàn bộ trang người tham gia bằng **UUID lần họp** → lưu bằng chứng tổng hợp → giáo viên mở bản xem trước đang có → xác nhận nhập nháp. Không tự chốt điểm danh (giai đoạn 5–6). Không cần Redis hoặc dependency mới.
+
+### Cấu hình để chạy với tài khoản doanh nghiệp
+
+1. Chủ tài khoản tạo và kích hoạt **Server-to-Server OAuth app** trong Zoom Marketplace. Tài khoản cần gói có Cloud Recording và quyền đọc các cuộc họp của tài khoản.
+2. Thêm các granular scopes tương ứng: `cloud_recording:read:list_recording_files:admin`, `cloud_recording:read:recording:admin` (sự kiện bản ghi), `meeting:read:list_past_participants:admin`. Kiểm tra quyền được cấp trên chính tài khoản đang tổ chức lớp.
+3. Điền các biến **backend** trong `.env.example`: `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`, `ZOOM_WEBHOOK_SECRET`, rồi bật `ZOOM_ENABLED=true`. Không đưa các giá trị này vào frontend. Token OAuth được giữ trong bộ nhớ và xin lại khi hết hạn; không lưu token webhook/download vào database.
+4. Bật Event Subscriptions → Recording → **All Recordings have completed** (`recording.completed`). Endpoint công khai HTTPS: `https://<backend-domain>/api/v1/webhooks/zoom`. Endpoint xử lý `endpoint.url_validation` và kiểm tra chữ ký cả khi xác minh URL. Reverse proxy cần giữ nguyên body và hai header `x-zm-signature`, `x-zm-request-timestamp`.
+5. Bật **Cloud Recording + lưu chat** trước buổi học và thực sự ghi cloud. Chỉ dữ liệu chat được Zoom lưu mới có thể đếm; không suy ra phát biểu micro từ chat.
+6. Trong khóa → Điểm danh → Nhập file Zoom → **Dữ liệu Zoom tự động**, mở phần gắn cuộc họp, lưu mã Zoom của buổi. Có thể điền UUID lần họp để gắn chính xác. Mã lặp lại được đối chiếu duy nhất theo lịch: thời gian bắt đầu lệch tối đa 30 phút, buổi học chưa kết thúc. Nếu không tìm được duy nhất một buổi, job vào **Cần gắn buổi học**; admin chọn sự kiện theo ngày/giờ và lưu UUID vào đúng buổi. Không tự đoán khi trùng lịch.
+7. Sau khi Zoom xử lý bản ghi, worker mặc định kiểm tra mỗi 20 giây. Khi **Sẵn sàng để duyệt**, bấm **Xem dữ liệu Zoom**, kiểm tra tên/trạng thái rồi nhập nháp. Màn hình cập nhật trạng thái mỗi 15 giây khi đang mở và tab còn hiển thị. Vẫn dùng luồng upload file nếu không có cloud recording.
+
+[Server-to-Server OAuth](https://developers.zoom.us/docs/internal-apps/s2s-oauth/), [webhook và xác minh chữ ký](https://developers.zoom.us/docs/api/webhooks/), [sự kiện recording.completed](https://developers.zoom.us/docs/api/meetings/events/), [Recording/Participants API](https://developers.zoom.us/docs/api/meetings/) là tài liệu cấu hình chính thức.
+
+### Vận hành và giới hạn
+
+- Migration **V114** thêm UUID của lần họp, index và bảng job có RLS; chưa có cấu hình thì tính năng mặc định tắt. Recovery: rollback ứng dụng, giữ bảng/cột mới và bằng chứng; không xóa dữ liệu.
+- Webhook chỉ làm kiểm tra chữ ký/HMAC SHA-256 trên body gốc, giới hạn lệch giờ 5 phút và đúng account, rồi enqueue; không chờ tải file. UUID unique chống sự kiện trùng. Đồng hồ máy chủ cần chính xác.
+- Claim job dùng transaction + `FOR UPDATE SKIP LOCKED`, lease và token sở hữu. Worker chạy trên virtual thread riêng, không chặn scheduler thông báo. Lỗi tạm thời (429/5xx, dữ liệu Zoom chưa sẵn sàng) thử lại có backoff tối đa 5 lượt; job hết lease được khôi phục, hết lượt chuyển FAILED. Người có quyền điểm danh có thể thử lại lỗi của đúng khóa.
+- Tải chat tối đa 2 MB, JSON API 4 MB, tối đa 1.000 lượt tham gia và 20 trang; chat nhiều file hoặc định dạng/tên không phân giải được chuyển lỗi rõ ràng để xử lý thủ công. Chưa hỗ trợ hợp tự động nhiều file chat/khối breakout.
+- Chỉ nhận download URL HTTPS từ miền được cho phép (`ZOOM_DOWNLOAD_HOSTS`, mặc định `zoom.us,zoom.com`, gồm miền con). Redirect chỉ tới miền cho phép; không gửi bearer sang host khác. Nếu Zoom dùng CDN khác, quản trị phải xác minh rồi thêm đúng hostname CDN, không mở toàn bộ miền tùy ý.
+- Bằng chứng lưu tên/email, số tin công khai và các khoảng vào/ra; không lưu nội dung tin nhắn, tin riêng, raw webhook, download URL hay token. Bản ghi nguồn API có nhãn `ZOOM`, import source `zoom_api`, dùng cùng engine đối chiếu/khóa/chống nhập trùng với file.
+- Một lần họp chỉ thuộc một buổi; UUID gắn cụ thể là lựa chọn tốt nhất cho lớp dùng chung mã lặp lại. Mất webhook hoặc buổi không ghi cloud thì không tự xuất hiện dữ liệu; có thể dùng upload file. Tài khoản thật, entitlement và các định dạng Zoom thực tế cần được smoke-test sau khi cấu hình.
+
+### API mới
+
+- `POST /api/v1/webhooks/zoom`: public ở HTTP nhưng bắt buộc chữ ký Zoom; mặc định tắt trả 503.
+- Dưới `/api/v1/admin/courses/{courseId}/attendance/sessions/{sessionId}/zoom`: `GET /` trạng thái (attendance.read), `PUT /link` `{meetingId,meetingUuid?}` (attendance.mark), `POST /jobs/{id}/retry`, `/preview`, `/confirm` (attendance.mark của khóa).
+- `/confirm` nhận JSON `{fingerprint,choices:[{key,studentId,status}]}` và lưu nháp; không cần gửi lại file.
+- `GET /api/v1/admin/zoom/unmatched`: attendance.reopen, chỉ admin/manager; metadata của tối đa 50 sự kiện chưa gắn, không trả nội dung chat.
+- Kiểm thử: `mvn -Dtest=ZoomSyncIntegrationTests,ZoomApiClientTests,AttendanceImportIntegrationTests,ZoomFileParserTests,ModularityTests test`. Có thể dùng PostgreSQL thử nghiệm riêng như hướng dẫn giai đoạn 1–3. Zoom API được mô phỏng trong test; không có cuộc họp Zoom thật trong bộ test.
+
+## Nhập điểm danh từ file Zoom (giai đoạn 1–3)
+
+- Quy tắc đã xác nhận với chủ hệ thống: **mỗi tin nhắn công khai có nội dung = một tương tác**; tin riêng và tin trống bị loại. Không dùng AI đánh giá nội dung.
+- Chưa có ngưỡng chuyên cần mặc định. Mỗi khóa bắt đầu với ngưỡng trống, `confirmed=false`. Giáo viên vẫn nhập số tương tác/thời gian và tự duyệt trạng thái. Admin/manager có thể nhập và xác nhận ba ngưỡng (tỷ lệ thời lượng, phút muộn, phút về sớm) sau khi doanh nghiệp thống nhất.
+- Tỷ lệ chuyên cần = `(PRESENT + LATE + LEFT_EARLY) / (PRESENT + LATE + LEFT_EARLY + ABSENT)`; bỏ PENDING và EXCUSED khỏi mẫu số. Với cả muộn và về sớm, ưu tiên LATE và giữ thời gian gốc. Học xem bản ghi vẫn do giáo viên ghi chú/duyệt, chưa tự suy ra từ Zoom.
+- Trong khóa → Điểm danh → chọn buổi → **Nhập file Zoom** → tải chat TXT và/hoặc participant CSV → xem trước, gán tên, chọn trạng thái/Bỏ qua → xác nhận đúng buổi → nhập **nháp** → giáo viên xác nhận khóa. Nhiều tên về cùng học viên được cộng tin nhắn và hợp các khoảng vào/ra không tính trùng.
+- File UTF-8 tối đa 2 MB/file, tối đa 1.000 người; không lưu đường dẫn do người dùng cung cấp và không thực thi nội dung. Nhận chat `HH:mm:ss From Tên to Everyone: nội dung` (hoặc bỏ From); nhận BOM/CRLF/nhiều dòng. CSV tiếng Anh có Name (hoặc Name (Original Name)), Join Time, Leave Time, tùy chọn User Email; hỗ trợ dấu ngoặc kép và giờ ISO-8601, M/d/yyyy H:mm:ss, M/d/yyyy h:mm:ss a, yyyy-MM-dd HH:mm:ss. Giờ không có offset dùng múi giờ cấu hình của khóa. Các định dạng chưa nhận diện bị từ chối; cần kiểm chứng thêm bằng file xuất thật từ tài khoản doanh nghiệp.
+- Thời lượng chỉ tính phần giao với lịch buổi; không có CSV/không giao thời gian thì không đề xuất vắng. Học viên không có trong file giữ nguyên. Đối chiếu email chính xác trước, rồi tên/mã học viên; tên trùng không tự chọn. Giáo viên cần kiểm tra đúng ngày/buổi vì file chat thiếu định danh cuộc họp đáng tin cậy.
+- Bảo vệ: bảng khóa không sửa/nhập được; mở lại cần quyền và lý do. Mọi lệnh điểm danh tuần tự theo buổi. Xem trước có fingerprint của file + dữ liệu + quy tắc; xác nhận bản cũ trả 409. Nhập lại bộ file cùng buổi không cộng trùng. Dòng đã được chỉnh sửa hoặc đã nhập được bảo vệ, kể cả sau khi mở lại; muốn sửa kết quả dùng bảng thủ công.
+- Lưu nguồn ZOOM_FILE, hash file, người nhập, thời điểm, snapshot quy tắc và bằng chứng tổng hợp người tham gia vào các bảng hiện có. Không giữ nội dung chat/tin riêng hoặc bản gốc sau xử lý. Lịch sử nhập chỉ hiển thị cho người có quyền đọc điểm danh.
+- Migration **V112** thêm quy tắc, hash chống trùng và nguồn file; không backfill dữ liệu cũ. Recovery: rollback ứng dụng, giữ các cột/bảng mới để bảo toàn lịch sử. Giai đoạn nhập file không cần biến môi trường mới. Migration **V113** bật RLS và chặn truy cập trực tiếp bảng quy tắc qua Supabase client; backend giữ quyền theo migration owner. Phần kết nối API/webhook được bổ sung ở giai đoạn 4 phía trên.
+
+API dưới `/api/v1/admin/courses/{courseId}/attendance`:
+
+| Method/path | Quyền | Nội dung |
+| --- | --- | --- |
+| GET `/rules` | attendance.read theo khóa | Quy tắc hiện hành |
+| PUT `/rules` | attendance.reopen | `minimumAttendancePercent`, `lateMinutes`, `earlyLeaveMinutes` nullable; `timeZone`, `confirmed` |
+| POST `/sessions/{sessionId}/imports/preview` | attendance.mark theo khóa | Multipart `chat` (.txt), `participants` (.csv), ít nhất một file; trả fingerprint, rules, rows, warnings, alreadyImported |
+| POST `/sessions/{sessionId}/imports/confirm` | attendance.mark theo khóa | Cùng file + JSON part `request`: `{fingerprint, choices:[{key, studentId, status}]}`; studentId null = bỏ qua; trả bảng nháp |
+| GET `/sessions/{sessionId}/imports` | attendance.read theo khóa | Lịch sử nhập |
+
+Kiểm thử PostgreSQL: `mvn -Dtest=AttendanceImportIntegrationTests,ZoomFileParserTests,ModularityTests test` (Docker) hoặc thêm `-Dattendance.test.jdbc-url=jdbc:postgresql://127.0.0.1:55439/postgres` với PostgreSQL **thử nghiệm riêng**, user `consultation_test`. Không dùng database vận hành.
+
 Backend của **The IELTS Spells**, nền tảng quản lý đào tạo và học tập IELTS tích hợp các luồng vận hành trung tâm, theo dõi tiến độ, kho học liệu, ngân hàng đề và các chức năng đánh giá bằng AI.
 
 Ứng dụng được xây dựng dưới dạng **Spring Boot Modular Monolith**: triển khai như một service duy nhất trong giai đoạn MVP nhưng chia tách rõ theo domain để dễ kiểm thử, bảo trì và tách thành service độc lập khi hệ thống phát triển.
@@ -373,6 +483,20 @@ docker build -t the-ielts-spells-backend .
 ```
 
 ## API và tài liệu kỹ thuật
+
+### Yêu cầu tư vấn từ landing page
+
+- `POST /api/v1/public/leads` không cần đăng nhập; trả `201 { "id": "<uuid>" }` sau khi lưu.
+- Payload: `fullName`, `phone` (9–15 chữ số, có thể bắt đầu bằng `+`), `email` tùy chọn,
+  `currentLevel` (`0-3.0`, `3.0-5.0`, `5.0-6.0`, `6.0+`), `targetBand` (0–9),
+  `interestedProgram` (`stepping-stone`, `foundation-lr`, `sw-intensive`, `lr-intensive`), `notes` tùy chọn (tối đa 2.000 ký tự).
+- Lead có nguồn `Website`, trạng thái `NEW`; nhân viên có quyền `admissions.lead.read` xem qua
+  `GET /api/v1/admin/leads`. Khoảng trình độ tự khai được lưu riêng, không coi là điểm IELTS chính thức.
+- Migration cộng thêm `V111__landing_consultation_details.sql` giữ nguyên lead cũ.
+  Không có biến môi trường mới; frontend tiếp tục dùng `NEXT_PUBLIC_API_URL`.
+- Kiểm thử: `mvn -Dtest=ConsultationIntegrationTests test` dùng PostgreSQL Testcontainers;
+  hoặc chỉ định PostgreSQL thử nghiệm riêng bằng `-Dconsultation.test.jdbc-url=jdbc:postgresql://127.0.0.1:55439/postgres`
+  với user `consultation_test`. Tuyệt đối không trỏ kiểm thử vào production.
 
 - Mọi API chính sử dụng prefix `/api/v1`.
 - Endpoint quản trị thường nằm dưới `/api/v1/admin/...`.

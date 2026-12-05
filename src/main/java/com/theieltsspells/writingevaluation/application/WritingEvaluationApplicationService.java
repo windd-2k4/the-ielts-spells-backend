@@ -38,6 +38,7 @@ import java.util.UUID;
 @Transactional(readOnly = true)
 public class WritingEvaluationApplicationService {
     private static final Set<String> CRITERIA = Set.of("task_achievement", "task_response", "coherence_cohesion", "lexical_resource", "grammatical_range_accuracy");
+    private final com.theieltsspells.identity.StudentPlanService access;
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
     private final com.theieltsspells.notification.WritingNotificationService notifications;
@@ -96,9 +97,7 @@ public class WritingEvaluationApplicationService {
                 order by evaluation.created_at for update of evaluation
                 """, UUID.class, attemptId);
         if (requestable.isEmpty()) return 0;
-        if (!mayUseAi(studentId, requestable.size())) {
-            throw new BusinessRuleException("Bạn chưa được cấp lượt chấm Writing bằng TIS hoặc đã dùng hết ngân sách tháng này");
-        }
+        access.consume(studentId,com.theieltsspells.identity.StudentPlanService.Feature.WRITING_EVALUATION,attemptId);
         return jdbc.update("""
                 update public.writing_evaluations evaluation set status='QUEUED', error_message=null, ai_requested_at=now(), updated_at=now()
                 from public.test_attempt_responses response
@@ -118,9 +117,7 @@ public class WritingEvaluationApplicationService {
         if (!"FAILED".equals(evaluation.status())) {
             throw new ConflictException("Chỉ có thể thử lại bài AI chấm lỗi");
         }
-        if (!hasActiveEntitlement(evaluation.studentId())) {
-            throw new BusinessRuleException("Học viên không có quyền AI Writing đang hiệu lực");
-        }
+        access.consume(evaluation.studentId(),com.theieltsspells.identity.StudentPlanService.Feature.WRITING_EVALUATION,evaluation.attemptId());
         int updated = jdbc.update("""
                 update public.writing_evaluations set status='QUEUED', error_message=null,
                   processing_token=null, processing_started_at=null, updated_at=now()
@@ -503,37 +500,6 @@ public class WritingEvaluationApplicationService {
                 rs.getObject("teacher_revision", Integer.class));
     }
 
-    private boolean mayUseAi(UUID studentId, int requestedCount) {
-        var rows = jdbc.query("""
-                select unlimited, monthly_limit from public.writing_ai_entitlements
-                where student_id=? and enabled and active_from <= now()
-                  and (expires_at is null or expires_at > now())
-                """, (rs, ignored) -> new Entitlement(rs.getBoolean("unlimited"),
-                rs.getObject("monthly_limit", Integer.class)), studentId);
-        if (rows.isEmpty()) return false;
-        var entitlement = rows.getFirst();
-        if (entitlement.unlimited()) return true;
-        Long used = jdbc.queryForObject("""
-                select count(*) from public.writing_evaluations evaluation
-                join public.test_attempt_responses response on response.id=evaluation.test_attempt_response_id
-                join public.test_attempts attempt on attempt.id=response.attempt_id
-                where attempt.student_id=?
-                  and evaluation.status <> 'FAILED'
-                  and evaluation.ai_requested_at >= date_trunc('month', now())
-                """, Long.class, studentId);
-        return used != null && entitlement.monthlyLimit() != null
-                && used + requestedCount <= entitlement.monthlyLimit();
-    }
-
-    private boolean hasActiveEntitlement(UUID studentId) {
-        Boolean active = jdbc.queryForObject("""
-                select exists(select 1 from public.writing_ai_entitlements
-                  where student_id=? and enabled and active_from <= now()
-                    and (expires_at is null or expires_at > now()))
-                """, Boolean.class, studentId);
-        return Boolean.TRUE.equals(active);
-    }
-
     private WritingAiEntitlementResponse entitlement(java.sql.ResultSet rs) throws java.sql.SQLException {
         boolean enabled = rs.getObject("enabled") != null && rs.getBoolean("enabled");
         boolean unlimited = enabled && rs.getBoolean("unlimited");
@@ -590,6 +556,5 @@ public class WritingEvaluationApplicationService {
         }
     }
     private String json(Object value) { try { return objectMapper.writeValueAsString(value); } catch (Exception exception) { throw new BusinessRuleException("Không thể lưu nhận xét Writing"); } }
-    private record Entitlement(boolean unlimited, Integer monthlyLimit) { }
     private record CalibrationMetrics(long sampleSize, BigDecimal mae, BigDecimal withinHalf, BigDecimal withinOne) { }
 }

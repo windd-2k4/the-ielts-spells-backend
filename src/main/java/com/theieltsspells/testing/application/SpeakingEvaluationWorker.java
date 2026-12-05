@@ -35,7 +35,17 @@ public class SpeakingEvaluationWorker {
         if (source == null) return;
         long started = System.nanoTime();
         try {
-            var result = evaluator.evaluate(service.responseSources(source.attemptId()), source.variant());
+            var responseSources = service.responseSources(source.attemptId());
+            if (!service.hasSufficientData(responseSources)) {
+                new TransactionTemplate(transactionManager).executeWithoutResult(status -> jdbc.update("""
+                        update public.speaking_evaluations set status='INSUFFICIENT_DATA',
+                          error_message='Chưa có đủ lời nói rõ ràng để ước lượng band.',
+                          processing_token=null, processing_started_at=null, updated_at=now()
+                        where id=? and status='PROCESSING' and processing_token=?
+                        """, source.id(), source.token()));
+                return;
+            }
+            var result = evaluator.evaluate(responseSources, source.variant());
             new TransactionTemplate(transactionManager).executeWithoutResult(status -> save(source, result, elapsed(started)));
         } catch (Exception exception) {
             log.warn("Speaking evaluation {} failed ({})", source.id(), exception.getClass().getSimpleName());

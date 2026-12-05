@@ -13,6 +13,7 @@ public record SpeakingExaminerTurnSubmissionResponse(
         int adaptiveFollowUpsUsed,
         SpeakingExaminerTurnResponse nextTurn,
         boolean examCompleted,
+        boolean retryRequired,
         LatencyMetrics latency,
         OffsetDateTime part2PrepDeadlineAt,
         Integer part2PrepRemainingSeconds
@@ -27,7 +28,7 @@ public record SpeakingExaminerTurnSubmissionResponse(
             boolean examCompleted
     ) {
         this(sessionId, studentTurnId, state, stateVersion, adaptiveFollowUpsUsed, nextTurn, examCompleted,
-                null, null, null);
+                false, null, null, null);
     }
 
     public SpeakingExaminerTurnSubmissionResponse(
@@ -41,7 +42,7 @@ public record SpeakingExaminerTurnSubmissionResponse(
             LatencyMetrics latency
     ) {
         this(sessionId, studentTurnId, state, stateVersion, adaptiveFollowUpsUsed, nextTurn, examCompleted,
-                latency, null, null);
+                false, latency, null, null);
     }
 
     public record LatencyMetrics(

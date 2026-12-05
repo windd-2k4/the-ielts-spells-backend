@@ -196,6 +196,7 @@ public class ClassSessionApplicationService {
         value.setTitle(blank(request.title()));
         value.setStartsAt(request.startsAt());
         value.setEndsAt(request.endsAt());
+        if (!java.util.Objects.equals(value.getZoomMeetingId(), blank(request.zoomMeetingId()))) value.setZoomMeetingUuid(null);
         value.setZoomMeetingId(blank(request.zoomMeetingId()));
         value.setZoomUrl(blank(request.zoomUrl()));
         value.setStatus(request.status());

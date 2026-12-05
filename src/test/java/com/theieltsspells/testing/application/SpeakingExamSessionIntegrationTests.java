@@ -8,6 +8,8 @@ import com.theieltsspells.shared.ai.AiTaskType;
 import com.theieltsspells.shared.application.CodedApiException;
 import com.theieltsspells.testing.application.dto.SpeakingExamPartTwoReadyRequest;
 import com.theieltsspells.testing.application.dto.SpeakingExaminerTurnResponse;
+import com.theieltsspells.testing.application.dto.SpeakingSupportPromptRequest;
+import com.theieltsspells.testing.application.dto.SpeakingSupportPromptType;
 import com.theieltsspells.testing.application.dto.SubmitSpeakingExaminerTurnRequest;
 import com.theieltsspells.testing.domain.SpeakingExamState;
 import com.theieltsspells.testing.domain.SpeakingSessionVariant;
@@ -42,11 +44,13 @@ import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.never;
 
+@org.springframework.test.context.ContextConfiguration(classes = com.theieltsspells.NonFinancialIntegrationApplication.class)
 @SpringBootTest(properties = {
         "spring.task.scheduling.enabled=false",
         "app.speaking-examiner.enabled=true",
         "app.speaking-examiner.part-2-enabled=true",
         "app.speaking-examiner.part-3-enabled=true",
+        "app.speaking-examiner.background-transcription-enabled=true",
         "app.speaking-examiner.transcription-initial-delay-millis=3600000",
         "app.writing-evaluation.enabled=false"
 })
@@ -135,7 +139,7 @@ class SpeakingExamSessionIntegrationTests {
                 "Should urban planners require green spaces inside every commercial district?",
                 "This third adaptive prompt must never be used because quota is two?"
         );
-        when(aiProviderRouter.execute(eq(AiTaskType.CHAT), any(), any()))
+        when(aiProviderRouter.execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any()))
                 .thenAnswer(invocation -> {
                     int callIdx = Math.min(aiCalls.getAndIncrement(), generatedQuestions.size() - 1);
                     @SuppressWarnings("unchecked")
@@ -165,7 +169,7 @@ class SpeakingExamSessionIntegrationTests {
         var retrySubmission = turns.submit(session.sessionId(), part3FirstRequest, studentId);
         assertThat(retrySubmission.nextTurn().turnId()).isEqualTo(firstSubmission.nextTurn().turnId());
         assertThat(retrySubmission.nextTurn().promptText()).isEqualTo(generatedQuestions.getFirst());
-        verify(aiProviderRouter, times(1)).execute(eq(AiTaskType.CHAT), any(), any());
+        verify(aiProviderRouter, times(1)).execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any());
 
         session = sessions.get(session.sessionId(), studentId);
         var secondSubmission = turns.submit(session.sessionId(), requestFor(session, UUID.randomUUID()), studentId);
@@ -178,7 +182,9 @@ class SpeakingExamSessionIntegrationTests {
         assertThat(afterQuotaSubmission.adaptiveFollowUpsUsed()).isEqualTo(2);
         assertThat(afterQuotaSubmission.nextTurn().adaptiveFollowUp()).isFalse();
         assertThat(afterQuotaSubmission.nextTurn().promptText()).isEqualTo("How can cities preserve identity?");
-        verify(aiProviderRouter, times(2)).execute(eq(AiTaskType.CHAT), any(), any());
+        // The third call only classifies relevance after the adaptive quota is exhausted;
+        // it must not insert another follow-up.
+        verify(aiProviderRouter, times(3)).execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any());
     }
 
     @Test
@@ -189,7 +195,7 @@ class SpeakingExamSessionIntegrationTests {
                                 "Public parks give communities space to exercise and socialize every week.",
                                 "en", 2_000, List.of(), null),
                         2, 100));
-        when(aiProviderRouter.execute(eq(AiTaskType.CHAT), any(), any()))
+        when(aiProviderRouter.execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any()))
                 .thenThrow(new RuntimeException("Simulated provider outage"));
 
         var session = sessions.createOrResume(attemptId, studentId, SpeakingSessionVariant.PART_3);
@@ -280,12 +286,14 @@ class SpeakingExamSessionIntegrationTests {
         assertThat(result.variant()).isEqualTo(SpeakingSessionVariant.PART_1);
         assertThat(result.partsEvaluated()).containsExactly(1);
         assertThat(result.overallBandAvailable()).isFalse();
-        assertThat(result.aiEligible()).isFalse();
+        // Pro examiner includes grading; completing the session spends one shared weekly use.
+        assertThat(result.aiEligible()).isTrue();
+        assertThat(jdbc.queryForObject("select count(*) from student_ai_weekly_usage where student_id=?",Integer.class,studentId)).isEqualTo(1);
         assertThat(result.parts()).extracting(com.theieltsspells.testing.application.dto.SpeakingPartResponse::partNo)
                 .containsExactly(1);
         assertThat(result.responses()).hasSize(3);
         assertThat(result.evaluations()).singleElement().satisfies(evaluation -> {
-            assertThat(evaluation.status()).isEqualTo("NOT_ELIGIBLE");
+            assertThat(evaluation.status()).isEqualTo("QUEUED");
             assertThat(evaluation.criteria()).isEmpty();
             assertThat(evaluation.variant()).isEqualTo(SpeakingSessionVariant.PART_1);
             assertThat(evaluation.overallBand()).isNull();
@@ -316,6 +324,83 @@ class SpeakingExamSessionIntegrationTests {
         assertThat(submission.latency().followUpGenerationMs()).isZero();
         assertThat(submission.latency().ttsProcessingMs()).isZero();
         assertThat(submission.latency().serverTurnMs()).isGreaterThanOrEqualTo(0);
+    }
+
+    @Test
+    void persistsOneSilenceReminderPerQuestionAndReplaysItIdempotently() {
+        var session = sessions.createOrResume(attemptId, studentId, SpeakingSessionVariant.PART_1);
+        session = submitCurrent(session);
+        long initialVersion = session.stateVersion();
+        UUID clientPromptId = UUID.randomUUID();
+        var request = new SpeakingSupportPromptRequest(clientPromptId, session.currentTurn().turnId(),
+                initialVersion, SpeakingSupportPromptType.SILENCE_REMINDER);
+
+        var supported = turns.requestSupport(session.sessionId(), request, studentId);
+        var replayed = turns.requestSupport(session.sessionId(), request, studentId);
+
+        assertThat(supported.state()).isEqualTo(SpeakingExamState.PART_1);
+        assertThat(supported.stateVersion()).isEqualTo(initialVersion + 1);
+        assertThat(supported.currentTurn().supportPromptType())
+                .isEqualTo(SpeakingSupportPromptType.SILENCE_REMINDER);
+        assertThat(supported.currentTurn().supportPromptText()).startsWith("Take your time.");
+        assertThat(supported.currentTurn().supportAudioUrl()).endsWith("/support-audio");
+        assertThat(replayed.stateVersion()).isEqualTo(supported.stateVersion());
+        assertThat(jdbc.queryForObject("""
+                select support_prompts_used from public.speaking_exam_sessions where id=?
+                """, Integer.class, session.sessionId())).isEqualTo(1);
+    }
+
+    @Test
+    void asksForOneRetryWhenServerTranscriptIsEmptyThenAdvancesNormally() {
+        var session = sessions.createOrResume(attemptId, studentId, SpeakingSessionVariant.PART_3);
+        session = submitCurrent(session);
+        when(speechService.transcribeTimed(anyString())).thenReturn(
+                new SpeakingExaminerSpeechService.TimedTranscription(
+                        new SpeachesSpeechClient.Transcription("", "en", 1_000, List.of(), null), 2, 100));
+        UUID clientTurnId = UUID.randomUUID();
+        var firstRequest = requestFor(session, clientTurnId);
+
+        var retry = turns.submit(session.sessionId(), firstRequest, studentId);
+        var replay = turns.submit(session.sessionId(), firstRequest, studentId);
+
+        assertThat(retry.retryRequired()).isTrue();
+        assertThat(retry.studentTurnId()).isNull();
+        assertThat(retry.state()).isEqualTo(SpeakingExamState.PART_3);
+        assertThat(retry.nextTurn().supportPromptType()).isEqualTo(SpeakingSupportPromptType.UNCLEAR_RETRY);
+        assertThat(replay.stateVersion()).isEqualTo(retry.stateVersion());
+        assertThat(replay.nextTurn().supportPromptType()).isEqualTo(SpeakingSupportPromptType.UNCLEAR_RETRY);
+
+        session = sessions.get(session.sessionId(), studentId);
+        var acceptedRetry = turns.submit(session.sessionId(), requestFor(session, UUID.randomUUID()), studentId);
+        assertThat(acceptedRetry.retryRequired()).isFalse();
+        assertThat(acceptedRetry.nextTurn().promptText()).isEqualTo("How can cities preserve identity?");
+    }
+
+    @Test
+    void redirectsOneClearlyOffTopicAnswerWithoutConsumingAdaptiveQuota() {
+        when(speechService.transcribeTimed(anyString())).thenReturn(
+                new SpeakingExaminerSpeechService.TimedTranscription(
+                        new SpeachesSpeechClient.Transcription(
+                                "My favourite meal is noodle soup because my grandmother cooks it every Sunday.",
+                                "en", 2_000, List.of(), null), 2, 100));
+        when(aiProviderRouter.execute(eq(AiTaskType.SPEAKING_FOLLOW_UP), any(), any()))
+                .thenAnswer(invocation -> {
+                    @SuppressWarnings("unchecked")
+                    AiResultDecoder<?> decoder = invocation.getArgument(2);
+                    return decoder.decode(new AiGenerationResult(AiProvider.GEMINI, "gemini-2.5-flash", """
+                            {"relevance":"OFF_TOPIC","redirectQuestion":"Let's focus on cities. Why do urban places change over time?","shouldFollowUp":false,"questionText":"","rationale":"off topic"}
+                            """));
+                });
+        var session = sessions.createOrResume(attemptId, studentId, SpeakingSessionVariant.PART_3);
+        session = submitCurrent(session);
+
+        var result = turns.submit(session.sessionId(), requestFor(session, UUID.randomUUID()), studentId);
+
+        assertThat(result.retryRequired()).isTrue();
+        assertThat(result.state()).isEqualTo(SpeakingExamState.PART_3);
+        assertThat(result.adaptiveFollowUpsUsed()).isZero();
+        assertThat(result.nextTurn().supportPromptType())
+                .isEqualTo(SpeakingSupportPromptType.OFF_TOPIC_REDIRECT);
     }
 
     @Test
@@ -600,6 +685,7 @@ class SpeakingExamSessionIntegrationTests {
                 "Speaking Student", "speaking-" + studentId + "@example.test");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)", studentId,
                 "SP-" + studentId.toString().substring(0, 8));
+        jdbc.update("insert into public.student_access_plans(student_id,plan,weekly_limit) values (?,'PRO',1000)", studentId);
         jdbc.update("insert into public.tests(id, title, duration_minutes, status, created_by) values (?, ?, 15, cast('DRAFT' as public.publish_status), ?)",
                 testId, "Speaking integration", studentId);
         jdbc.update("""

@@ -38,6 +38,7 @@ import java.util.UUID;
 @Transactional(readOnly = true)
 public class StudentWritingDeliveryService {
 
+    private final com.theieltsspells.identity.StudentPlanService access;
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
     private final AcademicMembershipService memberships;
@@ -280,7 +281,7 @@ public class StudentWritingDeliveryService {
         int requestable = (int) evaluations.stream()
                 .filter(value -> Set.of("NOT_ELIGIBLE", "FAILED").contains(value.aiStatus())).count();
         return new WritingAttemptResultResponse(attempt.id(), attempt.status(), attempt.submittedAt(), visible,
-                attempt.origin(), visible && requestable > 0 && hasAiBudget(attempt.studentId(), requestable),
+                attempt.origin(), visible && requestable > 0 && hasAiBudget(attempt.studentId(), attempt.id()),
                 fullBand(tasks, evaluations, true), fullBand(tasks, evaluations, false),
                 tasks, responses(attempt.id()), evaluations);
     }
@@ -348,25 +349,8 @@ public class StudentWritingDeliveryService {
         }, attemptId);
     }
 
-    private boolean hasAiBudget(UUID studentId, int requestedCount) {
-        var entitlements = jdbc.query("""
-                select unlimited, monthly_limit from public.writing_ai_entitlements
-                where student_id=? and enabled and active_from <= now()
-                  and (expires_at is null or expires_at > now())
-                """, (rs, ignored) -> new AiBudget(rs.getBoolean("unlimited"),
-                rs.getObject("monthly_limit", Integer.class)), studentId);
-        if (entitlements.isEmpty()) return false;
-        if (entitlements.getFirst().unlimited()) return true;
-        Long used = jdbc.queryForObject("""
-                select count(*) from public.writing_evaluations evaluation
-                join public.test_attempt_responses response on response.id=evaluation.test_attempt_response_id
-                join public.test_attempts attempt on attempt.id=response.attempt_id
-                where attempt.student_id=?
-                  and evaluation.status <> 'FAILED'
-                  and evaluation.ai_requested_at >= date_trunc('month', now())
-                """, Long.class, studentId);
-        Integer limit = entitlements.getFirst().monthlyLimit();
-        return used != null && limit != null && used + requestedCount <= limit;
+    private boolean hasAiBudget(UUID studentId, UUID attemptId) {
+        return access.availableFor(studentId,com.theieltsspells.identity.StudentPlanService.Feature.WRITING_EVALUATION,attemptId);
     }
 
     private Map<String, BigDecimal> criterionBands(UUID evaluationId, String column) {
@@ -602,7 +586,6 @@ public class StudentWritingDeliveryService {
     private OffsetDateTime now() { return OffsetDateTime.now(ZoneOffset.UTC); }
 
     private record VersionContext(UUID id, int durationMinutes, String skill) { }
-    private record AiBudget(boolean unlimited, Integer monthlyLimit) { }
     private record CriterionDetails(Map<String, BigDecimal> bands, Map<String, String> feedback,
                                     Map<String, List<String>> evidence) { }
     private record SubmittedResponse(UUID id, String taskKey, String text) { }

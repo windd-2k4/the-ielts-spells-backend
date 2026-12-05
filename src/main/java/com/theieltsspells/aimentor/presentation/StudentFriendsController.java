@@ -31,6 +31,17 @@ public class StudentFriendsController {
 
     private final StudentFriendsService service;
 
+    public record PresenceRequest(@jakarta.validation.constraints.NotBlank
+            @jakarta.validation.constraints.Pattern(regexp="ONLINE|OFFLINE|IN_MATCH|IN_PRACTICE|BUSY") String activity) {}
+
+    @PostMapping("/presence")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Void> presence(@AuthenticationPrincipal Jwt jwt,
+            @jakarta.validation.Valid @RequestBody PresenceRequest body) {
+        service.updatePresence(UUID.fromString(jwt.getSubject()), body.activity());
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Danh sách bạn bè thật & lời mời kết bạn đang chờ")
@@ -122,5 +133,24 @@ public class StudentFriendsController {
         } catch (IllegalStateException ex) {
             return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
         }
+    }
+
+    @org.springframework.web.bind.annotation.GetMapping("/challenges/{id}")
+    @PreAuthorize("isAuthenticated()")
+    public StudentFriendsService.ChallengeDto challenge(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
+        return service.getChallenge(UUID.fromString(jwt.getSubject()), id);
+    }
+
+    @org.springframework.web.bind.annotation.DeleteMapping("/challenges/{id}")
+    @PreAuthorize("isAuthenticated()")
+    public StudentFriendsService.ChallengeDto cancelChallenge(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
+        return service.cancelChallenge(UUID.fromString(jwt.getSubject()), id);
+    }
+
+    // Compatibility for installed clients that used POST before the DELETE contract.
+    @PostMapping("/challenges/{id}/cancel")
+    @PreAuthorize("isAuthenticated()")
+    public StudentFriendsService.ChallengeDto cancelChallengeLegacy(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
+        return service.cancelChallenge(UUID.fromString(jwt.getSubject()), id);
     }
 }

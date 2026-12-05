@@ -22,6 +22,10 @@ This file is the operating contract for AI agents working in this repository. Re
 
 ## 2. Work safely in the existing repository
 
+### Protected real business finance
+
+Never change finance, billing, invoices, payments, SePay/e-invoice integrations, their migrations/configuration or shared behavior unless the user explicitly requests that financial change. Course/enrollment/Basic-Pro/AI/upgrade requests do not grant that authorization. Keep manual access plans and upgrade requests independent of payment flows; preserve financial data. Read-only inspection and existing tests are permitted. See `../AGENTS.md` for the workspace-wide rule.
+
 Before editing:
 
 1. Read this file, the root `README.md`, relevant module code, and the sibling frontend `AGENTS.md` for cross-repository work.
@@ -31,6 +35,10 @@ Before editing:
 5. Do not claim a defect is fixed until the relevant verification has actually run.
 
 Never use `git reset --hard`, `git checkout --`, broad recursive deletion, or automatic database reset. Never expose values from `.env`, JWTs, Supabase service-role keys, database passwords, or signed URLs in logs, patches, screenshots, tests, or responses.
+
+### Build output and IDE startup
+
+Do not run Maven clean/recompile against `target/classes` while the IDE/application is starting or another build is reading that output. This can make Hibernate discover an entity and then fail to load its class. Serialize builds and application startup, or give verification a separate output directory; preserve the `target/test-classes` suffix there so ArchUnit excludes test classes. For a startup `ClassNotFoundException`, check source, runtime classpath and generated classes before changing entities or database mappings. A clean compile must finish successfully before starting the IDE run configuration. Build-output cleanup must be restricted to the verified generated directory, never database/data directories.
 
 ## 3. Ownership and dependency rules
 

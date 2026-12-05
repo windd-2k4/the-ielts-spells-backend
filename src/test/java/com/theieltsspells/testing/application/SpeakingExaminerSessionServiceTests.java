@@ -18,6 +18,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 
 @ExtendWith(MockitoExtension.class)
 class SpeakingExamSessionServiceTests {
+    @Mock com.theieltsspells.identity.StudentPlanService access;
     @Mock JdbcTemplate jdbc;
     @Mock SpeakingAudioService audioService;
     @Mock SpeakingExaminerQuestionPlanner planner;
@@ -27,7 +28,7 @@ class SpeakingExamSessionServiceTests {
 
     @BeforeEach
     void setUp() {
-        service = new SpeakingExamSessionService(jdbc, audioService, planner, speechService, evaluationService);
+        service = new SpeakingExamSessionService(access, jdbc, audioService, planner, speechService, evaluationService);
     }
 
     @Test
