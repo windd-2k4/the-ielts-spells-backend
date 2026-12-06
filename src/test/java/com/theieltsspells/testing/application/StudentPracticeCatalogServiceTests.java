@@ -68,4 +68,11 @@ class StudentPracticeCatalogServiceTests {
                 .endsWith("…")
                 .hasSizeLessThanOrEqualTo(160);
     }
+
+    @Test
+    void resolvesListeningAudioModeWithPerPartDefaultForLegacyTests() {
+        assertThat(service.listeningAudioMode(SkillType.LISTENING, Map.of())).isEqualTo("PER_PART");
+        assertThat(service.listeningAudioMode(SkillType.LISTENING, Map.of("audioMode", "FULL_AUDIO"))).isEqualTo("FULL_AUDIO");
+        assertThat(service.listeningAudioMode(SkillType.READING, Map.of("audioMode", "FULL_AUDIO"))).isNull();
+    }
 }

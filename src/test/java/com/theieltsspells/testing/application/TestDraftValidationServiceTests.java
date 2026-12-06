@@ -38,6 +38,38 @@ class TestDraftValidationServiceTests {
     }
 
     @Test
+    void acceptsCompleteListeningFullTestWithSingleFullAudio() {
+        var partWithoutAudio = Map.<String, Object>of(
+                "questionGroups", List.of(Map.of(
+                        "title", "Questions 1-1",
+                        "instructions", "Choose the correct answer.",
+                        "questions", List.of(Map.of(
+                                "number", 1,
+                                "prompt", "Where will the speakers meet?",
+                                "correctAnswers", List.of("A")
+                        ))
+                ))
+        );
+        var validContent = Map.<String, Object>of(
+                "audioMode", "FULL_AUDIO",
+                "fullAudioUrl", "https://files.example.test/full.mp3",
+                "parts", List.of(partWithoutAudio, partWithoutAudio, partWithoutAudio, partWithoutAudio)
+        );
+        var missingFullAudio = Map.<String, Object>of(
+                "audioMode", "FULL_AUDIO",
+                "parts", List.of(partWithoutAudio, partWithoutAudio, partWithoutAudio, partWithoutAudio)
+        );
+
+        var validResult = service.validate(test(SkillType.LISTENING, "FULL_TEST", validContent));
+        var invalidResult = service.validate(test(SkillType.LISTENING, "FULL_TEST", missingFullAudio));
+
+        assertTrue(validResult.publishable());
+        assertTrue(validResult.issues().isEmpty());
+        assertFalse(invalidResult.publishable());
+        assertTrue(invalidResult.issues().stream().anyMatch(issue -> issue.id().equals("listening-full-audio")));
+    }
+
+    @Test
     void preventsPublishingAnIncompleteSpeakingCueCard() {
         var content = Map.<String, Object>of("parts", List.of(Map.of(
                 "partNo", 2,

@@ -28,6 +28,7 @@ public record StudentPracticeCatalogItemResponse(
         UUID activeAttemptId,
         OffsetDateTime activeAttemptExpiresAt,
         BigDecimal lastScore,
-        boolean deliveryReady
+        boolean deliveryReady,
+        String audioMode
 ) {
 }

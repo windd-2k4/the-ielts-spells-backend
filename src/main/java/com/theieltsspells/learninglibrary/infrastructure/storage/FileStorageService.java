@@ -34,7 +34,7 @@ public class FileStorageService implements FileStorage {
     public FileStorageService(FileStorageProperties properties, RestClient.Builder restClientBuilder) {
         this.properties = properties;
         HttpClient jdkClient = HttpClient.newBuilder()
-                .version(HttpClient.Version.HTTP_2)
+                .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofSeconds(60))
                 .build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(jdkClient);
@@ -162,7 +162,7 @@ public class FileStorageService implements FileStorage {
             var body = file.getBytes();
             var key = requireSupabaseKey();
             var status = httpClient.post()
-                    .uri(objectUri(bucketName, objectPath))
+                    .uri(uploadObjectUri(bucketName, objectPath))
                     .header("Authorization", "Bearer " + key)
                     .header("apikey", key)
                     .header("x-upsert", "true")
@@ -193,7 +193,7 @@ public class FileStorageService implements FileStorage {
         try {
             var key = requireSupabaseKey();
             var status = httpClient.post()
-                    .uri(objectUri(bucketName, objectPath))
+                    .uri(uploadObjectUri(bucketName, objectPath))
                     .header("Authorization", "Bearer " + key)
                     .header("apikey", key)
                     .header("x-upsert", "true")
@@ -251,6 +251,18 @@ public class FileStorageService implements FileStorage {
     private URI objectUri(String bucket, String objectPath) {
         if (supabaseUrl == null || supabaseUrl.isBlank()) throw new BusinessRuleException("Chưa cấu hình SUPABASE_URL cho Storage");
         return URI.create(supabaseUrl.replaceAll("/$", "") + "/storage/v1/object/" + bucket + "/" + objectPath);
+    }
+
+    private URI uploadObjectUri(String bucket, String objectPath) {
+        var original = objectUri(bucket, objectPath);
+        // Hosted Storage has a dedicated upload ingress. Keep custom/self-hosted URLs
+        // and every read/sign/delete request on their existing endpoints.
+        String host = original.getHost();
+        if ("https".equalsIgnoreCase(original.getScheme()) && host != null
+                && host.matches("[a-z0-9-]+\\.supabase\\.co")) {
+            return URI.create(original.toString().replaceFirst("\\.supabase\\.co(?=[:/])", ".storage.supabase.co"));
+        }
+        return original;
     }
 
     private URI signUri(String bucket, String objectPath) {

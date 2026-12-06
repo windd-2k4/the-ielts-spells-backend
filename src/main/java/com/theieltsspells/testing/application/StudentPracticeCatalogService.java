@@ -240,7 +240,8 @@ public class StudentPracticeCatalogService {
                             || itemCount(skill, content, 0) > 0;
                     case WRITING, SPEAKING -> sectionsCount(skill, content) > 0;
                     default -> false;
-                }
+                },
+                listeningAudioMode(skill, content)
         );
     }
 
@@ -411,6 +412,16 @@ public class StudentPracticeCatalogService {
 
     Map<String, Object> catalogCover(SkillType skill, Map<String, Object> content) {
         return com.theieltsspells.testing.PublishedTestCover.resolve(skill, content);
+    }
+
+    String listeningAudioMode(SkillType skill, Map<String, Object> content) {
+        if (skill != SkillType.LISTENING) {
+            return null;
+        }
+        Object rawMode = content != null ? content.get("audioMode") : null;
+        return rawMode != null && "FULL_AUDIO".equalsIgnoreCase(rawMode.toString().trim())
+                ? "FULL_AUDIO"
+                : "PER_PART";
     }
 
     @SuppressWarnings("unchecked")

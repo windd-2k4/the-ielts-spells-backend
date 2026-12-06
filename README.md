@@ -1,5 +1,13 @@
 # The IELTS Spells Backend
 
+## Supabase Storage: upload audio lớn
+
+Upload vào Supabase hosted dùng hostname Storage trực tiếp `https://<project>.storage.supabase.co`, theo [hướng dẫn Supabase](https://supabase.com/docs/guides/storage/uploads/resumable-uploads). Kết nối upload qua hostname project thông thường có thể bị ngắt dù yêu cầu đọc vẫn thành công. `FileStorageService` chỉ đổi ingress cho hai hàm upload; GET, ký URL, DELETE, bucket và object path giữ nguyên. Custom domain và Supabase self-hosted không bị đổi. Không cần biến môi trường, API hoặc migration mới.
+
+Kiểm tra: `mvn "-Dspring.config.import=" "-Dtest=FileStorageServiceTests,ListeningReviewMetadataTests,ReadingPublishGateIntegrationTest" test` (24 ca). Bao gồm upload multipart/bytes trên 6 MB, lỗi provider, đọc file cũ và chế độ audio full/section.
+
+Bốn file `P1-9.mp3`, `P2-8.mp3`, `P3-11.mp3`, `P4-9.mp3` của draft Listening `9e255954-0dd3-40fa-89f4-2fb1780b4e42` đã chuyển sang Supabase ngày 2026-12-06. Đã tải ngược và đối chiếu SHA-256 cả bốn file trước khi chuyển metadata trong một transaction. Giữ nguyên file ID, object path, nội dung draft và các file khác. File local còn lại chỉ là bản sao lưu; đề đọc nguồn Supabase. Báo cáo vận hành nằm trong `review-audio-migration.log`, bản sao metadata trước chuyển tại `target/review-audio-migration-backup.tsv`.
+
 ## Flyway V126: trùng phiên bản giữa hai migration
 
 V126 đã áp dụng là `V126__expand_economy_and_achievements.sql` (checksum `-1988026479`), giữ nguyên từ `origin/yami`. Phần PvP mới dùng `V128__verified_mobile_pvp.sql`; V127 giữ nguyên. V128 không thêm lại `rank_shields` vì cột này đã được V126 tạo.

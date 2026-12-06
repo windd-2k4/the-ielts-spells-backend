@@ -668,6 +668,41 @@ class ReadingPublishGateIntegrationTest {
                 studentDeliveryService.getAttempt(attempt.attemptId(), studentId).remainingSeconds());
     }
 
+    @Test
+    @SuppressWarnings("unchecked")
+    void listeningKeepsFullDeliveryAndPublishesSectionReviewOnlyAfterSubmission() {
+        var source = (List<Map<String, Object>>) createValidReadingBuilderContent(4, 40).get("passages");
+        var parts = new ArrayList<Map<String, Object>>();
+        for (var passage : source) {
+            var part = new LinkedHashMap<String, Object>(passage);
+            int partNo = (int) part.get("passageNo");
+            part.put("partNo", partNo);
+            part.put("transcriptHtml", "<p>Evidence for section " + partNo + "</p>");
+            part.put("reviewAudio", Map.of("url", "part" + partNo + ".mp3", "durationSeconds", 400));
+            var group = ((List<Map<String, Object>>) part.get("questionGroups")).getFirst();
+            group.put("questionTimestamps", Map.of(String.valueOf((partNo - 1) * 10 + 1), "12:13"));
+            group.put("questionReviewTimestamps", Map.of(String.valueOf((partNo - 1) * 10 + 1), "01:13"));
+            parts.add(part);
+        }
+        var created = testBankService.create(new TestBankRequest("Hybrid listening", "Review media",
+                SkillType.LISTENING, "FULL_TEST", 40, "v1", List.of("LISTENING"),
+                Map.of("audioMode", "FULL_AUDIO", "fullAudioUrl", "full.mp3", "parts", parts), null), actorId);
+        var published = testBankService.changeStatus(created.id(), "PUBLISHED", created.draftRevision(), actorId, true);
+        UUID studentId = UUID.randomUUID();
+        jdbc.update("insert into public.profiles (id, email, full_name) values (?, ?, ?)", studentId, studentId + "@example.test", "Review QA");
+        jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)", studentId, "REV-" + studentId.toString().substring(0, 8));
+        var attempt = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
+        assertEquals("full.mp3", attempt.sections().get(1).get("audioUrl"));
+        assertFalse(attempt.sections().get(1).containsKey("reviewAudio"));
+        assertFalse(attempt.sections().get(1).toString().contains("questionReviewTimestamps"));
+        studentDeliveryService.submit(attempt.attemptId(), studentId);
+        var reviewed = studentDeliveryService.getAttempt(attempt.attemptId(), studentId);
+        assertEquals("full.mp3", reviewed.sections().get(1).get("audioUrl"));
+        assertEquals("part2.mp3", ((Map<?, ?>) reviewed.sections().get(1).get("reviewAudio")).get("url"));
+        assertTrue(reviewed.sections().get(1).toString().contains("11=01:13"));
+        assertTrue(reviewed.sections().get(1).toString().contains("reviewAudioSeparate=true"));
+    }
+
     private TestBankResponse createSingleReading(String title, Map<String, Object> content) {
         return testBankService.create(new TestBankRequest(
                 title, "Description", SkillType.READING, "SINGLE_SKILL", 15,

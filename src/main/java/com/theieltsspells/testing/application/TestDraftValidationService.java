@@ -47,7 +47,12 @@ class TestDraftValidationService {
     }
 
     private void validateListening(TestBankResponse test, List<TestValidationIssueResponse> issues) {
-        var parts = maps(test.builderContent().get("parts"));
+        var content = test.builderContent() != null ? test.builderContent() : Map.<String, Object>of();
+        var parts = maps(content.get("parts"));
+        boolean isFullAudio = "FULL_TEST".equals(test.testType())
+                && "FULL_AUDIO".equalsIgnoreCase(text(content.get("audioMode")));
+        String fullAudioUrl = text(content.get("fullAudioUrl"));
+
         if ("FULL_TEST".equals(test.testType()) && parts.size() != 4) {
             error(issues, "listening-parts", "Cấu trúc Listening", null,
                     "Full Listening cần có đúng 4 Part.", "listening-question-panel");
@@ -56,11 +61,15 @@ class TestDraftValidationService {
             error(issues, "listening-empty", "Cấu trúc Listening", null,
                     "Đề Listening chưa có Part nào.", "listening-question-panel");
         }
+        if (isFullAudio && isBlank(fullAudioUrl)) {
+            error(issues, "listening-full-audio", "Audio Full Listening", null,
+                    "Chưa tải file audio tổng cho cả bài thi.", "listening-question-panel");
+        }
         for (int index = 0; index < parts.size(); index++) {
             var part = parts.get(index);
             int partNo = number(part.get("partNo"), index + 1);
             String title = "Listening Part " + partNo;
-            if (isBlank(text(part.get("audioUrl")))) {
+            if (!isFullAudio && isBlank(text(part.get("audioUrl")))) {
                 error(issues, "listening-" + partNo + "-audio", title, null,
                         "Chưa tải audio cho Part này.", "listening-question-panel");
             }

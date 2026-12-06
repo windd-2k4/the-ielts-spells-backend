@@ -572,7 +572,7 @@ public class StudentReadingDeliveryService {
                 attempt.origin(), attempt.testVersionId(), attempt.status(),
                 attempt.startedAt(), attempt.expiresAt(), effectiveRemainingSeconds(attempt),
                 attempt.title(), attempt.description(), attempt.showResultAfterSubmit(),
-                studentSections(attempt.testVersionId()), savedResponseDtos(storedResponses(attempt.id())),
+                studentSections(attempt.testVersionId(), !"IN_PROGRESS".equals(attempt.status()) && attempt.showResultAfterSubmit()), savedResponseDtos(storedResponses(attempt.id())),
                 annotations(attempt.id()),
                 attempt.autoScore(), attempt.finalScore()
         );
@@ -611,7 +611,7 @@ public class StudentReadingDeliveryService {
         );
     }
 
-    private List<Map<String, Object>> studentSections(UUID versionId) {
+    private List<Map<String, Object>> studentSections(UUID versionId, boolean reviewVisible) {
         var sections = jdbc.query("""
                 select id, section_key, section_no, title, content_html
                 from public.test_version_sections where test_version_id = ? order by display_order
@@ -702,6 +702,12 @@ public class StudentReadingDeliveryService {
         if (rawBuilderContent != null && !rawBuilderContent.isBlank()) {
             try {
                 Map<String, Object> builderMap = readMap(rawBuilderContent);
+                Object rawAudioMode = builderMap.get("audioMode");
+                boolean isFullAudio = rawAudioMode != null && "FULL_AUDIO".equalsIgnoreCase(rawAudioMode.toString().trim());
+                String fullAudioUrl = builderMap.get("fullAudioUrl") instanceof String s && !s.isBlank() ? s.trim() : null;
+                String fullAudioFilename = builderMap.get("fullAudioFilename") instanceof String s && !s.isBlank() ? s.trim() : null;
+                Object fullAudioDuration = builderMap.get("fullAudioDurationSeconds");
+
                 List<Map<String, Object>> parts = builderMap.containsKey("parts") ? maps(builderMap.get("parts"))
                         : (builderMap.containsKey("listeningParts") ? maps(builderMap.get("listeningParts")) : List.of());
                 var partByNo = new LinkedHashMap<Integer, Map<String, Object>>();
@@ -714,11 +720,20 @@ public class StudentReadingDeliveryService {
                 for (var sec : sections) {
                     int sNo = (int) sec.get("sectionNo");
                     var part = partByNo.get(sNo);
-                    if (part != null) {
-                        if (part.get("audioUrl") != null) sec.put("audioUrl", part.get("audioUrl"));
+                    if (isFullAudio && fullAudioUrl != null) {
+                        sec.put("audioMode", "FULL_AUDIO");
+                        sec.put("audioUrl", fullAudioUrl);
+                        if (fullAudioFilename != null) sec.put("audioFilename", fullAudioFilename);
+                        if (fullAudioDuration != null) sec.put("audioDurationSeconds", fullAudioDuration);
+                    } else if (part != null) {
+                        if (part.get("audioUrl") != null) {
+                            sec.put("audioMode", "PER_PART");
+                            sec.put("audioUrl", part.get("audioUrl"));
+                        }
                         if (part.get("audioFilename") != null) sec.put("audioFilename", part.get("audioFilename"));
                         if (part.get("audioDurationSeconds") != null) sec.put("audioDurationSeconds", part.get("audioDurationSeconds"));
                     }
+                    ListeningReviewMetadata.apply(sec, part, reviewVisible);
                 }
             } catch (Exception ignored) {
             }

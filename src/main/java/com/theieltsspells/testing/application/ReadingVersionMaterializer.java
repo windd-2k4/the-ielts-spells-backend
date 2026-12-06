@@ -327,6 +327,7 @@ class ReadingVersionMaterializer {
         copy(group, config, "illustration");
         copy(group, config, "linkedAudioTimestamp");
         copy(group, config, "questionTimestamps");
+        copy(group, config, "questionReviewTimestamps");
         copy(group, config, "questionEvidenceQuotes");
         return config;
     }
