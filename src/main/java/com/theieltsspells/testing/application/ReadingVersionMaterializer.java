@@ -56,6 +56,7 @@ class ReadingVersionMaterializer {
                 materializeGroup(testVersionId, sectionId, groups.get(groupIndex), groupIndex);
             }
         }
+        repairEvidenceOffsets(testVersionId);
     }
 
     @Transactional
@@ -66,6 +67,31 @@ class ReadingVersionMaterializer {
                 Integer.class, testVersionId);
         if (count == null || count == 0) {
             materialize(testVersionId, content);
+        }
+        repairEvidenceOffsets(testVersionId);
+    }
+
+    /** Repair legacy ranges only; quotes, question IDs, answers and published passage text remain unchanged. */
+    @Transactional
+    void repairEvidenceOffsets(UUID testVersionId) {
+        var repairs = jdbc.query("""
+                select evidence.id, evidence.start_offset, evidence.end_offset, evidence.quote,
+                  evidence.prefix_text, evidence.suffix_text, section.content_html
+                from public.test_version_question_evidence evidence
+                join public.test_version_questions question on question.id = evidence.question_id
+                join public.test_version_question_groups groups on groups.id = question.group_id
+                join public.test_version_sections section on section.id = groups.section_id
+                where evidence.test_version_id = ? and evidence.evidence_mode <> 'NO_DIRECT_EVIDENCE'
+                """, (rs, ignored) -> {
+            String text = ReadingEvidenceOffsets.passageText(rs.getString("content_html"));
+            var range = ReadingEvidenceOffsets.resolve(text, rs.getObject("start_offset", Integer.class),
+                    rs.getObject("end_offset", Integer.class), rs.getString("quote"),
+                    rs.getString("prefix_text"), rs.getString("suffix_text"));
+            return range == null || (range.start() == rs.getInt("start_offset") && range.end() == rs.getInt("end_offset"))
+                    ? null : new Object[]{range.start(), range.end(), rs.getObject("id", UUID.class)};
+        }, testVersionId);
+        for (var repair : repairs) {
+            if (repair != null) jdbc.update("update public.test_version_question_evidence set start_offset = ?, end_offset = ? where id = ?", repair);
         }
     }
 

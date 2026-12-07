@@ -17,6 +17,8 @@ public record StudentReadingAttemptResponse(
         OffsetDateTime startedAt,
         OffsetDateTime expiresAt,
         long remainingSeconds,
+        String timerMode,
+        long elapsedSeconds,
         String title,
         String description,
         boolean allowResultAfterSubmit,

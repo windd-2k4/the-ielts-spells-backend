@@ -2,6 +2,7 @@ package com.theieltsspells.studentportal.application;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.theieltsspells.aimentor.StudentStreakService;
 import com.theieltsspells.shared.application.BusinessRuleException;
 import com.theieltsspells.shared.application.ResourceNotFoundException;
 import com.theieltsspells.studentportal.application.dto.StudentCourseResponse;
@@ -188,8 +189,7 @@ public class StudentPortalService {
                 values (?, 30)
                 on conflict (student_id) do nothing
                 """, studentId);
-        com.theieltsspells.aimentor.application.StudentEconomyService
-                .syncStreakWithFreezeShields(jdbc, studentId, BUSINESS_TIME_ZONE);
+        StudentStreakService.syncWithFreezeShields(jdbc, studentId, BUSINESS_TIME_ZONE);
 
         jdbc.update("""
                 insert into public.student_mobile_activities

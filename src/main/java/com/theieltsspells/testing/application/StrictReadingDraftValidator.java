@@ -125,6 +125,21 @@ final class StrictReadingDraftValidator {
         for (int groupIndex = 0; groupIndex < groups.size(); groupIndex++) {
             validateGroup(groups.get(groupIndex), passageIndex, groupIndex, sectionTitle,
                     issues, seenIds, allQuestions);
+            String passageText = ReadingEvidenceOffsets.passageText(
+                    com.theieltsspells.shared.util.HtmlSanitizer.sanitize(text(passage.get("content"))));
+            for (var question : maps(groups.get(groupIndex).get("questions"))) {
+                var spans = question.containsKey("evidenceSpans") ? maps(question.get("evidenceSpans"))
+                        : List.of(map(question.get("passageSpan")));
+                for (var span : spans) {
+                    String quote = text(span.get("quote"));
+                    if ("NO_DIRECT_EVIDENCE".equals(normalized(span.get("mode"))) || quote.isBlank()) continue;
+                    if (ReadingEvidenceOffsets.resolve(passageText, nullableInteger(span.get("start")),
+                            nullableInteger(span.get("end")), quote, text(span.get("prefix")), text(span.get("suffix"))) == null) {
+                        error(issues, text(question.get("id")) + "-evidence-quote", sectionTitle,
+                                number(question.get("number"), 0), "Đoạn trích bằng chứng không tồn tại trong Passage.", text(question.get("id")));
+                    }
+                }
+            }
         }
     }
 

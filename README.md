@@ -559,3 +559,14 @@ JWT hợp lệ nhưng tài khoản không có authority cần thiết. Kiểm tr
 - Thay đổi contract theo workflow backend-first, sau đó đồng bộ frontend.
 - Chạy `mvn verify` trước khi bàn giao thay đổi backend có code.
 - Không commit `.env`, file upload local, log, token hoặc credential.
+
+
+## Reading: chấm cụm chọn nhiều và chế độ thi liên tục
+
+Reading `POST /api/v1/student/reading/attempts/{id}/resume` nhận query tùy chọn `mode=EXAM|PRACTICE`. EXAM được lưu trong metadata của lượt SELF_PRACTICE, không thể đổi ngược bằng request PRACTICE; pause không thay deadline, resume sau hạn chấm EXPIRED. Phiên luyện tập vẫn tạm dừng được. Ngân sách không tự tăng/reset khi hết giờ; phép tính giờ dùng clock PostgreSQL thống nhất. Attempt DTO bổ sung `timerMode` và `elapsedSeconds` (thời gian hoạt động, không gồm pause).
+
+Cụm MULTIPLE_ANSWERS được tách thành từng ô số trước chấm: lựa chọn đúng được một điểm, không đếm trùng, không lan sang cụm kế tiếp. API vẫn nhận cả `{value}` và `{values}`. Không tự chấm lại các lượt đã nộp trước bản sửa.
+
+Khi xuất bản hoặc bắt đầu đề, materializer chuẩn hóa tọa độ evidence theo textContent UTF-16 của passage đã sanitize, giữ quote/đáp án/lời giải. Publish validation chặn quote không tìm được trong passage. Các khoảng cũ có thể tìm lại được sẽ sửa tại normalized evidence rows khi bắt đầu đề; không thay passage hoặc ID câu hỏi. Không thêm migration, biến môi trường hay thay đổi quyền.
+
+Kiểm tra: `ReadingAutoGraderTests`, `ReadingEvidenceOffsetsTests`, `ReadingDraftValidatorTests`, `ReadingPublishGateIntegrationTest`, `ReadingQuestionTypeCompatibilityIntegrationTest` (57 test); PostgreSQL riêng, không dùng database vận hành để chạy fixture. Báo cáo regression VOL10: `../artifacts/reading-vol10-qa/`. Sau khi Student Portal chuyển sang public facade `StudentStreakService`, `ModularityTests` không còn báo dependency trực tiếp vào application type nội bộ của module AI mentor.

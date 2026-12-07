@@ -664,7 +664,7 @@ class ReadingPublishGateIntegrationTest {
                 where id = ?
                 """, attempt.attemptId());
         studentDeliveryService.pauseAttempt(attempt.attemptId(), studentId);
-        assertEquals(15 * 60,
+        assertEquals(0,
                 studentDeliveryService.getAttempt(attempt.attemptId(), studentId).remainingSeconds());
     }
 
@@ -701,6 +701,77 @@ class ReadingPublishGateIntegrationTest {
         assertEquals("part2.mp3", ((Map<?, ?>) reviewed.sections().get(1).get("reviewAudio")).get("url"));
         assertTrue(reviewed.sections().get(1).toString().contains("11=01:13"));
         assertTrue(reviewed.sections().get(1).toString().contains("reviewAudioSeparate=true"));
+    }
+
+    @Test
+    void resultDurationExcludesTimeWhilePracticeIsPaused() {
+        UUID studentId = UUID.randomUUID();
+        jdbc.update("insert into public.profiles(id, email, full_name) values (?, ?, ?)", studentId, studentId + "@example.test", "Paused duration QA");
+        jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)", studentId, "PD-" + studentId.toString().substring(0, 8));
+        var test = createSingleReading("Paused duration", createValidReadingBuilderContent(1, 3));
+        var published = testBankService.changeStatus(test.id(), "PUBLISHED", test.draftRevision(), actorId, true);
+        var attempt = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
+        jdbc.update("update public.test_attempts set started_at = now() - interval '1 hour', expires_at = now() - interval '45 minutes' where id = ?", attempt.attemptId());
+        studentDeliveryService.submit(attempt.attemptId(), studentId);
+        assertEquals(0, studentDeliveryService.getAttempt(attempt.attemptId(), studentId).elapsedSeconds());
+    }
+
+    @Test
+    void examDeadlineCannotBePausedExtendedOrResetByPracticeResume() {
+        UUID studentId = UUID.randomUUID();
+        jdbc.update("insert into public.profiles(id, email, full_name) values (?, ?, ?)",
+                studentId, studentId + "@example.test", "Exam timer QA");
+        jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)",
+                studentId, "ET-" + studentId.toString().substring(0, 8));
+        var test = createSingleReading("Exam timer", createValidReadingBuilderContent(1, 5));
+        var published = testBankService.changeStatus(test.id(), "PUBLISHED", test.draftRevision(), actorId, true);
+        var first = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
+        var exam = studentDeliveryService.resumeAttempt(first.attemptId(), studentId, "EXAM");
+        assertEquals("EXAM", exam.timerMode());
+        assertTrue(exam.remainingSeconds() <= 900);
+        studentDeliveryService.pauseAttempt(exam.attemptId(), studentId);
+        assertNull(jdbc.queryForObject("select paused_remaining_seconds from public.test_attempts where id = ?", Long.class, exam.attemptId()));
+        assertEquals(exam.expiresAt(), studentDeliveryService.resumeAttempt(exam.attemptId(), studentId, "PRACTICE").expiresAt());
+        jdbc.update("update public.test_attempts set expires_at = now() - interval '1 minute' where id = ?", exam.attemptId());
+        var expired = studentDeliveryService.resumeAttempt(exam.attemptId(), studentId, "PRACTICE");
+        assertEquals("EXPIRED", expired.status());
+        assertEquals("EXAM", expired.timerMode());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void gradesPartialMultipleAnswerClusterAndRepairsPersistedEvidence() {
+        var content = createValidReadingBuilderContent(1, 3);
+        var passage = passages(content).getFirst();
+        var group = ((List<Map<String, Object>>) passage.get("questionGroups")).getFirst();
+        group.put("typeFormat", "MULTIPLE_ANSWERS");
+        group.put("requiredAnswerCount", 3);
+        var questions = (List<Map<String, Object>>) group.get("questions");
+        var options = new ArrayList<Map<String, Object>>();
+        for (String code : List.of("B", "D", "E", "F")) options.add(Map.of("id", "option-" + code, "code", code, "text", code));
+        for (int i = 0; i < questions.size(); i++) {
+            var q = questions.get(i);
+            q.put("typeFormat", "MULTIPLE_ANSWERS");
+            q.put("correctAnswers", List.of("option-B", "option-D", "option-E"));
+            q.put("options", options);
+            q.put("explanation", "Two of three choices should earn two marks.");
+            q.put("evidenceSpans", List.of(Map.of("start", 0, "end", 9999, "quote", "This", "mode", "DIRECT_QUOTE")));
+        }
+        var test = createSingleReading("Partial marking", content);
+        var published = testBankService.changeStatus(test.id(), "PUBLISHED", test.draftRevision(), actorId, true);
+        UUID studentId = UUID.randomUUID();
+        jdbc.update("insert into public.profiles(id, email, full_name) values (?, ?, ?)", studentId, studentId + "@example.test", "Partial QA");
+        jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)", studentId, "PA-" + studentId.toString().substring(0, 8));
+        var attempt = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
+        var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        var answer = mapper.valueToTree(Map.of("values", List.of("option-D", "option-E", "option-F")));
+        studentDeliveryService.saveResponses(attempt.attemptId(), new com.theieltsspells.testing.application.dto.SaveReadingResponsesRequest(
+                List.of(new com.theieltsspells.testing.application.dto.SaveReadingResponseItem("q-id-1", answer, 1))), studentId);
+        var result = studentDeliveryService.submit(attempt.attemptId(), studentId);
+        assertEquals(2, result.correctCount());
+        assertEquals(1, result.incorrectCount());
+        assertEquals(0, result.unansweredCount());
+        assertEquals(4, result.questions().getFirst().evidenceSpans().getFirst().end());
     }
 
     private TestBankResponse createSingleReading(String title, Map<String, Object> content) {

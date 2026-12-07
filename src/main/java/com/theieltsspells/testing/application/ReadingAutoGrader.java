@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.Set;
 
 /** Server-side scorer for the normalized Reading version model. */
@@ -22,12 +24,49 @@ final class ReadingAutoGrader {
         var expected = normalize(question.correctAnswers());
         var accepted = normalize(question.acceptableAnswers());
         boolean correct;
-        if (isMultiple(question)) {
+        if ("MULTIPLE_ANSWERS".equals(question.typeFormat()) && answer.has("value") && !answer.has("values")) {
+            correct = actual.size() == 1 && expected.contains(actual.getFirst());
+        } else if (isMultiple(question)) {
             correct = new LinkedHashSet<>(actual).equals(new LinkedHashSet<>(expected));
         } else {
             correct = actual.size() == 1 && (expected.contains(actual.getFirst()) || accepted.contains(actual.getFirst()));
         }
         return new Evaluation(correct, correct ? question.maxScore() : BigDecimal.ZERO, actual);
+    }
+
+    /** One answer per numbered IELTS slot; repeated cluster payloads must not earn repeated marks. */
+    Map<String, String> multipleAnswerSlots(List<QuestionDefinition> questions, Map<String, JsonNode> answers) {
+        var slots = new LinkedHashMap<String, String>();
+        var groups = new LinkedHashMap<String, List<QuestionDefinition>>();
+        questions.stream().filter(q -> "MULTIPLE_ANSWERS".equals(q.typeFormat()))
+                .forEach(q -> groups.computeIfAbsent(q.groupKey(), ignored -> new ArrayList<>()).add(q));
+        for (var group : groups.values()) {
+            int count = Math.max(1, group.getFirst().correctAnswers().size());
+            for (int offset = 0; offset < group.size(); offset += count) {
+                var cluster = group.subList(offset, Math.min(group.size(), offset + count));
+                List<String> selected = List.of();
+                for (var q : cluster) {
+                    var answer = answers.get(q.questionKey());
+                    if (answer != null && answer.has("values")) {
+                        var values = new ArrayList<String>();
+                        collect(answer.get("values"), values);
+                        if (values.size() > selected.size()) selected = values;
+                    }
+                }
+                if (selected.isEmpty()) {
+                    selected = cluster.stream().map(q -> answers.get(q.questionKey()))
+                            .filter(a -> a != null && a.has("value"))
+                            .map(a -> a.path("value").asText()).filter(v -> !v.isBlank()).toList();
+                }
+                var seen = new LinkedHashSet<String>();
+                var unique = selected.stream().limit(cluster.size()).filter(v -> !v.isBlank())
+                        .filter(v -> seen.add(normalize(v))).toList();
+                for (int i = 0; i < cluster.size(); i++) {
+                    slots.put(cluster.get(i).questionKey(), i < unique.size() ? unique.get(i) : "");
+                }
+            }
+        }
+        return slots;
     }
 
     List<String> normalizedValues(JsonNode answer) {
@@ -75,6 +114,7 @@ final class ReadingAutoGrader {
 
     record QuestionDefinition(
             String questionKey,
+            String groupKey,
             int questionNo,
             String typeFormat,
             List<String> correctAnswers,

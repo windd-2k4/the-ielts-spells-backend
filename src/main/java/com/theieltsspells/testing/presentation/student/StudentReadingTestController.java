@@ -76,8 +76,10 @@ public class StudentReadingTestController {
     }
 
     @PostMapping("/attempts/{attemptId}/resume")
-    public StudentReadingAttemptResponse resume(@PathVariable UUID attemptId, @AuthenticationPrincipal Jwt jwt) {
-        return service.resumeAttempt(attemptId, studentId(jwt));
+    public StudentReadingAttemptResponse resume(@PathVariable UUID attemptId,
+                                                @RequestParam(required = false) String mode,
+                                                @AuthenticationPrincipal Jwt jwt) {
+        return service.resumeAttempt(attemptId, studentId(jwt), mode);
     }
 
     @PostMapping("/attempts/{attemptId}/pause")

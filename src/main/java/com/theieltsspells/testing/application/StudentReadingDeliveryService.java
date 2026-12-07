@@ -248,19 +248,32 @@ public class StudentReadingDeliveryService {
 
     @Transactional
     public StudentReadingAttemptResponse resumeAttempt(UUID attemptId, UUID studentId) {
+        return resumeAttempt(attemptId, studentId, null);
+    }
+
+    @Transactional
+    public StudentReadingAttemptResponse resumeAttempt(UUID attemptId, UUID studentId, String requestedMode) {
+        if (requestedMode != null && !List.of("EXAM", "PRACTICE").contains(requestedMode)) {
+            throw new BusinessRuleException("Chế độ làm bài không hợp lệ");
+        }
         var attempt = loadAttempt(attemptId, studentId, true);
         assertInProgress(attempt);
-        var pausedRemaining = pausedRemainingSeconds(attempt);
-        if ("SELF_PRACTICE".equals(attempt.origin())
-                && (pausedRemaining != null || remainingSeconds(attempt.expiresAt()) == 0)) {
-            long resumeBudget = pausedRemaining != null && pausedRemaining > 0
-                    ? pausedRemaining : fullDurationSeconds(attempt);
+        boolean startExam = "READING".equals(attempt.skill()) && "EXAM".equals(requestedMode)
+                && "SELF_PRACTICE".equals(attempt.origin()) && !"EXAM".equals(attempt.mode());
+        boolean exam = startExam || "EXAM".equals(attempt.mode());
+        if (exam && !startExam && isExpired(attempt)) {
+            finalizeAttempt(attempt, "EXPIRED");
+            return attemptPayload(loadAttempt(attemptId, studentId, false));
+        }
+        var paused = pausedRemainingSeconds(attempt);
+        if ("SELF_PRACTICE".equals(attempt.origin()) && (paused != null || startExam)) {
+            long budget = Math.min(fullDurationSeconds(attempt), paused != null
+                    ? Math.max(0, paused) : remainingSeconds(attempt.expiresAt()));
             jdbc.update("""
-                    update public.test_attempts
-                    set expires_at = now() + (? * interval '1 second'),
-                      paused_remaining_seconds = null, updated_at = now()
+                    update public.test_attempts set expires_at = ?, paused_remaining_seconds = null,
+                      metadata = coalesce(metadata, '{}'::jsonb) || cast(? as jsonb), updated_at = now()
                     where id = ? and status = 'IN_PROGRESS'
-                    """, resumeBudget, attempt.id());
+                    """, now().plusSeconds(budget), json(Map.of("timerMode", exam ? "EXAM" : "PRACTICE")), attempt.id());
         }
         return attemptPayload(loadAttempt(attemptId, studentId, false));
     }
@@ -269,7 +282,7 @@ public class StudentReadingDeliveryService {
     public void pauseAttempt(UUID attemptId, UUID studentId) {
         var attempt = loadAttempt(attemptId, studentId, true);
         if (!"SELF_PRACTICE".equals(attempt.origin()) || !"IN_PROGRESS".equals(attempt.status())
-                || pausedRemainingSeconds(attempt) != null) {
+                || "EXAM".equals(attempt.mode()) || pausedRemainingSeconds(attempt) != null) {
             return;
         }
         jdbc.update("""
@@ -476,6 +489,19 @@ public class StudentReadingDeliveryService {
 
     private void finalizeAttempt(AttemptContext attempt, String finalStatus) {
         var definitions = definitions(attempt.testVersionId());
+        var rawResponses = storedResponses(attempt.id());
+        var slots = grader.multipleAnswerSlots(definitions, rawResponses.stream()
+                .collect(Collectors.toMap(StoredResponse::questionKey, StoredResponse::answer)));
+        for (var question : definitions) {
+            if (!slots.containsKey(question.questionKey())) continue;
+            jdbc.update("""
+                    insert into public.test_attempt_responses(attempt_id, question_key, question_type,
+                      answer, normalized_answer, max_score, client_revision, answered_at, updated_at)
+                    values (?, ?, ?, cast(? as jsonb), '[]'::jsonb, ?, 1, now(), now())
+                    on conflict (attempt_id, question_key) do update set answer = excluded.answer
+                    """, attempt.id(), question.questionKey(), question.typeFormat(),
+                    json(Map.of("value", slots.get(question.questionKey()))), question.maxScore());
+        }
         var responses = storedResponses(attempt.id());
         var byKey = responses.stream().collect(Collectors.toMap(StoredResponse::questionKey, value -> value));
         BigDecimal totalScore = BigDecimal.ZERO;
@@ -515,7 +541,7 @@ public class StudentReadingDeliveryService {
         jdbc.update("""
                 update public.test_attempts
                 set status = cast(? as public.attempt_status), submitted_at = now(),
-                  auto_score = ?, final_score = ?, metadata = cast(? as jsonb),
+                  auto_score = ?, final_score = ?, metadata = coalesce(metadata, '{}'::jsonb) || cast(? as jsonb),
                   last_saved_at = now(), updated_at = now()
                 where id = ?
                 """, finalStatus, totalScore, totalScore, json(metadata), attempt.id());
@@ -571,6 +597,7 @@ public class StudentReadingDeliveryService {
                 attempt.id(), attempt.assignmentId(), attempt.courseId(), attempt.classActivityId(),
                 attempt.origin(), attempt.testVersionId(), attempt.status(),
                 attempt.startedAt(), attempt.expiresAt(), effectiveRemainingSeconds(attempt),
+                attempt.mode(), Math.max(0, fullDurationSeconds(attempt) - effectiveRemainingSeconds(attempt)),
                 attempt.title(), attempt.description(), attempt.showResultAfterSubmit(),
                 studentSections(attempt.testVersionId(), !"IN_PROGRESS".equals(attempt.status()) && attempt.showResultAfterSubmit()), savedResponseDtos(storedResponses(attempt.id())),
                 annotations(attempt.id()),
@@ -794,11 +821,11 @@ public class StudentReadingDeliveryService {
 
     private List<ReadingAutoGrader.QuestionDefinition> definitions(UUID versionId) {
         return jdbc.query("""
-                select question_key, question_no, type_format, correct_answers::text correct_answers,
+                select question_key, group_id::text group_key, question_no, type_format, correct_answers::text correct_answers,
                   acceptable_answers::text acceptable_answers, explanation, max_score
                 from public.test_version_questions where test_version_id = ? order by question_no
                 """, (rs, ignored) -> new ReadingAutoGrader.QuestionDefinition(
-                rs.getString("question_key"), rs.getInt("question_no"), rs.getString("type_format"),
+                rs.getString("question_key"), rs.getString("group_key"), rs.getInt("question_no"), rs.getString("type_format"),
                 readStrings(rs.getString("correct_answers")), readStrings(rs.getString("acceptable_answers")),
                 rs.getString("explanation"), rs.getBigDecimal("max_score")
         ), versionId);
@@ -1020,7 +1047,7 @@ public class StudentReadingDeliveryService {
                   activity.id class_activity_id,
                   assignment.opens_at, assignment.closes_at,
                   coalesce(assignment.max_attempts, 32767) max_attempts,
-                  coalesce(assignment.mode, 'PRACTICE') mode,
+                  coalesce(assignment.mode::text, attempt.metadata->>'timerMode', 'PRACTICE') mode,
                   assignment.duration_seconds,
                   coalesce(assignment.show_result_after_submit, true) show_result_after_submit,
                   assignment.archived_at,
@@ -1117,11 +1144,12 @@ public class StudentReadingDeliveryService {
 
     private long pauseBudgetSeconds(AttemptContext attempt) {
         long remaining = remainingSeconds(attempt.expiresAt());
-        return remaining > 0 ? remaining : fullDurationSeconds(attempt);
+        return Math.min(fullDurationSeconds(attempt), remaining);
     }
 
     private long fullDurationSeconds(AttemptContext attempt) {
-        return Math.max(1, attempt.durationMinutes()) * 60L;
+        return attempt.durationSeconds() != null && attempt.durationSeconds() > 0
+                ? attempt.durationSeconds() : Math.max(1, attempt.durationMinutes()) * 60L;
     }
 
     private Long pausedRemainingSeconds(AttemptContext attempt) {
@@ -1130,7 +1158,11 @@ public class StudentReadingDeliveryService {
 
     private long effectiveRemainingSeconds(AttemptContext attempt) {
         var paused = pausedRemainingSeconds(attempt);
-        return paused == null ? remainingSeconds(attempt.expiresAt()) : paused;
+        long remaining = paused == null ? remainingSeconds(attempt.expiresAt()) : paused;
+        if (paused == null && !"IN_PROGRESS".equals(attempt.status()) && attempt.submittedAt() != null) {
+            remaining = Math.max(0, attempt.expiresAt().toEpochSecond() - attempt.submittedAt().toEpochSecond());
+        }
+        return Math.min(fullDurationSeconds(attempt), remaining);
     }
 
     private boolean isExpired(AttemptContext attempt) {
@@ -1138,7 +1170,7 @@ public class StudentReadingDeliveryService {
     }
 
     private OffsetDateTime now() {
-        return OffsetDateTime.now(ZoneOffset.UTC);
+        return jdbc.queryForObject("select clock_timestamp()", OffsetDateTime.class);
     }
 
     private JsonNode readNode(String value) {

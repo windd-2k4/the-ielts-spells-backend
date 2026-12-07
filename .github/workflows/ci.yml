@@ -5,6 +5,10 @@ on:
   push:
     branches: [main, wind, yami]
 
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -24,3 +28,10 @@ jobs:
         run: ./scripts/check-flyway-migrations.ps1
       - name: Test and verify modules
         run: mvn -B verify
+      - name: Store deployable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar-${{ github.sha }}
+          path: target/*.jar
+          if-no-files-found: error
+          retention-days: 14
