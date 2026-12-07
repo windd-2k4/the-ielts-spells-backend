@@ -256,7 +256,7 @@ public class AiSettingsService {
                 throw new BusinessRuleException(task+": nhà cung cấp không hỗ trợ dữ liệu bắt buộc của chức năng.");
             boolean providerDisabled=before.tasks().get(task).stream().anyMatch(r->before.providers().get(r.provider()).enabled() && !input.providers().get(r.provider()).enabled());
             if(changed || providerDisabled) {
-                boolean usable=routes.stream().anyMatch(r->{var p=input.providers().get(r.provider());return p.enabled() && (p.registered()==null?before.providers().get(r.provider()).registered():p.registered())
+                boolean usable=routes.stream().anyMatch(r->{var p=input.providers().get(r.provider());return p.enabled() && (p.registered()==null?before.providers().get(r.provider()).registered() || p.keyAction()==KeyAction.REPLACE:p.registered())
                         && (p.keyAction()==KeyAction.REPLACE || p.keyAction()==KeyAction.KEEP && before.providers().get(r.provider()).keyConfigured()) && eligible(task,r.provider());});
                 if(!usable) throw new BusinessRuleException(task+": không còn tuyến phù hợp. Thêm dự phòng hoặc tắt chức năng trước khi tắt nhà cung cấp.");
             }

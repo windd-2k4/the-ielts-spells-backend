@@ -87,9 +87,13 @@ class AdaptiveLearningIntegrationTests {
         var profile = service.synchronize(learner);
         var auth = jwt().jwt(j -> j.subject(learner.toString())).authorities(new SimpleGrantedAuthority("student"));
         String review = "/api/v1/student/adaptive-learning/mistakes/review";
-        mvc.perform(get(review).param("attemptId", attempt.toString()).param("questionKey", "q1").with(auth))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.resultVisible").value(true)).andExpect(jsonPath("$.answer.value").value("ii"))
-                .andExpect(jsonPath("$.correctAnswers[0]").value("i")).andExpect(jsonPath("$.prompt").value("Choose heading"));
+        var reviewResponse = mvc.perform(get(review).param("attemptId", attempt.toString()).param("questionKey", "q1").with(auth)).andReturn().getResponse();
+        assertThat(reviewResponse.getStatus()).as("Adaptive review response: %s", reviewResponse.getContentAsString()).isEqualTo(200);
+        var reviewJson = objectMapper.readTree(reviewResponse.getContentAsString());
+        assertThat(reviewJson.path("resultVisible").asBoolean()).isTrue();
+        assertThat(reviewJson.path("answer").path("value").asText()).isEqualTo("ii");
+        assertThat(reviewJson.path("correctAnswers").get(0).asText()).isEqualTo("i");
+        assertThat(reviewJson.path("prompt").asText()).isEqualTo("Choose heading");
         assertThat(service.learnerProfile(learner).knowledgeStates()).isEqualTo(profile.knowledgeStates());
         mvc.perform(get(review).param("attemptId", attempt.toString()).param("questionKey", "q1")
                 .with(jwt().jwt(j -> j.subject(UUID.randomUUID().toString())).authorities(new SimpleGrantedAuthority("student")))).andExpect(status().isNotFound());

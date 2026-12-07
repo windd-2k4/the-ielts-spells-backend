@@ -81,7 +81,8 @@ class AiSettingsIntegrationTests {
         return value;
     }
     void save(ObjectNode value) throws Exception {
-        mvc.perform(put(PATH).with(admin()).contentType("application/json").content(value.toString())).andExpect(status().isOk());
+        var response=mvc.perform(put(PATH).with(admin()).contentType("application/json").content(value.toString())).andReturn().getResponse();
+        assertThat(response.getStatus()).as("AI settings response: %s",response.getContentAsString()).isEqualTo(200);
     }
     ObjectNode custom(long revision,String name,String prefix,String key) {
         return json.valueToTree(Map.of("revision",revision,"name",name,"baseUrl","http://127.0.0.1:"+server.getAddress().getPort()+prefix,
