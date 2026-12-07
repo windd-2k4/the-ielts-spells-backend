@@ -52,8 +52,17 @@ jobs:
                       continue
                   message = re.sub(r"(?i)(password|secret|token|api[_-]?key)(\s*[=:]\s*)[^\s,;]+", r"\1\2[REDACTED]", result.attrib.get("message", ""))
                   print(f"  {case.attrib.get('name')}: {result.attrib.get('type', 'test error')}: {message[:500]}")
+      - name: Store test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports-${{ github.sha }}
+          path: target/surefire-reports/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Store deployable JAR
         uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: backend-jar-${{ github.sha }}
           path: target/*.jar
