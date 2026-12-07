@@ -28,6 +28,30 @@ jobs:
         run: ./scripts/check-flyway-migrations.ps1
       - name: Test and verify modules
         run: mvn -B verify
+      - name: Summarize test failures
+        if: failure()
+        shell: python
+        run: |
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          reports = Path("target/surefire-reports")
+          for report in sorted(reports.glob("TEST-*.xml")):
+              suite = ET.parse(report).getroot()
+              errors = int(suite.attrib.get("errors", 0))
+              failures = int(suite.attrib.get("failures", 0))
+              if not errors and not failures:
+                  continue
+              print(f"{suite.attrib.get('name')}: {failures} failures, {errors} errors")
+              for case in suite.findall("testcase"):
+                  result = case.find("failure")
+                  if result is None:
+                      result = case.find("error")
+                  if result is None:
+                      continue
+                  message = re.sub(r"(?i)(password|secret|token|api[_-]?key)(\s*[=:]\s*)[^\s,;]+", r"\1\2[REDACTED]", result.attrib.get("message", ""))
+                  print(f"  {case.attrib.get('name')}: {result.attrib.get('type', 'test error')}: {message[:500]}")
       - name: Store deployable JAR
         uses: actions/upload-artifact@v4
         with:
