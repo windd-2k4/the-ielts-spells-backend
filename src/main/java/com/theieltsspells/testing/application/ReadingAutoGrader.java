@@ -130,6 +130,13 @@ final class ReadingAutoGrader {
             BigDecimal maxScore,
             Map<String, String> optionCodes
     ) {
+        QuestionDefinition(String questionKey, String groupKey, int questionNo, String typeFormat,
+                           List<String> correctAnswers, List<String> acceptableAnswers, String explanation,
+                           BigDecimal maxScore) {
+            this(questionKey, groupKey, questionNo, typeFormat, correctAnswers, acceptableAnswers, explanation,
+                    maxScore, Map.of());
+        }
+
         QuestionDefinition(String questionKey, int questionNo, String typeFormat, List<String> correctAnswers,
                            List<String> acceptableAnswers, String explanation, BigDecimal maxScore) {
             this(questionKey, null, questionNo, typeFormat, correctAnswers, acceptableAnswers, explanation, maxScore,
