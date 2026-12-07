@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -49,5 +50,23 @@ class ReadingAutoGraderTests {
         return new ReadingAutoGrader.QuestionDefinition(
                 "question-1", 1, type, answers, alternatives, "Explanation", BigDecimal.ONE
         );
+    }
+
+    @Test
+    void gradesLegacyMapLettersAgainstSubmittedOptionKeys() throws Exception {
+        var question = new ReadingAutoGrader.QuestionDefinition("q20", 20, "DIAGRAM_LABELING",
+                List.of("A"), List.of(), "", BigDecimal.ONE, Map.of("shared-a", "A", "shared-b", "B"));
+        assertThat(grader.evaluate(question, objectMapper.readTree("{\"value\":\"shared-a\"}")).correct()).isTrue();
+        assertThat(grader.evaluate(question, objectMapper.readTree("{\"value\":\"shared-b\"}")).correct()).isFalse();
+        assertThat(grader.evaluate(question, objectMapper.readTree("{\"value\":\"unknown\"}")).correct()).isFalse();
+    }
+
+    @Test
+    void acceptsOptionCodesForModernKeysAndRequiresCompleteMultipleAnswerSet() throws Exception {
+        var question = new ReadingAutoGrader.QuestionDefinition("q", 1, "MULTIPLE_ANSWERS",
+                List.of("shared-a", "shared-c"), List.of(), "", BigDecimal.ONE,
+                Map.of("shared-a", "A", "shared-b", "B", "shared-c", "C"));
+        assertThat(grader.evaluate(question, objectMapper.readTree("{\"values\":[\"C\",\"A\"]}")).correct()).isTrue();
+        assertThat(grader.evaluate(question, objectMapper.readTree("{\"values\":[\"shared-a\",\"shared-b\"]}")).correct()).isFalse();
     }
 }

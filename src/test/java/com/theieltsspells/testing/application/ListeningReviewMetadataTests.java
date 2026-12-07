@@ -42,4 +42,14 @@ class ListeningReviewMetadataTests {
         assertFalse(section.toString().contains("questionReviewTimestamps"));
         assertTrue(section.toString().contains("12:13"));
     }
+
+    @Test void retainsSectionOffsetForReviewInAContinuousRecording() {
+        var section = section();
+        ListeningReviewMetadata.apply(section, Map.of("reviewAudio", Map.of("url", "full.mp3", "offsetSeconds", 498.9)), true);
+        assertTrue(section.toString().contains("reviewAudioOffsetSeconds=498.9"));
+        assertEquals("full.mp3", section.get("audioUrl"));
+        var hidden = section();
+        ListeningReviewMetadata.apply(hidden, Map.of("reviewAudio", Map.of("url", "full.mp3", "offsetSeconds", 498.9)), false);
+        assertFalse(hidden.toString().contains("reviewAudioOffsetSeconds"));
+    }
 }

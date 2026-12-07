@@ -18,7 +18,8 @@ public record ReadingAttemptResultResponse(
         int incorrectCount,
         int unansweredCount,
         boolean resultVisible,
-        List<QuestionResult> questions
+        List<QuestionResult> questions,
+        Long timeSpentSeconds
 ) {
     public record QuestionResult(
             String questionKey,

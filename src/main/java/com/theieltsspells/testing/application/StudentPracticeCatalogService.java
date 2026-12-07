@@ -108,6 +108,10 @@ public class StudentPracticeCatalogService {
                 args.add("%" + questionType + "%");
                 args.add("%" + questionType.replace('_', ' ') + "%");
                 args.add("%" + questionType + "%");
+                for (String alias : listeningTypeAliases(skill, questionType)) {
+                    where.append(" or upper(version.builder_content::text) like ?");
+                    args.add("%" + alias + "%");
+                }
                 if (skill == SkillType.SPEAKING) {
                     int partNo = switch (questionType) {
                         case "PERSONAL_QUESTIONS" -> 1;
@@ -303,7 +307,7 @@ public class StudentPracticeCatalogService {
         return List.copyOf(result);
     }
 
-    private List<String> detectedQuestionTypes(
+    List<String> detectedQuestionTypes(
             SkillType skill,
             Map<String, Object> content,
             List<String> tags,
@@ -320,7 +324,8 @@ public class StudentPracticeCatalogService {
         }
         var result = new LinkedHashSet<String>();
         for (String type : allowed) {
-            if (haystack.contains(type) || haystack.contains(type.replace('_', ' '))) result.add(type);
+            if (haystack.contains(type) || haystack.contains(type.replace('_', ' '))
+                    || listeningTypeAliases(skill, type).stream().anyMatch(haystack::contains)) result.add(type);
         }
         if (skill == SkillType.SPEAKING) {
             for (var part : maps(content.get("parts"))) {
@@ -337,6 +342,16 @@ public class StudentPracticeCatalogService {
             }
         }
         return List.copyOf(result);
+    }
+
+    private List<String> listeningTypeAliases(SkillType skill, String type) {
+        if (skill != SkillType.LISTENING) return List.of();
+        return switch (type) {
+            case "FILL_IN_BLANK" -> List.of("NOTE_COMPLETION", "TABLE_COMPLETION", "SENTENCE_COMPLETION", "SHORT_ANSWER", "FLOW_CHART_COMPLETION");
+            case "MAP_DIAGRAM_LABEL" -> List.of("DIAGRAM_LABELING");
+            case "MATCHING_INFORMATION" -> List.of("MATCHING_FEATURES", "MATCHING_SENTENCE_ENDINGS");
+            default -> List.of();
+        };
     }
 
     private int number(Object value) {

@@ -563,7 +563,10 @@ public class StudentReadingDeliveryService {
         }
         return new ReadingAttemptResultResponse(attempt.id(), attempt.status(), attempt.origin(), attempt.submittedAt(),
                 attempt.expiresAt(), attempt.autoScore(), maxScore, correct, incorrect, unanswered,
-                visible, visible ? questions : List.of());
+                visible, visible ? questions : List.of(),
+                "SELF_PRACTICE".equals(attempt.origin())
+                        ? ReadingAttemptTiming.elapsedSeconds(fullDurationSeconds(attempt), attempt.expiresAt(),
+                        attempt.submittedAt(), attempt.pausedRemainingSeconds()) : null);
     }
 
     private StudentReadingAttemptResponse attemptPayload(AttemptContext attempt) {
@@ -720,6 +723,8 @@ public class StudentReadingDeliveryService {
                 for (var sec : sections) {
                     int sNo = (int) sec.get("sectionNo");
                     var part = partByNo.get(sNo);
+                    // Exam mode uses one continuous recording even when practice uses individual Parts.
+                    if (fullAudioUrl != null) sec.put("examAudioUrl", fullAudioUrl);
                     if (isFullAudio && fullAudioUrl != null) {
                         sec.put("audioMode", "FULL_AUDIO");
                         sec.put("audioUrl", fullAudioUrl);
@@ -793,6 +798,17 @@ public class StudentReadingDeliveryService {
     }
 
     private List<ReadingAutoGrader.QuestionDefinition> definitions(UUID versionId) {
+        var optionCodes = new LinkedHashMap<String, Map<String, String>>();
+        jdbc.query("""
+                select q.question_key, o.option_key, o.option_code
+                from public.test_version_questions q
+                join public.test_version_question_options o on o.test_version_id = q.test_version_id
+                  and (o.question_id = q.id or (o.question_id is null and o.group_id = q.group_id))
+                where q.test_version_id = ? and o.option_code is not null
+                """, rs -> {
+            optionCodes.computeIfAbsent(rs.getString("question_key"), ignored -> new LinkedHashMap<>())
+                    .put(rs.getString("option_key"), rs.getString("option_code"));
+        }, versionId);
         return jdbc.query("""
                 select question_key, question_no, type_format, correct_answers::text correct_answers,
                   acceptable_answers::text acceptable_answers, explanation, max_score
@@ -800,7 +816,8 @@ public class StudentReadingDeliveryService {
                 """, (rs, ignored) -> new ReadingAutoGrader.QuestionDefinition(
                 rs.getString("question_key"), rs.getInt("question_no"), rs.getString("type_format"),
                 readStrings(rs.getString("correct_answers")), readStrings(rs.getString("acceptable_answers")),
-                rs.getString("explanation"), rs.getBigDecimal("max_score")
+                rs.getString("explanation"), rs.getBigDecimal("max_score"),
+                optionCodes.getOrDefault(rs.getString("question_key"), Map.of())
         ), versionId);
     }
 
