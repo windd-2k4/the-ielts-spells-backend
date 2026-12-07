@@ -132,7 +132,15 @@ final class ReadingAutoGrader {
     ) {
         QuestionDefinition(String questionKey, int questionNo, String typeFormat, List<String> correctAnswers,
                            List<String> acceptableAnswers, String explanation, BigDecimal maxScore) {
-            this(questionKey, questionNo, typeFormat, correctAnswers, acceptableAnswers, explanation, maxScore, Map.of());
+            this(questionKey, null, questionNo, typeFormat, correctAnswers, acceptableAnswers, explanation, maxScore,
+                    Map.of());
+        }
+
+        QuestionDefinition(String questionKey, int questionNo, String typeFormat, List<String> correctAnswers,
+                           List<String> acceptableAnswers, String explanation, BigDecimal maxScore,
+                           Map<String, String> optionCodes) {
+            this(questionKey, null, questionNo, typeFormat, correctAnswers, acceptableAnswers, explanation, maxScore,
+                    optionCodes);
         }
     }
 
