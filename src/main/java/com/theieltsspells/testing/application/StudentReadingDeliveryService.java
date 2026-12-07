@@ -1177,13 +1177,16 @@ public class StudentReadingDeliveryService {
         var paused = pausedRemainingSeconds(attempt);
         long remaining = paused == null ? remainingSeconds(attempt.expiresAt()) : paused;
         if (paused == null && !"IN_PROGRESS".equals(attempt.status()) && attempt.submittedAt() != null) {
-            remaining = Math.max(0, attempt.expiresAt().toEpochSecond() - attempt.submittedAt().toEpochSecond());
+            var expiresAt = attempt.expiresAt();
+            remaining = expiresAt == null ? 0
+                    : Math.max(0, expiresAt.toEpochSecond() - attempt.submittedAt().toEpochSecond());
         }
         return Math.min(fullDurationSeconds(attempt), remaining);
     }
 
     private boolean isExpired(AttemptContext attempt) {
-        return pausedRemainingSeconds(attempt) == null && !now().isBefore(attempt.expiresAt());
+        var expiresAt = attempt.expiresAt();
+        return pausedRemainingSeconds(attempt) == null && expiresAt != null && !now().isBefore(expiresAt);
     }
 
     private OffsetDateTime now() {
