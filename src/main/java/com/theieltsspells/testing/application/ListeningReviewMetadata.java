@@ -16,7 +16,7 @@ final class ListeningReviewMetadata {
         if (visible && separate) {
             var source = (Map<?, ?>) candidate;
             var media = new LinkedHashMap<String, Object>();
-            for (String key : List.of("url", "filename", "durationSeconds")) {
+            for (String key : List.of("url", "filename", "durationSeconds", "offsetSeconds")) {
                 if (source.get(key) != null) media.put(key, source.get(key));
             }
             section.put("reviewAudio", media);
@@ -26,7 +26,13 @@ final class ListeningReviewMetadata {
                 if (!(item instanceof Map<?, ?> group) || !(group.get("answerConfig") instanceof Map<?, ?> raw)) continue;
                 var config = new LinkedHashMap<String, Object>((Map<String, Object>) raw);
                 if (!visible) config.remove("questionReviewTimestamps");
-                if (visible && separate) config.put("reviewAudioSeparate", true);
+                if (visible && separate) {
+                    config.put("reviewAudioSeparate", true);
+                    Object offset = ((Map<?, ?>) candidate).get("offsetSeconds");
+                    if (offset instanceof Number number && Double.isFinite(number.doubleValue()) && number.doubleValue() >= 0) {
+                        config.put("reviewAudioOffsetSeconds", number.doubleValue());
+                    }
+                }
                 ((Map<String, Object>) group).put("answerConfig", config);
             }
         }

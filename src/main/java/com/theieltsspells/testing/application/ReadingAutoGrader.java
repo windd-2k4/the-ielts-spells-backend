@@ -21,8 +21,9 @@ final class ReadingAutoGrader {
             return new Evaluation(false, BigDecimal.ZERO, actual);
         }
 
-        var expected = normalize(question.correctAnswers());
-        var accepted = normalize(question.acceptableAnswers());
+        actual = canonicalOptions(question, actual);
+        var expected = canonicalOptions(question, normalize(question.correctAnswers()));
+        var accepted = canonicalOptions(question, normalize(question.acceptableAnswers()));
         boolean correct;
         if ("MULTIPLE_ANSWERS".equals(question.typeFormat()) && answer.has("value") && !answer.has("values")) {
             correct = actual.size() == 1 && expected.contains(actual.getFirst());
@@ -86,6 +87,12 @@ final class ReadingAutoGrader {
         return values.stream().map(this::normalize).filter(value -> !value.isBlank()).toList();
     }
 
+    private List<String> canonicalOptions(QuestionDefinition question, List<String> values) {
+        var aliases = new java.util.HashMap<String, String>();
+        question.optionCodes().forEach((key, code) -> aliases.put(normalize(key), normalize(code)));
+        return values.stream().map(value -> aliases.getOrDefault(value, value)).toList();
+    }
+
     private boolean isMultiple(QuestionDefinition question) {
         return "MULTIPLE_ANSWERS".equals(question.typeFormat()) || question.correctAnswers().size() > 1;
     }
@@ -120,8 +127,13 @@ final class ReadingAutoGrader {
             List<String> correctAnswers,
             List<String> acceptableAnswers,
             String explanation,
-            BigDecimal maxScore
+            BigDecimal maxScore,
+            Map<String, String> optionCodes
     ) {
+        QuestionDefinition(String questionKey, int questionNo, String typeFormat, List<String> correctAnswers,
+                           List<String> acceptableAnswers, String explanation, BigDecimal maxScore) {
+            this(questionKey, questionNo, typeFormat, correctAnswers, acceptableAnswers, explanation, maxScore, Map.of());
+        }
     }
 
     record Evaluation(boolean correct, BigDecimal score, List<String> normalizedAnswer) {

@@ -13,6 +13,16 @@ class StudentPracticeCatalogServiceTests {
     private final StudentPracticeCatalogService service = new StudentPracticeCatalogService(null, null);
 
     @Test
+    void detectsListeningAuthoringTypesUnderCatalogCategories() {
+        var catalog = new StudentPracticeCatalogService(null, new com.fasterxml.jackson.databind.ObjectMapper());
+        var content = Map.<String, Object>of("parts", List.of(Map.of("questionGroups", List.of(
+                Map.of("typeFormat", "NOTE_COMPLETION"), Map.of("typeFormat", "TABLE_COMPLETION"),
+                Map.of("typeFormat", "DIAGRAM_LABELING"), Map.of("typeFormat", "MATCHING_FEATURES")))));
+        assertThat(catalog.detectedQuestionTypes(SkillType.LISTENING, content, List.of(), "Test 10", "T10"))
+                .containsExactly("FILL_IN_BLANK", "MAP_DIAGRAM_LABEL", "MATCHING_INFORMATION");
+    }
+
+    @Test
     void usesWritingTaskOneImageAsCatalogCover() {
         Map<String, Object> content = Map.of(
                 "coverImage", Map.of("fileUrl", "/media/old-cover"),
