@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -17,6 +19,7 @@ import java.util.*;
 /** Only this service can turn an authenticated game into rank/reward changes. */
 @Service
 public class VerifiedPvpService {
+    private static final Logger log = LoggerFactory.getLogger(VerifiedPvpService.class);
     private final JdbcTemplate jdbc;
     private final ObjectMapper json;
     private final StudentEconomyService economy;
@@ -50,11 +53,12 @@ public class VerifiedPvpService {
                 select id from public.mobile_pvp_matches where (player_a=? or player_b=?)
                 and player_b is not null and settled_at is null and expires_at<=now()
                 """, UUID.class, user, user)) settleIfDue(lock(expired, user));
-        var active = jdbc.queryForList("""
+        var activeLive = jdbc.queryForList("""
                 select id from public.mobile_pvp_matches where (player_a=? or player_b=?)
-                  and settled_at is null and expires_at > now() order by expires_at desc limit 1
+                  and player_b is not null and settled_at is null and expires_at > now()
+                order by expires_at desc limit 1
                 """, UUID.class, user, user);
-        if (!active.isEmpty()) return view(lock(active.getFirst(), user), user);
+        if (!activeLive.isEmpty()) return view(lock(activeLive.getFirst(), user), user);
 
         UUID opponent = null;
         if (challengeId != null) {
@@ -83,18 +87,58 @@ public class VerifiedPvpService {
             if (match.settled != null || match.expiry.isBefore(OffsetDateTime.now())) throw conflict("Trận đã kết thúc.");
             if (match.b == null && !match.a.equals(user)) {
                 if (opponent != null && !match.a.equals(opponent)) throw conflict("Sai người chơi.");
-                var start = OffsetDateTime.now().plusSeconds(3);
+                jdbc.update("""
+                        update public.mobile_pvp_matches
+                        set settled_at=now(), expires_at=now()
+                        where player_a=? and player_b is null and settled_at is null and id<>?
+                          and (challenge_id is null or not exists (
+                              select 1 from public.pvp_challenges c
+                              where c.id=challenge_id and c.status='ACCEPTED' and c.expires_at>now()
+                          ))
+                        """, user, match.id);
+                var start = OffsetDateTime.now().plusNanos(3_300_000_000L);
                 if (challengeId != null) reserveWager(match, user);
                 jdbc.update("update public.mobile_pvp_matches set player_b=?, started_at=?, expires_at=? where id=?",
                         user, start, start.plusSeconds(45), match.id);
+                log.info("PvP matched: matchId={}, difficulty={}, playerA={}, playerB={}", match.id, difficulty, match.a, user);
             }
             return view(lock(match.id, user), user);
+        }
+        if (challengeId == null) {
+            jdbc.update("""
+                    update public.mobile_pvp_matches
+                    set settled_at=now(), expires_at=now()
+                    where player_a=? and player_b is null and settled_at is null
+                      and (
+                          (ranked=true and difficulty<>?)
+                          or (challenge_id is not null and not exists (
+                              select 1 from public.pvp_challenges c
+                              where c.id=challenge_id and c.status='ACCEPTED' and c.expires_at>now()
+                          ))
+                      )
+                    """, user, difficulty);
+            var existingWaiting = jdbc.queryForList("""
+                    select id from public.mobile_pvp_matches
+                    where player_a=? and player_b is null and ranked=true and difficulty=?
+                      and settled_at is null and expires_at > now()
+                    order by expires_at desc limit 1
+                    """, UUID.class, user, difficulty);
+            if (!existingWaiting.isEmpty()) {
+                return view(lock(existingWaiting.getFirst(), user), user);
+            }
+        } else {
+            jdbc.update("""
+                    update public.mobile_pvp_matches
+                    set settled_at=now(), expires_at=now()
+                    where player_a=? and player_b is null and settled_at is null and challenge_id is null
+                    """, user);
         }
         UUID id = UUID.randomUUID();
         jdbc.update("""
                 insert into public.mobile_pvp_matches(id,player_a,difficulty,ranked,challenge_id,questions,expires_at)
                 values (?,?,?,?,?,?::jsonb,now()+interval '60 seconds')
                 """, id, user, difficulty, challengeId == null, challengeId, questions(difficulty).toString());
+        log.info("PvP waiting room created: matchId={}, difficulty={}, ranked={}, playerA={}", id, difficulty, challengeId == null, user);
         return view(read(id), user);
     }
 
@@ -307,7 +351,11 @@ public class VerifiedPvpService {
         result.put("lockMs", Math.max(0, mine.path("nextAt").asLong() - System.currentTimeMillis()));
         if (opponent != null) {
             result.put("opponentId", opponent);
-            result.put("opponentName", jdbc.queryForObject("select coalesce(full_name,'Bạn học') from public.profiles where id=?", String.class, opponent));
+            String opponentName = jdbc.queryForList(
+                    "select nullif(trim(full_name), '') from public.profiles where id=?",
+                    String.class, opponent
+            ).stream().filter(Objects::nonNull).findFirst().orElse("Bạn học");
+            result.put("opponentName", opponentName);
         }
         if (match.start != null) result.put("startsAt", match.start);
         result.put("startsInMs", match.start == null ? 0 : Math.max(0, match.start.toInstant().toEpochMilli() - System.currentTimeMillis()));
