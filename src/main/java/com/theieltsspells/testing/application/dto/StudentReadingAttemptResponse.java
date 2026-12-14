@@ -26,7 +26,10 @@ public record StudentReadingAttemptResponse(
         List<SavedReadingResponse> responses,
         List<ReadingAnnotationResponse> annotations,
         BigDecimal autoScore,
-        BigDecimal finalScore
+        BigDecimal finalScore,
+        Integer listeningReviewSeconds,
+        boolean listeningAudioFinished,
+        boolean examInterfaceRequired
 ) {
     public record SavedReadingResponse(
             String questionKey,

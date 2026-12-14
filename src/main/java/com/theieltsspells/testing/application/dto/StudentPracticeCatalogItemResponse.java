@@ -29,6 +29,7 @@ public record StudentPracticeCatalogItemResponse(
         OffsetDateTime activeAttemptExpiresAt,
         BigDecimal lastScore,
         boolean deliveryReady,
-        String audioMode
+        String audioMode,
+        SystemTestAssignmentResponse systemTest
 ) {
 }

@@ -1,6 +1,9 @@
 package com.theieltsspells.progress.presentation;
 
 import com.theieltsspells.progress.application.StudentVocabularyApplicationService;
+import com.theieltsspells.progress.application.VocabularyStudyService;
+import com.theieltsspells.progress.application.dto.ReviewVocabularyCardRequest;
+import com.theieltsspells.progress.application.dto.VocabularyStudyResponse;
 import com.theieltsspells.progress.application.dto.CreateVocabularyTopicRequest;
 import com.theieltsspells.progress.application.dto.SaveVocabularyCardRequest;
 import com.theieltsspells.progress.application.dto.UpdateVocabularyMasteryRequest;
@@ -23,6 +26,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import com.theieltsspells.shared.web.ApiError;
+import jakarta.servlet.http.HttpServletRequest;
+import java.time.Instant;
 
 import java.util.UUID;
 
@@ -33,6 +43,27 @@ import java.util.UUID;
 @SecurityRequirement(name = "bearerAuth")
 public class StudentVocabularyController {
     private final StudentVocabularyApplicationService service;
+    private final VocabularyStudyService studyService;
+
+    @GetMapping("/study")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
+    @Operation(summary = "Lấy thẻ đến hạn trước, sau đó từ mới (FSRS, retention 90%)")
+    public VocabularyStudyResponse study(@RequestParam(required = false) UUID topicId, @AuthenticationPrincipal Jwt jwt) {
+        return studyService.study(studentId(jwt), topicId);
+    }
+
+    @PostMapping("/cards/{cardId}/reviews")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.update')")
+    @Operation(summary = "Ghi nhận Quên/Khó/Nhớ/Dễ và lập lịch ôn FSRS; reviewId chống ghi trùng")
+    public VocabularyStudyResponse.StudyCard review(@PathVariable UUID cardId,
+            @Valid @RequestBody ReviewVocabularyCardRequest request, @AuthenticationPrincipal Jwt jwt) {
+        return studyService.review(studentId(jwt), cardId, request);
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<ApiError> invalidReview(HttpServletRequest request) {
+        return ResponseEntity.badRequest().body(new ApiError("VALIDATION_ERROR", "Dữ liệu từ vựng không hợp lệ.", request.getRequestURI(), Instant.now()));
+    }
 
     @GetMapping
     @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")

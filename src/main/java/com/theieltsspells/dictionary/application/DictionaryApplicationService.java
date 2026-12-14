@@ -17,6 +17,8 @@ import com.theieltsspells.shared.ai.AiGenerationRequest;
 import com.theieltsspells.shared.ai.AiProviderRouter;
 import com.theieltsspells.shared.ai.AiTaskType;
 import com.theieltsspells.shared.application.ResourceNotFoundException;
+import com.theieltsspells.shared.cache.PublicReadCache;
+import com.theieltsspells.shared.cache.PublicReadCacheProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.FileSystemResource;
@@ -41,6 +43,8 @@ import java.util.UUID;
 @Slf4j
 public class DictionaryApplicationService {
 
+    private final PublicReadCache cache;
+    private final PublicReadCacheProperties cacheProperties;
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
     private final LibreTranslateClient libreTranslateClient;
@@ -55,6 +59,13 @@ public class DictionaryApplicationService {
         }
         int safeLimit = Math.max(1, Math.min(limit, 25));
         DictionaryDirection resolved = DictionaryDirection.resolve(clean, requestedDirection);
+        return cache.load(PublicReadCache.DICTIONARY,
+                "suggest:" + resolved.name() + ":" + safeLimit + ":" + clean.toLowerCase(Locale.ROOT),
+                new TypeReference<List<DictionarySuggestItemResponse>>() {}, cacheProperties.getSuggestTtl(),
+                () -> suggestFromDatabase(clean, resolved, safeLimit), result -> !result.isEmpty());
+    }
+
+    private List<DictionarySuggestItemResponse> suggestFromDatabase(String clean, DictionaryDirection resolved, int safeLimit) {
         String lowerPrefix = clean.toLowerCase(Locale.ROOT) + "%";
         String normPrefix = DictionaryDirection.normalizeForSearch(clean) + "%";
         String exactLower = clean.toLowerCase(Locale.ROOT);
@@ -93,11 +104,31 @@ public class DictionaryApplicationService {
             throw new ResourceNotFoundException("Từ cần tra không được để trống");
         }
         DictionaryDirection resolved = DictionaryDirection.resolve(clean, requestedDirection);
+        boolean saved = isSavedInNotebook(userId, clean);
+        Optional<DictionaryLookupResponse> entry = cache.load(PublicReadCache.DICTIONARY,
+                "lookup:" + resolved.name() + ":" + clean.toLowerCase(Locale.ROOT),
+                new TypeReference<Optional<DictionaryLookupResponse>>() {}, cacheProperties.getDictionaryTtl(),
+                () -> lookupFromDatabase(clean, resolved), Optional::isPresent);
+        if (entry.isPresent()) {
+            DictionaryLookupResponse found = entry.get().withSavedInNotebook(saved);
+            recordHistory(userId, found.headword(), found.direction(), "WORD", found.summary());
+            return found;
+        }
+
+        // Smart online fallback via AI router when word/phrase is absent from base dictionary
+        Optional<DictionaryLookupResponse> aiFallback = lookupViaAi(clean, resolved, saved);
+        if (aiFallback.isPresent()) {
+            DictionaryLookupResponse found = aiFallback.get();
+            recordHistory(userId, found.headword(), found.direction(), "WORD", found.summary());
+            return found;
+        }
+
+        throw new ResourceNotFoundException("Không tìm thấy từ '" + clean + "' trong từ điển");
+    }
+
+    private Optional<DictionaryLookupResponse> lookupFromDatabase(String clean, DictionaryDirection resolved) {
         String lower = clean.toLowerCase(Locale.ROOT);
         String norm = DictionaryDirection.normalizeForSearch(clean);
-
-        boolean saved = isSavedInNotebook(userId, clean);
-
         List<DictionaryLookupResponse> rows = List.of();
         try {
             rows = jdbc.query("""
@@ -117,7 +148,7 @@ public class DictionaryApplicationService {
                         rs.getString("summary"),
                         rs.getString("payload_text"),
                         rs.getString("source"),
-                        saved
+                        false
                 ),
                 resolved.name(), lower, norm, lower);
         } catch (Exception ex) {
@@ -125,9 +156,7 @@ public class DictionaryApplicationService {
         }
 
         if (!rows.isEmpty()) {
-            DictionaryLookupResponse found = rows.getFirst();
-            recordHistory(userId, found.headword(), found.direction(), "WORD", found.summary());
-            return found;
+            return Optional.of(rows.getFirst());
         }
 
         // Cross-direction fallback if user selected wrong toggle
@@ -152,7 +181,7 @@ public class DictionaryApplicationService {
                         rs.getString("summary"),
                         rs.getString("payload_text"),
                         rs.getString("source"),
-                        saved
+                        false
                 ),
                 other.name(), lower, norm);
         } catch (Exception ex) {
@@ -160,20 +189,10 @@ public class DictionaryApplicationService {
         }
 
         if (!crossRows.isEmpty()) {
-            DictionaryLookupResponse found = crossRows.getFirst();
-            recordHistory(userId, found.headword(), found.direction(), "WORD", found.summary());
-            return found;
+            return Optional.of(crossRows.getFirst());
         }
 
-        // Smart online fallback via AI router when word/phrase is absent from base dictionary
-        Optional<DictionaryLookupResponse> aiFallback = lookupViaAi(clean, resolved, saved);
-        if (aiFallback.isPresent()) {
-            DictionaryLookupResponse found = aiFallback.get();
-            recordHistory(userId, found.headword(), found.direction(), "WORD", found.summary());
-            return found;
-        }
-
-        throw new ResourceNotFoundException("Không tìm thấy từ '" + clean + "' trong từ điển");
+        return Optional.empty();
     }
 
     @Transactional

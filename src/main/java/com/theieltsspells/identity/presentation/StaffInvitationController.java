@@ -36,6 +36,12 @@ public class StaffInvitationController {
                 jwt.getClaimAsString("email"), displayName(jwt));
     }
 
+    @PostMapping("/api/v1/admin/staff/invitations/{id}/resend")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.staff.manage')")
+    public InvitationResponse resend(@PathVariable UUID id) {
+        return service.resend(id);
+    }
+
     @PostMapping(value = "/api/v1/admin/staff/avatars", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("@permissionPolicy.has(authentication, 'identity.staff.manage')")
     public StaffAvatarUploadResponse uploadAvatar(@RequestParam MultipartFile file) {

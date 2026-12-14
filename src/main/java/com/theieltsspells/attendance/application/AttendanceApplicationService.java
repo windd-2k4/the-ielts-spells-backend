@@ -261,7 +261,7 @@ public class AttendanceApplicationService {
                     profile.getFullName(), profile.getEmail(), profile.getAvatarPath(), value.getStatus(),
                     value.getJoinedAt(), value.getLeftAt(), value.getDurationSeconds(), value.getInteractionCount(),
                     "zoom_file".equals(value.getMatchMethod()) ? "ZOOM_FILE" : "zoom".equalsIgnoreCase(value.getMatchMethod()) ? "ZOOM" : "MANUAL",
-                    value.getAdjustmentReason(), value.getUpdatedBy() == null && value.getStatus() == AttendanceStatus.PENDING && !Boolean.TRUE.equals(value.getIsConfirmed()));
+                    value.getAdjustmentReason(), value.getUpdatedBy() == null && value.getParticipantId() == null && value.getStatus() == AttendanceStatus.PENDING && !Boolean.TRUE.equals(value.getIsConfirmed()));
         }).toList());
     }
 

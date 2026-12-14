@@ -94,7 +94,7 @@ final class ReadingAutoGrader {
     }
 
     private boolean isMultiple(QuestionDefinition question) {
-        return "MULTIPLE_ANSWERS".equals(question.typeFormat()) || question.correctAnswers().size() > 1;
+        return "MULTIPLE_ANSWERS".equals(question.typeFormat());
     }
 
     private List<String> normalize(List<String> values) {

@@ -1,4 +1,10 @@
 spring:
+  # Only the opt-in public read cache owns Redis; no repositories/session cache.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
   http:
     client:
       factory: simple
@@ -55,6 +61,8 @@ server:
 
 management:
   health:
+    redis:
+      enabled: false
     mail:
       enabled: ${MAIL_HEALTH_ENABLED:false}
   endpoints:
@@ -68,6 +76,28 @@ springdoc:
     persist-authorization: true
 
 app:
+  staff-invitation-mail:
+    host: ${STAFF_INVITATION_MAIL_HOST:}
+    port: ${STAFF_INVITATION_MAIL_PORT:587}
+    username: ${STAFF_INVITATION_MAIL_USERNAME:}
+    password: ${STAFF_INVITATION_MAIL_PASSWORD:}
+    from: ${STAFF_INVITATION_MAIL_FROM:}
+    auth: ${STAFF_INVITATION_MAIL_AUTH:true}
+    starttls: ${STAFF_INVITATION_MAIL_STARTTLS:true}
+    ssl: ${STAFF_INVITATION_MAIL_SSL:false}
+  public-read-cache:
+    enabled: ${PUBLIC_READ_CACHE_ENABLED:false}
+    host: ${PUBLIC_READ_CACHE_HOST:localhost}
+    port: ${PUBLIC_READ_CACHE_PORT:6379}
+    username: ${PUBLIC_READ_CACHE_USERNAME:}
+    password: ${PUBLIC_READ_CACHE_PASSWORD:}
+    ssl: ${PUBLIC_READ_CACHE_SSL:false}
+    namespace: ${PUBLIC_READ_CACHE_NAMESPACE:ielts:public-read:v1}
+    timeout: ${PUBLIC_READ_CACHE_TIMEOUT:300ms}
+    retry-delay: ${PUBLIC_READ_CACHE_RETRY_DELAY:5s}
+    cms-ttl: ${PUBLIC_READ_CACHE_CMS_TTL:60s}
+    dictionary-ttl: ${PUBLIC_READ_CACHE_DICTIONARY_TTL:6h}
+    suggest-ttl: ${PUBLIC_READ_CACHE_SUGGEST_TTL:5m}
   zoom:
     mode: ${ZOOM_MODE:CLOUD}
     enabled: ${ZOOM_ENABLED:false}

@@ -29,6 +29,8 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class CmsContentApplicationServiceTests {
 
+    @Mock private com.theieltsspells.shared.cache.PublicReadCache cache;
+    @Mock private com.theieltsspells.shared.cache.PublicReadCacheProperties cacheProperties;
     @Mock private CmsPageRepository pages;
     @Mock private CmsPageRevisionRepository pageRevisions;
     @Mock private CmsPostRepository posts;

@@ -45,7 +45,7 @@ class PublicContentController {
     @GetMapping("/landing-media/{fileId}")
     ResponseEntity<InputStreamResource> landingMedia(@PathVariable UUID fileId) {
         String reference = "/admin/library/files/" + fileId + "/content";
-        boolean published = cms.publishedPage("trang-chu")
+        boolean published = cms.publishedPageFromDatabase("trang-chu")
                 .map(page -> containsReference(page.content(), reference))
                 .orElse(false);
         if (!published) throw new ResourceNotFoundException("Ảnh không thuộc nội dung landing page đã xuất bản");

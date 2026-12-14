@@ -43,6 +43,7 @@ import java.util.stream.Collectors;
 public class StudentReadingDeliveryService {
 
     private final JdbcTemplate jdbc;
+    private final StudentAttemptAnnotationService annotationService;
     private final ObjectMapper objectMapper;
     private final AcademicMembershipService memberships;
     private final ReadingVersionMaterializer readingVersionMaterializer;
@@ -258,7 +259,7 @@ public class StudentReadingDeliveryService {
         }
         var attempt = loadAttempt(attemptId, studentId, true);
         assertInProgress(attempt);
-        boolean startExam = "READING".equals(attempt.skill()) && "EXAM".equals(requestedMode)
+        boolean startExam = List.of("READING", "LISTENING").contains(attempt.skill()) && "EXAM".equals(requestedMode)
                 && "SELF_PRACTICE".equals(attempt.origin()) && !"EXAM".equals(attempt.mode());
         boolean exam = startExam || "EXAM".equals(attempt.mode());
         if (exam && !startExam && isExpired(attempt)) {
@@ -274,6 +275,61 @@ public class StudentReadingDeliveryService {
                       metadata = coalesce(metadata, '{}'::jsonb) || cast(? as jsonb), updated_at = now()
                     where id = ? and status = 'IN_PROGRESS'
                     """, now().plusSeconds(budget), json(Map.of("timerMode", exam ? "EXAM" : "PRACTICE")), attempt.id());
+        }
+        return attemptPayload(loadAttempt(attemptId, studentId, false));
+    }
+
+    @Transactional
+    public StudentReadingAttemptResponse configureListeningTiming(UUID attemptId, UUID studentId,
+                                                                  int audioSeconds, int reviewSeconds) {
+        if (audioSeconds < 1 || audioSeconds > 7200 || !List.of(0, 60, 120).contains(reviewSeconds)) {
+            throw new BusinessRuleException("Thời lượng Listening không hợp lệ");
+        }
+        var attempt = loadAttempt(attemptId, studentId, true);
+        assertInProgress(attempt);
+        if (!"LISTENING".equals(attempt.skill())) {
+            throw new BusinessRuleException("Chỉ áp dụng thời lượng audio cho Listening");
+        }
+        Integer configured = jdbc.queryForObject("select (metadata->>'listeningReviewSeconds')::integer from public.test_attempts where id = ?",
+                Integer.class, attemptId);
+        if (configured == null) {
+            if (isExpired(attempt)) throw new BusinessRuleException("Bài làm đã hết thời gian");
+            long budget = reviewSeconds == 0 ? effectiveRemainingSeconds(attempt) : (long) audioSeconds + reviewSeconds;
+            if ("ASSIGNMENT".equals(attempt.origin())) budget = Math.min(budget, effectiveRemainingSeconds(attempt));
+            jdbc.update("""
+                    update public.test_attempts set expires_at = ?, paused_remaining_seconds = null,
+                      metadata = coalesce(metadata, '{}'::jsonb) || cast(? as jsonb), updated_at = now()
+                    where id = ?
+                    """, now().plusSeconds(budget), json(Map.of("listeningReviewSeconds", reviewSeconds,
+                    "listeningDurationSeconds", budget, "timerMode", "EXAM")), attemptId);
+        } else {
+            return resumeAttempt(attemptId, studentId, "EXAM");
+        }
+        return attemptPayload(loadAttempt(attemptId, studentId, false));
+    }
+
+    @Transactional
+    public StudentReadingAttemptResponse finishListeningAudio(UUID attemptId, UUID studentId) {
+        var attempt = loadAttempt(attemptId, studentId, true);
+        assertInProgress(attempt);
+        if (!"LISTENING".equals(attempt.skill())) {
+            throw new BusinessRuleException("Chỉ áp dụng cho Listening");
+        }
+        if (isExpired(attempt)) throw new BusinessRuleException("Bài làm đã hết thời gian");
+        Integer review = jdbc.queryForObject("select (metadata->>'listeningReviewSeconds')::integer from public.test_attempts where id = ?",
+                Integer.class, attemptId);
+        if (review == null || review == 0) return attemptPayload(attempt);
+        Boolean finished = jdbc.queryForObject("select coalesce((metadata->>'listeningAudioFinished')::boolean, false) from public.test_attempts where id = ?",
+                Boolean.class, attemptId);
+        if (!Boolean.TRUE.equals(finished)) {
+            long elapsed = Math.max(0, fullDurationSeconds(attempt) - effectiveRemainingSeconds(attempt));
+            long remainingReview = "ASSIGNMENT".equals(attempt.origin()) ? Math.min(review, effectiveRemainingSeconds(attempt)) : review;
+            jdbc.update("""
+                    update public.test_attempts set expires_at = ?,
+                      metadata = coalesce(metadata, '{}'::jsonb) || cast(? as jsonb), updated_at = now()
+                    where id = ?
+                    """, now().plusSeconds(remainingReview), json(Map.of("listeningAudioFinished", true,
+                    "listeningDurationSeconds", elapsed + remainingReview)), attemptId);
         }
         return attemptPayload(loadAttempt(attemptId, studentId, false));
     }
@@ -345,70 +401,14 @@ public class StudentReadingDeliveryService {
     @Transactional
     public ReadingAnnotationResponse saveAnnotation(UUID attemptId, UUID annotationId,
                                                     SaveReadingAnnotationRequest request, UUID studentId) {
-        var attempt = loadAttempt(attemptId, studentId, true);
-        assertInProgress(attempt);
-        if (isExpired(attempt)) {
-            finalizeAttempt(attempt, "EXPIRED");
-            throw new BusinessRuleException("Đã hết thời gian làm bài; không thể lưu ghi chú mới");
-        }
-        if (request.endOffset() <= request.startOffset()) {
-            throw new BusinessRuleException("Vị trí kết thúc phải nằm sau vị trí bắt đầu");
-        }
-        if ("NOTE".equals(request.type()) && (request.note() == null || request.note().isBlank())) {
-            throw new BusinessRuleException("Nội dung ghi chú không được để trống");
-        }
-        Integer sectionCount = jdbc.queryForObject("""
-                select count(*) from public.test_version_sections
-                where test_version_id = ? and section_key = ?
-                """, Integer.class, attempt.testVersionId(), request.sectionKey());
-        if (sectionCount == null || sectionCount == 0) {
-            throw new BusinessRuleException("Passage được ghi chú không thuộc đề này");
-        }
-        Integer overlapCount = jdbc.queryForObject("""
-                select count(*) from public.test_attempt_annotations
-                where attempt_id = ? and section_key = ? and id <> ?
-                  and start_offset < ? and end_offset > ?
-                """, Integer.class, attempt.id(), request.sectionKey(), annotationId,
-                request.endOffset(), request.startOffset());
-        if (overlapCount != null && overlapCount > 0) {
-            throw new BusinessRuleException("Đoạn văn này đã có định dạng hoặc ghi chú");
-        }
-
-        jdbc.update("""
-                insert into public.test_attempt_annotations(
-                  id, attempt_id, section_key, annotation_type, color, start_offset, end_offset,
-                  selected_text, prefix_text, suffix_text, note_text, created_at, updated_at
-                ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, now(), now())
-                on conflict (id) do update set
-                  section_key = excluded.section_key,
-                  annotation_type = excluded.annotation_type,
-                  color = excluded.color,
-                  start_offset = excluded.start_offset,
-                  end_offset = excluded.end_offset,
-                  selected_text = excluded.selected_text,
-                  prefix_text = excluded.prefix_text,
-                  suffix_text = excluded.suffix_text,
-                  note_text = excluded.note_text,
-                  updated_at = now()
-                where public.test_attempt_annotations.attempt_id = excluded.attempt_id
-                """, annotationId, attempt.id(), request.sectionKey(), request.type(), request.color(),
-                request.startOffset(), request.endOffset(), request.selectedText(),
-                request.prefix() == null ? "" : request.prefix(),
-                request.suffix() == null ? "" : request.suffix(),
-                request.note() == null ? null : request.note().trim());
-        return annotation(attempt.id(), annotationId);
+        loadAttempt(attemptId, studentId, false);
+        return annotationService.save(attemptId, annotationId, request, studentId);
     }
 
     @Transactional
     public void deleteAnnotation(UUID attemptId, UUID annotationId, UUID studentId) {
-        var attempt = loadAttempt(attemptId, studentId, true);
-        assertInProgress(attempt);
-        int deleted = jdbc.update("""
-                delete from public.test_attempt_annotations where id = ? and attempt_id = ?
-                """, annotationId, attempt.id());
-        if (deleted == 0) {
-            throw new ResourceNotFoundException("Không tìm thấy ghi chú");
-        }
+        loadAttempt(attemptId, studentId, false);
+        annotationService.delete(attemptId, annotationId, studentId);
     }
 
     @Transactional
@@ -453,7 +453,7 @@ public class StudentReadingDeliveryService {
                 where attempt.student_id = ? and version.primary_skill = 'READING'
                   and attempt.status in ('GRADED', 'EXPIRED') and attempt.submitted_at is not null
                   and coalesce(assignment.show_result_after_submit, true)
-                  and (assignment.id is null or exists (
+                  and (assignment.id is null or assignment.audience = 'SYSTEM' or exists (
                     select 1 from public.enrollments enrollment
                     where enrollment.student_id = attempt.student_id
                       and enrollment.course_id = assignment.course_id and enrollment.status = 'ACTIVE'
@@ -604,7 +604,11 @@ public class StudentReadingDeliveryService {
                 attempt.title(), attempt.description(), attempt.showResultAfterSubmit(),
                 studentSections(attempt.testVersionId(), !"IN_PROGRESS".equals(attempt.status()) && attempt.showResultAfterSubmit()), savedResponseDtos(storedResponses(attempt.id())),
                 annotations(attempt.id()),
-                attempt.autoScore(), attempt.finalScore()
+                attempt.autoScore(), attempt.finalScore(),
+                jdbc.queryForObject("select (metadata->>'listeningReviewSeconds')::integer from public.test_attempts where id = ?",
+                        Integer.class, attempt.id()),
+                Boolean.TRUE.equals(jdbc.queryForObject("select coalesce((metadata->>'listeningAudioFinished')::boolean, false) from public.test_attempts where id = ?", Boolean.class, attempt.id())),
+                attempt.assignmentId() != null && attempt.courseId() == null
         );
     }
 
@@ -1015,7 +1019,9 @@ public class StudentReadingDeliveryService {
             throw new ResourceNotFoundException("Không tìm thấy lượt làm bài");
         }
         assertReadingAssignment(attempt);
-        if ("ASSIGNMENT".equals(attempt.origin())
+        if ("ASSIGNMENT".equals(attempt.origin()) && attempt.courseId() == null) {
+            SystemTestAssignmentService.assertAccess(jdbc, attempt.assignmentId(), studentId);
+        } else if ("ASSIGNMENT".equals(attempt.origin())
                 && !memberships.hasActiveEnrollment(attempt.courseId(), studentId)) {
             throw new BusinessRuleException("Bạn không có ghi danh đang hoạt động trong khóa học này");
         }
@@ -1046,7 +1052,7 @@ public class StudentReadingDeliveryService {
         return """
                 select assignment.id assignment_id, assignment.test_version_id, assignment.course_id,
                   assignment.session_id,
-                  assignment.opens_at, assignment.closes_at, assignment.max_attempts, assignment.mode,
+                  assignment.opens_at, assignment.closes_at, assignment.max_attempts, case when assignment.audience='SYSTEM' then 'EXAM' else assignment.mode end mode,
                   assignment.duration_seconds, assignment.show_result_after_submit, assignment.archived_at,
                   version.title, version.description, version.duration_minutes, version.primary_skill
                 from public.test_assignments assignment
@@ -1064,8 +1070,8 @@ public class StudentReadingDeliveryService {
                   activity.id class_activity_id,
                   assignment.opens_at, assignment.closes_at,
                   coalesce(assignment.max_attempts, 32767) max_attempts,
-                  coalesce(assignment.mode::text, attempt.metadata->>'timerMode', 'PRACTICE') mode,
-                  assignment.duration_seconds,
+                  case when assignment.audience='SYSTEM' then 'EXAM' else coalesce(assignment.mode::text, attempt.metadata->>'timerMode', 'PRACTICE') end mode,
+                  coalesce(assignment.duration_seconds, (attempt.metadata->>'listeningDurationSeconds')::integer) duration_seconds,
                   coalesce(assignment.show_result_after_submit, true) show_result_after_submit,
                   assignment.archived_at,
                   version.title, version.description, version.duration_minutes, version.primary_skill
@@ -1110,12 +1116,14 @@ public class StudentReadingDeliveryService {
         return context;
     }
 
-    private void assertStudentMayAccess(AssignmentContextView assignment, UUID studentId) {
+    private void assertStudentMayAccess(AssignmentContext assignment, UUID studentId) {
         assertReadingAssignment(assignment);
         if (assignment.archivedAt() != null) {
             throw new ResourceNotFoundException("Bài kiểm tra không còn khả dụng");
         }
-        if (!memberships.hasActiveEnrollment(assignment.courseId(), studentId)) {
+        if (assignment.courseId() == null) {
+            SystemTestAssignmentService.assertAccess(jdbc, assignment.id(), studentId);
+        } else if (!memberships.hasActiveEnrollment(assignment.courseId(), studentId)) {
             throw new BusinessRuleException("Bạn không có ghi danh đang hoạt động trong khóa học này");
         }
     }

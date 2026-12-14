@@ -175,7 +175,7 @@ public class StudentVocabularyApplicationService {
         return topics.getFirst();
     }
 
-    private VocabularyNotebookResponse.Card card(ResultSet rs) throws SQLException {
+    static VocabularyNotebookResponse.Card card(ResultSet rs) throws SQLException {
         short mastery = rs.getShort("mastery_level");
         return new VocabularyNotebookResponse.Card(
                 rs.getObject("id", UUID.class), rs.getObject("topic_id", UUID.class),

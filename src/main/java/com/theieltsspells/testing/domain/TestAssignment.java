@@ -36,7 +36,7 @@ public class TestAssignment {
     @Column(name = "test_version_id")
     private UUID testVersionId;
 
-    @Column(name = "course_id", nullable = false)
+    @Column(name = "course_id")
     private UUID courseId;
 
     @Column(name = "assigned_by", nullable = false)

@@ -78,6 +78,15 @@ public class ZoomAttendanceSyncService {
         job.setAutoDraftedAt(OffsetDateTime.now()); jobs.save(job);
         return count;
     }
+    @Transactional
+    public int autoDraftFromWorker(UUID sessionId,UUID id) {
+        var job=jobs.lockById(id).orElseThrow();
+        if(!sessionId.equals(job.getSessionId()) || !"READY".equals(job.getStatus()) || job.getEvidence()==null || job.getAutoDraftedAt()!=null) return 0;
+        var session=academic.zoomSessions(job.getMeetingId()).stream().filter(s -> sessionId.equals(s.getId())).findFirst().orElseThrow();
+        int count=files.autoDraftParsed(session.getCourseId(),sessionId,store.evidence(job).parsed(),job.getEvidenceHash(),null);
+        if(count>0) { job.setAutoDraftedAt(OffsetDateTime.now()); jobs.save(job); }
+        return count;
+    }
     private ZoomSyncJob ready(UUID courseId,UUID sessionId,UUID id) {
         var job=requireJob(courseId,sessionId,id);
         if(!job.getStatus().equals("READY") || job.getEvidence()==null) throw new ConflictException("Dữ liệu Zoom chưa sẵn sàng để xem trước.");

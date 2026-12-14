@@ -24,6 +24,9 @@ import com.theieltsspells.shared.application.BusinessRuleException;
 import com.theieltsspells.shared.application.ConflictException;
 import com.theieltsspells.shared.application.ResourceNotFoundException;
 import com.theieltsspells.shared.persistence.enums.PublishStatus;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.theieltsspells.shared.cache.PublicReadCache;
+import com.theieltsspells.shared.cache.PublicReadCacheProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -50,6 +53,8 @@ import java.util.UUID;
 @Transactional(readOnly = true)
 public class CmsContentApplicationService {
 
+    private final PublicReadCache cache;
+    private final PublicReadCacheProperties cacheProperties;
     private final CmsPageRepository pages;
     private final CmsPageRevisionRepository pageRevisions;
     private final CmsPostRepository posts;
@@ -70,6 +75,12 @@ public class CmsContentApplicationService {
     }
 
     public Optional<CmsPageResponse> publishedPage(String slug) {
+        return cache.load(PublicReadCache.CMS, slug, new TypeReference<Optional<CmsPageResponse>>() {},
+                cacheProperties.getCmsTtl(), () -> publishedPageFromDatabase(slug), Optional::isPresent);
+    }
+
+    // Media authorization uses fresh publication state, even while Redis is unavailable.
+    public Optional<CmsPageResponse> publishedPageFromDatabase(String slug) {
         OffsetDateTime now = OffsetDateTime.now();
         return pages.findBySlug(slug)
                 .filter(value -> (value.getStatus() == PublishStatus.PUBLISHED
@@ -95,6 +106,7 @@ public class CmsContentApplicationService {
         value.setUpdatedAt(now);
         pages.saveAndFlush(value);
         savePageRevision(value, "CREATED", actorId);
+        cache.invalidateAfterCommit(PublicReadCache.CMS);
         return page(value);
     }
 
@@ -108,6 +120,7 @@ public class CmsContentApplicationService {
         value.setUpdatedBy(actorId);
         value.setUpdatedAt(OffsetDateTime.now());
         savePageRevision(value, "SAVED", actorId);
+        cache.invalidateAfterCommit(PublicReadCache.CMS);
         return page(value);
     }
 
@@ -128,6 +141,7 @@ public class CmsContentApplicationService {
                 request.status() == PublishStatus.PUBLISHED || request.status() == PublishStatus.SCHEDULED
                         ? "PUBLISHED" : "SAVED",
                 actorId);
+        cache.invalidateAfterCommit(PublicReadCache.CMS);
         return page(value);
     }
 
@@ -145,6 +159,7 @@ public class CmsContentApplicationService {
         page.setUpdatedBy(actorId);
         page.setUpdatedAt(OffsetDateTime.now());
         savePageRevision(page, "RESTORED", actorId);
+        cache.invalidateAfterCommit(PublicReadCache.CMS);
         return page(page);
     }
 

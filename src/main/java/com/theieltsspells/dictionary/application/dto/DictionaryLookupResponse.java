@@ -19,6 +19,11 @@ public record DictionaryLookupResponse(
         String source,
         boolean savedInNotebook
 ) {
+    public DictionaryLookupResponse withSavedInNotebook(boolean saved) {
+        return new DictionaryLookupResponse(headword, direction, ipa, phoneticUk, phoneticUs, audioUrl,
+                cefrLevel, partOfSpeech, summary, meanings, ieltsDefinitions, wordFamily, etymology, source, saved);
+    }
+
     public record MeaningGroup(String partOfSpeech, List<MeaningItem> items) {}
 
     public record MeaningItem(String meaning, List<ExampleItem> examples) {}

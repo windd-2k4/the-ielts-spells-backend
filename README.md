@@ -1,5 +1,25 @@
 # The IELTS Spells Backend
 
+## Mail lời mời nhân sự
+
+Mail nhân sự dùng SMTP riêng qua `STAFF_INVITATION_MAIL_*`, có STARTTLS/SSL
+và không dùng chung cấu hình mail tài chính. Cần SMTP gửi thật; Mailpit chỉ bắt
+thư trong máy và bị từ chối cho lời mời nhân sự. Với Gmail, nhập App Password
+bằng `./scripts/set-staff-mail-password.ps1`, rồi khởi động lại backend.
+Chi tiết luồng gửi, phân loại lỗi SMTP và hiện trạng kiểm tra production tại
+[staff-invitation-mail.md](docs/staff-invitation-mail.md).
+
+## Redis: CMS công khai và từ điển
+
+Cache Redis tùy chọn cho trang CMS đã xuất bản, tra từ và gợi ý từ. Có TTL riêng,
+vô hiệu hóa sau commit và fallback PostgreSQL khi Redis lỗi; trạng thái sổ từ và
+lịch sử tra cứu vẫn xử lý theo từng học viên. Chạy
+`docker compose --profile public-cache up -d redis`, đặt
+`PUBLIC_READ_CACHE_ENABLED=true` trong môi trường backend rồi khởi động lại theo
+quy trình hiện có. Mặc định tắt để môi trường chưa cấu hình Redis vẫn hoạt động.
+Không thay đổi API, migration hoặc luồng tài chính.
+Xem [cấu hình, kiểm thử và giới hạn nhất quán](docs/public-read-cache.md).
+
 ## Supabase Storage: upload audio lớn
 
 Upload vào Supabase hosted dùng hostname Storage trực tiếp `https://<project>.storage.supabase.co`, theo [hướng dẫn Supabase](https://supabase.com/docs/guides/storage/uploads/resumable-uploads). Kết nối upload qua hostname project thông thường có thể bị ngắt dù yêu cầu đọc vẫn thành công. `FileStorageService` chỉ đổi ingress cho hai hàm upload; GET, ký URL, DELETE, bucket và object path giữ nguyên. Custom domain và Supabase self-hosted không bị đổi. Không cần biến môi trường, API hoặc migration mới.
@@ -416,6 +436,10 @@ Supabase Dashboard > Authentication > Hooks. Endpoint xác thực
 | `MAIL_HOST`, `MAIL_PORT` | SMTP server |
 | `MAIL_USERNAME`, `MAIL_PASSWORD` | Tài khoản SMTP hoặc app password |
 | `MAIL_FROM` | Địa chỉ người gửi |
+| `STAFF_INVITATION_MAIL_HOST`, `STAFF_INVITATION_MAIL_PORT` | SMTP riêng cho lời mời nhân sự; Gmail: smtp.gmail.com:587 |
+| `STAFF_INVITATION_MAIL_USERNAME`, `STAFF_INVITATION_MAIL_PASSWORD` | Tài khoản gửi và App Password |
+| `STAFF_INVITATION_MAIL_FROM` | Địa chỉ người gửi lời mời nhân sự |
+| `STAFF_INVITATION_MAIL_AUTH`, `STAFF_INVITATION_MAIL_STARTTLS`, `STAFF_INVITATION_MAIL_SSL` | Mặc định true/true/false |
 
 Nếu chưa kiểm thử email, có thể để trống cấu hình mail; các luồng gửi mail tương ứng sẽ không hoạt động đầy đủ.
 
@@ -570,3 +594,7 @@ Cụm MULTIPLE_ANSWERS được tách thành từng ô số trước chấm: l�
 Khi xuất bản hoặc bắt đầu đề, materializer chuẩn hóa tọa độ evidence theo textContent UTF-16 của passage đã sanitize, giữ quote/đáp án/lời giải. Publish validation chặn quote không tìm được trong passage. Các khoảng cũ có thể tìm lại được sẽ sửa tại normalized evidence rows khi bắt đầu đề; không thay passage hoặc ID câu hỏi. Không thêm migration, biến môi trường hay thay đổi quyền.
 
 Kiểm tra: `ReadingAutoGraderTests`, `ReadingEvidenceOffsetsTests`, `ReadingDraftValidatorTests`, `ReadingPublishGateIntegrationTest`, `ReadingQuestionTypeCompatibilityIntegrationTest` (57 test); PostgreSQL riêng, không dùng database vận hành để chạy fixture. Báo cáo regression VOL10: `../artifacts/reading-vol10-qa/`. Sau khi Student Portal chuyển sang public facade `StudentStreakService`, `ModularityTests` không còn báo dependency trực tiếp vào application type nội bộ của module AI mentor.
+
+## Listening: thời lượng theo audio
+
+Đề Listening tự luyện dùng `FULL_AUDIO` có thể chọn thời lượng gốc (40 phút), hoặc hết audio cộng 60/120 giây kiểm tra trước khi tự nộp. Trước khi phát, frontend gọi `POST /student/listening/attempts/{id}/listening-timing?audioSeconds=...&reviewSeconds=0|60|120`; lựa chọn được cố định trong metadata của lượt. Khi audio kết thúc, `POST /student/listening/attempts/{id}/listening-audio-finished` bắt đầu thời gian kiểm tra và chỉ xử lý một lần. Response bổ sung `listeningReviewSeconds`. Hai lệnh dùng quyền sở hữu lượt hiện tại, không áp dụng cho bài được giao. Không cần migration hay biến môi trường mới. Cần triển khai backend và frontend cùng đợt.

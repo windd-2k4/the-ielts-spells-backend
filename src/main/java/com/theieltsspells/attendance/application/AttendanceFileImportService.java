@@ -139,7 +139,7 @@ public class AttendanceFileImportService {
             if (choice.studentId() == null) continue;
             var record = byStudent.get(choice.studentId());
             if (record == null) throw new BusinessRuleException("Học viên không thuộc danh sách buổi học.");
-            if (record.getUpdatedBy() != null || record.getStatus() != AttendanceStatus.PENDING || Boolean.TRUE.equals(record.getIsConfirmed()))
+            if (record.getUpdatedBy() != null || record.getParticipantId() != null || record.getStatus() != AttendanceStatus.PENDING || Boolean.TRUE.equals(record.getIsConfirmed()))
                 throw new ConflictException("Học viên đã có dữ liệu điểm danh. Giữ nguyên dữ liệu cũ và bỏ chọn dòng này.");
             if (statusByStudent.containsKey(choice.studentId()) && statusByStudent.get(choice.studentId()) != choice.status())
                 throw new BusinessRuleException("Các tên Zoom của cùng học viên cần có cùng trạng thái duyệt.");

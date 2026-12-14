@@ -484,7 +484,9 @@ public class StudentWritingDeliveryService {
         }
         var attempt = values.getFirst();
         if (!"WRITING".equals(attempt.skill())) throw new BusinessRuleException("Lượt làm này không phải đề Writing");
-        if ("ASSIGNMENT".equals(attempt.origin()) && !memberships.hasActiveEnrollment(attempt.courseId(), studentId)) {
+        if ("ASSIGNMENT".equals(attempt.origin()) && attempt.courseId() == null) {
+            SystemTestAssignmentService.assertAccess(jdbc, attempt.assignmentId(), studentId);
+        } else if ("ASSIGNMENT".equals(attempt.origin()) && !memberships.hasActiveEnrollment(attempt.courseId(), studentId)) {
             throw new BusinessRuleException("Bạn không có ghi danh đang hoạt động trong khóa học này");
         }
         return attempt;
@@ -492,7 +494,9 @@ public class StudentWritingDeliveryService {
 
     private void assertStudentMayAccess(AssignmentContext assignment, UUID studentId) {
         if (assignment.archivedAt() != null) throw new ResourceNotFoundException("Bài kiểm tra không còn khả dụng");
-        if (!memberships.hasActiveEnrollment(assignment.courseId(), studentId)) {
+        if (assignment.courseId() == null) {
+            SystemTestAssignmentService.assertAccess(jdbc, assignment.id(), studentId);
+        } else if (!memberships.hasActiveEnrollment(assignment.courseId(), studentId)) {
             throw new BusinessRuleException("Bạn không có ghi danh đang hoạt động trong khóa học này");
         }
     }

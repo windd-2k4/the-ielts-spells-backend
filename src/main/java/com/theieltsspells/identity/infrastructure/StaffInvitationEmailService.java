@@ -3,35 +3,107 @@ package com.theieltsspells.identity.infrastructure;
 import com.theieltsspells.shared.application.BusinessRuleException;
 import com.theieltsspells.shared.persistence.enums.AppRole;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.AuthenticationFailedException;
+import jakarta.mail.MessagingException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
+import org.springframework.mail.MailAuthenticationException;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
 
 @Service
+@Slf4j
 public class StaffInvitationEmailService {
-    @Autowired(required = false)
-    private JavaMailSender mailSender;
+    private final JavaMailSender mailSender;
+    private final StaffInvitationMailProperties properties;
 
-    @Value("${app.access-approval.mail-from:}")
-    private String fromEmail;
+    @Autowired
+    public StaffInvitationEmailService(StaffInvitationMailProperties properties) {
+        this(properties, createSender(properties));
+    }
+
+    StaffInvitationEmailService(StaffInvitationMailProperties properties, JavaMailSender sender) {
+        this.properties = properties;
+        this.mailSender = sender;
+    }
+
+    private static JavaMailSender createSender(StaffInvitationMailProperties properties) {
+        var sender = new JavaMailSenderImpl();
+        sender.setHost(properties.getHost());
+        sender.setPort(properties.getPort());
+        sender.setUsername(properties.getUsername());
+        sender.setPassword(properties.getPassword());
+        var smtp = new java.util.Properties();
+        smtp.setProperty("mail.smtp.auth", Boolean.toString(properties.isAuth()));
+        smtp.setProperty("mail.smtp.starttls.enable", Boolean.toString(properties.isStarttls() && !properties.isSsl()));
+        smtp.setProperty("mail.smtp.starttls.required", Boolean.toString(properties.isStarttls() && !properties.isSsl()));
+        smtp.setProperty("mail.smtp.ssl.enable", Boolean.toString(properties.isSsl()));
+        smtp.setProperty("mail.smtp.ssl.checkserveridentity", "true");
+        smtp.setProperty("mail.smtp.connectiontimeout", "5000");
+        smtp.setProperty("mail.smtp.timeout", "10000");
+        smtp.setProperty("mail.smtp.writetimeout", "10000");
+        sender.setJavaMailProperties(smtp);
+        return sender;
+    }
+
+    public void checkConfiguration() {
+        if (properties.getHost().isBlank() || properties.getFrom().isBlank())
+            throw new BusinessRuleException("Chưa cấu hình SMTP riêng để gửi mail nhân sự thật (STAFF_INVITATION_MAIL_*)");
+        String host = properties.getHost().trim().toLowerCase(java.util.Locale.ROOT);
+        if (java.util.Set.of("localhost", "127.0.0.1", "::1", "0.0.0.0", "mailpit", "mailhog").contains(host))
+            throw new BusinessRuleException("Mail nhân sự đang trỏ tới hộp thư thử, không thể gửi đến Gmail. Hãy cấu hình SMTP gửi thật");
+        if (properties.isAuth() && (properties.getUsername().isBlank() || properties.getPassword().isBlank()))
+            throw new BusinessRuleException("Chưa cấu hình tài khoản hoặc mật khẩu ứng dụng cho mail nhân sự");
+        if (properties.isAuth() && !properties.isStarttls() && !properties.isSsl())
+            throw new BusinessRuleException("Mail nhân sự cần kết nối SMTP bảo mật STARTTLS hoặc SSL");
+    }
 
     public void send(String email, String fullName, AppRole role, String actionLink) {
-        if (mailSender == null || fromEmail.isBlank())
-            throw new BusinessRuleException("SMTP chưa được cấu hình để gửi lời mời nhân sự");
+        checkConfiguration();
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, false, "UTF-8");
-            helper.setFrom(fromEmail, "The IELTS Spells");
+            helper.setFrom(properties.getFrom(), "The IELTS Spells");
             helper.setTo(email);
             helper.setSubject("Bạn được mời gia nhập The IELTS Spells");
             helper.setText(template(fullName, roleLabel(role), actionLink), true);
             mailSender.send(message);
         } catch (Exception exception) {
-            throw new BusinessRuleException("Không thể gửi email lời mời. Vui lòng kiểm tra cấu hình SMTP");
+            String category = failureCategory(exception);
+            // SMTP exception messages can contain recipients, credentials or message content.
+            // Keep diagnostics specific to staff invitations and never log the raw exception.
+            log.warn("Staff invitation email delivery failed: {}", category);
+            throw new BusinessRuleException(switch (category) {
+                case "SMTP_AUTHENTICATION" -> "Không thể xác thực máy chủ gửi mail nhân sự. Vui lòng kiểm tra tài khoản SMTP";
+                case "SMTP_CONNECTION" -> "Không kết nối được máy chủ gửi mail nhân sự. Vui lòng kiểm tra dịch vụ SMTP";
+                case "SMTP_TIMEOUT" -> "Máy chủ gửi mail nhân sự phản hồi quá lâu. Vui lòng thử lại";
+                case "SMTP_TLS" -> "Không thiết lập được kết nối bảo mật với máy chủ gửi mail nhân sự";
+                default -> "Không thể gửi email lời mời. Vui lòng kiểm tra cấu hình SMTP";
+            });
         }
+    }
+
+    private String failureCategory(Throwable exception) {
+        var pending = new java.util.ArrayDeque<Throwable>();
+        var seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Throwable, Boolean>());
+        pending.add(exception);
+        while (!pending.isEmpty() && seen.size() < 32) {
+            Throwable current = pending.removeFirst();
+            if (!seen.add(current)) continue;
+            if (current instanceof MailAuthenticationException || current instanceof AuthenticationFailedException)
+                return "SMTP_AUTHENTICATION";
+            if (current instanceof java.net.SocketTimeoutException) return "SMTP_TIMEOUT";
+            if (current instanceof javax.net.ssl.SSLException) return "SMTP_TLS";
+            if (current instanceof java.net.ConnectException || current instanceof java.net.UnknownHostException)
+                return "SMTP_CONNECTION";
+            if (current.getCause() != null) pending.add(current.getCause());
+            if (current instanceof MessagingException mail && mail.getNextException() != null)
+                pending.add(mail.getNextException());
+        }
+        return "SMTP_DELIVERY";
     }
 
     private String template(String fullName, String role, String actionLink) {

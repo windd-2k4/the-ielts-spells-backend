@@ -2,6 +2,7 @@ package com.theieltsspells.dictionary.infrastructure;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.theieltsspells.shared.cache.PublicReadCache;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
@@ -28,6 +29,7 @@ public class DictionarySeeder implements ApplicationRunner {
 
     private static final int BATCH_SIZE = 2000;
 
+    private final PublicReadCache cache;
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
     private final DictionaryProperties properties;
@@ -169,5 +171,6 @@ public class DictionarySeeder implements ApplicationRunner {
             }
             return null;
         });
+        cache.invalidateAfterCommit(PublicReadCache.DICTIONARY);
     }
 }

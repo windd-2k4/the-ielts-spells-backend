@@ -72,7 +72,7 @@ public class StudentPracticeCatalogService {
 
         var where = new StringBuilder("""
                  where test.status = 'PUBLISHED'
-                   and test.current_published_version_id = version.id
+                   and (test.current_published_version_id = version.id or system_check.id is not null)
                    and version.primary_skill = cast(? as public.skill_type)
                 """);
         var args = new ArrayList<Object>();
@@ -128,7 +128,7 @@ public class StudentPracticeCatalogService {
         }
         switch (normalizedProgress) {
             case "NOT_STARTED" -> {
-                where.append(" and not exists (select 1 from public.test_attempts attempt where attempt.student_id = ? and attempt.test_version_id = version.id and attempt.attempt_origin = 'SELF_PRACTICE')");
+                where.append(" and not exists (select 1 from public.test_attempts attempt where attempt.student_id = ? and attempt.test_version_id = version.id and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id))");
                 args.add(studentId);
             }
             case "IN_PROGRESS" -> {
@@ -136,7 +136,7 @@ public class StudentPracticeCatalogService {
                          and exists (
                            select 1 from public.test_attempts attempt
                            where attempt.student_id = ? and attempt.test_version_id = version.id
-                             and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.status = 'IN_PROGRESS'
+                             and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id) and attempt.status = 'IN_PROGRESS'
                              and not exists (
                                select 1 from public.speaking_exam_sessions es
                                where es.attempt_id = attempt.id and es.state = 'ABORTED'
@@ -150,7 +150,7 @@ public class StudentPracticeCatalogService {
                          and exists (
                            select 1 from public.test_attempts attempt
                            where attempt.student_id = ? and attempt.test_version_id = version.id
-                             and attempt.attempt_origin = 'SELF_PRACTICE'
+                             and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id)
                              and (attempt.status <> 'IN_PROGRESS'
                                or exists (
                                  select 1 from public.speaking_exam_sessions es
@@ -163,7 +163,16 @@ public class StudentPracticeCatalogService {
             default -> { }
         }
 
-        String from = " from public.tests test join public.test_versions version on version.id = test.current_published_version_id ";
+        String from = """
+                 from public.tests test
+                 left join lateral (
+                   select a.* from public.test_assignments a
+                   where a.test_id = test.id and a.audience = 'SYSTEM' and a.archived_at is null
+                     and (a.opens_at is null or a.opens_at <= now()) and a.closes_at > now()
+                   order by a.created_at desc, a.id limit 1
+                 ) system_check on true
+                 join public.test_versions version on version.id = coalesce(system_check.test_version_id, test.current_published_version_id)
+                """;
         Long total = jdbc.queryForObject("select count(*)" + from + where, Long.class, args.toArray());
 
         var dataArgs = new ArrayList<Object>();
@@ -177,11 +186,14 @@ public class StudentPracticeCatalogService {
         var items = jdbc.query("""
                 select test.id test_id, version.id test_version_id, test.code, version.title,
                   version.description, version.primary_skill, version.test_type,
-                  version.duration_minutes, version.tags::text tags,
+                  coalesce(system_check.duration_seconds / 60, version.duration_minutes) duration_minutes, version.tags::text tags,
+                  system_check.id system_assignment_id, system_check.instructions system_instructions,
+                  'EXAM' system_mode, system_check.opens_at system_opens_at, system_check.closes_at system_closes_at,
+                  system_check.max_attempts system_max_attempts, system_check.show_result_after_submit system_show_result,
                   version.builder_content::text builder_content, version.published_at,
                   (select count(*) from public.test_attempts attempt
                     where attempt.student_id = ? and attempt.test_version_id = version.id
-                      and attempt.attempt_origin = 'SELF_PRACTICE') attempts_count,
+                      and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id)) attempts_count,
                   active_attempt.id active_attempt_id,
                   active_attempt.expires_at active_attempt_expires_at,
                   previous_attempt.final_score last_score,
@@ -192,7 +204,7 @@ public class StudentPracticeCatalogService {
                   select attempt.id, attempt.expires_at
                   from public.test_attempts attempt
                   where attempt.student_id = ? and attempt.test_version_id = version.id
-                    and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.status = 'IN_PROGRESS'
+                    and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id) and attempt.status = 'IN_PROGRESS'
                     and not exists (
                       select 1 from public.speaking_exam_sessions es
                       where es.attempt_id = attempt.id and es.state = 'ABORTED'
@@ -203,10 +215,10 @@ public class StudentPracticeCatalogService {
                   select coalesce(attempt.final_score, attempt.auto_score) final_score
                   from public.test_attempts attempt
                   where attempt.student_id = ? and attempt.test_version_id = version.id
-                    and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.status <> 'IN_PROGRESS'
+                    and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id) and attempt.status <> 'IN_PROGRESS'
                   order by attempt.submitted_at desc nulls last, attempt.started_at desc limit 1
                 ) previous_attempt on true
-                """ + where + " order by version.published_at desc, version.title limit ? offset ?",
+                """ + where + " order by (system_check.id is not null) desc, system_check.created_at desc nulls last, version.published_at desc, version.title, version.id limit ? offset ?",
                 this::mapRow, dataArgs.toArray());
 
         long count = total == null ? 0 : total;
@@ -245,8 +257,21 @@ public class StudentPracticeCatalogService {
                     case WRITING, SPEAKING -> sectionsCount(skill, content) > 0;
                     default -> false;
                 },
-                listeningAudioMode(skill, content)
+                listeningAudioMode(skill, content),
+                systemAssignment(rs)
         );
+    }
+
+    private com.theieltsspells.testing.application.dto.SystemTestAssignmentResponse systemAssignment(ResultSet rs) throws SQLException {
+        UUID id = rs.getObject("system_assignment_id", UUID.class);
+        if (id == null) return null;
+        return new com.theieltsspells.testing.application.dto.SystemTestAssignmentResponse(id,
+                rs.getObject("test_version_id", UUID.class), rs.getString("title"), rs.getString("primary_skill"),
+                rs.getString("system_instructions"), rs.getString("system_mode"),
+                rs.getObject("system_opens_at", java.time.OffsetDateTime.class), rs.getObject("system_closes_at", java.time.OffsetDateTime.class),
+                rs.getInt("system_max_attempts"), rs.getInt("duration_minutes"), rs.getBoolean("system_show_result"), null,
+                rs.getInt("attempts_count"), rs.getObject("active_attempt_id", UUID.class), catalogCover(
+                        SkillType.valueOf(rs.getString("primary_skill")), readMap(rs.getString("builder_content"))));
     }
 
     private int sectionsCount(SkillType skill, Map<String, Object> content) {

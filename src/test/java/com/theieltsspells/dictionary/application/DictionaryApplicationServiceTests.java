@@ -9,6 +9,8 @@ import com.theieltsspells.dictionary.domain.DictionaryDirection;
 import com.theieltsspells.dictionary.infrastructure.DictionaryProperties;
 import com.theieltsspells.dictionary.infrastructure.LibreTranslateClient;
 import com.theieltsspells.shared.ai.AiProviderRouter;
+import com.theieltsspells.shared.cache.PublicReadCache;
+import com.theieltsspells.shared.cache.PublicReadCacheProperties;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -46,7 +48,8 @@ class DictionaryApplicationServiceTests {
     @Test
     void translatesUsingLibreTranslateWhenAvailable() {
         DictionaryApplicationService service = new DictionaryApplicationService(
-                jdbc, new ObjectMapper(), libreTranslateClient, aiProviderRouter, new DictionaryProperties()
+                new PublicReadCache(null, new ObjectMapper(), new PublicReadCacheProperties()),
+                new PublicReadCacheProperties(), jdbc, new ObjectMapper(), libreTranslateClient, aiProviderRouter, new DictionaryProperties()
         );
         UUID userId = UUID.randomUUID();
         when(libreTranslateClient.translate("Resilient communities recover quickly.", "en", "vi"))
@@ -67,7 +70,8 @@ class DictionaryApplicationServiceTests {
     @SuppressWarnings("unchecked")
     void savesWordIntoStudentVocabularyTopic() {
         DictionaryApplicationService service = new DictionaryApplicationService(
-                jdbc, new ObjectMapper(), libreTranslateClient, aiProviderRouter, new DictionaryProperties()
+                new PublicReadCache(null, new ObjectMapper(), new PublicReadCacheProperties()),
+                new PublicReadCacheProperties(), jdbc, new ObjectMapper(), libreTranslateClient, aiProviderRouter, new DictionaryProperties()
         );
         UUID userId = UUID.randomUUID();
         UUID cardId = UUID.randomUUID();

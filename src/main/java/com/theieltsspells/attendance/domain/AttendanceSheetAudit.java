@@ -23,7 +23,7 @@ public class AttendanceSheetAudit {
     private UUID sheetId;
     @Column(nullable = false)
     private String action;
-    @Column(name = "actor_id", nullable = false)
+    @Column(name = "actor_id")
     private UUID actorId;
     private String reason;
     @Column(name = "created_at", nullable = false)

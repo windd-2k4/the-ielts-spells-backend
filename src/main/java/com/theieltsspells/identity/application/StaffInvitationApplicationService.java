@@ -40,6 +40,7 @@ public class StaffInvitationApplicationService {
                                                String adminEmail, String adminName) {
         if (!STAFF_ROLES.contains(input.role()))
             throw new BusinessRuleException("Vai trò nhân sự không hợp lệ");
+        invitationEmail.checkConfiguration();
         ensureReviewer(adminId, adminEmail, adminName);
         String email = input.email().trim().toLowerCase();
         if (staffProfiles.existsByEmailIgnoreCase(email))
@@ -223,6 +224,28 @@ public class StaffInvitationApplicationService {
         invitation.setAcceptedAt(now);
         invitation.setUpdatedAt(now);
         return map(staff);
+    }
+
+    @Transactional
+    public InvitationResponse resend(UUID id) {
+        invitationEmail.checkConfiguration();
+        var invitation = invitations.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy lời mời"));
+        if (invitation.getStatus() != InvitationStatus.PENDING)
+            throw new ConflictException("Chỉ gửi lại lời mời đang chờ kích hoạt");
+        var staff = staffProfiles.findById(invitation.getStaffProfileId())
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy hồ sơ nhân sự"));
+        if (staff.getStatus() != StaffStatus.INVITED)
+            throw new ConflictException("Nhân sự không còn ở trạng thái chờ kích hoạt");
+        var link = supabase.inviteStaff(invitation.getEmail(), staff.getFullName());
+        if (invitation.getSupabaseUserId() == null || !invitation.getSupabaseUserId().equals(link.userId()))
+            throw new BusinessRuleException("Tài khoản xác thực không khớp với lời mời hiện có");
+        invitationEmail.send(invitation.getEmail(), staff.getFullName(), invitation.getIntendedRole(), link.actionLink());
+        var now = OffsetDateTime.now();
+        invitation.setInvitedAt(now);
+        invitation.setExpiresAt(now.plusHours(48));
+        invitation.setUpdatedAt(now);
+        return map(invitation, staff);
     }
 
     @Transactional

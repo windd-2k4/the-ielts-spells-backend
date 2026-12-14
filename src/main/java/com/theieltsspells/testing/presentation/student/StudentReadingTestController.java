@@ -82,6 +82,20 @@ public class StudentReadingTestController {
         return service.resumeAttempt(attemptId, studentId(jwt), mode);
     }
 
+    @PostMapping("/attempts/{attemptId}/listening-timing")
+    public StudentReadingAttemptResponse listeningTiming(@PathVariable UUID attemptId,
+                                                         @RequestParam int audioSeconds,
+                                                         @RequestParam int reviewSeconds,
+                                                         @AuthenticationPrincipal Jwt jwt) {
+        return service.configureListeningTiming(attemptId, studentId(jwt), audioSeconds, reviewSeconds);
+    }
+
+    @PostMapping("/attempts/{attemptId}/listening-audio-finished")
+    public StudentReadingAttemptResponse listeningAudioFinished(@PathVariable UUID attemptId,
+                                                                @AuthenticationPrincipal Jwt jwt) {
+        return service.finishListeningAudio(attemptId, studentId(jwt));
+    }
+
     @PostMapping("/attempts/{attemptId}/pause")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void pause(@PathVariable UUID attemptId, @AuthenticationPrincipal Jwt jwt) {

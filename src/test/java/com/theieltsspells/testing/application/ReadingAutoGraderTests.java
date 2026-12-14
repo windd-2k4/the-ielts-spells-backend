@@ -35,6 +35,20 @@ class ReadingAutoGraderTests {
     }
 
     @Test
+    void acceptsEachTextVariantWithoutRequiringAllVariantsTogether() throws Exception {
+        for (String type : List.of("GAP_FILLING", "NOTE_COMPLETION", "SHORT_ANSWER", "SUMMARY_COMPLETION")) {
+            var question = question(type, List.of("two weeks", "2 weeks"), List.of("a fortnight"));
+            for (String variant : List.of("two weeks", "2 weeks", "a fortnight")) {
+                assertThat(grader.evaluate(question, objectMapper.valueToTree(Map.of("value", variant))).correct())
+                        .as("%s accepts %s", type, variant).isTrue();
+            }
+            assertThat(grader.evaluate(question, objectMapper.valueToTree(Map.of("value", "three weeks"))).correct()).isFalse();
+            assertThat(grader.evaluate(question, objectMapper.valueToTree(Map.of("value", ""))).correct()).isFalse();
+            assertThat(grader.evaluate(question, objectMapper.valueToTree(Map.of("values", List.of("two weeks", "2 weeks")))).correct()).isFalse();
+        }
+    }
+
+    @Test
     void requiresExactSetForMultipleAnswers() throws Exception {
         var question = question("MULTIPLE_ANSWERS", List.of("option-a", "option-c"), List.of());
 
