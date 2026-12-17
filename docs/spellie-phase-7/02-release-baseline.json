@@ -1,0 +1,664 @@
+{
+  "generatedAt": "2026-12-17T05:07:47.333117+07:00",
+  "snapshot": "rc6",
+  "sourceDigest": "556a8f44194c2a1ecf384a2989c693336ff762cc7bc13c19be27a5aefb28630a",
+  "manifest": ".qa/spellie-phase7/rc6/manifest.json",
+  "manifestSha256": "a75372f554e175c8cda89cd450a763950380359a6da62f6c8af4e27ad2f25489",
+  "method": "Source-only derivation from immutable rc5 with exactly four reviewed Main Tutor source/test overlays. All parent input hashes checked before copying. No generated outputs/dependencies/private credentials copied; original worktrees untouched. Concurrent original changes after rc5 remain outside this candidate and are disclosed separately.",
+  "repositories": {
+    "the-ielts-spells-backend": {
+      "branch": "main",
+      "head": "660c82717773d37d4f54df753d3e50290c112664",
+      "headAfterCapture": "660c82717773d37d4f54df753d3e50290c112664",
+      "status": "M .env.example\n M src/main/java/com/theieltsspells/academic/application/AcademicMembershipService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveJourneyService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningApplicationService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveStudioService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveInterventionRequest.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveJourneyDtos.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveLearnerProfileResponse.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveRecommendationResponse.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveStudioDtos.java\n M src/main/java/com/theieltsspells/adaptivelearning/presentation/StudentAdaptiveLearningController.java\n M src/main/java/com/theieltsspells/aimentor/application/AiMentorApplicationService.java\n M src/main/java/com/theieltsspells/aimentor/application/QuickSpeakingService.java\n M src/main/java/com/theieltsspells/aimentor/application/dto/AiMentorChatResponse.java\n M src/main/java/com/theieltsspells/aimentor/presentation/AiMentorController.java\n M src/main/java/com/theieltsspells/aimentor/presentation/QuickSpeakingController.java\n M src/main/java/com/theieltsspells/attendance/application/AttendanceFileImportService.java\n M src/main/java/com/theieltsspells/attendance/application/ZoomAttendanceSyncService.java\n M src/main/java/com/theieltsspells/attendance/application/ZoomBasicSyncService.java\n M src/main/java/com/theieltsspells/attendance/application/ZoomSyncStore.java\n M src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomApiClient.java\n M src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomProperties.java\n M src/main/java/com/theieltsspells/attendance/presentation/ZoomWebhookController.java\n M src/main/java/com/theieltsspells/attendance/presentation/admin/ZoomAttendanceController.java\n M src/main/java/com/theieltsspells/dictionary/application/DictionaryApplicationService.java\n M src/main/java/com/theieltsspells/dictionary/infrastructure/DictionaryProperties.java\n M src/main/java/com/theieltsspells/dictionary/infrastructure/LibreTranslateClient.java\n M src/main/java/com/theieltsspells/progress/application/StudentVocabularyApplicationService.java\n M src/main/java/com/theieltsspells/reporting/application/AdminDashboardService.java\n M src/main/java/com/theieltsspells/reporting/application/StudentLearningInsightsService.java\n M src/main/java/com/theieltsspells/shared/ai/AiGenerationResult.java\n M src/main/java/com/theieltsspells/shared/ai/AiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/AiProviderException.java\n M src/main/java/com/theieltsspells/shared/ai/AiProviderRouter.java\n M src/main/java/com/theieltsspells/shared/ai/AiSettingsService.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/AbstractHttpAiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/AdditionalAiModelClients.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/GeminiAiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/NvidiaAiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/presentation/AiSettingsController.java\n M src/main/java/com/theieltsspells/shared/application/ReadingAttemptGradedEvent.java\n M src/main/java/com/theieltsspells/studentportal/application/StudentPortalService.java\n M src/main/java/com/theieltsspells/testing/AdaptiveReadingPractice.java\n M src/main/java/com/theieltsspells/testing/application/AiTestParserService.java\n M src/main/java/com/theieltsspells/testing/application/ReadingEvidenceOffsets.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingAdaptiveFollowUpService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingAiEvaluator.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationWorker.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingExamSessionService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingTurnService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingVocabService.java\n M src/main/java/com/theieltsspells/testing/application/StudentPracticeCatalogService.java\n M src/main/java/com/theieltsspells/testing/application/StudentReadingDeliveryService.java\n M src/main/java/com/theieltsspells/testing/application/StudentSpeakingDeliveryService.java\n M src/main/java/com/theieltsspells/testing/application/StudentWritingDeliveryService.java\n M src/main/java/com/theieltsspells/testing/application/dto/SpeakingVocabLookupResponse.java\n M src/main/java/com/theieltsspells/testing/application/dto/StudentReadingAttemptResponse.java\n M src/main/java/com/theieltsspells/testing/presentation/admin/TestBankAdminController.java\n M src/main/java/com/theieltsspells/testing/presentation/student/StudentSpeakingTestController.java\n M src/main/java/com/theieltsspells/testing/presentation/student/StudentWritingTestController.java\n M src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationApplicationService.java\n M src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationWorker.java\n M src/main/java/com/theieltsspells/writingevaluation/infrastructure/WritingAiEvaluator.java\n M src/main/resources/application.yml\n M src/main/resources/db/seed/README.md\n M src/test/java/com/theieltsspells/NonFinancialIntegrationApplication.java\n M src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningIntegrationTests.java\n M src/test/java/com/theieltsspells/aimentor/MobileBackendFixesTests.java\n M src/test/java/com/theieltsspells/attendance/application/ZoomBasicSyncIntegrationTests.java\n M src/test/java/com/theieltsspells/attendance/application/ZoomSyncIntegrationTests.java\n M src/test/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomApiClientTests.java\n M src/test/java/com/theieltsspells/shared/ai/AiSettingsIntegrationTests.java\n M src/test/java/com/theieltsspells/studentportal/application/StudentHistoryCoverQueryTests.java\n M src/test/java/com/theieltsspells/testing/application/SpeakingEvaluationAnalyticsIntegrationTests.java\n M src/test/java/com/theieltsspells/testing/application/SpeakingExaminerSessionServiceTests.java\n M src/test/java/com/theieltsspells/testing/application/WritingDeliveryIntegrationTest.java\n?? .zoom-verification-pom.xml\n?? docs/1b-skipped-tests.md\n?? docs/mastery-2b.md\n?? docs/mastery-v2.md\n?? docs/phase2b-skips.md\n?? docs/reading-goal-gap.md\n?? docs/recommendation-engine-phase3.md\n?? docs/spellie-phase-0/\n?? docs/spellie-phase-1/\n?? docs/spellie-phase-2/\n?? docs/spellie-phase-3/\n?? docs/spellie-phase-4/\n?? docs/spellie-phase-5/\n?? docs/spellie-phase-6-5/\n?? docs/spellie-phase-6/\n?? docs/spellie-phase-7/\n?? scripts/__pycache__/\n?? scripts/mastery-simulation/\n?? scripts/placement-access/\n?? src/main/java/com/theieltsspells/adaptivelearning/ReadingGoalKnowledge.java\n?? src/main/java/com/theieltsspells/adaptivelearning/TutorAdaptiveSource.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveRecommendationEngine.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/AssessmentPolicy.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/MasteryPolicies.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/RecommendationPolicies.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/dto/RecommendationReason.java\n?? src/main/java/com/theieltsspells/adaptivelearning/domain/AssessmentRules.java\n?? src/main/java/com/theieltsspells/adaptivelearning/domain/MasteryKernel.java\n?? src/main/java/com/theieltsspells/adaptivelearning/domain/RecommendationPriority.java\n?? src/main/java/com/theieltsspells/adaptivelearning/presentation/admin/AdaptiveOverrideController.java\n?? src/main/java/com/theieltsspells/aimentor/application/access/\n?? src/main/java/com/theieltsspells/aimentor/application/conversation/\n?? src/main/java/com/theieltsspells/aimentor/application/tools/\n?? src/main/java/com/theieltsspells/aimentor/infrastructure/\n?? src/main/java/com/theieltsspells/aimentor/presentation/access/\n?? src/main/java/com/theieltsspells/aimentor/presentation/conversation/\n?? src/main/java/com/theieltsspells/attendance/application/ZoomConnectionService.java\n?? src/main/java/com/theieltsspells/attendance/application/ZoomSessionRoomService.java\n?? src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomSettingsStore.java\n?? src/main/java/com/theieltsspells/attendance/presentation/admin/ZoomConnectionController.java\n?? src/main/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuard.java\n?? src/main/java/com/theieltsspells/progress/TutorVocabularyActions.java\n?? src/main/java/com/theieltsspells/progress/TutorVocabularySource.java\n?? src/main/java/com/theieltsspells/reporting/TutorLearningAnalysis.java\n?? src/main/java/com/theieltsspells/shared/ai/AiAssessmentJobs.java\n?? src/main/java/com/theieltsspells/shared/ai/AiBusinessAccess.java\n?? src/main/java/com/theieltsspells/shared/ai/AiCancellation.java\n?? src/main/java/com/theieltsspells/shared/ai/AiChatRequest.java\n?? src/main/java/com/theieltsspells/shared/ai/AiDataDisclosurePolicy.java\n?? src/main/java/com/theieltsspells/shared/ai/AiExecutionMetadata.java\n?? src/main/java/com/theieltsspells/shared/ai/AiInferenceLifecycle.java\n?? src/main/java/com/theieltsspells/shared/ai/AiRouteAttempt.java\n?? src/main/java/com/theieltsspells/shared/ai/AiTextStream.java\n?? src/main/java/com/theieltsspells/shared/ai/AiToolCall.java\n?? src/main/java/com/theieltsspells/shared/ai/AiToolDefinition.java\n?? src/main/java/com/theieltsspells/shared/ai/OfficialAiAssessmentBoundary.java\n?? src/main/java/com/theieltsspells/shared/ai/infrastructure/AiHttpTextStream.java\n?? src/main/java/com/theieltsspells/shared/ai/infrastructure/AiToolCallBuffer.java\n?? src/main/java/com/theieltsspells/shared/application/TutorLearningContext.java\n?? src/main/java/com/theieltsspells/studentportal/OfficialAiPlacementBoundary.java\n?? src/main/java/com/theieltsspells/studentportal/application/StudentLearningGapService.java\n?? src/main/java/com/theieltsspells/studentportal/application/StudentPlacementService.java\n?? src/main/java/com/theieltsspells/studentportal/presentation/StudentPlacementController.java\n?? src/main/java/com/theieltsspells/testing/PlacementAttemptAccess.java\n?? src/main/java/com/theieltsspells/testing/TutorAdaptiveResources.java\n?? src/main/java/com/theieltsspells/testing/TutorLearningSources.java\n?? src/main/java/com/theieltsspells/testing/TutorPracticeActions.java\n?? src/main/java/com/theieltsspells/testing/application/AssessmentAiJobService.java\n?? src/main/resources/db/migration/V132__adaptive_evidence_source.sql\n?? src/main/resources/db/migration/V133__verified_placement_reading.sql\n?? src/main/resources/db/migration/V134__mastery_policy_v2.sql\n?? src/main/resources/db/migration/V135__assessment_policy_decisions.sql\n?? src/main/resources/db/migration/V136__adaptive_recommendation_engine.sql\n?? src/main/resources/db/migration/V137__hybrid_ai_access.sql\n?? src/main/resources/db/migration/V138__spellie_conversations.sql\n?? src/main/resources/db/migration/V139__spellie_learning_contexts.sql\n?? src/main/resources/db/migration/V140__spellie_learning_data_approval.sql\n?? src/main/resources/db/migration/V141__adaptive_frequency_priority.sql\n?? src/main/resources/db/migration/V142__spellie_learning_actions.sql\n?? src/main/resources/db/migration/V143__spellie_action_generation_delete.sql\n?? src/main/resources/db/migration/V144__existing_ai_migration_controls.sql\n?? src/main/resources/db/migration/V145__assessment_ai_job_context.sql\n?? src/main/resources/db/migration/V146__assessment_ai_execution_provenance.sql\n?? src/main/resources/db/migration/V147__system_ai_pool.sql\n?? src/main/resources/db/migration/V148__ai_inference_retry_metadata.sql\n?? src/main/resources/db/migration/V149__official_ai_placement_bindings.sql\n?? src/main/resources/db/migration/V150__ai_system_pool_usage_indexes.sql\n?? src/main/resources/db/migration/V151__zoom_connection_and_session_rooms.sql\n?? src/main/resources/db/seed/fix_nov1_schedule.sql\n?? src/main/resources/db/seed/seed_nov1_checklists.sql\n?? src/main/resources/db/seed/seed_nov1_cohort.sql\n?? src/main/resources/db/seed/seed_nov1_progress.sql\n?? src/main/resources/zoom-basic/__pycache__/\n?? src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveEvidenceSourceMigrationTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/domain/AssessmentRulesTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/domain/MasteryKernelTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/domain/RecommendationPriorityTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/offline/\n?? src/test/java/com/theieltsspells/aimentor/application/access/\n?? src/test/java/com/theieltsspells/aimentor/application/conversation/\n?? src/test/java/com/theieltsspells/aimentor/application/tools/\n?? src/test/java/com/theieltsspells/attendance/application/ZoomWorkflowIntegrationTests.java\n?? src/test/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuardTests.java\n?? src/test/java/com/theieltsspells/dictionary/application/DictionaryPublicSafetyIntegrationTests.java\n?? src/test/java/com/theieltsspells/shared/ai/infrastructure/LiveTutorProviderSmokeTests.java\n?? src/test/java/com/theieltsspells/shared/ai/infrastructure/TutorStreamingTransportTests.java\n?? src/test/java/com/theieltsspells/shared/ai/infrastructure/TutorToolTransportTests.java\n?? src/test/java/com/theieltsspells/shared/application/\n?? src/test/java/com/theieltsspells/studentportal/application/StudentLearningGapServiceTests.java\n?? src/test/java/com/theieltsspells/studentportal/application/StudentPlacementServiceTests.java\n?? target-zoom-verification/",
+      "javaInputs": {
+        "main": 793,
+        "test": 151
+      },
+      "generatedInputs": [],
+      "originalStatusAtDerivation": "M .env.example\n M README.md\n M src/main/java/com/theieltsspells/academic/application/AcademicMembershipService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveJourneyService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningApplicationService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveStudioService.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveInterventionRequest.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveJourneyDtos.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveLearnerProfileResponse.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveRecommendationResponse.java\n M src/main/java/com/theieltsspells/adaptivelearning/application/dto/AdaptiveStudioDtos.java\n M src/main/java/com/theieltsspells/adaptivelearning/presentation/StudentAdaptiveLearningController.java\n M src/main/java/com/theieltsspells/aimentor/application/AiMentorApplicationService.java\n M src/main/java/com/theieltsspells/aimentor/application/QuickSpeakingService.java\n M src/main/java/com/theieltsspells/aimentor/application/dto/AiMentorChatResponse.java\n M src/main/java/com/theieltsspells/aimentor/presentation/AiMentorController.java\n M src/main/java/com/theieltsspells/aimentor/presentation/QuickSpeakingController.java\n M src/main/java/com/theieltsspells/attendance/application/AttendanceFileImportService.java\n M src/main/java/com/theieltsspells/attendance/application/ZoomAttendanceSyncService.java\n M src/main/java/com/theieltsspells/attendance/application/ZoomBasicSyncService.java\n M src/main/java/com/theieltsspells/attendance/application/ZoomSyncStore.java\n M src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomApiClient.java\n M src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomProperties.java\n M src/main/java/com/theieltsspells/attendance/presentation/ZoomWebhookController.java\n M src/main/java/com/theieltsspells/attendance/presentation/admin/ZoomAttendanceController.java\n M src/main/java/com/theieltsspells/dictionary/application/DictionaryApplicationService.java\n M src/main/java/com/theieltsspells/dictionary/infrastructure/DictionaryProperties.java\n M src/main/java/com/theieltsspells/dictionary/infrastructure/LibreTranslateClient.java\n M src/main/java/com/theieltsspells/progress/application/StudentVocabularyApplicationService.java\n M src/main/java/com/theieltsspells/reporting/application/AdminDashboardService.java\n M src/main/java/com/theieltsspells/reporting/application/StudentLearningInsightsService.java\n M src/main/java/com/theieltsspells/shared/ai/AiGenerationResult.java\n M src/main/java/com/theieltsspells/shared/ai/AiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/AiProviderException.java\n M src/main/java/com/theieltsspells/shared/ai/AiProviderRouter.java\n M src/main/java/com/theieltsspells/shared/ai/AiSettingsService.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/AbstractHttpAiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/AdditionalAiModelClients.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/GeminiAiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/infrastructure/NvidiaAiModelClient.java\n M src/main/java/com/theieltsspells/shared/ai/presentation/AiSettingsController.java\n M src/main/java/com/theieltsspells/shared/application/ReadingAttemptGradedEvent.java\n M src/main/java/com/theieltsspells/studentportal/application/StudentPortalService.java\n M src/main/java/com/theieltsspells/testing/AdaptiveReadingPractice.java\n M src/main/java/com/theieltsspells/testing/application/AiTestParserService.java\n M src/main/java/com/theieltsspells/testing/application/ReadingEvidenceOffsets.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingAdaptiveFollowUpService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingAiEvaluator.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationWorker.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingExamSessionService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingTurnService.java\n M src/main/java/com/theieltsspells/testing/application/SpeakingVocabService.java\n M src/main/java/com/theieltsspells/testing/application/StudentPracticeCatalogService.java\n M src/main/java/com/theieltsspells/testing/application/StudentReadingDeliveryService.java\n M src/main/java/com/theieltsspells/testing/application/StudentSpeakingDeliveryService.java\n M src/main/java/com/theieltsspells/testing/application/StudentWritingDeliveryService.java\n M src/main/java/com/theieltsspells/testing/application/dto/SpeakingVocabLookupResponse.java\n M src/main/java/com/theieltsspells/testing/application/dto/StudentReadingAttemptResponse.java\n M src/main/java/com/theieltsspells/testing/presentation/admin/TestBankAdminController.java\n M src/main/java/com/theieltsspells/testing/presentation/student/StudentSpeakingTestController.java\n M src/main/java/com/theieltsspells/testing/presentation/student/StudentWritingTestController.java\n M src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationApplicationService.java\n M src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationWorker.java\n M src/main/java/com/theieltsspells/writingevaluation/infrastructure/WritingAiEvaluator.java\n M src/main/resources/application.yml\n M src/main/resources/db/seed/README.md\n M src/test/java/com/theieltsspells/NonFinancialIntegrationApplication.java\n M src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningIntegrationTests.java\n M src/test/java/com/theieltsspells/aimentor/MobileBackendFixesTests.java\n M src/test/java/com/theieltsspells/attendance/application/ZoomBasicSyncIntegrationTests.java\n M src/test/java/com/theieltsspells/attendance/application/ZoomSyncIntegrationTests.java\n M src/test/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomApiClientTests.java\n M src/test/java/com/theieltsspells/shared/ai/AiSettingsIntegrationTests.java\n M src/test/java/com/theieltsspells/studentportal/application/StudentHistoryCoverQueryTests.java\n M src/test/java/com/theieltsspells/testing/application/SpeakingEvaluationAnalyticsIntegrationTests.java\n M src/test/java/com/theieltsspells/testing/application/SpeakingExaminerSessionServiceTests.java\n M src/test/java/com/theieltsspells/testing/application/WritingDeliveryIntegrationTest.java\n?? docs/1b-skipped-tests.md\n?? docs/mastery-2b.md\n?? docs/mastery-v2.md\n?? docs/phase2b-skips.md\n?? docs/reading-goal-gap.md\n?? docs/recommendation-engine-phase3.md\n?? docs/spellie-phase-0/\n?? docs/spellie-phase-1/\n?? docs/spellie-phase-2/\n?? docs/spellie-phase-3/\n?? docs/spellie-phase-4/\n?? docs/spellie-phase-5/\n?? docs/spellie-phase-6-5/\n?? docs/spellie-phase-6/\n?? docs/spellie-phase-7/\n?? docs/zoom-classroom.md\n?? docs/zoom-local-trial.md\n?? scripts/__pycache__/\n?? scripts/mastery-simulation/\n?? scripts/placement-access/\n?? scripts/zoom-local/\n?? src/main/java/com/theieltsspells/adaptivelearning/ReadingGoalKnowledge.java\n?? src/main/java/com/theieltsspells/adaptivelearning/TutorAdaptiveSource.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveRecommendationEngine.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/AssessmentPolicy.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/MasteryPolicies.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/RecommendationPolicies.java\n?? src/main/java/com/theieltsspells/adaptivelearning/application/dto/RecommendationReason.java\n?? src/main/java/com/theieltsspells/adaptivelearning/domain/AssessmentRules.java\n?? src/main/java/com/theieltsspells/adaptivelearning/domain/MasteryKernel.java\n?? src/main/java/com/theieltsspells/adaptivelearning/domain/RecommendationPriority.java\n?? src/main/java/com/theieltsspells/adaptivelearning/presentation/admin/AdaptiveOverrideController.java\n?? src/main/java/com/theieltsspells/aimentor/application/access/\n?? src/main/java/com/theieltsspells/aimentor/application/conversation/\n?? src/main/java/com/theieltsspells/aimentor/application/tools/\n?? src/main/java/com/theieltsspells/aimentor/infrastructure/\n?? src/main/java/com/theieltsspells/aimentor/presentation/access/\n?? src/main/java/com/theieltsspells/aimentor/presentation/conversation/\n?? src/main/java/com/theieltsspells/attendance/application/ZoomConnectionService.java\n?? src/main/java/com/theieltsspells/attendance/application/ZoomSessionRoomService.java\n?? src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomSettingsStore.java\n?? src/main/java/com/theieltsspells/attendance/presentation/admin/ZoomConnectionController.java\n?? src/main/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuard.java\n?? src/main/java/com/theieltsspells/progress/TutorVocabularyActions.java\n?? src/main/java/com/theieltsspells/progress/TutorVocabularySource.java\n?? src/main/java/com/theieltsspells/reporting/TutorLearningAnalysis.java\n?? src/main/java/com/theieltsspells/shared/ai/AiAssessmentJobs.java\n?? src/main/java/com/theieltsspells/shared/ai/AiBusinessAccess.java\n?? src/main/java/com/theieltsspells/shared/ai/AiCancellation.java\n?? src/main/java/com/theieltsspells/shared/ai/AiChatRequest.java\n?? src/main/java/com/theieltsspells/shared/ai/AiDataDisclosurePolicy.java\n?? src/main/java/com/theieltsspells/shared/ai/AiExecutionMetadata.java\n?? src/main/java/com/theieltsspells/shared/ai/AiInferenceLifecycle.java\n?? src/main/java/com/theieltsspells/shared/ai/AiRouteAttempt.java\n?? src/main/java/com/theieltsspells/shared/ai/AiTextStream.java\n?? src/main/java/com/theieltsspells/shared/ai/AiToolCall.java\n?? src/main/java/com/theieltsspells/shared/ai/AiToolDefinition.java\n?? src/main/java/com/theieltsspells/shared/ai/OfficialAiAssessmentBoundary.java\n?? src/main/java/com/theieltsspells/shared/ai/infrastructure/AiHttpTextStream.java\n?? src/main/java/com/theieltsspells/shared/ai/infrastructure/AiToolCallBuffer.java\n?? src/main/java/com/theieltsspells/shared/application/TutorLearningContext.java\n?? src/main/java/com/theieltsspells/studentportal/OfficialAiPlacementBoundary.java\n?? src/main/java/com/theieltsspells/studentportal/application/StudentLearningGapService.java\n?? src/main/java/com/theieltsspells/studentportal/application/StudentPlacementService.java\n?? src/main/java/com/theieltsspells/studentportal/presentation/StudentPlacementController.java\n?? src/main/java/com/theieltsspells/testing/PlacementAttemptAccess.java\n?? src/main/java/com/theieltsspells/testing/TutorAdaptiveResources.java\n?? src/main/java/com/theieltsspells/testing/TutorLearningSources.java\n?? src/main/java/com/theieltsspells/testing/TutorPracticeActions.java\n?? src/main/java/com/theieltsspells/testing/application/AssessmentAiJobService.java\n?? src/main/resources/db/migration/V132__adaptive_evidence_source.sql\n?? src/main/resources/db/migration/V133__verified_placement_reading.sql\n?? src/main/resources/db/migration/V134__mastery_policy_v2.sql\n?? src/main/resources/db/migration/V135__assessment_policy_decisions.sql\n?? src/main/resources/db/migration/V136__adaptive_recommendation_engine.sql\n?? src/main/resources/db/migration/V137__hybrid_ai_access.sql\n?? src/main/resources/db/migration/V138__spellie_conversations.sql\n?? src/main/resources/db/migration/V139__spellie_learning_contexts.sql\n?? src/main/resources/db/migration/V140__spellie_learning_data_approval.sql\n?? src/main/resources/db/migration/V141__adaptive_frequency_priority.sql\n?? src/main/resources/db/migration/V142__spellie_learning_actions.sql\n?? src/main/resources/db/migration/V143__spellie_action_generation_delete.sql\n?? src/main/resources/db/migration/V144__existing_ai_migration_controls.sql\n?? src/main/resources/db/migration/V145__assessment_ai_job_context.sql\n?? src/main/resources/db/migration/V146__assessment_ai_execution_provenance.sql\n?? src/main/resources/db/migration/V147__system_ai_pool.sql\n?? src/main/resources/db/migration/V148__ai_inference_retry_metadata.sql\n?? src/main/resources/db/migration/V149__official_ai_placement_bindings.sql\n?? src/main/resources/db/migration/V150__ai_system_pool_usage_indexes.sql\n?? src/main/resources/db/migration/V151__zoom_connection_and_session_rooms.sql\n?? src/main/resources/db/seed/fix_nov1_schedule.sql\n?? src/main/resources/db/seed/seed_nov1_checklists.sql\n?? src/main/resources/db/seed/seed_nov1_cohort.sql\n?? src/main/resources/db/seed/seed_nov1_progress.sql\n?? src/main/resources/zoom-basic/__pycache__/\n?? src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveEvidenceSourceMigrationTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/domain/AssessmentRulesTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/domain/MasteryKernelTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/domain/RecommendationPriorityTests.java\n?? src/test/java/com/theieltsspells/adaptivelearning/offline/\n?? src/test/java/com/theieltsspells/aimentor/application/access/\n?? src/test/java/com/theieltsspells/aimentor/application/conversation/\n?? src/test/java/com/theieltsspells/aimentor/application/tools/\n?? src/test/java/com/theieltsspells/attendance/application/ZoomWorkflowIntegrationTests.java\n?? src/test/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuardTests.java\n?? src/test/java/com/theieltsspells/dictionary/application/DictionaryPublicSafetyIntegrationTests.java\n?? src/test/java/com/theieltsspells/shared/ai/infrastructure/LiveTutorProviderSmokeTests.java\n?? src/test/java/com/theieltsspells/shared/ai/infrastructure/TutorStreamingTransportTests.java\n?? src/test/java/com/theieltsspells/shared/ai/infrastructure/TutorToolTransportTests.java\n?? src/test/java/com/theieltsspells/shared/application/\n?? src/test/java/com/theieltsspells/studentportal/application/StudentLearningGapServiceTests.java\n?? src/test/java/com/theieltsspells/studentportal/application/StudentPlacementServiceTests.java",
+      "componentDigest": "0667ab5b5ac397790f80c35baac88a4eaa548ec0b951a299f23efa22c94589f4",
+      "gitMetadataMeaning": "Parent rc5 branch/head/dirty inventory plus explicit rc6 derivation overlays; this is not a clean Git commit.",
+      "frozenFileCount": 1142,
+      "initialToReleaseDifferences": [
+        {
+          "path": ".env.example",
+          "before": "91970356d7e6e37df0924838718d876f0364609e1bc7f80e1c0d8ce0215708c3",
+          "after": "02666f0816393285c01af98180ba45241770a6498a3b3e21eef927e910de233e",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": ".zoom-verification-pom.xml",
+          "before": null,
+          "after": "71601877a3d242d8c3674945e4897bd4ebc9fc3ef40fd48b97d9115c0f466527",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/academic/application/AcademicMembershipService.java",
+          "before": "68f9faedae432c19bb45b1255dcdc11f83adcbff49637a8014085db52ccbee5d",
+          "after": "a6e695d3a4dab69ea8ec7a4bd5cd36a20708edd82cb4d97bbf5871f1299f2f28",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/application/AttendanceFileImportService.java",
+          "before": "5f50eada85fe87ed1131ff476e3b64bac9a51be31abd0ac43438975ae11f1da1",
+          "after": "7b0a7dfe147b069efbe7e29a71831b24e87ecc85fb75e09213a2764cb9ed106e",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/application/ZoomAttendanceSyncService.java",
+          "before": "f3ff6d6c95358249a6938243b3de1c7ecca07af75a2d78f3c7472d2ca3702b71",
+          "after": "c6720dde52a1be776831f505e75364431389b8d2b586891b71a1a6827f02f92d",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/application/ZoomBasicSyncService.java",
+          "before": "d6ef73bf06367b98dabab9e4f1e0194b979b6ca892c94582d29690ade39f2381",
+          "after": "4ef4ea00dd4034d5edda8d75834db6932b8ccb46dba80b5e837598e796739936",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/application/ZoomConnectionService.java",
+          "before": null,
+          "after": "0967263e99c74b165df95947f0a7f304e89b9b4abfa5b554c12e3e38b8b645c8",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/application/ZoomSessionRoomService.java",
+          "before": null,
+          "after": "85c72991c83adcea30472513c7f5fcd2e2430ebb54b1584938c17b173e0aeeb0",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/application/ZoomSyncStore.java",
+          "before": "637061b2e2b4bd1a2d0502ec69ec1a8e3ee0bd75a14a53a988ce14123c477dba",
+          "after": "699e8927b9f008e6b946bfb99247350c7c5c1a363dadcf6884df6923e1ca7349",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomApiClient.java",
+          "before": "7076454e6762dd3f851d355a608a52d962c23bdcc44759a1d8b29fd0b03d5349",
+          "after": "4a403a8c0c0850cda1b0ddcea8a19b21e6072ee3a8f3f2934a4cd4b878a69ba1",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomProperties.java",
+          "before": "b962031586efd7d0873b970dee08c32794465e6dad1b100e64d3612c8942949f",
+          "after": "3d8fa6b93df20b41c926a9574cea7449ef6ae44dbd492c6d9239109b3dfc87ab",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomSettingsStore.java",
+          "before": null,
+          "after": "7222d15c3bf68b50d9bf0c91866ff70a948ac656498835822fe28262933c9877",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/presentation/ZoomWebhookController.java",
+          "before": "58dd1b04b7f71a470d0723f3ed4be160d113022d878708b4516a16fa09eda059",
+          "after": "ce783643ef267c919d1165e58a805ff8eedaceefe00bc7770140fe6eb9e7c04f",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/presentation/admin/ZoomAttendanceController.java",
+          "before": "fab7aae09d051648ff22fd958db501052875c012b81cd672c60554c810321b24",
+          "after": "6fa92ffb5bcc3391a125d2292467f2431239d0fb63431cfaca47a468b5475835",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/attendance/presentation/admin/ZoomConnectionController.java",
+          "before": null,
+          "after": "ff341e41c33f17a007301386219fa94a7f790467e1373d9df36734ac3b042f8f",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/dictionary/application/DictionaryApplicationService.java",
+          "before": "00772a96afc83cadd55e86cf0650e3d98a978874ccfede4f533353d655853551",
+          "after": "3642744d6b357d0f93ddc5c1422abe4faa0b215055801ac508283d817da9c9b4",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuard.java",
+          "before": null,
+          "after": "4109d65af077fd8e7a552d5b5e6e395169c3e3c7b10ca8b17937099b1d300e44",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/dictionary/infrastructure/DictionaryProperties.java",
+          "before": "9c9dafae96ea51929369a826ebe41d7a0d10c35e450d91b7983f6560ae6e8a16",
+          "after": "f98580ad2a77fe802b6dff044724133dea767ee9a05ef45cca33462f4db42dc0",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/dictionary/infrastructure/LibreTranslateClient.java",
+          "before": "e57269b4ed5e1a3bc0baa4e76609b9e5ac5a5d84ae8d789f1de98217e7debbb9",
+          "after": "755fa1cab2fe3632e8499983c54ea50320670f3c1e60cb7f2a8636a6345def05",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/learninglibrary/infrastructure/storage/FileStorageProperties.java",
+          "before": null,
+          "after": "c6f0e605a71798c7571a9955c81060bd69ff9d64dd431e8cf55c478d6a2b620e",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/learninglibrary/infrastructure/storage/FileStorageService.java",
+          "before": null,
+          "after": "f4ab735e5284acdae589c49b85ad9d88a84c23bc19c1c5fca62d8f049ea6a4b6",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/storage/FileStorage.java",
+          "before": null,
+          "after": "0637b625fb6a2f8a9f346f3c3cbb8aa2a1c50ca0c68b427c30b760844703b0ba",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/storage/package-info.java",
+          "before": null,
+          "after": "774b16df86e892ed6d502cd0db42e8ebbbe85ea75ded63cd40ecc10f71393609",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/resources/application.yml",
+          "before": "bbf3a1898d30ed20c6adfc0229cba8a046232b35db5ef94ee46711d99a75fe65",
+          "after": "70f5dae28b3d1f1d4899931d816c98cb86ff0eaed7a4bb9ee77afc485ebd34c5",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/main/resources/db/migration/V151__zoom_connection_and_session_rooms.sql",
+          "before": null,
+          "after": "2423f55e2f7cab0a77982370aabafa0b8950a38916beb7e859653ff576568c39",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/NonFinancialIntegrationApplication.java",
+          "before": "78e66755e5546f5fe1c48207a8cf4f4266f254da810c9e7a656b3d8c2c902a00",
+          "after": "a23cf9768884157fab10546c02b500059c28c631fad4da594ae22d1f08fc555c",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/conversation/Phase7JdbcMetrics.java",
+          "before": null,
+          "after": "9e192ef4765b99552bd2b80f51ede9cefcf9f2c50e5e937608c18ccac225ab8b",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/conversation/Phase7QaServerTests.java",
+          "before": null,
+          "after": "1b0b2b59d42d2b9003db19fd7409c9035225a4e29e275b47af4054bf9ddfecac",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/conversation/Phase7RecoveryProcess.java",
+          "before": null,
+          "after": "e9269c9c30a638ad5161d8ee09deddf10c4b59a13d6f0d04f32d61367a686a81",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/attendance/application/ZoomBasicSyncIntegrationTests.java",
+          "before": "a8dc17b652b48086dfe8fe789ee27617901195e82aa45dd776158342926cfc06",
+          "after": "6d32db3440f12c80bc7709cbd8b7e6a8dbd06497282448a9c9dca7d3cef89806",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/attendance/application/ZoomSyncIntegrationTests.java",
+          "before": "e0f340f7e6f6f87524a7782e94b0bfd69d09ee6c8713bfe41fb9aad096652136",
+          "after": "b71e9b4ae0b8666943bcd797fd699c01f21d54e3ef1fa1c0f4d434a7ccd4b16d",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/attendance/application/ZoomWorkflowIntegrationTests.java",
+          "before": null,
+          "after": "9c47a803172c488ed25101d28f2093465e97b0861e46d8e3815f346578a043ed",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/attendance/infrastructure/zoom/ZoomApiClientTests.java",
+          "before": "0b438aabcdd24075234ff9684524a7c3a04d4646095ef2484751520e2d6dacd1",
+          "after": "daf82ce51b4a64c9688df6593bcb157a3f7c1ea0c8215d80797f3fe03b0cedb3",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuardTests.java",
+          "before": null,
+          "after": "82e0a4ed6d5f3ead58618f09948ceccec8c6984ac7e8fd82f31c575f30e95244",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/dictionary/application/DictionaryPublicSafetyIntegrationTests.java",
+          "before": null,
+          "after": "84659cf60f1e4b8ae2cc0791572ba210a20cabb86ce868d0a29607e830856901",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/learninglibrary/infrastructure/storage/FileStorageServiceTests.java",
+          "before": null,
+          "after": "4b10320b5227ec387d8f3ce5c0c8835acbee3aa3b4a44efc4e53494896e33c76",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        }
+      ]
+    },
+    "the-ielts-spells-frontend": {
+      "branch": "main",
+      "head": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+      "headAfterCapture": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+      "status": "M apps/main-web/package.json\n M apps/main-web/src/app/student/ai-tutor/page.tsx\n M apps/main-web/src/app/student/placement-test/mocktest/page.tsx\n M apps/main-web/src/app/student/placement-test/page.tsx\n M apps/main-web/src/app/student/placement-test/result/page.tsx\n M apps/main-web/src/features/adaptive-learning/AdaptiveRecommendationCard.tsx\n M apps/main-web/src/features/adaptive-learning/JourneyProgress.tsx\n M apps/main-web/src/features/adaptive-learning/LearningJourney.module.css\n M apps/main-web/src/features/adaptive-learning/LearningJourney.tsx\n M apps/main-web/src/features/adaptive-learning/MistakeNotebook.tsx\n M apps/main-web/src/features/adaptive-learning/SkillExplorer.tsx\n M apps/main-web/src/features/adaptive-learning/adaptiveLearningApi.ts\n M apps/main-web/src/features/adaptive-learning/journeyData.ts\n M apps/main-web/src/features/adaptive-learning/journeyGuidance.ts\n M apps/main-web/src/features/flashcards/FlashcardNotebook.tsx\n M apps/main-web/src/features/flashcards/FlashcardStudy.module.css\n M apps/main-web/src/features/flashcards/FlashcardStudy.tsx\n M apps/main-web/src/features/placement-test/placementTestApi.ts\n M apps/main-web/src/features/placement-test/placementTestTypes.ts\n M apps/main-web/src/features/reading/ReadingAnnotations.tsx\n M apps/main-web/src/features/reading/ReadingExplanationPage.tsx\n M apps/main-web/src/features/reading/ReadingQuestionGroup.tsx\n M apps/main-web/src/features/reading/ReadingResultPage.tsx\n M apps/main-web/src/features/speaking/SpeakingExaminerPlayer.tsx\n M apps/main-web/src/features/speaking/SpeakingResultPage.tsx\n M apps/main-web/src/features/speaking/SpeakingVocabPanel.tsx\n M apps/main-web/src/features/student-hub/StudentAiStatusCard.tsx\n M apps/main-web/src/features/student-hub/StudentMobileNav.tsx\n M apps/main-web/src/features/student-hub/StudentSidebar.tsx\n M apps/main-web/src/features/student-settings/SettingsSidebar.tsx\n M apps/main-web/src/features/writing/WritingResultPage.module.css\n M apps/main-web/src/features/writing/WritingResultPage.tsx\n M apps/main-web/src/lib/api.ts\n M apps/main-web/tests/journeyGuidance.test.mjs\n M apps/management-web/src/App.tsx\n M apps/management-web/src/components/course/AttendanceFileImport.tsx\n M apps/management-web/src/components/course/CourseAttendance.tsx\n M apps/management-web/src/components/course/CourseProgress.tsx\n M apps/management-web/src/components/course/CourseSchedule.tsx\n M apps/management-web/src/components/course/CourseStudents.tsx\n M apps/management-web/src/components/course/SessionDrawer.tsx\n M apps/management-web/src/components/course/ZoomAttendanceSync.tsx\n M apps/management-web/src/components/student/StudentAdaptiveLearning.tsx\n M apps/management-web/src/features/adaptive-studio/AdaptiveStudioPage.tsx\n M apps/management-web/src/features/adaptive-studio/KnowledgeWorkspace.tsx\n M apps/management-web/src/features/adaptive-studio/LearnerWorkspace.tsx\n M apps/management-web/src/features/adaptive-studio/ValidationWorkspace.tsx\n M apps/management-web/src/features/adaptive-studio/studio.ts\n M apps/management-web/src/pages/AdaptiveKnowledgeMapPage.tsx\n M apps/management-web/src/pages/AiSettingsPage.tsx\n M apps/management-web/src/pages/SettingsPage.tsx\n M apps/management-web/src/styles.css\n M e2e/README.md\n M packages/contracts/package.json\n M packages/contracts/src/adaptive-learning.ts\n M packages/contracts/src/index.ts\n M playwright.system-tests.config.ts\n M pnpm-lock.yaml\n?? apps/main-web/.next-hybrid-ai-qa/\n?? apps/main-web/.next-phase1-build/\n?? apps/main-web/.next-phase6-verification/\n?? apps/main-web/.next-qa-flashcard/\n?? apps/main-web/.next-spellie-phase6-5-qa/\n?? apps/main-web/.next-tutor-adaptive-build-final/\n?? apps/main-web/.next-tutor-adaptive-build/\n?? apps/main-web/.next-tutor-adaptive-qa/\n?? apps/main-web/.next-tutor-analysis-build-final/\n?? apps/main-web/.next-tutor-analysis-build/\n?? apps/main-web/.next-tutor-analysis-qa/\n?? apps/main-web/.next-tutor-build/\n?? apps/main-web/.next-tutor-context-build-final/\n?? apps/main-web/.next-tutor-context-build/\n?? apps/main-web/.next-tutor-context-qa/\n?? apps/main-web/.next-tutor-qa/\n?? apps/main-web/.next-tutor-tools-qa-production/\n?? apps/main-web/.next-tutor-tools-qa/\n?? apps/main-web/src/app/student/settings/ai-connections/\n?? apps/main-web/src/features/adaptive-learning/JourneyKnowledgeProgress.tsx\n?? apps/main-web/src/features/adaptive-learning/ReadingGoalGap.tsx\n?? apps/main-web/src/features/ai-connections/\n?? apps/main-web/src/features/ai-tutor/\n?? apps/main-web/tests/adaptiveReason.test.mjs\n?? apps/main-web/tests/assessment.test.mjs\n?? apps/management-web/.dist-spellie-phase6-5-qa/\n?? apps/management-web/src/components/course/CourseAdaptiveOverrides.tsx\n?? apps/management-web/src/components/course/ZoomNameReview.tsx\n?? apps/management-web/src/components/course/ZoomSessionRoom.tsx\n?? apps/management-web/src/components/settings/AiHybridAccessPanel.css\n?? apps/management-web/src/components/settings/AiHybridAccessPanel.module.css\n?? apps/management-web/src/components/settings/AiHybridAccessPanel.tsx\n?? apps/management-web/src/pages/ZoomSettingsPage.tsx\n?? e2e/ai-migration.spec.ts\n?? e2e/goal-gap-main-web.spec.ts\n?? e2e/hybrid-ai-access.spec.ts\n?? e2e/mastery-management-web.spec.ts\n?? e2e/tutor-adaptive.spec.ts\n?? e2e/tutor-analysis.spec.ts\n?? e2e/tutor-context.spec.ts\n?? e2e/tutor-tools.spec.ts\n?? e2e/tutor-workspace.spec.ts\n?? e2e/zoom-workflow.spec.ts\n?? packages/contracts/src/adaptive-assessment.ts\n?? packages/contracts/src/adaptive-reason.ts\n?? packages/contracts/src/ai-access.ts\n?? packages/contracts/src/ai-conversations.ts\n?? packages/contracts/src/tutor-adaptive.ts\n?? packages/contracts/src/tutor-tools.ts\n?? packages/contracts/src/zoom.ts\n?? playwright.ai-migration.config.ts\n?? playwright.hybrid-ai.config.ts\n?? playwright.mastery.config.ts\n?? playwright.tutor-adaptive.config.ts\n?? playwright.tutor-analysis.config.ts\n?? playwright.tutor-context.config.ts\n?? playwright.tutor-tools.config.ts\n?? playwright.tutor.config.ts\n?? playwright.zoom.config.ts",
+      "javaInputs": {
+        "main": 0,
+        "test": 0
+      },
+      "generatedInputs": [],
+      "originalStatusAtDerivation": "M README.md\n M apps/main-web/package.json\n M apps/main-web/src/app/student/ai-tutor/page.tsx\n M apps/main-web/src/app/student/placement-test/mocktest/page.tsx\n M apps/main-web/src/app/student/placement-test/page.tsx\n M apps/main-web/src/app/student/placement-test/result/page.tsx\n M apps/main-web/src/features/adaptive-learning/AdaptiveRecommendationCard.tsx\n M apps/main-web/src/features/adaptive-learning/JourneyProgress.tsx\n M apps/main-web/src/features/adaptive-learning/LearningJourney.module.css\n M apps/main-web/src/features/adaptive-learning/LearningJourney.tsx\n M apps/main-web/src/features/adaptive-learning/MistakeNotebook.tsx\n M apps/main-web/src/features/adaptive-learning/SkillExplorer.tsx\n M apps/main-web/src/features/adaptive-learning/adaptiveLearningApi.ts\n M apps/main-web/src/features/adaptive-learning/journeyData.ts\n M apps/main-web/src/features/adaptive-learning/journeyGuidance.ts\n M apps/main-web/src/features/flashcards/FlashcardNotebook.tsx\n M apps/main-web/src/features/flashcards/FlashcardStudy.module.css\n M apps/main-web/src/features/flashcards/FlashcardStudy.tsx\n M apps/main-web/src/features/placement-test/placementTestApi.ts\n M apps/main-web/src/features/placement-test/placementTestTypes.ts\n M apps/main-web/src/features/reading/ReadingAnnotations.tsx\n M apps/main-web/src/features/reading/ReadingExplanationPage.tsx\n M apps/main-web/src/features/reading/ReadingQuestionGroup.tsx\n M apps/main-web/src/features/reading/ReadingResultPage.tsx\n M apps/main-web/src/features/speaking/SpeakingExaminerPlayer.tsx\n M apps/main-web/src/features/speaking/SpeakingResultPage.tsx\n M apps/main-web/src/features/speaking/SpeakingVocabPanel.tsx\n M apps/main-web/src/features/student-hub/StudentAiStatusCard.tsx\n M apps/main-web/src/features/student-hub/StudentMobileNav.tsx\n M apps/main-web/src/features/student-hub/StudentSidebar.tsx\n M apps/main-web/src/features/student-settings/SettingsSidebar.tsx\n M apps/main-web/src/features/writing/WritingResultPage.module.css\n M apps/main-web/src/features/writing/WritingResultPage.tsx\n M apps/main-web/src/lib/api.ts\n M apps/main-web/tests/journeyGuidance.test.mjs\n M apps/management-web/src/App.tsx\n M apps/management-web/src/components/course/AttendanceFileImport.tsx\n M apps/management-web/src/components/course/CourseAttendance.tsx\n M apps/management-web/src/components/course/CourseProgress.tsx\n M apps/management-web/src/components/course/CourseSchedule.tsx\n M apps/management-web/src/components/course/CourseStudents.tsx\n M apps/management-web/src/components/course/SessionDrawer.tsx\n M apps/management-web/src/components/course/ZoomAttendanceSync.tsx\n M apps/management-web/src/components/student/StudentAdaptiveLearning.tsx\n M apps/management-web/src/features/adaptive-studio/AdaptiveStudioPage.tsx\n M apps/management-web/src/features/adaptive-studio/KnowledgeWorkspace.tsx\n M apps/management-web/src/features/adaptive-studio/LearnerWorkspace.tsx\n M apps/management-web/src/features/adaptive-studio/ValidationWorkspace.tsx\n M apps/management-web/src/features/adaptive-studio/studio.ts\n M apps/management-web/src/pages/AdaptiveKnowledgeMapPage.tsx\n M apps/management-web/src/pages/AiSettingsPage.tsx\n M apps/management-web/src/pages/SettingsPage.tsx\n M apps/management-web/src/styles.css\n M e2e/README.md\n M packages/contracts/package.json\n M packages/contracts/src/adaptive-learning.ts\n M packages/contracts/src/index.ts\n M playwright.system-tests.config.ts\n M pnpm-lock.yaml\n?? apps/main-web/.next-hybrid-ai-qa/\n?? apps/main-web/.next-phase1-build/\n?? apps/main-web/.next-phase6-verification/\n?? apps/main-web/.next-qa-flashcard/\n?? apps/main-web/.next-spellie-phase6-5-qa/\n?? apps/main-web/.next-tutor-adaptive-build-final/\n?? apps/main-web/.next-tutor-adaptive-build/\n?? apps/main-web/.next-tutor-adaptive-qa/\n?? apps/main-web/.next-tutor-analysis-build-final/\n?? apps/main-web/.next-tutor-analysis-build/\n?? apps/main-web/.next-tutor-analysis-qa/\n?? apps/main-web/.next-tutor-build/\n?? apps/main-web/.next-tutor-context-build-final/\n?? apps/main-web/.next-tutor-context-build/\n?? apps/main-web/.next-tutor-context-qa/\n?? apps/main-web/.next-tutor-qa/\n?? apps/main-web/.next-tutor-tools-qa-production/\n?? apps/main-web/.next-tutor-tools-qa/\n?? apps/main-web/src/app/student/settings/ai-connections/\n?? apps/main-web/src/features/adaptive-learning/JourneyKnowledgeProgress.tsx\n?? apps/main-web/src/features/adaptive-learning/ReadingGoalGap.tsx\n?? apps/main-web/src/features/ai-connections/\n?? apps/main-web/src/features/ai-tutor/\n?? apps/main-web/tests/adaptiveReason.test.mjs\n?? apps/main-web/tests/assessment.test.mjs\n?? apps/main-web/tests/tutorSelection.test.mjs\n?? apps/management-web/.dist-spellie-phase6-5-qa/\n?? apps/management-web/src/components/course/CourseAdaptiveOverrides.tsx\n?? apps/management-web/src/components/course/ZoomNameReview.tsx\n?? apps/management-web/src/components/course/ZoomSessionRoom.tsx\n?? apps/management-web/src/components/settings/AiHybridAccessPanel.css\n?? apps/management-web/src/components/settings/AiHybridAccessPanel.module.css\n?? apps/management-web/src/components/settings/AiHybridAccessPanel.tsx\n?? apps/management-web/src/pages/ZoomSettingsPage.tsx\n?? e2e/ai-migration.spec.ts\n?? e2e/goal-gap-main-web.spec.ts\n?? e2e/hybrid-ai-access.spec.ts\n?? e2e/mastery-management-web.spec.ts\n?? e2e/tutor-adaptive.spec.ts\n?? e2e/tutor-analysis.spec.ts\n?? e2e/tutor-context.spec.ts\n?? e2e/tutor-tools.spec.ts\n?? e2e/tutor-workspace.spec.ts\n?? e2e/zoom-workflow.spec.ts\n?? packages/contracts/src/adaptive-assessment.ts\n?? packages/contracts/src/adaptive-reason.ts\n?? packages/contracts/src/ai-access.ts\n?? packages/contracts/src/ai-conversations.ts\n?? packages/contracts/src/tutor-adaptive.ts\n?? packages/contracts/src/tutor-tools.ts\n?? packages/contracts/src/zoom.ts\n?? playwright.ai-migration.config.ts\n?? playwright.hybrid-ai.config.ts\n?? playwright.mastery.config.ts\n?? playwright.tutor-adaptive.config.ts\n?? playwright.tutor-analysis.config.ts\n?? playwright.tutor-context.config.ts\n?? playwright.tutor-tools.config.ts\n?? playwright.tutor.config.ts\n?? playwright.zoom.config.ts",
+      "componentDigest": "8596a31b341661ca010d1573ad380fe55449b3418f71ef79c51945de88781036",
+      "gitMetadataMeaning": "Parent rc5 branch/head/dirty inventory plus explicit rc6 derivation overlays; this is not a clean Git commit.",
+      "frozenFileCount": 686,
+      "initialToReleaseDifferences": [
+        {
+          "path": "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx",
+          "before": "8d77d3f79a30e324c228d572d041d5899c98fbdeb0ae804440c87956858821e7",
+          "after": "d44639d8fe0fcbec831c02ae7ece428ef299c9c952b0613d3c357ec2f6c4bd96",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "apps/main-web/src/features/ai-tutor/tutorSelection.ts",
+          "before": null,
+          "after": "b567eede1d913adee65cd4efe30b350e6fa14cb8a82e22f3c06e35adb489870b",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "apps/main-web/tests/tutorSelection.test.mjs",
+          "before": null,
+          "after": "085ae7f25c15ee3c78a5fa86605a4ef8ca9cd63c4272f72aa8c56b6c425496c0",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "apps/management-web/src/App.tsx",
+          "before": "df98cb0cd6a70ca6d9eada017be5ed1aa6e8db1b0efb7ad3c42b62d965bfe93f",
+          "after": "78f15cb1ac0c43a3f39ad48de121bafd42083a7e6bd2a07f66f6e027bc44af5b",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/components/course/AttendanceFileImport.tsx",
+          "before": "1e5b4c7f25d55e941deac5a7f19718e6c549f014861d24df531168ad70b635af",
+          "after": "d60204d7aa9ce7ab628415208c76ea206edeccd0f888a346d9991b0851817350",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/components/course/CourseAttendance.tsx",
+          "before": "67d12cf14c8003c637c4e7a8a436c6b45dbda0eab7ceb747f11ab66c7ca9cc93",
+          "after": "a581843ce33976bae856421cbf8f3255b875a4eb335d3abc16d1382f6517dee3",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/components/course/CourseSchedule.tsx",
+          "before": "d2ccf60305aa26da200f184fd18c2ab1fca842f3c260a490cf3fffb9e84d77cb",
+          "after": "2981700a950c4a4073c604eee3d5d4223649c1c273527ec5e9c2dc862a5e57d5",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/components/course/SessionDrawer.tsx",
+          "before": "579f61b128dc256a3348b20e887bb83550b26ab4b4b1f6723171c2850b1ee524",
+          "after": "8fef7b6ea57b61a55c48966d200470e57852bfc82cb1bfe5a9156691be7d0177",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/components/course/ZoomAttendanceSync.tsx",
+          "before": "d2a27ed71eb460e85db25afe9fe42878a64f9451fd16986ede87b536095515de",
+          "after": "9678febb8314e06e761170316cbf868163b3d779fb5832bd7b53d24ea1a6d062",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/components/course/ZoomNameReview.tsx",
+          "before": null,
+          "after": "816356c027a84a9cf8b932043fe3fb7d3d68554e4ff91a070c5d4993da2e19b5",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/components/course/ZoomSessionRoom.tsx",
+          "before": null,
+          "after": "eccd8807e63a75eed4003a3b8af5037a8b238b5f644ca6d45ede0eab66b1a889",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/pages/SettingsPage.tsx",
+          "before": "3919b9398bee74a9ff7d5e70bd8cacdd4e51a92048d5b6804a785a99ff352382",
+          "after": "763e166eba1b8015f43017f504ab764a641552c8cae3096672c3f86b0e4b639a",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "apps/management-web/src/pages/ZoomSettingsPage.tsx",
+          "before": null,
+          "after": "1f8533f68bc450c22aed0ddfb450cbe139592b9f83b216981acd4e77bdd68169",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "e2e/tutor-workspace.spec.ts",
+          "before": "66416e7e6f773b001383a205e2f39eaa1016dc95d0bdcdba29fd7dec7d5d59ca",
+          "after": "fd8f4a985a2dd93e6969176d9bead3f9f65edbedac0c866f6a3589040ff235e9",
+          "classification": "PHASE7_SCOPED"
+        },
+        {
+          "path": "e2e/zoom-workflow.spec.ts",
+          "before": null,
+          "after": "1c79edf5b0cdc53db9fe927642814f4584fefbd6548882c9b147d717677580e1",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "packages/contracts/src/index.ts",
+          "before": "679a814397ffda3e7ef76a67ec3e774c285893bf1cfd508c62ce1cd70524c796",
+          "after": "f1cec7f4cb6d0c7625f181dd51c4dab6e3f41c9f5dfa6206aedc852122c35559",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "packages/contracts/src/zoom.ts",
+          "before": null,
+          "after": "d6987048d53ed2f1eabacad289606ea91687ef42e8b1cfe8c38a338a2bed5f3d",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        },
+        {
+          "path": "playwright.zoom.config.ts",
+          "before": null,
+          "after": "45a01a67722e6793aa201fb98c29df1d7bb4f824365937523611e3419baa9ea2",
+          "classification": "CONCURRENT_OR_INITIAL_CAPTURE_OMISSION"
+        }
+      ]
+    },
+    "the-ielts-spells-mobile": {
+      "branch": "wind",
+      "head": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+      "headAfterCapture": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+      "status": "M android/local.properties\n M lib/core/network/api_client.dart\n M lib/features/ai_mentor/models/ai_mentor_models.dart\n M lib/features/ai_mentor/presentation/ai_mentor_screen.dart\n M lib/features/ai_mentor/services/ai_mentor_service.dart\n M lib/features/quick_speaking/models/speaking_models.dart\n M lib/features/quick_speaking/presentation/ai_feedback_sheet.dart\n M lib/features/quick_speaking/presentation/quick_speaking_screen.dart\n M lib/features/vocab_srs/presentation/srs_deck_screen.dart\n M test/personalization_and_mentor_test.dart\n?? docs/\n?? integration_test/hybrid_ai_access_qa.dart\n?? lib/features/ai_access/\n?? lib/features/vocab_srs/presentation/fsrs_study_screen.dart\n?? test/fsrs_study_test.dart\n?? test/hybrid_ai_access_test.dart",
+      "javaInputs": {
+        "main": 0,
+        "test": 0
+      },
+      "generatedInputs": [
+        "android/local.properties"
+      ],
+      "originalStatusAtDerivation": "M android/local.properties\n M lib/core/network/api_client.dart\n M lib/features/ai_mentor/models/ai_mentor_models.dart\n M lib/features/ai_mentor/presentation/ai_mentor_screen.dart\n M lib/features/ai_mentor/services/ai_mentor_service.dart\n M lib/features/quick_speaking/models/speaking_models.dart\n M lib/features/quick_speaking/presentation/ai_feedback_sheet.dart\n M lib/features/quick_speaking/presentation/quick_speaking_screen.dart\n M lib/features/vocab_srs/presentation/srs_deck_screen.dart\n M test/personalization_and_mentor_test.dart\n?? docs/\n?? integration_test/hybrid_ai_access_qa.dart\n?? lib/features/ai_access/\n?? lib/features/vocab_srs/presentation/fsrs_study_screen.dart\n?? test/fsrs_study_test.dart\n?? test/hybrid_ai_access_test.dart",
+      "componentDigest": "80882b9a3e429d291097d4e4e428253d07a3cf2423138c6927335e10051339a8",
+      "gitMetadataMeaning": "Parent rc5 branch/head/dirty inventory plus explicit rc6 derivation overlays; this is not a clean Git commit.",
+      "frozenFileCount": 403,
+      "initialToReleaseDifferences": []
+    }
+  },
+  "taskOwnedSourceEdits": {
+    "the-ielts-spells-backend": [
+      "src/main/java/com/theieltsspells/dictionary/infrastructure/DictionaryProperties.java",
+      "src/main/java/com/theieltsspells/dictionary/infrastructure/LibreTranslateClient.java",
+      "src/main/java/com/theieltsspells/dictionary/application/DictionaryApplicationService.java",
+      "src/main/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuard.java",
+      "src/test/java/com/theieltsspells/dictionary/application/DictionaryPublicSafetyIntegrationTests.java",
+      "src/test/java/com/theieltsspells/dictionary/application/DictionaryOnlineGuardTests.java",
+      "src/test/java/com/theieltsspells/NonFinancialIntegrationApplication.java",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/Phase7JdbcMetrics.java",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/Phase7QaServerTests.java",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/Phase7RecoveryProcess.java"
+    ],
+    "the-ielts-spells-frontend": [
+      "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx",
+      "apps/main-web/src/features/ai-tutor/tutorSelection.ts",
+      "apps/main-web/tests/tutorSelection.test.mjs",
+      "e2e/tutor-workspace.spec.ts"
+    ],
+    "the-ielts-spells-mobile": []
+  },
+  "derivation": {
+    "parent": "rc5",
+    "parentSourceDigest": "61d2e6a976fb369662ae79ef902154ae82c36582b8b01913b128a04d3fd62898",
+    "parentManifestSha256": "d22e4961e60ea0c045e4e7866b0012c8cff09cd62d985a1f1e840f52054929ec",
+    "overlays": [
+      {
+        "repository": "the-ielts-spells-frontend",
+        "path": "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx",
+        "parentSha256": "8d77d3f79a30e324c228d572d041d5899c98fbdeb0ae804440c87956858821e7",
+        "candidateSha256": "d44639d8fe0fcbec831c02ae7ece428ef299c9c952b0613d3c357ec2f6c4bd96"
+      },
+      {
+        "repository": "the-ielts-spells-frontend",
+        "path": "apps/main-web/src/features/ai-tutor/tutorSelection.ts",
+        "parentSha256": null,
+        "candidateSha256": "b567eede1d913adee65cd4efe30b350e6fa14cb8a82e22f3c06e35adb489870b"
+      },
+      {
+        "repository": "the-ielts-spells-frontend",
+        "path": "apps/main-web/tests/tutorSelection.test.mjs",
+        "parentSha256": null,
+        "candidateSha256": "085ae7f25c15ee3c78a5fa86605a4ef8ca9cd63c4272f72aa8c56b6c425496c0"
+      },
+      {
+        "repository": "the-ielts-spells-frontend",
+        "path": "e2e/tutor-workspace.spec.ts",
+        "parentSha256": "66416e7e6f773b001383a205e2f39eaa1016dc95d0bdcdba29fd7dec7d5d59ca",
+        "candidateSha256": "fd8f4a985a2dd93e6969176d9bead3f9f65edbedac0c866f6a3589040ff235e9"
+      }
+    ],
+    "reason": "Fix explicit Tutor source/model selection being silently replaced during options initialization or unavailability; retain original test assertions and reconnect the invalidated test credential before the independent 429 probe."
+  },
+  "componentEvidenceBinding": {
+    "candidate": "rc6",
+    "measuredCandidate": "rc5",
+    "fileByFileEquality": {
+      "the-ielts-spells-backend": true,
+      "the-ielts-spells-frontend": false,
+      "the-ielts-spells-mobile": true
+    },
+    "sourceDigests": {
+      "rc5": "61d2e6a976fb369662ae79ef902154ae82c36582b8b01913b128a04d3fd62898",
+      "rc6": "556a8f44194c2a1ecf384a2989c693336ff762cc7bc13c19be27a5aefb28630a"
+    },
+    "interpretation": "Recovery/load were executed on rc5 backend; every backend input byte is identical in rc6. These are separate runs of the identical backend component, not a claimed rc6 full-stack performance or repeated kill run. Frontend changed and is verified anew."
+  },
+  "originalWorktreeObservation": {
+    "the-ielts-spells-backend": {
+      "originalDiffersFromTestedSnapshot": [
+        "README.md",
+        "src/main/java/com/theieltsspells/attendance/application/ZoomAttendanceSyncService.java",
+        "src/main/java/com/theieltsspells/attendance/application/ZoomBasicSyncService.java",
+        "src/main/resources/db/migration/V151__zoom_connection_and_session_rooms.sql",
+        "src/test/java/com/theieltsspells/attendance/application/ZoomBasicSyncIntegrationTests.java",
+        "src/test/java/com/theieltsspells/attendance/application/ZoomSyncIntegrationTests.java"
+      ],
+      "financialBaselinePathsChanged": [],
+      "note": "Original worktree remains mutable. Differences are reported, never restored/overwritten. Task-owned edits are separately listed."
+    },
+    "the-ielts-spells-frontend": {
+      "originalDiffersFromTestedSnapshot": [
+        "README.md",
+        "apps/management-web/src/pages/ZoomSettingsPage.tsx"
+      ],
+      "financialBaselinePathsChanged": [],
+      "note": "Original worktree remains mutable. Differences are reported, never restored/overwritten. Task-owned edits are separately listed."
+    },
+    "the-ielts-spells-mobile": {
+      "originalDiffersFromTestedSnapshot": [],
+      "financialBaselinePathsChanged": [],
+      "note": "Original worktree remains mutable. Differences are reported, never restored/overwritten. Task-owned edits are separately listed."
+    }
+  },
+  "sourceIntegrity": {
+    "the-ielts-spells-backend": {
+      "mismatchedSourceInputs": [],
+      "generatedInputChanges": []
+    },
+    "the-ielts-spells-frontend": {
+      "mismatchedSourceInputs": [],
+      "generatedInputChanges": []
+    },
+    "the-ielts-spells-mobile": {
+      "mismatchedSourceInputs": [],
+      "generatedInputChanges": []
+    }
+  },
+  "prerequisiteDocumentHashes": {
+    "the-ielts-spells-backend/docs/spellie-phase-0/handover.md": "cce7d08a9f30f9af59d7c7f19894ce1f899a8c42d2403d3f56a11e7ae2d3d3c4",
+    "the-ielts-spells-backend/docs/spellie-phase-0/README.md": "93ff196028801fe82ac54551d0658bd060edc34efa24313dbf6a28424fb25916",
+    "the-ielts-spells-backend/docs/spellie-phase-0/technical-design.md": "e182c39bc80d516b78cf8092d6c858aa54f6500647ce2cf169b6ea9c368b4bbc",
+    "the-ielts-spells-backend/docs/spellie-phase-1/handover.md": "a19fae1c42865184a1cf8c1a3be9d5dad56ec91676d3bfc1298cdda13d652ee0",
+    "the-ielts-spells-backend/docs/spellie-phase-1/operations.md": "ecd7c1991d2125889839604123b35893998d922861f9ff54dcf572e4f2ce07d2",
+    "the-ielts-spells-backend/docs/spellie-phase-1/README.md": "7bb23b34f0192d4a1d50b2ff4963df267096824abf3c4a4a9ae8dac6d491e426",
+    "the-ielts-spells-backend/docs/spellie-phase-2/handover.md": "e23a6398a232f422ca4aff0ff971c07d9f98cc543ccb88a2f562b1765531930c",
+    "the-ielts-spells-backend/docs/spellie-phase-2/README.md": "163e7a34aa2c8d1f3b8694375bfbac1c82162c04d809ad3fd7af57da81f5b869",
+    "the-ielts-spells-backend/docs/spellie-phase-2/technical-design.md": "993c4b58d0a65551247064d990f886a8a426e566ffa671511e2ca913d560a0c2",
+    "the-ielts-spells-backend/docs/spellie-phase-3/handover.md": "6b4fcd8ed56555b03f8efaabad03f71420c812b46dc91ce372b8733a82631cbc",
+    "the-ielts-spells-backend/docs/spellie-phase-3/README.md": "8488a896f53f626c5cd43729eb79040d725b4c448eb461af54cbb5fae0cf4b06",
+    "the-ielts-spells-backend/docs/spellie-phase-3/technical-design.md": "e09fec914fb7b0052eb01d8a70d8155f53ff13615c88d253a2a3260291ad6f72",
+    "the-ielts-spells-backend/docs/spellie-phase-4/handover.md": "d73b55735d564914eb99ef091fa4b7e7a0ace6e037f9f36dc5a8961baf5e8595",
+    "the-ielts-spells-backend/docs/spellie-phase-4/README.md": "ebf1588b4032d1fa95cc4e5dec29578564cb3f71f76eb84700321ee522abac6a",
+    "the-ielts-spells-backend/docs/spellie-phase-4/technical-design.md": "29e3617d7fcc4ecaaaf1ba74807b3e24de378d2a79aac92a80b866d677167cea",
+    "the-ielts-spells-backend/docs/spellie-phase-5/adaptive-tutor-design.md": "c9820a81f27976e4777826295031e372f8bd24886fc8986a80b90db15c869f40",
+    "the-ielts-spells-backend/docs/spellie-phase-5/handover.md": "a93949ec73a7c238f98ccc3d356d72c8cfa596fca490d84a846107cade52d4ac",
+    "the-ielts-spells-backend/docs/spellie-phase-5/README.md": "b495f4a63c8e8fe8334abe659f08796dee89f2e9037246bf4e5fd1c089726802",
+    "the-ielts-spells-backend/docs/spellie-phase-5/technical-design.md": "593df1f1ce20b6f70bda1c2d51d689986e6499998fa51302f0bd55de57ae191b",
+    "the-ielts-spells-backend/docs/spellie-phase-6/architecture-and-contracts.md": "61c76c15a198f53c276d6057b393f0fdbbb1dc18aebe6a749aa30b80b14bc4bc",
+    "the-ielts-spells-backend/docs/spellie-phase-6/handover.md": "43348b9eb7c64c9ad91fa0c46ba43d594873af5d0e03a01efd9a45f845a82784",
+    "the-ielts-spells-backend/docs/spellie-phase-6/learning-tool-calling-technical-report.md": "831d5d272dc4e49eb065563e0ab3d5a82a5961090dc19bba8f0c3f1454f22ba0",
+    "the-ielts-spells-backend/docs/spellie-phase-6/next-phase-preparation.md": "d719102af4dcb8a743789b4be08d5f4819198a41381a7f8279746287d1b85907",
+    "the-ielts-spells-backend/docs/spellie-phase-6/README.md": "08c8d1c453da0252463a8a94caaced18818e873d38ef2e1d17b50b77da88f254",
+    "the-ielts-spells-backend/docs/spellie-phase-6/technical-design.md": "9243a583f529010c148debf0b32bb052f03540df0b8ce468a0d4fd4a58400310",
+    "the-ielts-spells-backend/docs/spellie-phase-6-5/architecture-and-api.md": "f32dee844f613458931e2ed8271397514b572ee528aae118951e1cc066b1e7f3",
+    "the-ielts-spells-backend/docs/spellie-phase-6-5/caller-inventory.md": "b63f258c9042a5958c48cf4881509ba36e9222b6fdd12ff45a4dc47ed73149b2",
+    "the-ielts-spells-backend/docs/spellie-phase-6-5/coverage-and-security.md": "f1affaa133a2da8fd91434f18826ab4fb00cacc887dbdc90c5f847d1578afd8c",
+    "the-ielts-spells-backend/docs/spellie-phase-6-5/handover.md": "468d2286df6790435b809dcf0a9989dfc08322d0bc60461f331d7d6f762f55ed",
+    "the-ielts-spells-backend/docs/spellie-phase-6-5/implementation-contract.md": "4ec60ba0cac10092139a673aa5e17875d658b7683db06359ba76ac763f0be0dc",
+    "the-ielts-spells-backend/docs/spellie-phase-6-5/technical-report-academic.md": "a07f2fd858b411beed1182df0043d9afa888cca2c021091d38b5df33e0d88b64"
+  },
+  "migrations137Onward": [
+    {
+      "name": "V137__hybrid_ai_access.sql",
+      "sha256": "c29a453392f9cd9ca5b5b29dadf95aaa8870556926ce2834115c2c62d0e1ece7",
+      "phase7Modified": false
+    },
+    {
+      "name": "V138__spellie_conversations.sql",
+      "sha256": "9bdb3ffbe76d9806d073704119273872c941eae8a49e85398fd6928aa9228125",
+      "phase7Modified": false
+    },
+    {
+      "name": "V139__spellie_learning_contexts.sql",
+      "sha256": "04fc4457a7e3ff8f55de2810ae1802a1734deddfe88288669d079b1a17f90f05",
+      "phase7Modified": false
+    },
+    {
+      "name": "V140__spellie_learning_data_approval.sql",
+      "sha256": "300cfab1fe6aa619f602b816f9cbd1d21ca66110712fcf8f59fa3260fc13a16c",
+      "phase7Modified": false
+    },
+    {
+      "name": "V141__adaptive_frequency_priority.sql",
+      "sha256": "3d83f9f2e94c187143fefaf4539f3fe70934865af56b3fec26e52fda39c1c4a2",
+      "phase7Modified": false
+    },
+    {
+      "name": "V142__spellie_learning_actions.sql",
+      "sha256": "19abe0831255791fb82c9c0e6e22935b797d61e60187673bca90980c75134c57",
+      "phase7Modified": false
+    },
+    {
+      "name": "V143__spellie_action_generation_delete.sql",
+      "sha256": "85a1c03d8d9a7d86ad5bf82bdb1c41892ef2604a036fe08570479fcce70ac5a3",
+      "phase7Modified": false
+    },
+    {
+      "name": "V144__existing_ai_migration_controls.sql",
+      "sha256": "acef978d219fd32139e33a20e89e765292be64fae0bdb9a9231af7b076e0ba06",
+      "phase7Modified": false
+    },
+    {
+      "name": "V145__assessment_ai_job_context.sql",
+      "sha256": "8b277d4a0b7b3943ac15c7941b6d399366c9bc83e1a75b0b3945e90412b3bb63",
+      "phase7Modified": false
+    },
+    {
+      "name": "V146__assessment_ai_execution_provenance.sql",
+      "sha256": "32ceeb942fc63bffa12531ddd2a81c6173bfeb5f19913b3ff7db9058c61c8a1d",
+      "phase7Modified": false
+    },
+    {
+      "name": "V147__system_ai_pool.sql",
+      "sha256": "2be8dcf65b6ae474ff781cf99db1c31de4f6c1907c8d3aab760e26df7bd578fa",
+      "phase7Modified": false
+    },
+    {
+      "name": "V148__ai_inference_retry_metadata.sql",
+      "sha256": "1d19589c6080da59018cd225b2fa37bdd396647596211d888e09f8c082a0483c",
+      "phase7Modified": false
+    },
+    {
+      "name": "V149__official_ai_placement_bindings.sql",
+      "sha256": "54e27aad8917184910964c29bc868f649ca21d467b63f28c00d9fb26437b1ad8",
+      "phase7Modified": false
+    },
+    {
+      "name": "V150__ai_system_pool_usage_indexes.sql",
+      "sha256": "d98a1cb4bbf80a5a0a38fad0a9915be4aa52b35f33c58ca9362657a748b6b14d",
+      "phase7Modified": false
+    },
+    {
+      "name": "V151__zoom_connection_and_session_rooms.sql",
+      "sha256": "2423f55e2f7cab0a77982370aabafa0b8950a38916beb7e859653ff576568c39",
+      "phase7Modified": false
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".qa/spellie-phase7/backend-rc6/target/the-ielts-spells-backend-0.1.0-SNAPSHOT.jar",
+      "sha256": "dddbb73b4acf20e6663ada6d0de9afc04a17279f010464b8f852488fda256328",
+      "bytes": 108741982
+    },
+    {
+      "path": ".qa/spellie-phase7/rc6/repositories/the-ielts-spells-mobile/build/app/outputs/flutter-apk/app-debug.apk",
+      "sha256": "500fb05cd3a930fd1b0088bcbf3b4507877f65e0887963ea69e1ecaff15fb358",
+      "bytes": 248015775
+    }
+  ],
+  "verificationPom": {
+    "path": ".qa/spellie-phase7/backend-rc6/pom.xml",
+    "sha256": "82c788815db374cafface3433bcfea096329792b03194dde3490e206d5c7aaf8",
+    "meaning": "Repository POM adapted only for frozen source/resources, isolated target and Surefire workingDirectory; no source/test exclusion or dependency changes."
+  },
+  "configuration": {
+    "commercialCostAuthorization": false,
+    "productionDeploy": false,
+    "newFeatureRolloutsActivated": false,
+    "newProviderModelCapabilitiesApproved": false,
+    "dictionaryPublicAiFallbackDefault": false,
+    "dictionaryPublicOnlineDefault": true,
+    "dictionaryPerProcessRequestsPerMinute": 30,
+    "dictionaryPerProcessConcurrentRequests": 2,
+    "testProvider": "loopback deterministic HTTP; synthetic credentials; disposable PostgreSQL",
+    "testHeap": "512 MiB",
+    "mavenHeap": "384 MiB",
+    "javaHome": "C:/Program Files/Java/jdk-21"
+  },
+  "environment": {
+    "hardware": {
+      "NumberOfLogicalProcessors": 16,
+      "TotalPhysicalMemory": 16520056832
+    },
+    "cpu": {
+      "Name": "AMD Ryzen 7 5800H with Radeon Graphics         ",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 16,
+      "MaxClockSpeed": 3201
+    },
+    "postgresImageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "timeZone": "Asia/Saigon",
+    "sourceCapturedAt": "2026-12-17T03:33:46.478929+07:00",
+    "node": "24.6.0",
+    "pnpm": "11.9.0",
+    "flutter": "3.47.5",
+    "java": "21.0.4"
+  },
+  "earlierCandidates": {
+    "rc0": "Initial inventory only; storage package omitted by snapshot filter; INVALID for whole-source verification. Kept unchanged as evidence.",
+    "rc1": "BLOCKED compilation from same capture omission; not a product regression.",
+    "rc2": "Capture interrupted by concurrent Zoom additions; no valid manifest.",
+    "rc3": "Public hardening focused tests 11/11; valid source but before recovery harness.",
+    "rc4": "Harness compile failure missing CONSENT_VERSION static import; corrected in rc5.",
+    "rc5": "Whole backend verify passed 979 executed/1456 detected. Frontend browser found Personal selection could post SYSTEM; superseded by rc6 four-file scoped correction. Recovery/load remain separately bound to identical backend bytes.",
+    "mutableDevelopmentHost": "Not acceptance evidence. Concurrent V151 edit caused Flyway checksum mismatch between starts; no Flyway repair or migration modification performed."
+  },
+  "financeBoundary": "No task-owned finance/invoice/payment/SePay code/config/schema edits and no live financial transaction. Any original drift is disclosed separately. No reset/clean/checkout or user process termination."
+}

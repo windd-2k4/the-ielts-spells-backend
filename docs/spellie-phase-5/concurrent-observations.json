@@ -1,0 +1,128 @@
+{
+  "observedAt": "2026-12-16T11:08:11.475308+07:00",
+  "files": [
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java",
+      "baselineSha256": "35d6873474592234c02640ba60f07a98cf92c24b7567f7664502b7edd172235a",
+      "observedSha256": "220e14f9a4742515e9dc4cd698a17e356c4a7568e8291c256fb63373bab6d843",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task. Isolated verification compiler excludes this unrelated opt-in browser helper due constructor mismatch."
+    }
+  ],
+  "finalObservedAt": "2026-12-16T13:07:35.993673+07:00",
+  "finalFiles": [
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "scripts/mastery-simulation/run.py",
+      "baselineSha256": "cfab187ad2af893e42a8745a740a5f7b44f6aa31700e63c4fe8f63c7a7d57ef0",
+      "observedSha256": "d79f0c9fd2f01861ec98d9e7b89ed9c05fc11765e437b814e0ea3347cb06903e",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningIntegrationTests.java",
+      "baselineSha256": "c702bd90100772a5a89d085f634b11e078ae7077467d9a836a902b098c0e8c77",
+      "observedSha256": "9985b806f3350f5193991fee7dada1a1a53f5f673256d5ec45f50dcd72ad061a",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java",
+      "baselineSha256": "35d6873474592234c02640ba60f07a98cf92c24b7567f7664502b7edd172235a",
+      "observedSha256": "220e14f9a4742515e9dc4cd698a17e356c4a7568e8291c256fb63373bab6d843",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/adaptivelearning/offline/EnginePrioritySimulation.java",
+      "baselineSha256": "26052ad14ed86d1c2c83ca14c78246d94fc5bffa6e430553f7824c3f0a3ca45c",
+      "observedSha256": "6d42a56397a9351a9501d373756268492c32aa86dfcaa966ba3772175ec3568e",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/adaptivelearning/offline/MasteryOfflineSimulationTests.java",
+      "baselineSha256": "0e58707133b4037964105865fa7a4e18575119dfa1a1a8cd851e1c897b36c4db",
+      "observedSha256": "0fadc4fb125ce5bb49127144c52721da5961caf17760206b46343f75b709bca8",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/app/student/journey/page.tsx",
+      "baselineSha256": "7fc396280f992026494adc78c14741d38cf88e224ae77b94e109e5c6bf0237eb",
+      "observedSha256": "82da66851c43d77cd1dc40b7ad8ca77b6ae790c338c13f153f6e390733cc2523",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/adaptive-learning/JourneyProgress.tsx",
+      "baselineSha256": "5a5e6a75d8ba253a5d0e9c0576231c35248662ae3ef5932985b83ab6c8d4c65a",
+      "observedSha256": "52118e7fbfa607c03b8f70cb5867a78c7de59dae8a6a3780c5dc2453149e4d22",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/adaptive-learning/LearningJourney.module.css",
+      "baselineSha256": "e825ba64a53fa8ea37902357afef613e0280e3e64c6bc9940475259dce2f727d",
+      "observedSha256": "a5cbebcafb6562ece0d9dadba0ee4e742efd602c1e49f27fd1f3312cdeeb1524",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/adaptive-learning/LearningJourney.tsx",
+      "baselineSha256": "0bd570da8b17b43c04a47fd0bf02fab7efa35a62ee477ad38ef79e700f16e530",
+      "observedSha256": "c0372882e442dfedb8a4c5a6ba8e27cd1092d901646a84ccdd5823b0e98553d3",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/adaptive-learning/ReadingGoalGap.tsx",
+      "baselineSha256": "e3906aaf0b55045c80198e8a470a34823fb9de0d9e6ceea3051e177b2118af20",
+      "observedSha256": "7321e96a13640b1e7e205e02c535619650533382f6223220657366348c7c771e",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/adaptive-learning/SkillExplorer.tsx",
+      "baselineSha256": "91ff30adb1b9005f9d5744e2d87c23861cb2857cda309da6b93ca5384cbaea11",
+      "observedSha256": "918384e97a5cb52378c3d6d075bef53616e2d0dbd180c302f4ae3c6cd2ca7cca",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/adaptive-learning/journeyData.ts",
+      "baselineSha256": "44508ea63f8f014311dc952a135840f8bbae07e2a368026833385295ff98eab5",
+      "observedSha256": "e602ac281e97f58193c7fdd07659a0f6cd9da15d401d2d11bb2f00d6fce8383a",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "e2e/goal-gap-main-web.spec.ts",
+      "baselineSha256": "134d92e18630878434242a4196d26e72bb5f5a748df0793028f73a96e56a99c7",
+      "observedSha256": "4db2363101be10d676c79d05c071f3acf1b12405ee8f28f5cac74d9832f1f16a",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "packages/contracts/src/adaptive-learning.ts",
+      "baselineSha256": "c1e508291921312dda7daf7b05c7c3c2afbabab2404c58ded071c481f8d003b0",
+      "observedSha256": "27fe998638d24834c7a58bcae56ccb3a79199d4962d18a98c84f81c2f76ce9bc",
+      "classification": "OUTSIDE_TASK_CHANGED_DURING_SESSION",
+      "action": "Preserved; not edited by Tutor task."
+    }
+  ]
+}

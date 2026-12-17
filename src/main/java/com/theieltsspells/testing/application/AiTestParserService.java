@@ -79,13 +79,22 @@ public class AiTestParserService {
 
     private final ObjectMapper objectMapper;
     private final AiProviderRouter aiProviderRouter;
+    private final com.theieltsspells.shared.ai.AiBusinessAccess access;
 
     public AiTestParserService(ObjectMapper objectMapper, AiProviderRouter aiProviderRouter) {
+        this(objectMapper,aiProviderRouter,null);
+    }
+    @org.springframework.beans.factory.annotation.Autowired
+    public AiTestParserService(ObjectMapper objectMapper,AiProviderRouter aiProviderRouter,com.theieltsspells.shared.ai.AiBusinessAccess access) {
         this.objectMapper = objectMapper;
         this.aiProviderRouter = aiProviderRouter;
+        this.access=access;
     }
 
     public AiTestParseResponse parse(AiTestParseRequest request) {
+        return parse(null,request);
+    }
+    public AiTestParseResponse parse(UUID actor,AiTestParseRequest request) {
         String rawText = normalizeInput(request.rawText());
         SkillType skill = request.skill();
         String format = request.testFormat() != null && !request.testFormat().isBlank()
@@ -114,6 +123,12 @@ public class AiTestParserService {
                 aiProviderRouter.timeoutFor(AiTaskType.IMPORT)
         );
         try {
+            if(access!=null) {
+                if(actor==null)throw new IllegalArgumentException("Authenticated import actor required");
+                return access.execute(new com.theieltsspells.shared.ai.AiBusinessAccess.Call(actor,com.theieltsspells.shared.ai.AiBusinessAccess.BusinessFeature.MANAGEMENT_IMPORT,
+                        UUID.randomUUID(),AiTaskType.IMPORT,providerOrder,java.util.Set.of(com.theieltsspells.shared.ai.AiBusinessAccess.Data.LEARNING_TEXT)),generationRequest,
+                        result->buildAiResponse(request,rawText,skill,format,readModelJson(result.content()),result.provider().name()+"_AI_PARSER",providerLabel(result.provider()),result.model()));
+            }
             if (providerOrder == null) {
                 return aiProviderRouter.execute(AiTaskType.IMPORT, generationRequest, result ->
                         buildAiResponse(request, rawText, skill, format, readModelJson(result.content()),

@@ -31,6 +31,11 @@ public class ZoomSyncStore {
         jdbc.update("insert into zoom_attendance_sync_jobs(id,meeting_uuid,meeting_id,meeting_started_at,status) values(?,?,?,?,'QUEUED') on conflict(meeting_uuid) do nothing", UUID.randomUUID(),uuid,meetingId,start);
     }
     @Transactional
+    public void requestChat(String uuid) {
+        // A later recording can enrich evidence without overwriting any existing attendance rows.
+        jdbc.update("update zoom_attendance_sync_jobs set chat_requested=true, status=case when status='READY' then 'QUEUED' else status end, attempts=case when status='READY' then 0 else attempts end, next_attempt_at=case when status='READY' then now() else next_attempt_at end where meeting_uuid=? and source='CLOUD' and not chat_requested", uuid);
+    }
+    @Transactional
     public Optional<Claim> claim() {
         var now=OffsetDateTime.now();
         // Exhausted leases must become visible failures rather than remain PROCESSING forever.
@@ -48,6 +53,8 @@ public class ZoomSyncStore {
             if(!claim.meetingId().equals(exact.get().getZoomMeetingId())) return null;
             return exact.get().getId();
         }
+        var created = jdbc.queryForList("select session_id from zoom_session_rooms where meeting_id=? and state='READY'", UUID.class, claim.meetingId());
+        if (created.size()==1 && academic.zoomSessions(claim.meetingId()).stream().anyMatch(s -> s.getId().equals(created.getFirst()))) return created.getFirst();
         var matches=academic.zoomSessions(claim.meetingId()).stream()
                 .filter(s -> s.getZoomMeetingUuid()==null && Math.abs(Duration.between(s.getStartsAt(),claim.startedAt()).toMinutes())<=30 && s.getEndsAt().isAfter(claim.startedAt())).toList();
         return matches.size()==1?matches.getFirst().getId():null;

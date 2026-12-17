@@ -34,6 +34,14 @@ public class AcademicMembershipService implements CourseMembershipLookup {
     public Optional<ClassSession> zoomSession(String uuid) { return sessions.findByZoomMeetingUuid(uuid); }
 
     @org.springframework.transaction.annotation.Transactional
+    public void linkZoomRoom(UUID courseId, UUID sessionId, String meetingId, String joinUrl) {
+        linkZoom(courseId, sessionId, meetingId, null);
+        var session = lockAttendanceSession(courseId, sessionId).orElseThrow();
+        session.setZoomUrl(joinUrl);
+        sessions.saveAndFlush(session);
+    }
+
+    @org.springframework.transaction.annotation.Transactional
     public void linkZoom(UUID courseId, UUID sessionId, String meetingId, String meetingUuid) {
         var session = lockAttendanceSession(courseId, sessionId).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy buổi học"));
         if (meetingUuid != null && zoomSession(meetingUuid).filter(s -> !s.getId().equals(sessionId)).isPresent())

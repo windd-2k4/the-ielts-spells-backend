@@ -90,11 +90,26 @@ abstract class AbstractHttpAiModelClient {
             }
             if (status.value() == 408 || status.value() == 409 || status.value() == 429 || status.is5xxServerError()) {
                 return new AiProviderException(AiProviderException.Kind.TRANSIENT,
-                        prefix + " with transient HTTP status " + status.value());
+                        prefix + " with transient HTTP status " + status.value())
+                        .metadata(status.value(),retryAfter(statusException));
             }
             return new AiProviderException(AiProviderException.Kind.INVALID_REQUEST,
                     prefix + " with non-retryable HTTP status " + status.value());
         }
         return new AiProviderException(AiProviderException.Kind.TRANSIENT, prefix);
+    }
+
+    private Duration retryAfter(HttpStatusCodeException exception) {
+        var headers=exception.getResponseHeaders();
+        String value=headers==null?null:headers.getFirst("Retry-After");
+        if(value==null) return null;
+        try { return Duration.ofSeconds(Math.clamp(Long.parseLong(value),0,3600)); }
+        catch(Exception ignored) {
+            try {
+                long seconds=java.time.Duration.between(java.time.Instant.now(),java.time.ZonedDateTime.parse(value,
+                        java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant()).getSeconds();
+                return Duration.ofSeconds(Math.clamp(seconds,0,3600));
+            } catch(Exception invalid) { return null; }
+        }
     }
 }

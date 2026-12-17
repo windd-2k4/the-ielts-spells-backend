@@ -1,0 +1,55 @@
+{
+  "the-ielts-spells-backend": {
+    "baselineHead": "660c82717773d37d4f54df753d3e50290c112664",
+    "baselineFiles": 1086,
+    "taskExistingFilesChanged": [
+      "src/main/java/com/theieltsspells/aimentor/application/access/AiAccessAdminService.java",
+      "src/main/java/com/theieltsspells/aimentor/application/access/AiAccessTypes.java",
+      "src/main/java/com/theieltsspells/aimentor/application/access/AiCredentialResolver.java",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationGenerationService.java",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationService.java",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationTypes.java",
+      "src/main/java/com/theieltsspells/aimentor/infrastructure/access/AiAccessRepository.java",
+      "src/main/java/com/theieltsspells/aimentor/infrastructure/conversation/ConversationRepository.java",
+      "src/main/java/com/theieltsspells/aimentor/presentation/conversation/ConversationController.java",
+      "src/main/java/com/theieltsspells/testing/application/ReadingEvidenceOffsets.java"
+    ],
+    "outsideTaskDrift": [],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "diffCheckExit": 0
+  },
+  "the-ielts-spells-frontend": {
+    "baselineHead": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+    "baselineFiles": 495,
+    "taskExistingFilesChanged": [
+      "apps/main-web/src/features/adaptive-learning/MistakeNotebook.tsx",
+      "apps/main-web/src/features/ai-tutor/TutorMarkdown.tsx",
+      "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx",
+      "apps/main-web/src/features/ai-tutor/tutorApi.ts",
+      "apps/main-web/src/features/ai-tutor/useTutorWorkspace.ts",
+      "apps/main-web/src/features/flashcards/FlashcardNotebook.tsx",
+      "apps/main-web/src/features/reading/ReadingExplanationPage.tsx",
+      "apps/main-web/src/features/reading/ReadingResultPage.tsx",
+      "apps/main-web/src/features/speaking/SpeakingResultPage.tsx",
+      "apps/main-web/src/features/writing/WritingResultPage.module.css",
+      "apps/main-web/src/features/writing/WritingResultPage.tsx",
+      "apps/management-web/src/components/settings/AiHybridAccessPanel.tsx",
+      "packages/contracts/src/ai-access.ts",
+      "packages/contracts/src/ai-conversations.ts"
+    ],
+    "outsideTaskDrift": [],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "diffCheckExit": 0
+  },
+  "the-ielts-spells-mobile": {
+    "baselineHead": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+    "baselineFiles": 144,
+    "taskExistingFilesChanged": [],
+    "outsideTaskDrift": [],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "diffCheckExit": 0
+  }
+}

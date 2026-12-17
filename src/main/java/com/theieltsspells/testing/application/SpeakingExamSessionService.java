@@ -1,4 +1,5 @@
 package com.theieltsspells.testing.application;
+import com.theieltsspells.shared.application.ConflictException;
 
 import com.theieltsspells.shared.application.BusinessRuleException;
 import com.theieltsspells.shared.application.CodedApiException;
@@ -36,6 +37,20 @@ import java.util.UUID;
 @Slf4j
 @Transactional(readOnly = true)
 public class SpeakingExamSessionService {
+    private final com.theieltsspells.shared.ai.AiAssessmentJobs aiJobs;
+    @Transactional(readOnly=true)
+    public com.theieltsspells.shared.ai.AiBusinessAccess.Call aiCall(UUID sessionId,SubmitSpeakingExaminerTurnRequest request,UUID studentId) {
+        var session=loadSession(sessionId,studentId,false);
+        var original=aiJobs.describe(session.attemptId(),studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.SPEAKING);
+        var feature=original==com.theieltsspells.shared.ai.AiBusinessAccess.BusinessFeature.SPEAKING_SELF?com.theieltsspells.shared.ai.AiBusinessAccess.BusinessFeature.EXAMINER_SELF:original;
+        return new com.theieltsspells.shared.ai.AiBusinessAccess.Call(studentId,feature,request.clientTurnId(),com.theieltsspells.shared.ai.AiTaskType.SPEAKING_FOLLOW_UP,null,
+                java.util.Set.of(com.theieltsspells.shared.ai.AiBusinessAccess.Data.TRANSCRIPT),()->{
+                    var current=loadSession(sessionId,studentId,false);
+                    if(current.stateVersion()!=request.stateVersion()||!"IN_PROGRESS".equals(current.attemptStatus())
+                            ||aiJobs.describe(current.attemptId(),studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.SPEAKING)!=original)
+                        throw new ConflictException("Phiên luyện nói đã thay đổi. Vui lòng tải lại.");
+                });
+    }
     private final com.theieltsspells.identity.StudentPlanService access;
     private final JdbcTemplate jdbc;
     private final SpeakingAudioService audioService;

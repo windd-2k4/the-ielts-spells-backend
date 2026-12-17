@@ -127,6 +127,32 @@ public class StudentVocabularyApplicationService {
         }
     }
 
+    /** Explicit no-overwrite operation for confirmed learning actions; the regular editor keeps its UPSERT behavior. */
+    public record InsertedCard(VocabularyNotebookResponse.Card card, boolean created) { }
+
+    @Transactional
+    public InsertedCard addCardIfAbsent(UUID studentId, SaveVocabularyCardRequest request) {
+        UUID topicId = request.topicId() == null
+                ? createTopic(studentId, new CreateVocabularyTopicRequest(DEFAULT_TOPIC)).id() : request.topicId();
+        requireTopic(studentId, topicId);
+        var inserted = jdbc.query("""
+                insert into student_vocabulary
+                  (student_id,topic_id,term,meaning,example_sentence,part_of_speech,note,source_label,mastery_level)
+                values (?,?,?,?,?,?,?,?,0)
+                on conflict (student_id,topic_id,(lower(term))) do nothing
+                returning id,topic_id,term,meaning,example_sentence,part_of_speech,note,source_label,
+                          mastery_level,created_at,last_reviewed_at
+                """, (rs,row)->card(rs), studentId,topicId,clean(request.term()),nullable(request.meaning()),
+                nullable(request.exampleSentence()),nullable(request.partOfSpeech()),nullable(request.note()),nullable(request.sourceLabel()));
+        if (!inserted.isEmpty()) return new InsertedCard(inserted.getFirst(),true);
+        var existing = jdbc.queryForObject("""
+                select id,topic_id,term,meaning,example_sentence,part_of_speech,note,source_label,
+                       mastery_level,created_at,last_reviewed_at from student_vocabulary
+                where student_id=? and topic_id=? and lower(term)=lower(?)
+                """, (rs,row)->card(rs),studentId,topicId,clean(request.term()));
+        return new InsertedCard(existing,false);
+    }
+
     @Transactional
     public VocabularyNotebookResponse.Card updateMastery(
             UUID studentId, UUID cardId, UpdateVocabularyMasteryRequest request) {

@@ -10,7 +10,8 @@ public record AdaptiveLearnerProfileResponse(
         UUID learnerId,
         List<KnowledgeState> knowledgeStates,
         List<Recommendation> recommendations,
-        List<Mistake> recentMistakes
+        List<Mistake> recentMistakes,
+        List<OmissionMetric> omissionMetrics, com.theieltsspells.adaptivelearning.application.AdaptiveRecommendationEngine.Selection selection
 ) {
     public record KnowledgeState(
             String componentCode,
@@ -21,8 +22,15 @@ public record AdaptiveLearnerProfileResponse(
             int evidenceCount,
             int correctCount,
             String modelVersion,
-            OffsetDateTime lastEvidenceAt
+            OffsetDateTime lastEvidenceAt,
+            int confirmationEvidenceThreshold,
+            String assessmentPolicyVersion
     ) {
+        @com.fasterxml.jackson.annotation.JsonProperty public BigDecimal evidenceSupportScore() {return confidence;}
+        @com.fasterxml.jackson.annotation.JsonProperty public String confidenceKind() {return "EVIDENCE_SUPPORT_NOT_CALIBRATED";}
+        @com.fasterxml.jackson.annotation.JsonProperty public String assessmentStatus() {return com.theieltsspells.adaptivelearning.domain.AssessmentRules.status(evidenceCount,confirmationEvidenceThreshold);}
+        @com.fasterxml.jackson.annotation.JsonProperty public boolean thresholdReached() {return masteryProbability!=null && com.theieltsspells.adaptivelearning.domain.AssessmentRules.reached(masteryProbability.doubleValue(),evidenceCount,confirmationEvidenceThreshold);}
+        @com.fasterxml.jackson.annotation.JsonProperty public String evidenceSupportLevel() {return com.theieltsspells.adaptivelearning.domain.AssessmentRules.supportLevel(confidence==null ? 0 : confidence.doubleValue());}
     }
 
     public record Recommendation(
@@ -40,12 +48,13 @@ public record AdaptiveLearnerProfileResponse(
             UUID practiceAttemptId,
             OffsetDateTime completedAt,
             BigDecimal masteryBefore,
-            BigDecimal masteryAfter
+            BigDecimal masteryAfter, RecommendationReason reasonDetails
     ) {
     }
 
     public record Mistake(UUID attemptId, String testTitle, String questionKey,
                           String questionType, OffsetDateTime submittedAt) {
     }
+    public record OmissionMetric(String componentCode,String componentName,int presentedCount,int unansweredCount,BigDecimal unansweredRate) {}
 }
 

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.theieltsspells.shared.ai.AiGenerationRequest;
 import com.theieltsspells.shared.ai.AiProviderRouter;
 import com.theieltsspells.shared.ai.AiTaskType;
+import com.theieltsspells.shared.ai.AiBusinessAccess;
 import com.theieltsspells.testing.application.dto.SpeakingVocabLookupRequest;
 import com.theieltsspells.testing.application.dto.SpeakingVocabLookupResponse;
 import lombok.RequiredArgsConstructor;
@@ -21,8 +22,9 @@ public class SpeakingVocabService {
 
     private final AiProviderRouter router;
     private final ObjectMapper objectMapper;
+    private final AiBusinessAccess access;
 
-    public SpeakingVocabLookupResponse lookup(SpeakingVocabLookupRequest request) {
+    public SpeakingVocabLookupResponse lookup(java.util.UUID owner,boolean student,SpeakingVocabLookupRequest request) {
         String cleanQuery = request.query().trim();
         String direction = "VI_EN".equalsIgnoreCase(request.direction()) ? "VI_EN" : "EN_VI";
 
@@ -38,10 +40,15 @@ public class SpeakingVocabService {
         );
 
         try {
-            return router.execute(AiTaskType.DICTIONARY, aiRequest, result -> decode(cleanQuery, direction, result.content()));
-        } catch (Exception e) {
-            log.warn("Speaking vocab lookup failed for '{}' ({}): {}", cleanQuery, direction, e.getMessage());
-            return fallbackResponse(cleanQuery, direction);
+            return access.execute(new AiBusinessAccess.Call(owner,student?AiBusinessAccess.BusinessFeature.DICTIONARY_SELF:AiBusinessAccess.BusinessFeature.OPERATIONS,
+                    java.util.UUID.randomUUID(),AiTaskType.DICTIONARY,null,java.util.Set.of(AiBusinessAccess.Data.LEARNING_TEXT)),
+                    aiRequest,result -> decode(cleanQuery,direction,result.content()),SpeakingVocabLookupResponse::withAccess);
+        } catch (com.theieltsspells.shared.application.CodedApiException e) {
+            throw e;
+        } catch (RuntimeException e) {
+            log.warn("Speaking vocab lookup could not be completed");
+            throw new com.theieltsspells.shared.application.CodedApiException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+                    "PROVIDER_UNAVAILABLE","Chưa thể tra từ với AI. Vui lòng kiểm tra kết nối rồi thử lại.");
         }
     }
 
@@ -85,6 +92,8 @@ public class SpeakingVocabService {
     private SpeakingVocabLookupResponse decode(String query, String direction, String content) throws Exception {
         String cleaned = content.trim().replaceFirst("^```(?:json)?\\s*", "").replaceFirst("\\s*```$", "");
         JsonNode root = objectMapper.readTree(cleaned);
+        if(root==null||!root.path("mainTranslation").isTextual()||root.path("mainTranslation").asText().isBlank())
+            throw new IllegalArgumentException("Missing vocabulary translation");
 
         String mainTranslation = root.path("mainTranslation").asText(query);
         String phonetic = root.path("phonetic").asText("");

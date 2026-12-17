@@ -57,7 +57,7 @@ public class LibreTranslateClient {
                 }
             }
         } catch (Exception ex) {
-            log.debug("LibreTranslate unavailable at {}: {}", endpoint, ex.getMessage());
+            log.debug("LibreTranslate request failed ({})", ex.getClass().getSimpleName());
         }
         return Optional.empty();
     }

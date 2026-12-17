@@ -1,0 +1,38 @@
+{
+  "the-ielts-spells-backend": {
+    "baselineHead": "660c82717773d37d4f54df753d3e50290c112664",
+    "baselineFiles": 1140,
+    "existingTaskFilesChanged": [
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/LearningContextService.java",
+      "src/main/java/com/theieltsspells/shared/application/TutorLearningContext.java",
+      "src/main/java/com/theieltsspells/testing/TutorLearningSources.java"
+    ],
+    "outsideTaskDrift": [],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "diffCheckExit": 0
+  },
+  "the-ielts-spells-frontend": {
+    "baselineHead": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+    "baselineFiles": 677,
+    "existingTaskFilesChanged": [
+      "apps/main-web/src/features/ai-tutor/TutorContextPanel.module.css",
+      "apps/main-web/src/features/ai-tutor/TutorContextPanel.tsx",
+      "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx",
+      "packages/contracts/src/ai-conversations.ts"
+    ],
+    "outsideTaskDrift": [],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "diffCheckExit": 0
+  },
+  "the-ielts-spells-mobile": {
+    "baselineHead": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+    "baselineFiles": 399,
+    "existingTaskFilesChanged": [],
+    "outsideTaskDrift": [],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "diffCheckExit": 0
+  }
+}

@@ -71,6 +71,8 @@ class AiSettingsIntegrationTests {
     static final String PATH="/api/v1/admin/settings/ai";
     org.springframework.test.web.servlet.request.RequestPostProcessor admin() {return jwt().jwt(j->j.subject(admin.toString())).authorities(new SimpleGrantedAuthority("admin"));}
     @BeforeEach void clean() {
+        jdbc.update("insert into auth.users(id) values (?) on conflict do nothing",admin);
+        jdbc.update("insert into profiles(id,full_name) values (?,'Synthetic AI settings administrator') on conflict do nothing",admin);
         jdbc.update("delete from ai_operating_policy");jdbc.update("delete from ai_admin_probe_limits");
         jdbc.update("delete from ai_task_settings");jdbc.update("delete from ai_settings_history");jdbc.update("delete from ai_task_routes");jdbc.update("delete from ai_provider_settings");jdbc.update("update ai_settings_revision set revision=0");calls.clear();authorization.clear();
     }

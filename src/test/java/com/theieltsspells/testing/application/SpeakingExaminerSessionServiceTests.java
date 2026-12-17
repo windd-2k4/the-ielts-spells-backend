@@ -28,7 +28,7 @@ class SpeakingExamSessionServiceTests {
 
     @BeforeEach
     void setUp() {
-        service = new SpeakingExamSessionService(access, jdbc, audioService, planner, speechService, evaluationService);
+        service = new SpeakingExamSessionService(org.mockito.Mockito.mock(com.theieltsspells.shared.ai.AiAssessmentJobs.class), access, jdbc, audioService, planner, speechService, evaluationService);
     }
 
     @Test

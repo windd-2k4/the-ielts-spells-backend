@@ -128,7 +128,7 @@ public class StudentPracticeCatalogService {
         }
         switch (normalizedProgress) {
             case "NOT_STARTED" -> {
-                where.append(" and not exists (select 1 from public.test_attempts attempt where attempt.student_id = ? and attempt.test_version_id = version.id and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id))");
+                where.append(" and not exists (select 1 from public.test_attempts attempt where attempt.student_id = ? and attempt.test_version_id = version.id and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null) or attempt.test_assignment_id = system_check.id))");
                 args.add(studentId);
             }
             case "IN_PROGRESS" -> {
@@ -136,7 +136,7 @@ public class StudentPracticeCatalogService {
                          and exists (
                            select 1 from public.test_attempts attempt
                            where attempt.student_id = ? and attempt.test_version_id = version.id
-                             and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id) and attempt.status = 'IN_PROGRESS'
+                             and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null) or attempt.test_assignment_id = system_check.id) and attempt.status = 'IN_PROGRESS'
                              and not exists (
                                select 1 from public.speaking_exam_sessions es
                                where es.attempt_id = attempt.id and es.state = 'ABORTED'
@@ -150,7 +150,7 @@ public class StudentPracticeCatalogService {
                          and exists (
                            select 1 from public.test_attempts attempt
                            where attempt.student_id = ? and attempt.test_version_id = version.id
-                             and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id)
+                             and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null) or attempt.test_assignment_id = system_check.id)
                              and (attempt.status <> 'IN_PROGRESS'
                                or exists (
                                  select 1 from public.speaking_exam_sessions es
@@ -193,7 +193,7 @@ public class StudentPracticeCatalogService {
                   version.builder_content::text builder_content, version.published_at,
                   (select count(*) from public.test_attempts attempt
                     where attempt.student_id = ? and attempt.test_version_id = version.id
-                      and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id)) attempts_count,
+                      and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null) or attempt.test_assignment_id = system_check.id)) attempts_count,
                   active_attempt.id active_attempt_id,
                   active_attempt.expires_at active_attempt_expires_at,
                   previous_attempt.final_score last_score,
@@ -204,7 +204,7 @@ public class StudentPracticeCatalogService {
                   select attempt.id, attempt.expires_at
                   from public.test_attempts attempt
                   where attempt.student_id = ? and attempt.test_version_id = version.id
-                    and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id) and attempt.status = 'IN_PROGRESS'
+                    and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null) or attempt.test_assignment_id = system_check.id) and attempt.status = 'IN_PROGRESS'
                     and not exists (
                       select 1 from public.speaking_exam_sessions es
                       where es.attempt_id = attempt.id and es.state = 'ABORTED'
@@ -215,7 +215,7 @@ public class StudentPracticeCatalogService {
                   select coalesce(attempt.final_score, attempt.auto_score) final_score
                   from public.test_attempts attempt
                   where attempt.student_id = ? and attempt.test_version_id = version.id
-                    and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE') or attempt.test_assignment_id = system_check.id) and attempt.status <> 'IN_PROGRESS'
+                    and ((system_check.id is null and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null) or attempt.test_assignment_id = system_check.id) and attempt.status <> 'IN_PROGRESS'
                   order by attempt.submitted_at desc nulls last, attempt.started_at desc limit 1
                 ) previous_attempt on true
                 """ + where + " order by (system_check.id is not null) desc, system_check.created_at desc nulls last, version.published_at desc, version.title, version.id limit ? offset ?",

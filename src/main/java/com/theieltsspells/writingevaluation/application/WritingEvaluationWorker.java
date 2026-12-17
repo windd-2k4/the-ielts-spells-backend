@@ -25,6 +25,7 @@ public class WritingEvaluationWorker {
     private final WritingAiEvaluator evaluator;
     private final PlatformTransactionManager transactionManager;
     private final com.theieltsspells.notification.WritingNotificationService notifications;
+    private final com.theieltsspells.shared.ai.AiAssessmentJobs aiJobs;
 
     @Value("${app.writing-evaluation.daily-limit:5}")
     private int dailyLimit = 5;
@@ -35,8 +36,12 @@ public class WritingEvaluationWorker {
         if (source == null) return;
         long started = System.nanoTime();
         try {
-            var result = evaluator.evaluate(source.taskType(), source.essay(), source.context());
-            new TransactionTemplate(transactionManager).executeWithoutResult(status -> save(source, result, elapsed(started)));
+            var execution=aiJobs.load(source.id(),source.responseId(),com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.WRITING);
+            var result = evaluator.evaluate(source.taskType(), source.essay(), source.context(),aiJobs.call(execution));
+            new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+                aiJobs.requireCurrent(execution,true);
+                save(source,result,elapsed(started));
+            });
         } catch (Exception exception) {
             log.warn("Writing evaluation {} failed ({})", source.id(), exception.getClass().getSimpleName());
             String message = exception instanceof WritingAiEvaluator.MissingContextException ? exception.getMessage()
@@ -60,11 +65,11 @@ public class WritingEvaluationWorker {
                     """);
             if (dailyLimit <= 0) return null;
             var sources = jdbc.query("""
-                    select id, task_type, essay_text, task_context::text from public.writing_evaluations
+                    select id, test_attempt_response_id, task_type, essay_text, task_context::text from public.writing_evaluations
                     where status='QUEUED' and test_attempt_response_id is not null
                     order by created_at for update skip locked limit 1
                     """, (rs, ignored) -> new Source(rs.getObject("id", UUID.class), UUID.randomUUID(),
-                    rs.getString("task_type"), rs.getString("essay_text"), rs.getString("task_context")));
+                    rs.getString("task_type"), rs.getString("essay_text"), rs.getString("task_context"),rs.getObject("test_attempt_response_id",UUID.class)));
             if (sources.isEmpty()) return null;
             var source = sources.getFirst();
             int reserved = jdbc.update("""
@@ -90,11 +95,11 @@ public class WritingEvaluationWorker {
                 update public.writing_evaluations set status='AI_COMPLETED', model_provider=?, model_name=?,
                   overall_band_ai=?, ai_strengths=cast(? as jsonb), ai_improvements=cast(? as jsonb),
                   detected_errors=cast(? as jsonb), raw_response=cast(? as jsonb), confidence=?,
-                  processing_ms=?, error_message=null, processing_token=null, ai_completed_at=now(), updated_at=now()
+                  processing_ms=?, ai_access=cast(? as jsonb), error_message=null, processing_token=null, ai_completed_at=now(), updated_at=now()
                 where id=? and status='PROCESSING' and processing_token=?
                 """, value.provider(), value.model(), value.overallBand(), json(value.strengths()),
                 json(value.improvements()), json(value.detectedErrors()), json(value.raw()),
-                value.confidence(), processingMs, source.id(), source.token());
+                value.confidence(), processingMs, value.aiAccess()==null?null:json(value.aiAccess()),source.id(), source.token());
         // Lease recovery invalidates an old worker's ownership; teacher grading remains an independent stream.
         if (updated == 0) return;
         value.criteria().forEach((criterion, score) -> jdbc.update("""
@@ -111,5 +116,5 @@ public class WritingEvaluationWorker {
         try { return objectMapper.writeValueAsString(value); }
         catch (Exception exception) { throw new IllegalArgumentException("Cannot serialize Writing result", exception); }
     }
-    private record Source(UUID id, UUID token, String taskType, String essay, String context) { }
+    private record Source(UUID id, UUID token, String taskType, String essay, String context,UUID responseId) { }
 }

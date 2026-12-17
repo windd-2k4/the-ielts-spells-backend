@@ -25,10 +25,10 @@ public class ZoomAttendanceSyncService {
     public record Link(@NotBlank @Pattern(regexp="[0-9]{9,12}") String meetingId,
                        @Pattern(regexp="[A-Za-z0-9+/=_-]{8,200}") String meetingUuid) {}
     public record Job(UUID id,String meetingId,String meetingUuid,OffsetDateTime startedAt,String status,int attempts,String message,OffsetDateTime updatedAt,String source,OffsetDateTime endedAt,OffsetDateTime autoDraftedAt) {}
-    public record Status(boolean enabled,boolean configured,String meetingId,String meetingUuid,List<Job> jobs,String mode) {}
+    public record Status(boolean enabled,boolean configured,String meetingId,String meetingUuid,List<Job> jobs,String mode,String joinUrl,boolean canCreateRoom) {}
     public Status status(UUID courseId,UUID sessionId) {
         var session=academic.session(courseId,sessionId).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy buổi học"));
-        return new Status(props.isEnabled(),props.configured(),session.getZoomMeetingId(),session.getZoomMeetingUuid(),jobs.findBySessionIdOrderByMeetingStartedAtDesc(sessionId).stream().map(this::view).toList(),props.basic()?"BASIC":"CLOUD");
+        return new Status(props.isEnabled(),props.configured(),session.getZoomMeetingId(),session.getZoomMeetingUuid(),jobs.findBySessionIdOrderByMeetingStartedAtDesc(sessionId).stream().map(this::view).toList(),props.basic()?"BASIC":"CLOUD",session.getZoomUrl(),props.configured() && props.apiConfigured() && !props.getHostId().isBlank());
     }
     @Transactional
     public Status link(UUID courseId,UUID sessionId,Link link) {
@@ -110,6 +110,7 @@ public class ZoomAttendanceSyncService {
             case "FILE_TOO_LARGE","TOO_MANY_PARTICIPANTS" -> "Dữ liệu vượt giới hạn nhập; cần xử lý thủ công.";
             case "ZOOM_UNAVAILABLE" -> "Chưa kết nối được Zoom; có thể thử lại.";
             case "BASIC_INCOMPLETE" -> "Thiếu một số sự kiện vào/ra. Không tự suy đoán thời lượng; giáo viên cần kiểm tra.";
+            case "BASIC_NEEDS_REVIEW" -> "Chưa có tên khớp duy nhất để tự điền. Mở đối chiếu để chọn học viên; dữ liệu hiện có được giữ nguyên.";
             case "BASIC_LATE_EVENT" -> "Có sự kiện đến sau khi điền nháp. Bằng chứng đã cập nhật; dữ liệu điểm danh cũ được giữ để giáo viên kiểm tra.";
             case "BASIC_AMBIGUOUS_CHAT" -> "Nhiều người Zoom cùng tên. Các dòng trùng tên và số tin chưa xác định được giữ để giáo viên đối chiếu; không tự gán.";
             default -> null;

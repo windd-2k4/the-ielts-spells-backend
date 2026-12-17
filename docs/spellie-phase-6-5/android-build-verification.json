@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-12-17T01:39:11.273080+07:00",
+  "hashes": {
+    "android/local.properties": "0576becffb5ea32a73206b09ad351f7c8eda8721f6f1204f62dc5bfcd448848b",
+    "android/gradle.properties": "5bfb96d7a45f6e11cf0991dceb8323010649353f75eaeeb52e6ad62627caf83d",
+    "android/build.gradle": "27d634502815f2d90c3e52307447db15a6a18107b1b43db0515dcd048ae4e439",
+    "android/settings.gradle": "96479d2219e7806530d7ec99f01e2b283627f26819fcf3f9875065f7b614b237",
+    "android/app/build.gradle": "204bf4f8f99ebfc1a77f6d9efd55dfabc691fc40bf725fbd925afccdf3fd7e31",
+    "android/gradle/wrapper/gradle-wrapper.properties": "1220fdd333a881e47441de07b23f9dd1ebd35459730543ae429cf249847d91bf"
+  },
+  "localPropertiesHandling": "Unchanged.",
+  "changedConfigurationPaths": [],
+  "apk": {
+    "path": "D:\\KLTN\\the-ielts-spells-mobile\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "bytes": 268397289,
+    "sha256": "12523d089219e749ddc09f718aa847266affc98d4dcf7abfc9f6d64791ddc7ce"
+  }
+}

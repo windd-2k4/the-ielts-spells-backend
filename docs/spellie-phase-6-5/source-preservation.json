@@ -1,0 +1,740 @@
+{
+  "capturedAt": "2026-12-17T01:44:14.567116+07:00",
+  "method": "SHA-256 compared to immutable dirty/untracked source baseline. Touched files can contain pre-existing or concurrent edits; not all Git diff belongs to Phase 6.5.",
+  "repositories": {
+    "the-ielts-spells-backend": {
+      "baselineHead": "660c82717773d37d4f54df753d3e50290c112664",
+      "currentHead": "660c82717773d37d4f54df753d3e50290c112664",
+      "unchangedBaselineFiles": 1056,
+      "missingBaselineFiles": [],
+      "changed": [
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/AiMentorApplicationService.java",
+          "before": "ab0b40532611dc689d56ba2bc7221b487b807a2041751c7918cdaf70106a5279",
+          "after": "e305d29be8f65e6d4b828646897b44468c4c98229e9503ee525441532b2fad94",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/QuickSpeakingService.java",
+          "before": "b6a5759559d82e38b084912d4ed94bed130f3073756ea6893de4b45f7d714c98",
+          "after": "c97f3374575c9d5b3ba54e47874a90f6fe7cd232a536874d79032a245bbfc1e7",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/access/AiAccessTypes.java",
+          "before": "5d96df3831154eded96e0c820142a7ec84ddef49730bab27442f6668577813d2",
+          "after": "a45341ff8d7be694a2777ea7445cb564f63f7e28c127135bcd800a5062235ab8",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/access/AiConnectionsService.java",
+          "before": "a8f5846ddf971976ce0bdca08cd4641e953b64b2c6e7e0f44d9d2afdc25f20d1",
+          "after": "18645e4c1682d86380047f7faac5662c404974ba2d43d93bc7d088995139fcf6",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/access/AiCredentialResolver.java",
+          "before": "edc9357fa817f3a5e7cd9571cbb0dcecb32412c827a9cec3e8d52c8e161d0a9a",
+          "after": "f5615cec56c30f473f8af5ab7723acdf96b6bf57b479d118a5ea1a4ac2739e2c",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/access/AiUsageService.java",
+          "before": "40542648adb86980686dbf278a1d5a5cc35c22e7aed6cb14ccaf2de80e7d8266",
+          "after": "e5562fba2c844ccce30300cba538e37edb3cbb8d00274c3d8ad53657aea05fb5",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/dto/AiMentorChatResponse.java",
+          "before": "309b0ca9e238ad5927ce95009e6c5fa502915adff2edc13b29938ee1860f494e",
+          "after": "3a026613be8e34a8a023b5e6140d8bb411545542eec223047a1784532de92877",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/infrastructure/access/AiAccessRepository.java",
+          "before": "8b342dcf6f01768401675e9e838f116a342f3f7c88228cbb3fc48d9ecbd961da",
+          "after": "a45fb5035bf424fa90fde2c665ef4ce2021ce363151801e01bb10f61dfd43217",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/presentation/AiMentorController.java",
+          "before": "f8fc996d80390eae9e302cd5211846637480a39a9b0e8b190467199f3b9c6aa4",
+          "after": "1a43bb22ff15b62b1188c78d2dbba308232eb34422914fc79d81a615538e24a3",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/presentation/QuickSpeakingController.java",
+          "before": "af047e6f653b6b0fdc29c6b3671eda306d14723d456229080ac8ca4d651ca71d",
+          "after": "f103ef24eb736c9295430430fc8b9d48fb560c0b3d5e94e5dc5249be64659528",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/presentation/access/AiAccessAdminController.java",
+          "before": "c00939162b8f5d5cc63aab9afbc9913bca5687f8b518e39b473d665048484013",
+          "after": "c86ea73a68bfed5d961f97c472ae8340739e6a971bcdd71b58632368f45f7729",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/presentation/access/AiConnectionsController.java",
+          "before": "88886ae929deda5dadfce4ff8cd3a46cf6ed5e82aeee7538eae242d3105fab36",
+          "after": "7d1f92a2c6d49ef9471b15df03d8b93a40703db1595a351472989943974eeee6",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/dictionary/application/DictionaryApplicationService.java",
+          "before": "df47c91de77776b47c208a98df76b1d7c421d45875b51e33dfacc2c59f281e46",
+          "after": "00772a96afc83cadd55e86cf0650e3d98a978874ccfede4f533353d655853551",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/AiProviderRouter.java",
+          "before": "de06efb06fb90519a3ce664cbd5ffb73c365d45fb438822137db4e832166018d",
+          "after": "007e9e22ce8d9332bffcb257247c0af334c7cea282907a254383725b33076579",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/AiSettingsService.java",
+          "before": "5d6283b348e2dfca77ccdf2afe6c97bd6b35717a48b3237450d677f7dd49823d",
+          "after": "5d7847de9bdc8236f3c1c8a4e516b47fc035cda780e1deb9374227c7cc5236d4",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/presentation/AiSettingsController.java",
+          "before": "51f8b03f56f35bed357b5543bc326b4799b4153f5402c2caf60aaaac66faecb6",
+          "after": "31d1972e6ebc7843e68df9a7ff67715a16b392c488d65e502ab6a7a3c6278bdd",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/studentportal/application/StudentPlacementService.java",
+          "before": "8b2c2ad4d62ded822538cca6ce40cfcc1355916147e08d9759d2e7e307d11024",
+          "after": "8d92f066a6ef0a01d4d24f89e8884291c5c1900728f38a339cc58f88312f856f",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/AiTestParserService.java",
+          "before": "dff8634e6dd481d2e7411e565edb308c92385b96994e32b228e213a08946a9e4",
+          "after": "56d51d63d84925f77b70b1dfd95908e4d137624c35d3a043b49f93cd3886bf60",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/SpeakingAdaptiveFollowUpService.java",
+          "before": "018ba34f8573562d2d44c3ad7a10f3855633329eca3073b034f96e1eeeed29e4",
+          "after": "a0fd74af73b9b0b64d83db0596cd52e770728f794c298b450f09ce03d85621b2",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/SpeakingAiEvaluator.java",
+          "before": "34c7184d664c492601749253a3e161db4cd7c64f0fac118e52bf959fa2d235f3",
+          "after": "6c098d9004e9d84d702e115e3996e6de92f426ccb1e72537b24853916fc757be",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationService.java",
+          "before": "05cea3abd03207c00c58252fd9f246eb75cf30b25130e2a86f29e536e779b942",
+          "after": "a9a519d26fac2a0d45e5e20056c2125e0035f39996111f8931d7c6527075a3cb",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationWorker.java",
+          "before": "50c5ae97606b49000135f170f73224e6d3b7c26e313bd05a522655c102393c38",
+          "after": "780b68fa9f71416e78229a01c6d0b864e9b72d91f8c5fb2a279fbb160f6c71f4",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/SpeakingExamSessionService.java",
+          "before": "9ae4a0186fa1719ba50112cf23eef4e0e592f175838854ea87e3a84ede03718f",
+          "after": "37c4e3d539c320dbb61bda381a766729781350a9c344562a417a9fca647651bb",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/SpeakingTurnService.java",
+          "before": "bfa8dd23a4e6fe62c30062b69994fed01809b9152bd9b041d9d35ccc857ad23f",
+          "after": "ef5db45df9356c34cfc6cfcab2e60a2e0e4c1ebd4456d44c8d7dc2255aa28916",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/SpeakingVocabService.java",
+          "before": "113939975876f331b5fc6c25e2a4adf8848b4dade0d1cc4b7d777e94948162c7",
+          "after": "2b9bbc7fa5e49cab84c87fc0db51cb58b61d3c3d177a44fa82b96e7030380f46",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/StudentSpeakingDeliveryService.java",
+          "before": "7ea11e602ae8a79b924aaafdd5f1d8c9c1f6a655ee124302da5a5c0514561458",
+          "after": "ab540d7ea9d7f0c718e1ea87464f4fff14771632c7cecf47c6351f08cdb3318a",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/StudentWritingDeliveryService.java",
+          "before": "321adfdbe3f8960f6779dd9b7767b5e78b30c78e5266c91fa12fa982fc3c7de3",
+          "after": "57f08bd5a5ef37b3f99c91c837e3d7dd7351038d8a50153df0ba1750543e8682",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/dto/SpeakingVocabLookupResponse.java",
+          "before": "7c385370e10b424c80fb996d6f5f8e221382dfc145219c23781dbe347a8df76b",
+          "after": "315fff6141da4bfc392c6bf00e5c730fe39b5f5040656e0ea40f0890b5e2fb90",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/presentation/admin/TestBankAdminController.java",
+          "before": "dfdc659d2b6d91d5cd46c60c590dde6a2cfad7d8752fce80094deea598f154e6",
+          "after": "63f6ee1e6e77341cdbcfdb07eb26512948edca8540428d1efdefcd8a8dd2bc4d",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/presentation/student/StudentSpeakingTestController.java",
+          "before": "ed50caffafbd79579faf435b95d2f40abf988bea401cf08e5b600351bd2a0dfa",
+          "after": "efb8c4d2cb8596bec185b2d78b5c8778f4d09b3ecf8ad547399a4c06f4689737",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/presentation/student/StudentWritingTestController.java",
+          "before": "6d47f515c0074b0b487ee548958c9d01c977077ae53df4ca41a2aa32493c2c75",
+          "after": "ef6cbc52eb9d2388ce253c4c6907d0bcc43296df6cc39e67268b2aa52b3a1296",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationApplicationService.java",
+          "before": "3e028423910f71c3fa7cdcbc17efdbf15c0903d73545c0ea0a14097742f3dc40",
+          "after": "e98ed409c844beec974634e81414d2697cef6ecb68af6a5697644688baf957c9",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationWorker.java",
+          "before": "4817a303ddbce192160d4c704c478e5b65315feeeafd39e7ea8210ede910646a",
+          "after": "4444d92775ea32e802fcce4fc5313a385925385bdb49c041c082cd9851d644e9",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/writingevaluation/infrastructure/WritingAiEvaluator.java",
+          "before": "652000e29f70109b6b6781fa89bfcd0827d91e804c1d846bcce456606e71087c",
+          "after": "052505a8002d78c5ef84e3088f5050f30663c78432b4a18846ff214de0c46775",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/seed/README.md",
+          "before": "cedde2dc9de8707810f9a6eaba19848399bdf2393cfbb04e793d6761c5001d0d",
+          "after": "fb3a70301a59a28f8dd83e176f5300fb10e35c94a08c53c43fc97b4144067f15",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/NonFinancialIntegrationApplication.java",
+          "before": "634d361efd345dad97f586a8df6b19f8ca6d218c660b914f7976d219ed99021e",
+          "after": "78e66755e5546f5fe1c48207a8cf4f4266f254da810c9e7a656b3d8c2c902a00",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java",
+          "before": "220e14f9a4742515e9dc4cd698a17e356c4a7568e8291c256fb63373bab6d843",
+          "after": "1f28eb719494d3ae6fd64203cf3e1b67286939b6a144ef9a035c36fc3601b8d3",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/MobileBackendFixesTests.java",
+          "before": "a2613989bb0db404bac605487ebc6346a9b6ac888c2546718973356a89960eea",
+          "after": "8d568bbb4d636f2c3b5515a400763d32b1af91b9969d56488f2beacd19e7e806",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/access/HybridAiAccessIntegrationTests.java",
+          "before": "c60326782111297a3a63f37b537c296d7990064c17c158253393a7fb030df650",
+          "after": "56bdf2b7823e3ebef1f7141a855dc5eba9994b18689cdd9904a8a1292abdb011",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/conversation/ConversationIntegrationTests.java",
+          "before": "b6f5904275182df00ab12ab8f53343fc1174ef1d7d4a7b53abd5d7e7f771fda9",
+          "after": "bfffb7d3db642f874b65af97d77a48fcb561ad8277d7fd5b283ba4c9c5b7fa38",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/conversation/LearningToolIntegrationTests.java",
+          "before": "0563160f60f95ef1ba2586bef85775bfda5d3479f9a17686b32c10d5a1723ad7",
+          "after": "9a6d3246015c3c90fed6408a6854d4bd1b525e0929df7d5ef515925339802b71",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/shared/ai/AiSettingsIntegrationTests.java",
+          "before": "08accf1b4f6d735bc6e422017351d5fb5a4d35e263fd030c2c9eaa7c8532d5ec",
+          "after": "981fe82edf6b7e75e39d25ab137a305af5c3ccbbef1900cb9c4bb530d7a333ac",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/testing/application/SpeakingEvaluationAnalyticsIntegrationTests.java",
+          "before": "79692390caaffb2998a90dbb127e8ce089453a2d5374a65e248870b2f459a984",
+          "after": "b2c3c82e89158a5a5d41308d36eea0caae335c4b94d44bc24f36a44c3a8e0b88",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/testing/application/SpeakingExaminerSessionServiceTests.java",
+          "before": "0921d635edb09f3ac98e20d0016a0bfb74896576f48a8694cbc72c8b9cf437a1",
+          "after": "b63799ecf35f5203bd42ad3481007f78e33b7298a21073894f27383977729ec0",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/testing/application/WritingDeliveryIntegrationTest.java",
+          "before": "2929958e732458a6e9deec7a5cb3970d24f60b1394eb6cff66eeef2f3675efb6",
+          "after": "0ffcf23413fb38ef5b9d357f1a801841212ad25adf41c50953516e1d27efb62c",
+          "touchedByPhase65": true
+        }
+      ],
+      "new": [
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/access/AiMigrationService.java",
+          "sha256": "4fe7ff08fd09207ce4bc04acff406c3f556a5b770eb6bd40ccfa444911fc06d4",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/application/access/AiMigrationTypes.java",
+          "sha256": "cf5ed8cb2f91e5971d880b76d58e356de976f59088a8833ea2188097664925fa",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/aimentor/presentation/access/AiBusinessAccessErrorHandler.java",
+          "sha256": "fd3d1e91ca73f60e4571cd81075d312a6a0f553e6387a9920c44341f2446b631",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/AiAssessmentJobs.java",
+          "sha256": "4f0faafba7cea2c2c74f1edd752f1615fa487869187dc7d8124c19251dd01cef",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/AiBusinessAccess.java",
+          "sha256": "32381785c9e8c940bb7c048de213d2e88a68fb4d9dac4c65e0616bf6d5f9919d",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/AiDataDisclosurePolicy.java",
+          "sha256": "3744d0682197d42df06271b6085d15f799bc91cd1e7d1dcf017dc3016bd0bfd7",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/AiExecutionMetadata.java",
+          "sha256": "f5d3629590f998f9c07746593670d781eb4c4dd7f0c6b09127de06257286df69",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/AiInferenceLifecycle.java",
+          "sha256": "60507d5392a978964b040cfda35b1d98ffb442d100b85bf343c4c4179e1f12d9",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/shared/ai/OfficialAiAssessmentBoundary.java",
+          "sha256": "223cc9abf6d79f86b65a13278f2ae5c0dcd481f6a83e0af38a1f1befd24f3c8d",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/studentportal/OfficialAiPlacementBoundary.java",
+          "sha256": "57870c221f82c6a978f9e2d8dec503921a774b10f29c7e474ee5e82581a0874b",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/java/com/theieltsspells/testing/application/AssessmentAiJobService.java",
+          "sha256": "f1162ae9e032dcc10c0d76906e405da8919b4d42db2a3ad275810b9a83657db9",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/migration/V144__existing_ai_migration_controls.sql",
+          "sha256": "acef978d219fd32139e33a20e89e765292be64fae0bdb9a9231af7b076e0ba06",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/migration/V145__assessment_ai_job_context.sql",
+          "sha256": "8b277d4a0b7b3943ac15c7941b6d399366c9bc83e1a75b0b3945e90412b3bb63",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/migration/V146__assessment_ai_execution_provenance.sql",
+          "sha256": "32ceeb942fc63bffa12531ddd2a81c6173bfeb5f19913b3ff7db9058c61c8a1d",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/migration/V147__system_ai_pool.sql",
+          "sha256": "2be8dcf65b6ae474ff781cf99db1c31de4f6c1907c8d3aab760e26df7bd578fa",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/migration/V148__ai_inference_retry_metadata.sql",
+          "sha256": "1d19589c6080da59018cd225b2fa37bdd396647596211d888e09f8c082a0483c",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/migration/V149__official_ai_placement_bindings.sql",
+          "sha256": "54e27aad8917184910964c29bc868f649ca21d467b63f28c00d9fb26437b1ad8",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/migration/V150__ai_system_pool_usage_indexes.sql",
+          "sha256": "d98a1cb4bbf80a5a0a38fad0a9915be4aa52b35f33c58ca9362657a748b6b14d",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/main/resources/db/seed/fix_nov1_schedule.sql",
+          "sha256": "61a70a1c450ab81343694238872057a0f7b38cdda4e302fb0023abf366b095f4",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "src/main/resources/db/seed/seed_nov1_checklists.sql",
+          "sha256": "10dbf74b79e9e53923d89c6d6304db1cfb4e71f287c023f942577f37cc523bb2",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "src/main/resources/db/seed/seed_nov1_cohort.sql",
+          "sha256": "53e2a258f8bbc98afaf4456461eb0d04bda104b25bbc8b36b1f0f219dcc67786",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "src/main/resources/db/seed/seed_nov1_progress.sql",
+          "sha256": "deb553811ddb13dc83d9d904931896a0ebf6cd70bdd9772bf0c59e11d6d0febb",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/access/ExistingAiMigrationBrowserTests.java",
+          "sha256": "2c9251489553bf48b2bceb067c6dd63b1ed4235b438e094e4e451801581ec47c",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "src/test/java/com/theieltsspells/aimentor/application/access/ExistingAiMigrationIntegrationTests.java",
+          "sha256": "80f57986b6bbe6abad16bf69bcd66336953a642f86592b33fa64c5fdb4f2b38c",
+          "touchedByPhase65": true
+        }
+      ],
+      "touchedPaths": [
+        "src/main/java/com/theieltsspells/aimentor/application/AiMentorApplicationService.java",
+        "src/main/java/com/theieltsspells/aimentor/application/QuickSpeakingService.java",
+        "src/main/java/com/theieltsspells/aimentor/application/access/AiAccessTypes.java",
+        "src/main/java/com/theieltsspells/aimentor/application/access/AiConnectionsService.java",
+        "src/main/java/com/theieltsspells/aimentor/application/access/AiCredentialResolver.java",
+        "src/main/java/com/theieltsspells/aimentor/application/access/AiUsageService.java",
+        "src/main/java/com/theieltsspells/aimentor/application/dto/AiMentorChatResponse.java",
+        "src/main/java/com/theieltsspells/aimentor/infrastructure/access/AiAccessRepository.java",
+        "src/main/java/com/theieltsspells/aimentor/presentation/AiMentorController.java",
+        "src/main/java/com/theieltsspells/aimentor/presentation/QuickSpeakingController.java",
+        "src/main/java/com/theieltsspells/aimentor/presentation/access/AiAccessAdminController.java",
+        "src/main/java/com/theieltsspells/aimentor/presentation/access/AiConnectionsController.java",
+        "src/main/java/com/theieltsspells/dictionary/application/DictionaryApplicationService.java",
+        "src/main/java/com/theieltsspells/shared/ai/AiProviderRouter.java",
+        "src/main/java/com/theieltsspells/shared/ai/AiSettingsService.java",
+        "src/main/java/com/theieltsspells/shared/ai/presentation/AiSettingsController.java",
+        "src/main/java/com/theieltsspells/studentportal/application/StudentPlacementService.java",
+        "src/main/java/com/theieltsspells/testing/application/AiTestParserService.java",
+        "src/main/java/com/theieltsspells/testing/application/SpeakingAdaptiveFollowUpService.java",
+        "src/main/java/com/theieltsspells/testing/application/SpeakingAiEvaluator.java",
+        "src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationService.java",
+        "src/main/java/com/theieltsspells/testing/application/SpeakingEvaluationWorker.java",
+        "src/main/java/com/theieltsspells/testing/application/SpeakingExamSessionService.java",
+        "src/main/java/com/theieltsspells/testing/application/SpeakingTurnService.java",
+        "src/main/java/com/theieltsspells/testing/application/SpeakingVocabService.java",
+        "src/main/java/com/theieltsspells/testing/application/StudentSpeakingDeliveryService.java",
+        "src/main/java/com/theieltsspells/testing/application/StudentWritingDeliveryService.java",
+        "src/main/java/com/theieltsspells/testing/application/dto/SpeakingVocabLookupResponse.java",
+        "src/main/java/com/theieltsspells/testing/presentation/admin/TestBankAdminController.java",
+        "src/main/java/com/theieltsspells/testing/presentation/student/StudentSpeakingTestController.java",
+        "src/main/java/com/theieltsspells/testing/presentation/student/StudentWritingTestController.java",
+        "src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationApplicationService.java",
+        "src/main/java/com/theieltsspells/writingevaluation/application/WritingEvaluationWorker.java",
+        "src/main/java/com/theieltsspells/writingevaluation/infrastructure/WritingAiEvaluator.java",
+        "src/test/java/com/theieltsspells/NonFinancialIntegrationApplication.java",
+        "src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java",
+        "src/test/java/com/theieltsspells/aimentor/MobileBackendFixesTests.java",
+        "src/test/java/com/theieltsspells/aimentor/application/access/HybridAiAccessIntegrationTests.java",
+        "src/test/java/com/theieltsspells/aimentor/application/conversation/ConversationIntegrationTests.java",
+        "src/test/java/com/theieltsspells/aimentor/application/conversation/LearningToolIntegrationTests.java",
+        "src/test/java/com/theieltsspells/shared/ai/AiSettingsIntegrationTests.java",
+        "src/test/java/com/theieltsspells/testing/application/SpeakingEvaluationAnalyticsIntegrationTests.java",
+        "src/test/java/com/theieltsspells/testing/application/SpeakingExaminerSessionServiceTests.java",
+        "src/test/java/com/theieltsspells/testing/application/WritingDeliveryIntegrationTest.java",
+        "src/main/java/com/theieltsspells/aimentor/application/access/AiMigrationService.java",
+        "src/main/java/com/theieltsspells/aimentor/application/access/AiMigrationTypes.java",
+        "src/main/java/com/theieltsspells/aimentor/presentation/access/AiBusinessAccessErrorHandler.java",
+        "src/main/java/com/theieltsspells/shared/ai/AiAssessmentJobs.java",
+        "src/main/java/com/theieltsspells/shared/ai/AiBusinessAccess.java",
+        "src/main/java/com/theieltsspells/shared/ai/AiDataDisclosurePolicy.java",
+        "src/main/java/com/theieltsspells/shared/ai/AiExecutionMetadata.java",
+        "src/main/java/com/theieltsspells/shared/ai/AiInferenceLifecycle.java",
+        "src/main/java/com/theieltsspells/shared/ai/OfficialAiAssessmentBoundary.java",
+        "src/main/java/com/theieltsspells/studentportal/OfficialAiPlacementBoundary.java",
+        "src/main/java/com/theieltsspells/testing/application/AssessmentAiJobService.java",
+        "src/main/resources/db/migration/V144__existing_ai_migration_controls.sql",
+        "src/main/resources/db/migration/V145__assessment_ai_job_context.sql",
+        "src/main/resources/db/migration/V146__assessment_ai_execution_provenance.sql",
+        "src/main/resources/db/migration/V147__system_ai_pool.sql",
+        "src/main/resources/db/migration/V148__ai_inference_retry_metadata.sql",
+        "src/main/resources/db/migration/V149__official_ai_placement_bindings.sql",
+        "src/main/resources/db/migration/V150__ai_system_pool_usage_indexes.sql",
+        "src/test/java/com/theieltsspells/aimentor/application/access/ExistingAiMigrationBrowserTests.java",
+        "src/test/java/com/theieltsspells/aimentor/application/access/ExistingAiMigrationIntegrationTests.java"
+      ],
+      "concurrentOrExternalChanges": [
+        "src/main/resources/db/seed/README.md",
+        "src/main/resources/db/seed/fix_nov1_schedule.sql",
+        "src/main/resources/db/seed/seed_nov1_checklists.sql",
+        "src/main/resources/db/seed/seed_nov1_cohort.sql",
+        "src/main/resources/db/seed/seed_nov1_progress.sql"
+      ],
+      "protectedPathHashCheck": {
+        "baselineFiles": 84,
+        "changedOrMissing": [],
+        "scope": "Paths matching billing/SePay/invoice/payment; shared behavior additionally requires code review, not just path hashes."
+      }
+    },
+    "the-ielts-spells-frontend": {
+      "baselineHead": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+      "currentHead": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+      "unchangedBaselineFiles": 519,
+      "missingBaselineFiles": [],
+      "changed": [
+        {
+          "path": "apps/main-web/src/features/ai-connections/AiConnectionsPage.tsx",
+          "before": "a42d4c36f3951ece9c44217d098af50db68a8fd2b213c9cdf71389a01c82028e",
+          "after": "b1ba3c6d9cf93eef0e657d215722b70a77f556ee199a1a07e8d5ab3dbf7c2b54",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/main-web/src/features/ai-connections/aiConnectionsApi.ts",
+          "before": "b11e4debdf278d64ed1726172281dc523a6ce90b727b2ece0bce968b8095cb15",
+          "after": "6d7bb6dde70f9fe7cdab02eb48796d8b2752e5b45d7d301d497ce8c29039744f",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/main-web/src/features/flashcards/FlashcardStudy.module.css",
+          "before": "49c9d294058826b07457654c62d17a916f18adbcf23453fdad683e6910bddeb8",
+          "after": "b96576304e5deae22ce829e648d7461f789279e231c6c4cafa8e4f555c161fac",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "apps/main-web/src/features/flashcards/FlashcardStudy.tsx",
+          "before": "97a2aa2c3f587286feb4cd91f7ee732aa57e34e4f221de3417cc6efca9f26bef",
+          "after": "a43c6ff990c20c8879672816a4aaf24c04363d8e8c301146d6bb4c28ab25013a",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "apps/main-web/src/features/speaking/SpeakingExaminerPlayer.tsx",
+          "before": "4829e2662cff5e412918318d5bfe18078f9e5fe3a4df983e02fe47eab22b77ec",
+          "after": "945cf4f1fb232cb55032cf439df6584c42aece947c6969cbecdd724fa0f184eb",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/main-web/src/features/speaking/SpeakingResultPage.tsx",
+          "before": "a1b0c2ae79798181f2fb31ed91bfbcc20f4ab7f96a9b18ef07d2505aa1e53d1d",
+          "after": "a982be74794d0c4bf95485b393e4d1060df944bb9b6d824bd326c15b9579bf20",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/main-web/src/features/speaking/SpeakingVocabPanel.tsx",
+          "before": "9ada94f332f9ad09f44372029c05558a9296d583b69a39e3b2cd7d41e2e422f6",
+          "after": "34c80ee168243af5627d65776bc9b824770ea64b1cfe433e6f373757735deaed",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/main-web/src/features/writing/WritingResultPage.tsx",
+          "before": "5bd13a774693efa7ef9dae0598f81cd2dbf6096acd4a28671e43158fbacc400c",
+          "after": "7d436a25223cd51cf5abff6619902ce1358cd6161540abec8c291587e47a3d18",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/management-web/src/components/course/CourseProgress.tsx",
+          "before": "819182634d57691795aa0ebf47c0a39b1f9ab99cd9ecd7a841fd679da0102d98",
+          "after": "488af9a8cfb49b12b41a18f49e89e4d64aba788d29bcb790a171cfb48b6f387c",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "apps/management-web/src/components/settings/AiHybridAccessPanel.tsx",
+          "before": "eca089841e691c9da12d6fa1c7a1b60b8a28d729e7cb6f80b4be3930436dd741",
+          "after": "8a095c1c7e8752a980edfd7b2d22ae0a00fa491ab765f3e4c9155aa84502f659",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/management-web/src/styles.css",
+          "before": "0701b78e9d2b2d49d44d9a0ca4f02fc163606d1db8220356e3beffcc863573a2",
+          "after": "03768a29493850d3468f54f16d34afcf6a7733871b3488395e65063d42db7020",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "packages/contracts/src/ai-access.ts",
+          "before": "378eec862ba129ad6212fa0b617e2e19c4640025e55dc825cccdc2e0f2b7ae31",
+          "after": "b58d2aeb8f7760c29b1024afd8d1aadc44d8233c04a0f466eec09c15866393b5",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "packages/contracts/src/index.ts",
+          "before": "3b2711d59e955f9f67e9f0a75e1d060c7f04d84951edd7d63e235f4c72d9e8b2",
+          "after": "679a814397ffda3e7ef76a67ec3e774c285893bf1cfd508c62ce1cd70524c796",
+          "touchedByPhase65": true
+        }
+      ],
+      "new": [
+        {
+          "path": "apps/main-web/src/features/ai-connections/AiFeatureAccessNotice.tsx",
+          "sha256": "8b5d8f5a25fab10feaf94303d940545076b9a4b8726a92adb697565dc99b48f4",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "apps/management-web/src/components/settings/AiHybridAccessPanel.module.css",
+          "sha256": "42a8d64e3be77fce99092a8db0c28b0f48410dfbba741b9d584741642448d9ef",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "e2e/ai-migration.spec.ts",
+          "sha256": "910f442526e9c9e8e90d9b77c05eba3df8cae8cdaa0ff80924d747c0431fc0e2",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "playwright.ai-migration.config.ts",
+          "sha256": "740e0905c61bcd36ba67980d968353017de0255ede9e8e90b0f3679354be41b3",
+          "touchedByPhase65": true
+        }
+      ],
+      "touchedPaths": [
+        "apps/main-web/src/features/ai-connections/AiConnectionsPage.tsx",
+        "apps/main-web/src/features/ai-connections/aiConnectionsApi.ts",
+        "apps/main-web/src/features/speaking/SpeakingExaminerPlayer.tsx",
+        "apps/main-web/src/features/speaking/SpeakingResultPage.tsx",
+        "apps/main-web/src/features/speaking/SpeakingVocabPanel.tsx",
+        "apps/main-web/src/features/writing/WritingResultPage.tsx",
+        "apps/management-web/src/components/settings/AiHybridAccessPanel.tsx",
+        "packages/contracts/src/ai-access.ts",
+        "packages/contracts/src/index.ts",
+        "apps/main-web/src/features/ai-connections/AiFeatureAccessNotice.tsx",
+        "apps/management-web/src/components/settings/AiHybridAccessPanel.module.css",
+        "e2e/ai-migration.spec.ts",
+        "playwright.ai-migration.config.ts"
+      ],
+      "concurrentOrExternalChanges": [
+        "apps/main-web/src/features/flashcards/FlashcardStudy.module.css",
+        "apps/main-web/src/features/flashcards/FlashcardStudy.tsx",
+        "apps/management-web/src/components/course/CourseProgress.tsx",
+        "apps/management-web/src/styles.css"
+      ],
+      "protectedPathHashCheck": {
+        "baselineFiles": 4,
+        "changedOrMissing": [],
+        "scope": "Paths matching billing/SePay/invoice/payment; shared behavior additionally requires code review, not just path hashes."
+      }
+    },
+    "the-ielts-spells-mobile": {
+      "baselineHead": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+      "currentHead": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+      "unchangedBaselineFiles": 150,
+      "missingBaselineFiles": [],
+      "changed": [
+        {
+          "path": "lib/core/network/api_client.dart",
+          "before": "11fc9dca8ef63a4e4d431cc32687693340ae0e975c5816930a495c41f9194de8",
+          "after": "861dc8c62829995adf29e1b5669ce5f3dc25c2fdbe96abb61212f26f759fd821",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/ai_mentor/models/ai_mentor_models.dart",
+          "before": "b87b22f0335c565e82660c1914e530583b2dff59c004411d0b0e7357886642d9",
+          "after": "34378605d442018325c13c0ed34998b5f3da9d3d4c348d129e5151ed722f647a",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/ai_mentor/presentation/ai_mentor_screen.dart",
+          "before": "b556c093b485bc05bbceacb7826f0a8c12818a9d348990b0a0aea56d9569fc48",
+          "after": "836540dcfe23f49bfe9706a62fdffd271879eeec6f0357687d881cc7d08cba6f",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/ai_mentor/services/ai_mentor_service.dart",
+          "before": "8c7be91e68be11f8ee7fb677f8dc0b7d5449628df1d4e0fb1ce7561df5a047ba",
+          "after": "247837577e6dba00adefae29419741770fe4a33707bb1f11a21bed5401594fc9",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/quick_speaking/models/speaking_models.dart",
+          "before": "44256a09c3b4f141ed96d1b4418ef0593c44c198e6db638266f2c8b049df2ea2",
+          "after": "d0c83972974262b39929a97fafd1dc850b2ac3aa8fe885bd1be0c8952e7fdef5",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/quick_speaking/presentation/ai_feedback_sheet.dart",
+          "before": "e295d3ca48bf10fa24c94d294ac1af07d6b0cfe868965d3f1d5d849f68dd8aeb",
+          "after": "cda8eff5faaafaa970702436c56306d18d72d9466066106c64157b7d68386537",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/quick_speaking/presentation/quick_speaking_screen.dart",
+          "before": "2861990cbc6e3a647ea01b4abfd8dd2cbb396e7e4dde205d45b80aed08c37670",
+          "after": "dc5e9e4b7a25272076081ee6b76aa663b99ddacb8933140fd035bdc2344adb61",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/vocab_srs/presentation/srs_deck_screen.dart",
+          "before": "2523bc6a1a12ed282592501ee38494b4090936f4cb57e770a2f1ce52d148ee51",
+          "after": "f9e32c6b07ef684721557cb339afc118a45e0bc3264edd3561481a29282d98cc",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "test/personalization_and_mentor_test.dart",
+          "before": "255976adecd2383837ae0fbf0d0f9fb8f623bc80519a206d46e25a83f454d645",
+          "after": "a3987e28c52d98a18e59e4fab5e0c50a0f5d3679faae650bbc479a430461d1ca",
+          "touchedByPhase65": true
+        }
+      ],
+      "new": [
+        {
+          "path": "integration_test/hybrid_ai_access_qa.dart",
+          "sha256": "962945efb77fd0baf6d264efdde62a85d8bdc58ecbddadf18a662d3bcbb2feb4",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/ai_access/presentation/ai_access_settings_screen.dart",
+          "sha256": "101b2f585b87c3832b5b5b56d6b00641882b44898bb2802b26ea440e738ea22a",
+          "touchedByPhase65": true
+        },
+        {
+          "path": "lib/features/vocab_srs/presentation/fsrs_study_screen.dart",
+          "sha256": "7c640a24d010b59c780cd377369b74fe5e139521fc29449a99e3864ff484fc05",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "test/fsrs_study_test.dart",
+          "sha256": "f839e6735f2f7b7fef29a740c68bbf67474c0d93460183d8a2d76ad7e23b8ba0",
+          "touchedByPhase65": false
+        },
+        {
+          "path": "test/hybrid_ai_access_test.dart",
+          "sha256": "cee119bfa580ac2f02f813259654e9a94b5b18d8692e6163d2541106687aa69c",
+          "touchedByPhase65": true
+        }
+      ],
+      "touchedPaths": [
+        "lib/core/network/api_client.dart",
+        "lib/features/ai_mentor/models/ai_mentor_models.dart",
+        "lib/features/ai_mentor/presentation/ai_mentor_screen.dart",
+        "lib/features/ai_mentor/services/ai_mentor_service.dart",
+        "lib/features/quick_speaking/models/speaking_models.dart",
+        "lib/features/quick_speaking/presentation/ai_feedback_sheet.dart",
+        "lib/features/quick_speaking/presentation/quick_speaking_screen.dart",
+        "test/personalization_and_mentor_test.dart",
+        "integration_test/hybrid_ai_access_qa.dart",
+        "lib/features/ai_access/presentation/ai_access_settings_screen.dart",
+        "test/hybrid_ai_access_test.dart"
+      ],
+      "concurrentOrExternalChanges": [
+        "lib/features/vocab_srs/presentation/srs_deck_screen.dart",
+        "lib/features/vocab_srs/presentation/fsrs_study_screen.dart",
+        "test/fsrs_study_test.dart"
+      ],
+      "protectedPathHashCheck": {
+        "baselineFiles": 0,
+        "changedOrMissing": [],
+        "scope": "Paths matching billing/SePay/invoice/payment; shared behavior additionally requires code review, not just path hashes."
+      }
+    }
+  },
+  "phase65FinancialPaths": [],
+  "prerequisiteHandoverUnchanged": {
+    "the-ielts-spells-backend/docs/spellie-phase-0/handover.md": true,
+    "the-ielts-spells-backend/docs/spellie-phase-1/handover.md": true,
+    "the-ielts-spells-backend/docs/spellie-phase-2/handover.md": true,
+    "the-ielts-spells-backend/docs/spellie-phase-3/handover.md": true,
+    "the-ielts-spells-backend/docs/spellie-phase-4/handover.md": true,
+    "the-ielts-spells-backend/docs/spellie-phase-5/handover.md": true,
+    "the-ielts-spells-backend/docs/spellie-phase-6/handover.md": true
+  }
+}

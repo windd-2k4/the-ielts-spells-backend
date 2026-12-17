@@ -1,0 +1,386 @@
+{
+  "capturedAt": "2026-12-15T20:40:22.702654+07:00",
+  "scope": "Phase 3 development/test; no production, commercial inference, or financial changes",
+  "backend": {
+    "totals": {
+      "tests": 118,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "name": "com.theieltsspells.aimentor.application.access.AiSourcePolicyTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.456,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.access.AiSourcePolicyTests.xml",
+        "sha256": "ecdd2a04ab000eb95b50deefa518114103d7f54f722aee1fe38bc33ab870194f"
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 89.78,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+        "sha256": "23650e2cc4995c833718cceb19d7e9cc7ada753e066faa3c5b2467be98862dd5"
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.access.PersonalAiCipherTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.041,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.access.PersonalAiCipherTests.xml",
+        "sha256": "3c4d6b64b6343cdde55c3172fa8009862ed37e1feaeebd8851338e92d3f0e320"
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.access.PersonalAiTransportTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.037,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.access.PersonalAiTransportTests.xml",
+        "sha256": "8d1d9f9a025601cc707af1095891aa84fd19f58af26afc2e3aa2ac4c5f298654"
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.conversation.ConversationContextWindowTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.015,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.conversation.ConversationContextWindowTests.xml",
+        "sha256": "2a1099c16076b248183686f612d76fb70c05248e26d8625efcf78ea61612e765"
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 72.72,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+        "sha256": "fb251530c62bbcc26f0388f948cc7b51fe466dd6002acfd12af9359667c37fc7"
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.conversation.LearningContextBrowserTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 218.692,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.conversation.LearningContextBrowserTests.xml",
+        "sha256": "8815e5d667086d86901da0757c42da8f280b35827ffc3d802103dbdba2e1c06c"
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 72.175,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+        "sha256": "4c68ba8bb6b9ac541d042c8296d32ed16a285ed566d2a941bf979bbd80354dbb"
+      },
+      {
+        "name": "com.theieltsspells.ModularityTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 9.817,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.ModularityTests.xml",
+        "sha256": "57129e9b66b09a6977510ef63029e66fb4161c1dd90ac60e929f106c1b71da09"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiOperatingPolicyTests",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.774,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.AiOperatingPolicyTests.xml",
+        "sha256": "36a9358803add4e4c634c35792f8a25a0fc39ff6acf7f8aa0cad2214d8894094"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiProviderRouterTests",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.156,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+        "sha256": "bc68badc308d7fedc48a97f14467dca8bcd961a220fddd42e75af471413d4012"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiSecretCipherTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.024,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.AiSecretCipherTests.xml",
+        "sha256": "5f9f59d31490ef1e8e2545d47eb9bf746c7eee9d044910145d974bd1fbc943d8"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 44.314,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+        "sha256": "acea9dd4c859bbde705aa940e3accbdd0519a549d6ac9644e4edc80524ff56ba"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.infrastructure.AbstractHttpAiModelClientTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.006,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.infrastructure.AbstractHttpAiModelClientTests.xml",
+        "sha256": "a06a348ac3c8103234e42930cfdedfcdf4a5e73ea24ed8aaf9055708964d163e"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.404,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests.xml",
+        "sha256": "e19bebc2e5eb94547bce0cc58c540dc7bb24bc332ec158eceb51c977eb1ac38e"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.infrastructure.CustomAiEndpointTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.032,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.infrastructure.CustomAiEndpointTests.xml",
+        "sha256": "f623e9cca5ca66bf7b8f081b0eea858ba5849c2281a9f538c2e1b174075b83fc"
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.infrastructure.TutorStreamingTransportTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.025,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.shared.ai.infrastructure.TutorStreamingTransportTests.xml",
+        "sha256": "7e104415980ad88096f2347aa83c181c0f4119d3989c3227ae8836ae3971f485"
+      },
+      {
+        "name": "com.theieltsspells.testing.application.AiTestParserServiceTests",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.099,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+        "sha256": "54698e87ddbd46621307ebad57c7c9a43cef4197fabecbb7a7741376f9381522"
+      },
+      {
+        "name": "com.theieltsspells.testing.application.SpeakingAiEvaluatorTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.698,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.testing.application.SpeakingAiEvaluatorTests.xml",
+        "sha256": "21c640875728371d87ac78822c769fec5600c96185161977a1cb10d2a64707fe"
+      },
+      {
+        "name": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.525,
+        "report": "D:\\KLTN\\.qa\\spellie-phase3-build\\target\\surefire-reports\\TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+        "sha256": "09f63ab3979fd08b789714ddf6931b90ebb7409f6ec4dbbe1d03b1274f3ab6fc"
+      }
+    ],
+    "verifyExit": 0,
+    "java": "21",
+    "verificationPom": "D:\\KLTN\\.qa\\spellie-phase3-build\\pom.xml",
+    "database": "Actual PostgreSQL 16 Testcontainers; NonFinancialIntegrationApplication; financial_tables=0",
+    "runs": [
+      {
+        "log": "verify-regression.log",
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "scope": "Full selected nonfinancial AI regression on the Speaking-feedback fix"
+      },
+      {
+        "log": "verify-context-browser.log",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "scope": "19 context tests + browser harness + Modulith after canonical UTF-16 extraction"
+      },
+      {
+        "log": "verify-final.log",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "scope": "21 context tests + Modulith including stale-history exclusion and owned shared-option/template projection; repeated methods not counted twice"
+      }
+    ]
+  },
+  "frontend": {
+    "typecheckExit": 0,
+    "buildExit": 0
+  },
+  "browser": {
+    "ordinary": {
+      "stats": {
+        "startTime": "2026-12-15T13:11:54.970Z",
+        "duration": 131009.941,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "report": "D:\\KLTN\\the-ielts-spells-frontend\\test-results\\tutor\\results.json",
+      "sha256": "b95c4a15a8864fef53cc233218ebf0ea34a466ff0ed63cb014e8582c2e190ef4"
+    },
+    "context": {
+      "stats": {
+        "startTime": "2026-12-15T13:21:38.743Z",
+        "duration": 144063.272,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "report": "D:\\KLTN\\the-ielts-spells-frontend\\test-results\\tutor-context\\results.json",
+      "sha256": "f2ff6e2f990e176f0bae884b87fb75a3943cc0d7a6d34f9a3d09abe7a27e11a9"
+    }
+  },
+  "providerVerification": {
+    "fake": "Controlled real HTTP/SSE loopback provider; source data is in actual business tables in disposable PostgreSQL",
+    "commercial": "NOT RUN",
+    "humanIeltsEvaluation": "NOT RUN"
+  },
+  "browserFixtures": "Auth/portal shell fixtures only; real Tutor/context/review APIs and SSE; original synthetic silent WAV QA media, not commercial audio/STT",
+  "screenshots": [
+    {
+      "path": "screenshots/reading-sidebar-desktop.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "9bce22e604d77a43aa908992df41ede0177f1861ffb27fc64fdd7db6d1cae5ff",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/context-workspace-desktop.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "f3ab0fb7c808d0ac43d8297ed68b6f49f1e04ee26c78057459ca0f3431d7d0bc",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/listening-sidebar.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "c5b7793b16199d17c737783e5f833ca298c2e316542ab8380133d9a440ffbb8d",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/writing-sidebar.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "5534fc75fb81d920fc9558d1026072b0365d1a542dd2329b6417af3e72c3005d",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/speaking-sidebar.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "0a451d1eec1dd53ba0d86ee7e1f33d4c5e5a7c54bf77ca8ef14e1c48eadb3484",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/context-sidebar-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "a47275cdb17721ea34a444c7ae4b9b2874bd57a4dca1d64f54da909c17cb90e0",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/context-sidebar-mobile-dark.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "0c868119c02e2a7154acfecacd8ef38e5aefb9ba784488e2942ae8f9a21bfd18",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/mistake-notebook-sidebar.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "573c4ca869c50ada840fc4eb41d2f3748c9e1abd7fd4ca2de200286530545c14",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screenshots/context-quota-state.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "0cc0ebe0844bf6322938ba6a74486e012f111fa67365cc19a8bd630b99f8b895",
+      "visuallyInspected": true
+    }
+  ],
+  "logs": [
+    {
+      "path": "D:\\KLTN\\.qa\\spellie-phase3-build\\verify-regression.log",
+      "sha256": "2c5350d0be18eaeba1250613f9cb7fb025afac62c6b830f73a842d0a69df7b29",
+      "bytes": 547204
+    },
+    {
+      "path": "D:\\KLTN\\.qa\\spellie-phase3-build\\verify-context-browser.log",
+      "sha256": "c878f1d46f759504efb034f6eb9b1849a4cc7c6596529b9dbe4348093f91d055",
+      "bytes": 283267
+    },
+    {
+      "path": "D:\\KLTN\\.qa\\spellie-phase3-build\\verify-final.log",
+      "sha256": "b7e9fb637041227df79303cfbc2d978be2e49771986281d4cd9c290bb9002ab1",
+      "bytes": 103215
+    },
+    {
+      "path": "D:\\KLTN\\.qa\\spellie-phase3-build\\typecheck-final.log",
+      "sha256": "d65972115e31182b6383db001cb7d8991c8f98179b55d6f794e6117b0893f5fd",
+      "bytes": 356
+    },
+    {
+      "path": "D:\\KLTN\\.qa\\spellie-phase3-build\\build-final.log",
+      "sha256": "101d2865fff748e10a3fdaa6f12ce37327876727d189bbc52e040292e6845361",
+      "bytes": 19720
+    },
+    {
+      "path": "D:\\KLTN\\.qa\\spellie-phase3-build\\browser-ordinary-final.log",
+      "sha256": "2af48da48d741beda6634f2c16448722d63c622a5d1d31c2c9772b879354762c",
+      "bytes": 1276
+    },
+    {
+      "path": "D:\\KLTN\\.qa\\spellie-phase3-build\\browser-final.log",
+      "sha256": "89468c2157b3504a7c15c66e7cfe6383b40787466bb2ab587d923f1f78154c2e",
+      "bytes": 3030
+    }
+  ],
+  "sourcePreservation": "source-preservation.json",
+  "qualityDataset": "quality-evaluation-dataset.json",
+  "diffCheck": {
+    "backend": 0,
+    "frontend": 0,
+    "mobile": 0
+  }
+}

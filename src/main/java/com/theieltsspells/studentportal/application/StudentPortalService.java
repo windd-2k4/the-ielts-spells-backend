@@ -556,7 +556,7 @@ public class StudentPortalService {
                   join params on params.student_id = attempt.student_id
                   left join public.test_assignments assignment on assignment.id = attempt.test_assignment_id
                   join public.test_versions version on version.id = attempt.test_version_id
-                  left join public.test_version_questions question on question.test_version_id = version.id
+                  left join public.test_version_questions question on question.test_version_id = version.id and (attempt.adaptive_recommendation_id is null or exists (select 1 from public.test_attempt_question_selections selected where selected.attempt_id=attempt.id and selected.question_key=question.question_key))
                   left join public.test_attempt_responses response
                     on response.attempt_id = attempt.id and response.question_key = question.question_key
                   group by attempt.id, assignment.id, version.title, version.primary_skill
@@ -1095,7 +1095,7 @@ public class StudentPortalService {
                 from public.test_attempts attempt
                 left join public.test_assignments assignment on assignment.id = attempt.test_assignment_id
                 join public.test_versions version on version.id = attempt.test_version_id
-                left join public.test_version_questions question on question.test_version_id = version.id
+                left join public.test_version_questions question on question.test_version_id = version.id and (attempt.adaptive_recommendation_id is null or exists (select 1 from public.test_attempt_question_selections selected where selected.attempt_id=attempt.id and selected.question_key=question.question_key))
                 left join public.test_attempt_responses response
                   on response.attempt_id = attempt.id and response.question_key = question.question_key
                 where attempt.student_id = ?

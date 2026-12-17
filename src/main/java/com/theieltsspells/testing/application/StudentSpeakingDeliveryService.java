@@ -23,6 +23,17 @@ import java.util.*;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class StudentSpeakingDeliveryService {
+    private final com.theieltsspells.shared.ai.AiAssessmentJobs aiJobs;
+    private final com.theieltsspells.shared.ai.AiBusinessAccess aiAccess;
+    public com.theieltsspells.shared.ai.AiBusinessAccess.Status aiAccess(UUID attemptId,UUID studentId) {
+        return aiAccess.status(studentId,aiJobs.describe(attemptId,studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.SPEAKING),
+                com.theieltsspells.shared.ai.AiTaskType.SPEAKING,java.util.Set.of(com.theieltsspells.shared.ai.AiBusinessAccess.Data.TRANSCRIPT,com.theieltsspells.shared.ai.AiBusinessAccess.Data.AUDIO));
+    }
+    public com.theieltsspells.shared.ai.AiBusinessAccess.Status examinerAiAccess(UUID attemptId,UUID studentId) {
+        var feature=aiJobs.describe(attemptId,studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.SPEAKING);
+        if(feature==com.theieltsspells.shared.ai.AiBusinessAccess.BusinessFeature.SPEAKING_SELF)feature=com.theieltsspells.shared.ai.AiBusinessAccess.BusinessFeature.EXAMINER_SELF;
+        return aiAccess.status(studentId,feature,com.theieltsspells.shared.ai.AiTaskType.SPEAKING_FOLLOW_UP,java.util.Set.of(com.theieltsspells.shared.ai.AiBusinessAccess.Data.TRANSCRIPT));
+    }
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;

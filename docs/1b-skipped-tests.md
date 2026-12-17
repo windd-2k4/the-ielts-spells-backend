@@ -1,0 +1,23 @@
+# Skipped tests from the full backend run for phase 1b
+
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.historicalGradesStartPracticeAndCompletionCloseTheLearningLoop` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.historicalEventPayloadWithoutSourceDefaultsToPractice` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.studioSimulationUsesRealKernelAndDoesNotWriteLearnerData` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.placementRejectsAnotherLearnersAttemptAndWrongVersion` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.gradedEventIsProcessedOnceAndMistakesAreOwnedByTheLearner` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.gapUsesOnlyBackendVerifiedSnapshotAndExistingPortalGoal` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.completingAnAlreadyCompletedPlacementTwicePreservesStoredResult` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.interventionAndRecalculationPersistHistoryAndDoNotCountEvidenceTwice` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.placementSourceSurvivesRefreshWithoutDuplicatingEvidence` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.studioQuestionOverridesRestoreFallbackAndRejectUnknownQuestions` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.studentJourneyAndNotebookAreOwnedAndGroupTheWholeEvidenceSet` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.managementMutationsRequireAdminAndValidEvidence` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.studioModelWritesValidateCyclesAndPersistAudit` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.notebookReviewRechecksResultVisibilityAndNeverUpdatesMastery` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.aPublishedMappingWithoutEligibleContentReturnsAnHonestConflict` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.refreshDoesNotExposeGradesUntilTheAssignmentAllowsResults` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.adaptivelearning.application.AdaptiveStudioBrowserQaTests.serveBrowserWorkspace` — Environment variable [ADAPTIVE_STUDIO_UI_QA] does not exist
+- `com.theieltsspells.billing.infrastructure.sepay.SepayEInvoiceSandboxIntegrationTest.testLiveSandbox_GetRemainingQuota` — org.opentest4j.TestAbortedException: Assumption failed: Skipping live Sandbox tests: SEPAY_SANDBOX_INTEGRATION_TEST is not true
+- `com.theieltsspells.billing.infrastructure.sepay.SepayEInvoiceSandboxIntegrationTest.testLiveSandbox_MutatingFullLifecycle` — org.opentest4j.TestAbortedException: Assumption failed: Skipping live Sandbox tests: SEPAY_SANDBOX_INTEGRATION_TEST is not true
+- `com.theieltsspells.billing.infrastructure.sepay.SepayEInvoiceSandboxIntegrationTest.testLiveSandbox_OAuthConnection` — org.opentest4j.TestAbortedException: Assumption failed: Skipping live Sandbox tests: SEPAY_SANDBOX_INTEGRATION_TEST is not true
+- `com.theieltsspells.billing.infrastructure.sepay.SepayEInvoiceSandboxIntegrationTest.testLiveSandbox_GetProviderAccounts` — org.opentest4j.TestAbortedException: Assumption failed: Skipping live Sandbox tests: SEPAY_SANDBOX_INTEGRATION_TEST is not true

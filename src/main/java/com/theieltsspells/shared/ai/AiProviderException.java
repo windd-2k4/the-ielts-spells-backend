@@ -11,6 +11,14 @@ public class AiProviderException extends RuntimeException {
     }
 
     private final Kind kind;
+    private java.time.Duration retryAfter;
+    private Integer httpStatus;
+
+    public java.time.Duration retryAfter() { return retryAfter; }
+    public Integer httpStatus() { return httpStatus; }
+    public AiProviderException metadata(Integer status, java.time.Duration delay) {
+        httpStatus=status; retryAfter=delay; return this;
+    }
 
     public AiProviderException(Kind kind, String message) {
         super(message);

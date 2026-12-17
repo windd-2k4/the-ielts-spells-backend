@@ -69,7 +69,7 @@ public class SpeakingTurnService {
         if (prepared.adaptiveContext() != null && !isDontKnow(transcript)) {
             long followUpStarted = System.nanoTime();
             var context = prepared.adaptiveContext().withStudentTranscript(transcript);
-            var proposal = adaptiveFollowUpService.propose(context);
+            var proposal = adaptiveFollowUpService.propose(context,sessions.aiCall(sessionId,request,studentId));
             followUpGenerationMs = (System.nanoTime() - followUpStarted) / 1_000_000;
             if (proposal.isPresent()) {
                 if (proposal.get().type() == SpeakingAdaptiveFollowUpService.ProposalType.REDIRECT

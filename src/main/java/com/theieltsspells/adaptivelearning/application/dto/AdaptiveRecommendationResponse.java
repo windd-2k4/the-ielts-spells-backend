@@ -16,7 +16,10 @@ public record AdaptiveRecommendationResponse(
         Integer durationMinutes,
         String difficulty,
         String href,
-        OffsetDateTime createdAt
+        OffsetDateTime createdAt,
+        int confirmationEvidenceThreshold, RecommendationReason reasonDetails
 ) {
+    @com.fasterxml.jackson.annotation.JsonProperty public BigDecimal evidenceSupportScore() {return confidence;}
+    @com.fasterxml.jackson.annotation.JsonProperty public String confidenceKind() {return "EVIDENCE_SUPPORT_NOT_CALIBRATED";}
 }
 

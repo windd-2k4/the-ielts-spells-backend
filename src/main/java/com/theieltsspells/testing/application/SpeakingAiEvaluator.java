@@ -24,7 +24,6 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 @Component
-@RequiredArgsConstructor
 public class SpeakingAiEvaluator {
     public static final String RUBRIC_VERSION = "ielts-speaking-public-v1";
     public static final String PROMPT_VERSION = "speaking-evaluator-v4";
@@ -32,6 +31,12 @@ public class SpeakingAiEvaluator {
     private final AiProviderRouter router;
     private final ObjectMapper objectMapper;
     private final SpeakingAudioService audioService;
+    private final com.theieltsspells.shared.ai.AiBusinessAccess access;
+    @org.springframework.beans.factory.annotation.Autowired
+    public SpeakingAiEvaluator(AiProviderRouter router,ObjectMapper objectMapper,SpeakingAudioService audioService,com.theieltsspells.shared.ai.AiBusinessAccess access) {
+        this.router=router;this.objectMapper=objectMapper;this.audioService=audioService;this.access=access;
+    }
+    public SpeakingAiEvaluator(AiProviderRouter router,ObjectMapper objectMapper,SpeakingAudioService audioService) {this(router,objectMapper,audioService,null);}
 
     public Result evaluate(List<SpeakingEvaluationService.ResponseSource> sources) {
         return evaluate(sources, SpeakingSessionVariant.FULL_MOCK);
@@ -39,6 +44,10 @@ public class SpeakingAiEvaluator {
 
     public Result evaluate(List<SpeakingEvaluationService.ResponseSource> sources,
                            SpeakingSessionVariant variant) {
+        return evaluate(sources,variant,null);
+    }
+    public Result evaluate(List<SpeakingEvaluationService.ResponseSource> sources,SpeakingSessionVariant variant,com.theieltsspells.shared.ai.AiBusinessAccess.Call call) {
+        if(call==null&&access!=null)throw new IllegalArgumentException("Server-owned Speaking context required");
         List<AiAudioInput> audio = new ArrayList<>();
         long encodedBytes = 0;
         for (var source : sources) {
@@ -56,6 +65,7 @@ public class SpeakingAiEvaluator {
                 .reduce((left, right) -> left + "\n\n" + right).orElse("Không có transcript");
         var request = new AiGenerationRequest(systemPrompt(variant), "TRANSCRIPT THEO TỪNG CÂU:\n" + transcript,
                 3200, 0.1, "application/json", true, router.timeoutFor(AiTaskType.SPEAKING), List.of(), audio);
+        if(call!=null)return access.execute(call,request,value->decode(value.provider().name(),value.model(),value.content(),sources,variant),Result::withAccess);
         return router.execute(AiTaskType.SPEAKING, request,
                 value -> decode(value.provider().name(), value.model(), value.content(), sources, variant));
     }
@@ -255,5 +265,13 @@ public class SpeakingAiEvaluator {
     public record Result(String provider, String model, BigDecimal overall, Criterion fluency, Criterion lexical,
                          Criterion grammar, Criterion pronunciation, SpeechMetrics speechMetrics,
                          List<AnswerUpgrade> answerUpgrades, List<String> strengths,
-                         List<String> improvements, String rawResponse) {}
+                         List<String> improvements, String rawResponse,com.theieltsspells.shared.ai.AiExecutionMetadata aiAccess) {
+        public Result(String provider,String model,BigDecimal overall,Criterion fluency,Criterion lexical,Criterion grammar,
+                Criterion pronunciation,SpeechMetrics speechMetrics,List<AnswerUpgrade> answerUpgrades,List<String> strengths,List<String> improvements,String rawResponse) {
+            this(provider,model,overall,fluency,lexical,grammar,pronunciation,speechMetrics,answerUpgrades,strengths,improvements,rawResponse,null);
+        }
+        public Result withAccess(com.theieltsspells.shared.ai.AiExecutionMetadata access) {
+            return new Result(provider,model,overall,fluency,lexical,grammar,pronunciation,speechMetrics,answerUpgrades,strengths,improvements,rawResponse,access);
+        }
+    }
 }

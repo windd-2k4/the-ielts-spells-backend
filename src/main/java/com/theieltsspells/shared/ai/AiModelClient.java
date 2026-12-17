@@ -5,6 +5,14 @@ public interface AiModelClient {
 
     boolean isConfigured();
 
+    default boolean supportsExplicitCredentials() { return false; }
+
+    default boolean supportsTextStreaming() { return false; }
+
+    default AiGenerationResult stream(String model,AiChatRequest request,String apiKey,AiCancellation cancellation,AiTextStream listener) {
+        throw new AiProviderException(AiProviderException.Kind.MODEL_UNAVAILABLE,"Streaming is not supported by this adapter");
+    }
+
     // Catalog access is not proof of inference permission; some provider catalogs are public.
     default java.util.List<String> listModels(String apiKey) {
         throw new UnsupportedOperationException("Model listing is not supported by this adapter");

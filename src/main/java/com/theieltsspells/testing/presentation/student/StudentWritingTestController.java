@@ -32,6 +32,10 @@ import java.util.UUID;
 @PreAuthorize("@permissionPolicy.has(authentication, 'assessment.attempt')")
 public class StudentWritingTestController {
     private final StudentWritingDeliveryService service;
+    @GetMapping("/attempts/{attemptId}/ai-access")
+    public com.theieltsspells.shared.ai.AiBusinessAccess.Status aiAccess(@PathVariable UUID attemptId,@AuthenticationPrincipal Jwt jwt) {
+        return service.aiAccess(attemptId,studentId(jwt));
+    }
 
     @GetMapping("/assignments")
     public List<StudentWritingAssignmentResponse> assignments(@AuthenticationPrincipal Jwt jwt) {

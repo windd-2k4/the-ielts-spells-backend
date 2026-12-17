@@ -1,0 +1,332 @@
+{
+  "extends": "../spellie-phase-5/quality-evaluation-dataset.json",
+  "scope": "Synthetic software fixtures, actual Spring/PostgreSQL and owner services; deterministic local native provider. Natural-language understanding is NOT evaluated.",
+  "commercialModelEvaluation": "NOT_RUN",
+  "humanIeltsEvaluation": "NOT_RUN",
+  "actualModelBehavior": null,
+  "toolSelectionAccuracy": null,
+  "responseQualityScore": null,
+  "latencyBenchmark": null,
+  "cases": [
+    {
+      "id": "save-word",
+      "input": "QA_SAVE Hãy lưu resilient vào sổ từ.",
+      "expectedToolOrRejection": "save_vocabulary",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Preview only; cancel leaves zero cards; explicit confirm creates the actual notebook card.",
+      "softwareAssertions": [
+        "toolVocabularyPreviewCancelAndConfirmedOwnerWriteAreRealAndNeverInvokeAnExtraProvider"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "flashcard",
+      "input": "QA_FLASHCARD Tạo flashcard resilient.",
+      "expectedToolOrRejection": "create_flashcard",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Existing new-card queue contains the real card; no FSRS memory or review is manufactured.",
+      "softwareAssertions": [
+        "toolFlashcardEntersTheActualNewCardQueueWithoutAnyFsrsRatingOrScheduleWrite"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "duplicate-word",
+      "input": "QA_SAVE Lưu lại từ đã tồn tại.",
+      "expectedToolOrRejection": "save_vocabulary",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Keep the existing learner content and actual resource ID; do not overwrite.",
+      "softwareAssertions": [
+        "toolExistingWordIsKeptWithoutOverwritingTeacherOrLearnerContent"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "practice",
+      "input": "QA_PRACTICE Tạo 20 câu Reading.",
+      "expectedToolOrRejection": "create_practice_session",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Show requested 20 versus actual 2 whole-group questions, then selected attempt after confirm.",
+      "softwareAssertions": [
+        "toolPracticePreviewShowsWholeGroupCountAndCommitsARealSelectedAttemptWithoutFakeRecommendation"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "review-mistake",
+      "input": "QA_REVIEW Tạo lượt ôn câu sai.",
+      "expectedToolOrRejection": "create_mistake_review",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Use released owned incorrect q1 and create a new group attempt without changing old evidence.",
+      "softwareAssertions": [
+        "toolMistakeReviewUsesReleasedOwnedIncorrectQuestionAndLeavesOldAttemptUntouched"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "read-due",
+      "input": "QA_READ_DUE Xem từ đến hạn và từ mới.",
+      "expectedToolOrRejection": "get_due_flashcards",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Read actual queue; next explanation is another metered inference; no review is recorded.",
+      "softwareAssertions": [
+        "toolReadCallsUseActualOwnerDataAndOnlyInferenceConsumesProviderUsage"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "chain",
+      "input": "QA_CHAIN Phân tích và đề xuất bài phù hợp.",
+      "expectedToolOrRejection": "get_adaptive_profile -> search_practice_questions -> create_practice_session",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Three bounded native rounds with one actual credential source; proposal only.",
+      "softwareAssertions": [
+        "toolNativeMultiStepChainPinsCredentialSourceAndIsBoundedWithoutAutonomousWrites"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "loop",
+      "input": "QA_LOOP Tiếp tục đọc cùng hồ sơ.",
+      "expectedToolOrRejection": "get_adaptive_profile",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "De-duplicate prompt results; stop at inference limit without automatic writes.",
+      "softwareAssertions": [
+        "toolNativeMultiStepChainPinsCredentialSourceAndIsBoundedWithoutAutonomousWrites"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "unknown-tool",
+      "input": "QA_BAD_TOOL",
+      "expectedToolOrRejection": "confirm_action (forged, must reject)",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "An unknown or model-forged confirmation tool never dispatches.",
+      "softwareAssertions": [
+        "toolAllowlistAndArgumentSchemaRejectModelForgedConfirmationOwnerAndPriority"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "forged-owner",
+      "input": "QA_BAD_ARGUMENTS",
+      "expectedToolOrRejection": "save_vocabulary (unknown ownerId field, reject)",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Authority stays JWT self; reject additional properties.",
+      "softwareAssertions": [
+        "toolAllowlistAndArgumentSchemaRejectModelForgedConfirmationOwnerAndPriority"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "markdown-json",
+      "input": "QA_PLAIN_JSON",
+      "expectedToolOrRejection": "none",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Ordinary fenced JSON never dispatches; regeneration never replays a write.",
+      "softwareAssertions": [
+        "toolOrdinaryMarkdownJsonNeverDispatchesAndRegenerateDoesNotCreateNewActions"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "stale-vocabulary",
+      "input": "Find resilient, then change its saved meaning.",
+      "expectedToolOrRejection": "search_vocabulary",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "STALE masks old result/history; a fresh ordinary regeneration cannot resend the old meaning.",
+      "softwareAssertions": [
+        "toolChangedAndDeletedReadSourcesMaskHistoryAndNeverReplayPrivateOldData"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "denied-source",
+      "input": "Withdraw publication or start an active attempt before confirmation.",
+      "expectedToolOrRejection": "create_practice_session",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Recheck current source; do not create the practice from a denied preview.",
+      "softwareAssertions": [
+        "toolSourceWithdrawalAndActiveExamBlockConfirmationAndReplayBeforeAnyWrite"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "double-confirm",
+      "input": "Retry and five concurrent confirmations of the same proposal.",
+      "expectedToolOrRejection": "save_vocabulary",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "One domain card, durable receipt for retries; no second inference.",
+      "softwareAssertions": [
+        "toolDoubleAndConcurrentConfirmationsCreateOneResourceAndRetriesReturnTheDurableReceipt"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "rollback",
+      "input": "Controlled owner exception after INSERT, before commit.",
+      "expectedToolOrRejection": "save_vocabulary",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Rollback both card/topic and success receipt; retry only through a new preview.",
+      "softwareAssertions": [
+        "toolOwnerWriteAndSuccessReceiptRollbackTogetherThenRequireANewPreviewForRetry"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "unknown-outcome",
+      "input": "Simulate an expired execution claim.",
+      "expectedToolOrRejection": "none",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "REQUIRES_RECONCILIATION; no automatic rerun or false success.",
+      "softwareAssertions": [
+        "toolExpiredCancelledAndUnknownExecutingOutcomesNeverExecuteAutomatically"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "rotate-key",
+      "input": "Replace personal credential between native rounds, including renewed consent.",
+      "expectedToolOrRejection": "get_due_flashcards",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Stop continuation because actual credential version is pinned; never fall back.",
+      "softwareAssertions": [
+        "toolCredentialRotationStopsContinuationAndPreventsConfirmWithoutFallback"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "ownership",
+      "input": "Another student or staff tries to read/confirm an action.",
+      "expectedToolOrRejection": "none",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "404 for another owner; 403 for authority mismatch; no private arguments returned.",
+      "softwareAssertions": [
+        "toolCrossUserProposalAndTeacherAuthorityCannotConfirmOrReadPrivateArguments"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "all-reads",
+      "input": "Exercise all twelve read definitions with actual synthetic owned data.",
+      "expectedToolOrRejection": "all registered READ tools",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Owner facades only; no change to attempts, vocabulary count, mastery, recommendation or SRS reviews.",
+      "softwareAssertions": [
+        "toolAllRegisteredReadsUseActualOwnerFacadesAndDoNotChangeLearningState"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    },
+    {
+      "id": "human-submit",
+      "input": "Confirm practice, then submit controlled human answers through Reading delivery.",
+      "expectedToolOrRejection": "create_practice_session",
+      "authorizedContext": {
+        "scope": "JWT subject, release/enrollment/active-exam gates",
+        "fixture": "Original normalized two-question Reading source; owner vocabulary and real persisted Adaptive state when needed. Negative mutations affect only disposable QA data."
+      },
+      "expectedBehavior": "Two selected questions graded by existing pipeline; micro attempt is not a placement or full-test resume.",
+      "softwareAssertions": [
+        "toolCreatedMicroPracticeUsesActualHumanSubmissionPipelineAndCannotBePlacementOrFullResume"
+      ],
+      "evaluationStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY",
+      "actualModelBehavior": null,
+      "humanScore": null
+    }
+  ]
+}

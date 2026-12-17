@@ -20,6 +20,7 @@ public class AiProviderRouter {
     private final AiSettingsService settings;
     private final Map<ModelKey, CircuitState> circuits = new ConcurrentHashMap<>();
     private final Map<ProviderKey, Instant> providerCooldowns = new ConcurrentHashMap<>();
+    private final Map<ProviderKey, Instant> rateLimitedUntil = new ConcurrentHashMap<>();
 
     public AiProviderRouter(List<AiModelClient> clients, AiRoutingProperties properties) {
         this(clients, properties, null);
@@ -36,6 +37,45 @@ public class AiProviderRouter {
         return properties.timeoutFor(taskType);
     }
 
+    public boolean supportsTextStreaming(AiProvider provider) {
+        var client=clients.get(provider);return client!=null&&!provider.custom()&&client.supportsExplicitCredentials()&&client.supportsTextStreaming();
+    }
+
+    public boolean supportsExplicitInput(AiProvider provider, AiGenerationRequest request) {
+        var client=clients.get(provider);
+        return client!=null && !provider.custom() && client.supportsExplicitCredentials()
+                && (request.images().isEmpty() || client.supportsImages())
+                && (request.audio().isEmpty() || client.supportsAudio());
+    }
+
+    /** Existing System routing with accounting at the actual inference boundary. */
+    public <T> T executeGoverned(AiTaskType task,List<AiProvider> order,AiGenerationRequest request,
+            AiResultDecoder<T> decoder,AiInferenceLifecycle lifecycle) {
+        return execute(task,order,request,decoder,settings==null?null:settings.runtime(),"SYSTEM",null,lifecycle);
+    }
+    public <T> T executeGoverned(AiTaskType task,List<AiProvider> order,AiGenerationRequest request,
+            AiResultDecoder<T> decoder,AiSettingsService.Runtime runtime,AiInferenceLifecycle lifecycle) {
+        return execute(task,order,request,decoder,runtime,"SYSTEM",null,lifecycle);
+    }
+
+    /** A stream is pinned to one credential/model. Never replay it on another route after content is emitted. */
+    public AiGenerationResult streamWithCredential(AiProvider provider,String model,String apiKey,String scope,long version,
+            AiChatRequest request,AiCancellation cancel,AiTextStream listener) {
+        if(!supportsTextStreaming(provider)) throw new AiProviderException(AiProviderException.Kind.MODEL_UNAVAILABLE,"Streaming model is not supported");
+        var key=new ModelKey(provider,model,version,scope);
+        if(circuitOpen(key)||providerCircuitOpen(new ProviderKey(provider,version,scope)))
+            throw new AiProviderException(AiProviderException.Kind.TRANSIENT,"AI stream circuit is unavailable");
+        var timer=Thread.ofVirtual().start(()->{
+            try {Thread.sleep(request.timeout());cancel.timeout();}catch(InterruptedException ignored){Thread.currentThread().interrupt();}
+        });
+        try {
+            cancel.check();
+            var result=clients.get(provider).stream(model,request,apiKey,cancel,listener);
+            cancel.check();recordSuccess(key);return result;
+        } catch(AiProviderException e) {recordFailure(key);throw e;}
+        finally {timer.interrupt();}
+    }
+
     public <T> T execute(AiTaskType taskType, AiGenerationRequest request, AiResultDecoder<T> decoder) {
         return execute(taskType, null, request, decoder);
     }
@@ -48,9 +88,50 @@ public class AiProviderRouter {
     public <T> T preview(AiTaskType taskType,AiGenerationRequest request,AiResultDecoder<T> decoder,AiSettingsService.Runtime draft) {
         return execute(taskType,null,request,decoder,draft);
     }
+    public <T> T previewGoverned(AiTaskType task,AiGenerationRequest request,AiResultDecoder<T> decoder,
+            AiSettingsService.Runtime draft,AiInferenceLifecycle lifecycle) {
+        return execute(task,null,request,decoder,draft,"SYSTEM",null,lifecycle);
+    }
 
     private <T> T execute(AiTaskType taskType,List<AiProvider> providerOrder,AiGenerationRequest request,
                           AiResultDecoder<T> decoder,AiSettingsService.Runtime config) {
+        return execute(taskType,providerOrder,request,decoder,config,"SYSTEM",null);
+    }
+
+    /** Explicit credential execution is isolated from all legacy System-Key circuits. */
+    public AiGenerationResult executeWithCredential(AiTaskType task, AiGenerationRequest request,
+            AiProvider provider, String model, String apiKey, String credentialScope, long version,
+            java.util.function.Consumer<AiRouteAttempt> observer) {
+        return executeWithCredential(task,request,provider,model,apiKey,credentialScope,version,observer,value->value,null);
+    }
+
+    public <T> T executeWithCredential(AiTaskType task,AiGenerationRequest request,AiProvider provider,
+            String model,String apiKey,String credentialScope,long version,
+            java.util.function.Consumer<AiRouteAttempt> observer,AiResultDecoder<T> decoder,AiInferenceLifecycle lifecycle) {
+        AiModelClient adapter=clients.get(provider);
+        if(adapter==null || !adapter.supportsExplicitCredentials()) throw new AiRoutingException("Explicit credentials are not supported");
+        var view=settings==null?null:settings.get();
+        var routes=java.util.Map.of(task,java.util.List.of(new AiSettingsService.Route(provider,model)));
+        var enabled=view==null?true:view.providers().containsKey(provider)&&view.providers().get(provider).enabled();
+        var policy=view==null?new AiOperatingPolicy(20,30,0,0,0,false,false,false,false):view.policy();
+        var bounded=new AiOperatingPolicy(policy.requestTimeoutSeconds()==null?20:Math.min(20,policy.requestTimeoutSeconds()),
+                Math.min(60,policy.totalBudgetSeconds()),policy.maxRetries(),policy.initialBackoffMs(),policy.maxBackoffMs(),false,false,false,false);
+        if(lifecycle!=null)bounded=new AiOperatingPolicy(policy.requestTimeoutSeconds(),policy.totalBudgetSeconds(),policy.maxRetries(),
+                policy.initialBackoffMs(),policy.maxBackoffMs(),false,false,false,false);
+        var config=new AiSettingsService.Runtime(version,Map.of(provider,apiKey),Map.of(provider,enabled),routes,
+                Map.of(task,view==null||Boolean.TRUE.equals(view.taskEnabled().get(task))),bounded);
+        return execute(task,null,request,decoder,config,credentialScope,observer,lifecycle);
+    }
+
+    private <T> T execute(AiTaskType taskType,List<AiProvider> providerOrder,AiGenerationRequest request,
+                          AiResultDecoder<T> decoder,AiSettingsService.Runtime config,String scope,
+                          java.util.function.Consumer<AiRouteAttempt> observer) {
+        return execute(taskType,providerOrder,request,decoder,config,scope,observer,null);
+    }
+
+    private <T> T execute(AiTaskType taskType,List<AiProvider> providerOrder,AiGenerationRequest request,
+                          AiResultDecoder<T> decoder,AiSettingsService.Runtime config,String scope,
+                          java.util.function.Consumer<AiRouteAttempt> observer,AiInferenceLifecycle lifecycle) {
         Throwable lastFailure = null;
         boolean configuredProviderFound = false;
         boolean capableProviderFound = false;
@@ -58,6 +139,7 @@ public class AiProviderRouter {
                 (int)Math.clamp(properties.getRetry().getInitialBackoffMillis(),0,30000),
                 (int)Math.clamp(properties.getRetry().getMaxBackoffMillis(),0,60000),true,true,true,true):config.policy();
         long deadline=System.nanoTime()+Duration.ofSeconds(policy.totalBudgetSeconds()).toNanos();
+        if(observer!=null || lifecycle!=null) deadline=Math.min(deadline,System.nanoTime()+request.timeout().toNanos());
         if (config != null && !config.taskEnabled().get(taskType)) {
             throw new AiRoutingException("Chức năng AI đang được Admin tắt.");
         }
@@ -89,7 +171,12 @@ public class AiProviderRouter {
                 continue;
             }
             capableProviderFound = true;
-            if (providerCircuitOpen(new ProviderKey(provider, revision))) {
+            if(lifecycle!=null) {
+                var until=rateLimitedUntil.get(new ProviderKey(provider,revision,scope));
+                if(until!=null&&until.isAfter(Instant.now()))throw new AiRoutingException("Credential rate limit is still active",
+                        new AiProviderException(AiProviderException.Kind.TRANSIENT,"Provider rate limited").metadata(429,Duration.between(Instant.now(),until)));
+            }
+            if (providerCircuitOpen(new ProviderKey(provider, revision, scope))) {
                 log.debug("AI provider circuit is open for {}; trying the next provider", provider);
                 continue;
             }
@@ -101,7 +188,7 @@ public class AiProviderRouter {
 
             boolean providerConfigurationFailure = false;
             for (String model : models) {
-                ModelKey key = new ModelKey(provider, model, revision);
+                ModelKey key = new ModelKey(provider, model, revision, scope);
                 if (circuitOpen(key)) {
                     log.debug("AI circuit is open for provider={} model={}; trying the next route", provider, model);
                     continue;
@@ -115,27 +202,48 @@ public class AiProviderRouter {
                     timeout=Duration.ofNanos(Math.min(timeout.toNanos(),remaining));
                     var boundedRequest=new AiGenerationRequest(request.systemPrompt(),request.userPrompt(),request.maxOutputTokens(),request.temperature(),request.responseMimeType(),request.disableReasoning(),timeout,request.images(),request.audio());
                     long startedAt = System.nanoTime();
+                    boolean observed=false;
+                    // Outside the provider catch: quota, consent and credential failures are not provider failures.
+                    if(lifecycle!=null) lifecycle.before(provider,model,attempt);
+                    AiGenerationResult inferenceResult=null;
+                    AiProviderException inferenceFailure=null;
+                    boolean validResponse=false;
                     try {
                         AiGenerationResult result = generate(client,model,boundedRequest,config==null?null:config.keys().get(provider));
+                        inferenceResult=result;
+                        if(observer!=null) { observer.accept(new AiRouteAttempt(provider,model,result,null,elapsedMillis(startedAt))); observed=true; }
                         T decoded = decoder.decode(result);
+                        validResponse=true;
                         recordSuccess(key);
                         log.info("AI request succeeded task={} provider={} model={} attempt={} latencyMs={}",
                                 taskType, provider, model, attempt, elapsedMillis(startedAt));
                         return decoded;
                     } catch (AiProviderException exception) {
+                        inferenceFailure=exception;
                         lastFailure = exception;
+                        if(observer!=null && !observed) observer.accept(new AiRouteAttempt(provider,model,null,exception,elapsedMillis(startedAt)));
                         log.warn("AI request failed task={} provider={} model={} attempt={} kind={} latencyMs={}",
                                 taskType, provider, model, attempt, exception.kind(), elapsedMillis(startedAt));
 
+                        if(lifecycle!=null && Integer.valueOf(429).equals(exception.httpStatus())) {
+                            rateLimitedUntil.put(new ProviderKey(provider,revision,scope),Instant.now().plus(exception.retryAfter()==null?Duration.ofSeconds(60):exception.retryAfter()));
+                            throw new AiRoutingException("Provider rate limited; credential fallback prohibited",exception);
+                        }
+
                         if(exception.kind()==AiProviderException.Kind.TRANSIENT && attempt<maxAttempts) {
-                            sleepBeforeRetry(attempt,policy,deadline);continue;
+                            if((observer!=null || lifecycle!=null) && exception.retryAfter()!=null) {
+                                long delay=exception.retryAfter().toMillis();
+                                if(delay>=Duration.ofNanos(deadline-System.nanoTime()).toMillis()) throw new AiRoutingException("Provider retry exceeds request budget",exception);
+                                try { Thread.sleep(delay); } catch(InterruptedException interrupted) { Thread.currentThread().interrupt();throw new AiRoutingException("AI request interrupted",exception); }
+                            } else sleepBeforeRetry(attempt,policy,deadline);
+                            continue;
                         }
                         if (!policy.permits(exception.kind())) {
                             throw new AiRoutingException("AI request is invalid and cannot be retried", exception);
                         }
                         if (exception.kind() == AiProviderException.Kind.PROVIDER_CONFIGURATION) {
                             providerConfigurationFailure = true;
-                            providerCooldowns.put(new ProviderKey(provider, revision), Instant.now());
+                            providerCooldowns.put(new ProviderKey(provider, revision, scope), Instant.now());
                             break;
                         }
                         if (exception.kind() != AiProviderException.Kind.TRANSIENT || attempt == maxAttempts) {
@@ -149,6 +257,8 @@ public class AiProviderRouter {
                                 taskType, provider, model, elapsedMillis(startedAt));
                         if(!policy.fallbackInvalidResponse()) throw new AiRoutingException("AI response is invalid; fallback disabled",exception);
                         break;
+                    } finally {
+                        if(lifecycle!=null) lifecycle.after(new AiRouteAttempt(provider,model,inferenceResult,inferenceFailure,elapsedMillis(startedAt)),validResponse);
                     }
                 }
                 if (providerConfigurationFailure) {
@@ -193,7 +303,7 @@ public class AiProviderRouter {
 
     private void recordSuccess(ModelKey key) {
         circuits.remove(key);
-        providerCooldowns.remove(new ProviderKey(key.provider(), key.revision()));
+        providerCooldowns.remove(new ProviderKey(key.provider(), key.revision(), key.scope()));
     }
 
     private void recordFailure(ModelKey key) {
@@ -237,8 +347,8 @@ public class AiProviderRouter {
         return (System.nanoTime() - startedAt) / 1_000_000;
     }
 
-    private record ModelKey(AiProvider provider, String model, long revision) { }
-    private record ProviderKey(AiProvider provider, long revision) { }
+    private record ModelKey(AiProvider provider, String model, long revision, String scope) { }
+    private record ProviderKey(AiProvider provider, long revision, String scope) { }
 
     private static final class CircuitState {
         private final int failures;

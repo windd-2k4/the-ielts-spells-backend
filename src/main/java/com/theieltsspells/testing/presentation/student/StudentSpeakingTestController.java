@@ -40,6 +40,14 @@ public class StudentSpeakingTestController {
     private final SpeakingAudioService audioService;
     private final SpeakingExamSessionService examSessionService;
     private final SpeakingTurnService turnService;
+    @GetMapping("/attempts/{attemptId}/ai-access")
+    public com.theieltsspells.shared.ai.AiBusinessAccess.Status aiAccess(@PathVariable UUID attemptId,@AuthenticationPrincipal Jwt jwt) {
+        return deliveryService.aiAccess(attemptId,studentId(jwt));
+    }
+    @GetMapping("/attempts/{attemptId}/examiner-ai-access")
+    public com.theieltsspells.shared.ai.AiBusinessAccess.Status examinerAiAccess(@PathVariable UUID attemptId,@AuthenticationPrincipal Jwt jwt) {
+        return deliveryService.examinerAiAccess(attemptId,studentId(jwt));
+    }
 
     @GetMapping("/assignments")
     public List<StudentWritingAssignmentResponse> assignments(@AuthenticationPrincipal Jwt jwt) {
@@ -220,9 +228,12 @@ public class StudentSpeakingTestController {
 
     @PostMapping("/vocab-lookup")
     public SpeakingVocabLookupResponse vocabLookup(
+            @AuthenticationPrincipal Jwt jwt,org.springframework.security.core.Authentication authentication,
             @Valid @RequestBody SpeakingVocabLookupRequest request
     ) {
-        return vocabService.lookup(request);
+        boolean student=authentication.getAuthorities().stream().anyMatch(a->"student".equals(a.getAuthority()));
+        boolean staff=authentication.getAuthorities().stream().anyMatch(a->java.util.Set.of("admin","manager","teacher","admissions").contains(a.getAuthority()));
+        return vocabService.lookup(studentId(jwt),student&&!staff,request);
     }
 
     private UUID studentId(Jwt jwt) {

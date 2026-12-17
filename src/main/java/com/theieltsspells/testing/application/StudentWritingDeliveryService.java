@@ -43,6 +43,13 @@ public class StudentWritingDeliveryService {
     private final ObjectMapper objectMapper;
     private final AcademicMembershipService memberships;
     private final ApplicationEventPublisher events;
+    private final com.theieltsspells.shared.ai.AiAssessmentJobs aiJobs;
+    private final com.theieltsspells.shared.ai.AiBusinessAccess aiAccess;
+
+    public com.theieltsspells.shared.ai.AiBusinessAccess.Status aiAccess(UUID attemptId,UUID studentId) {
+        return aiAccess.status(studentId,aiJobs.describe(attemptId,studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.WRITING),
+                com.theieltsspells.shared.ai.AiTaskType.WRITING,java.util.Set.of(com.theieltsspells.shared.ai.AiBusinessAccess.Data.ESSAY));
+    }
 
     public List<StudentWritingAssignmentResponse> listAssignments(UUID studentId) {
         return jdbc.query("""

@@ -17,6 +17,17 @@ import java.util.*;
 @RequestMapping("/api/v1/admin")
 public class ZoomAttendanceController {
     private final ZoomAttendanceSyncService service;
+    private final com.theieltsspells.attendance.application.ZoomSessionRoomService rooms;
+    @PostMapping("/courses/{courseId}/attendance/sessions/{sessionId}/zoom/room")
+    @PreAuthorize("@permissionPolicy.hasForCourse(authentication,#courseId,'attendance.mark')")
+    @Operation(summary="Tạo phòng Zoom cho buổi học; trả phòng đã gắn nếu có")
+    public com.theieltsspells.attendance.application.ZoomSessionRoomService.Room createRoom(@PathVariable UUID courseId,@PathVariable UUID sessionId) { return rooms.create(courseId,sessionId); }
+    @PostMapping("/courses/{courseId}/attendance/sessions/{sessionId}/zoom/start")
+    @PreAuthorize("@permissionPolicy.hasForCourse(authentication,#courseId,'attendance.mark')")
+    @Operation(summary="Lấy liên kết chủ trì mới; không lưu hoặc trả cho học viên")
+    public org.springframework.http.ResponseEntity<Map<String,String>> start(@PathVariable UUID courseId,@PathVariable UUID sessionId) {
+        return org.springframework.http.ResponseEntity.ok().header("Cache-Control","no-store").body(Map.of("startUrl",rooms.start(courseId,sessionId)));
+    }
     @GetMapping("/courses/{courseId}/attendance/sessions/{sessionId}/zoom")
     @PreAuthorize("@permissionPolicy.hasForCourse(authentication,#courseId,'attendance.read')")
     public Status status(@PathVariable UUID courseId,@PathVariable UUID sessionId) { return service.status(courseId,sessionId); }

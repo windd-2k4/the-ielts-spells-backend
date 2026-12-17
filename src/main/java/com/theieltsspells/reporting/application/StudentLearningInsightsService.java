@@ -83,13 +83,13 @@ public class StudentLearningInsightsService {
                   attempt.started_at, attempt.submitted_at,
                   coalesce(attempt.submitted_at, attempt.last_saved_at, attempt.started_at) last_activity_at,
                   coalesce(attempt.final_score, attempt.auto_score) score,
-                  coalesce(assignment.duration_seconds, version.duration_minutes * 60)::bigint allowed_duration_seconds,
+                  coalesce(assignment.duration_seconds, (attempt.metadata->>'adaptiveDurationSeconds')::integer, version.duration_minutes * 60)::bigint allowed_duration_seconds,
                   case
                     when attempt.attempt_origin = 'SELF_PRACTICE' and attempt.expires_at is not null then
                       greatest(0, least(
-                        version.duration_minutes * 60::bigint,
-                        version.duration_minutes * 60::bigint - least(
-                          version.duration_minutes * 60::bigint,
+                        coalesce((attempt.metadata->>'adaptiveDurationSeconds')::bigint, version.duration_minutes * 60::bigint),
+                        coalesce((attempt.metadata->>'adaptiveDurationSeconds')::bigint, version.duration_minutes * 60::bigint) - least(
+                          coalesce((attempt.metadata->>'adaptiveDurationSeconds')::bigint, version.duration_minutes * 60::bigint),
                           coalesce(
                             attempt.paused_remaining_seconds,
                             greatest(0, extract(epoch from (
@@ -99,7 +99,7 @@ public class StudentLearningInsightsService {
                         )
                       ))
                     else greatest(0, least(
-                      coalesce(assignment.duration_seconds, version.duration_minutes * 60)::bigint,
+                      coalesce(assignment.duration_seconds, (attempt.metadata->>'adaptiveDurationSeconds')::integer, version.duration_minutes * 60)::bigint,
                       extract(epoch from (
                         coalesce(attempt.submitted_at, attempt.last_saved_at) - attempt.started_at
                       ))::bigint
@@ -177,6 +177,8 @@ public class StudentLearningInsightsService {
                   join public.test_version_question_groups question_group on question_group.id = question.group_id
                   join public.test_version_sections section on section.id = question_group.section_id
                   where question.test_version_id = ?
+                    and not exists(select 1 from public.test_attempts micro where micro.id=? and micro.adaptive_recommendation_id is not null
+                      and not exists(select 1 from public.test_attempt_question_selections selected where selected.attempt_id=micro.id and selected.question_key=question.question_key))
                   union all
                   select response.question_key, null, response.question_type, null, null, '', null,
                     '[]', null, response.max_score, '{}'
@@ -210,7 +212,7 @@ public class StudentLearningInsightsService {
                 rs.getBigDecimal("score"),
                 rs.getBigDecimal("max_score"),
                 rs.getString("explanation")
-        ), versionId, attemptId, versionId, attemptId);
+        ), versionId, attemptId, attemptId, versionId, attemptId);
     }
 
     private List<String> answerValues(String json) {
@@ -268,7 +270,7 @@ public class StudentLearningInsightsService {
                 join public.test_versions version on version.id = att.test_version_id
                 left join public.test_assignments assignment on assignment.id = att.test_assignment_id
                 left join public.courses course on course.id = assignment.course_id
-                left join public.test_version_questions question on question.test_version_id = version.id
+                left join public.test_version_questions question on question.test_version_id = version.id and (att.adaptive_recommendation_id is null or exists (select 1 from public.test_attempt_question_selections selected where selected.attempt_id=att.id and selected.question_key=question.question_key))
                 left join public.test_attempt_responses response
                   on response.attempt_id = att.id and response.question_key = question.question_key
                 where att.student_id = ?
@@ -306,7 +308,7 @@ public class StudentLearningInsightsService {
                     count(response.id) filter (where response.is_correct = true)::int correct
                   from public.test_attempts att
                   join public.test_versions version on version.id = att.test_version_id
-                  left join public.test_version_questions question on question.test_version_id = version.id
+                  left join public.test_version_questions question on question.test_version_id = version.id and (att.adaptive_recommendation_id is null or exists (select 1 from public.test_attempt_question_selections selected where selected.attempt_id=att.id and selected.question_key=question.question_key))
                   left join public.test_attempt_responses response
                     on response.attempt_id = att.id and response.question_key = question.question_key
                   where att.student_id = ? and att.status in ('SUBMITTED', 'GRADED', 'EXPIRED')
@@ -370,7 +372,7 @@ public class StudentLearningInsightsService {
                     count(response.id) filter (where response.is_correct = true)::int correct
                   from public.test_attempts attempt
                   join public.test_versions version on version.id = attempt.test_version_id
-                  left join public.test_version_questions question on question.test_version_id = version.id
+                  left join public.test_version_questions question on question.test_version_id = version.id and (attempt.adaptive_recommendation_id is null or exists (select 1 from public.test_attempt_question_selections selected where selected.attempt_id=attempt.id and selected.question_key=question.question_key))
                   left join public.test_attempt_responses response
                     on response.attempt_id = attempt.id and response.question_key = question.question_key
                   where attempt.student_id = ?
@@ -425,9 +427,9 @@ public class StudentLearningInsightsService {
                       when attempt.attempt_origin = 'SELF_PRACTICE'
                         and attempt.expires_at is not null then
                         greatest(0, least(
-                          version.duration_minutes * 60::bigint,
-                          version.duration_minutes * 60::bigint - least(
-                            version.duration_minutes * 60::bigint,
+                          coalesce((attempt.metadata->>'adaptiveDurationSeconds')::bigint, version.duration_minutes * 60::bigint),
+                          coalesce((attempt.metadata->>'adaptiveDurationSeconds')::bigint, version.duration_minutes * 60::bigint) - least(
+                            coalesce((attempt.metadata->>'adaptiveDurationSeconds')::bigint, version.duration_minutes * 60::bigint),
                             coalesce(
                               attempt.paused_remaining_seconds,
                               greatest(0, extract(epoch from (
@@ -437,7 +439,7 @@ public class StudentLearningInsightsService {
                           )
                         ))
                       else greatest(0, least(
-                        coalesce(assignment.duration_seconds, version.duration_minutes * 60)::bigint,
+                        coalesce(assignment.duration_seconds, (attempt.metadata->>'adaptiveDurationSeconds')::integer, version.duration_minutes * 60)::bigint,
                         extract(epoch from (
                           coalesce(attempt.submitted_at, attempt.last_saved_at) - attempt.started_at
                         ))::bigint

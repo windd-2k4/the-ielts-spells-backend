@@ -21,7 +21,8 @@ import com.theieltsspells.shared.web.ApiError;
 public class AiSettingsController {
     private final AiSettingsService service;
     private final com.theieltsspells.shared.ai.AiProviderRouter router;
-    public AiSettingsController(AiSettingsService service,com.theieltsspells.shared.ai.AiProviderRouter router) { this.service=service;this.router=router; }
+    private final com.theieltsspells.shared.ai.AiBusinessAccess access;
+    public AiSettingsController(AiSettingsService service,com.theieltsspells.shared.ai.AiProviderRouter router,com.theieltsspells.shared.ai.AiBusinessAccess access) { this.service=service;this.router=router;this.access=access; }
     @ExceptionHandler({org.springframework.http.converter.HttpMessageNotReadableException.class,
             jakarta.validation.ConstraintViolationException.class,
             org.springframework.web.method.annotation.HandlerMethodValidationException.class})
@@ -53,7 +54,7 @@ public class AiSettingsController {
         service.takeProbe(UUID.fromString(actor.getSubject()));return service.authenticate(provider);
     }
     @PostMapping("/test") public AiSettingsService.ProbeResult test(@Valid @RequestBody AiSettingsService.Probe input,@AuthenticationPrincipal Jwt actor) {
-        service.takeProbe(UUID.fromString(actor.getSubject()));return service.test(input);
+        UUID owner=UUID.fromString(actor.getSubject());service.takeProbe(owner);return service.test(input,request->access.systemProbe(owner,input.provider(),input.model(),request));
     }
     public record TrialResult(boolean success,String message,String provider,String model,boolean fallbackUsed,long latencyMs) { }
     @PostMapping("/trial") public TrialResult trial(@Valid @RequestBody AiSettingsService.Trial input,@AuthenticationPrincipal Jwt actor) {
@@ -64,7 +65,7 @@ public class AiSettingsController {
         draft=new AiSettingsService.Runtime(draft.revision(),draft.keys(),draft.enabled(),draft.tasks(),draft.taskEnabled(),trialPolicy,draft.endpoints());
         // Synthetic text only. Does not claim to verify media support or a student's rubric.
         try {
-            var result=router.preview(input.task(),new com.theieltsspells.shared.ai.AiGenerationRequest("Return a brief JSON object.","Return {\"ok\":true}. This is synthetic configuration test data.",128,0.1,"application/json",true,java.time.Duration.ofSeconds(20)),value->{
+            var result=access.systemPreview(UUID.fromString(actor.getSubject()),input.task(),new com.theieltsspells.shared.ai.AiGenerationRequest("Return a brief JSON object.","Return {\"ok\":true}. This is synthetic configuration test data.",128,0.1,"application/json",true,java.time.Duration.ofSeconds(20)),value->{
                 var parsed=new com.fasterxml.jackson.databind.ObjectMapper().readTree(value.content());
                 if(parsed==null || !parsed.isContainerNode()) throw new IllegalArgumentException("Expected JSON object or array");
                 return value;

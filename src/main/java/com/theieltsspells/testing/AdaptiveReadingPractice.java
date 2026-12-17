@@ -24,6 +24,28 @@ public class AdaptiveReadingPractice {
 
     public record TestOption(UUID id, UUID versionId, String title, List<String> questionTypes, boolean ready) { }
     public record QuestionInfo(String key, int number, String type, String prompt) { }
+    public record PracticePlan(UUID versionId, String groupKey, List<String> questionKeys, int durationMinutes) { }
+
+    public PracticePlan groupPlan(UUID versionId, Set<String> mappedKeys) {
+        var groups=jdbc.query("""
+                select g.group_key from test_version_question_groups g
+                join test_version_questions q on q.group_id=g.id and q.test_version_id=g.test_version_id
+                where g.test_version_id=? order by g.display_order,q.question_no
+                """, (rs,i)->rs.getString(1),versionId);
+        for(String group:groups.stream().distinct().toList()) {
+            var keys=jdbc.query("""
+                    select q.question_key from test_version_questions q join test_version_question_groups g on g.id=q.group_id
+                    where q.test_version_id=? and g.group_key=? order by q.question_no
+                    """,(rs,i)->rs.getString(1),versionId,group);
+            if(keys.stream().anyMatch(mappedKeys::contains)) return new PracticePlan(versionId,group,keys,Math.max(3,(int)Math.ceil(keys.size()*1.5)));
+        }
+        return null;
+    }
+
+    @Transactional
+    public UUID startPlan(PracticePlan plan,UUID learner,UUID recommendation) {
+        return readingDelivery.startAdaptivePractice(plan.versionId(),learner,recommendation,plan.groupKey(),plan.questionKeys(),plan.durationMinutes());
+    }
     public record QuestionReview(UUID attemptId, String questionKey, int questionNo, String prompt,
                                  java.util.Map<String, Object> answer, List<String> correctAnswers,
                                  String explanation, List<String> reasoningSteps, boolean resultVisible) { }
@@ -78,7 +100,14 @@ public class AdaptiveReadingPractice {
         return readingDelivery.startOrResumeSelfPractice(versionId, learnerId).attemptId();
     }
 
-    public UUID resolveVersion(UUID learnerId, String targetType, UUID targetVersionId, String href) {
+    public UUID resolveVersion(UUID learner,String type,UUID target,String href) {
+        return resolveVersions(learner,type,target,href).stream().findFirst().orElseThrow(()->new ConflictException("Chưa có đề Reading đã xuất bản phù hợp để luyện. Giáo viên cần bổ sung học liệu."));
+    }
+    public boolean isGraded(UUID attempt, UUID learner) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("select exists(select 1 from test_attempts where id=? and student_id=? and status in ('GRADED','EXPIRED') and submitted_at is not null and final_score is not null)",Boolean.class,attempt,learner));
+    }
+
+    public List<UUID> resolveVersions(UUID learnerId, String targetType, UUID targetVersionId, String href) {
         var parameters = new HashMap<String, String>();
         if ("PRACTICE_FILTER".equals(targetType)) {
             try {
@@ -96,6 +125,7 @@ public class AdaptiveReadingPractice {
         } else if (targetVersionId == null) {
             throw new ConflictException("Học liệu chưa chọn phiên bản đề cụ thể.");
         }
+        var versions=new java.util.LinkedHashSet<UUID>();
         for (String progress : List.of("NOT_STARTED", "ALL")) {
             int page = 0;
             while (true) {
@@ -106,12 +136,12 @@ public class AdaptiveReadingPractice {
                     if (targetVersionId != null && !targetVersionId.equals(item.testVersionId())) continue;
                     String types = parameters.get("questionTypes");
                     if (types != null && java.util.Arrays.stream(types.split(",")).noneMatch(item.questionTypes()::contains)) continue;
-                    return item.testVersionId();
+                    versions.add(item.testVersionId());
                 }
                 if (catalog.last()) break;
             }
         }
-        throw new ConflictException("Chưa có đề Reading đã xuất bản phù hợp để luyện. Giáo viên cần bổ sung học liệu.");
+        return List.copyOf(versions);
     }
 
 }

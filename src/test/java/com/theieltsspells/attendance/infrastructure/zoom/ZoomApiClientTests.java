@@ -12,6 +12,19 @@ import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.*;
 
 class ZoomApiClientTests {
+    @Test void missingRecordingDoesNotBlockAttendanceAndAmbiguousGuestsAreNotMerged() throws Exception {
+        var http=mock(HttpClient.class);
+        var tokenReply=ok("{\"access_token\":\"synthetic-token\"}");
+        var noRecording=response(404,"",Map.of());
+        var participantsReply=ok("{\"participants\":[{\"name\":\"An\",\"join_time\":\"2026-12-01T12:00:00Z\",\"leave_time\":\"2026-12-01T13:00:00Z\",\"duration\":3600},{\"name\":\"An\",\"join_time\":\"2026-12-01T12:10:00Z\",\"leave_time\":\"2026-12-01T12:20:00Z\",\"duration\":600}]}");
+        when(http.send(any(HttpRequest.class),org.mockito.ArgumentMatchers.<HttpResponse.BodyHandler<InputStream>>any()))
+            .thenReturn(tokenReply,noRecording,participantsReply);
+        var client=new ZoomApiClient(props(),new ObjectMapper(),http,URI.create("https://api.zoom.us/v2/"),URI.create("https://zoom.us/oauth/token"));
+        var result=client.collect("occurrence-uuid");
+        assertThat(result.people()).hasSize(2);
+        assertThat(result.people().getFirst().messages).isZero();
+        assertThat(result.people().getFirst().name).contains("trùng tên Zoom");
+    }
     ZoomProperties props() {
         var p=new ZoomProperties(); p.setEnabled(true); p.setAccountId("test-account"); p.setClientId("test-client"); p.setClientSecret("test-secret"); p.setWebhookSecret("test-webhook"); return p;
     }

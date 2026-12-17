@@ -1,0 +1,105 @@
+{
+  "the-ielts-spells-backend": {
+    "baselineHead": "660c82717773d37d4f54df753d3e50290c112664",
+    "baselineFiles": 1157,
+    "existingTaskFilesChanged": [
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationGenerationService.java",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationService.java",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/LearningContextService.java",
+      "src/main/java/com/theieltsspells/aimentor/presentation/conversation/ConversationController.java",
+      "src/main/java/com/theieltsspells/reporting/TutorLearningAnalysis.java",
+      "src/main/java/com/theieltsspells/shared/application/TutorLearningContext.java",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/LearningContextIntegrationTests.java"
+    ],
+    "newTaskSourceFiles": [
+      "src/main/java/com/theieltsspells/adaptivelearning/TutorAdaptiveSource.java",
+      "src/main/java/com/theieltsspells/testing/TutorAdaptiveResources.java",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/AdaptiveTutorIntegrationTests.java",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/AdaptiveTutorBrowserTests.java"
+    ],
+    "outsideTaskDrift": [
+      "scripts/mastery-simulation/run.py",
+      "src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningIntegrationTests.java",
+      "src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java",
+      "src/test/java/com/theieltsspells/adaptivelearning/offline/EnginePrioritySimulation.java",
+      "src/test/java/com/theieltsspells/adaptivelearning/offline/MasteryOfflineSimulationTests.java"
+    ],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "protectedProductionFilesUnchanged": 249,
+    "taskDiffCheckExit": 0,
+    "globalDiffCheckExit": 0,
+    "taskSourceSha256": {
+      "src/main/java/com/theieltsspells/adaptivelearning/TutorAdaptiveSource.java": "6e3d25d8f8d237e75d4d479b6e8dbf3fc9acf1c47ac54e95f04c6e6cae5a5c5c",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationGenerationService.java": "138f92dbb75d821fd8c0f6a4276939b9fe8712733ab009c7c25668c1ff3a8b70",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationService.java": "4b8f6e4ddef50928f9df305f2f949a6fc92f29814bd97d1c45f2bd08139a0547",
+      "src/main/java/com/theieltsspells/aimentor/application/conversation/LearningContextService.java": "ac2edf1fc0b6478d0c2c6cd204fb57661ad7b55a12852fe257d91a4f451f6862",
+      "src/main/java/com/theieltsspells/aimentor/presentation/conversation/ConversationController.java": "95cac304b15b98b32815ed5c45e13d540a7b24be086f483928ad503ad58d1898",
+      "src/main/java/com/theieltsspells/reporting/TutorLearningAnalysis.java": "7defd7e4e07212ff3bc6404b99a648d813b5f6f08f018024da47338ea4889a27",
+      "src/main/java/com/theieltsspells/shared/application/TutorLearningContext.java": "2433bd02b471d1b9ce63e6f8ea8101ef6150920e115641ea45c63bc248f3ee63",
+      "src/main/java/com/theieltsspells/testing/TutorAdaptiveResources.java": "57436f8ce0b879631e86cb4069abb26f8dfd270167a3ee4e6e60e6a31d4d7bd1",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/AdaptiveTutorBrowserTests.java": "46789b7f2b879fccc2afd11f6e5ce438279b07c51ce43e8d0838a794b83546d6",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/AdaptiveTutorIntegrationTests.java": "fbc261c803bcc81edd71203eb1ba5460592fd472ddc064e466d1388df3e3f09d",
+      "src/test/java/com/theieltsspells/aimentor/application/conversation/LearningContextIntegrationTests.java": "a462ff1f920b81502c331d6f380ce405b6b195ba23b62c771563b59e1bc099be"
+    }
+  },
+  "the-ielts-spells-frontend": {
+    "baselineHead": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+    "baselineFiles": 681,
+    "existingTaskFilesChanged": [
+      "apps/main-web/src/features/ai-tutor/TutorContextPanel.tsx",
+      "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx",
+      "apps/main-web/src/features/ai-tutor/useTutorWorkspace.ts",
+      "packages/contracts/src/ai-conversations.ts",
+      "packages/contracts/src/index.ts"
+    ],
+    "newTaskSourceFiles": [
+      "packages/contracts/src/tutor-adaptive.ts",
+      "apps/main-web/src/features/ai-tutor/TutorAdaptivePanel.tsx",
+      "apps/main-web/src/features/ai-tutor/TutorAdaptivePanel.module.css",
+      "playwright.tutor-adaptive.config.ts",
+      "e2e/tutor-adaptive.spec.ts"
+    ],
+    "outsideTaskDrift": [
+      "apps/main-web/src/app/student/journey/page.tsx",
+      "apps/main-web/src/features/adaptive-learning/JourneyProgress.tsx",
+      "apps/main-web/src/features/adaptive-learning/LearningJourney.module.css",
+      "apps/main-web/src/features/adaptive-learning/LearningJourney.tsx",
+      "apps/main-web/src/features/adaptive-learning/ReadingGoalGap.tsx",
+      "apps/main-web/src/features/adaptive-learning/SkillExplorer.tsx",
+      "apps/main-web/src/features/adaptive-learning/journeyData.ts",
+      "e2e/goal-gap-main-web.spec.ts",
+      "packages/contracts/src/adaptive-learning.ts"
+    ],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "protectedProductionFilesUnchanged": 4,
+    "taskDiffCheckExit": 0,
+    "globalDiffCheckExit": 0,
+    "taskSourceSha256": {
+      "apps/main-web/src/features/ai-tutor/TutorAdaptivePanel.module.css": "207cd5a55221f50a7a7f2b7e558454e7e3b1361b0c587e565a43adac9206d745",
+      "apps/main-web/src/features/ai-tutor/TutorAdaptivePanel.tsx": "70e06bbbda4fa03617bde2f69e03df415171759b286f21313d12923f8fffc724",
+      "apps/main-web/src/features/ai-tutor/TutorContextPanel.tsx": "5b031df74249aad87e658c412c44cd39b80a8172b96578dfd90a3ad2c3027d17",
+      "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx": "5f4d10b22e1f4e318a5c429ea67aad117c8ef64714de0677e54761d341e8a079",
+      "apps/main-web/src/features/ai-tutor/useTutorWorkspace.ts": "f60d35bf4543d9498ca7fc2764dccc9ae35f7584a99ca022141d78bbf622fd7a",
+      "e2e/tutor-adaptive.spec.ts": "f9e682e7228b9eea9dc34dca0384c7f3ff6899f851779eebc558fac6b50e6c12",
+      "packages/contracts/src/ai-conversations.ts": "39b896a431fa5100fb835ec2503222c7523452338325ed56bdab423652ab9561",
+      "packages/contracts/src/index.ts": "4ddb0c55b3673f850d77a32b301c11c814948411e75581d56d8aa30d37ec1c82",
+      "packages/contracts/src/tutor-adaptive.ts": "76c69bb43da7677c62e7afbf675f217576b73bed79fc18364dde7ccc9b74c71d",
+      "playwright.tutor-adaptive.config.ts": "b7475e9d8db809022a411e7829fb3f9c5c123381bfd0b2f1495a6ce5d5c8dc3d"
+    }
+  },
+  "the-ielts-spells-mobile": {
+    "baselineHead": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+    "baselineFiles": 399,
+    "existingTaskFilesChanged": [],
+    "newTaskSourceFiles": [],
+    "outsideTaskDrift": [],
+    "baselineFilesMissing": [],
+    "financeSourceChanges": [],
+    "protectedProductionFilesUnchanged": 0,
+    "taskDiffCheckExit": 0,
+    "globalDiffCheckExit": 0,
+    "taskSourceSha256": {}
+  }
+}

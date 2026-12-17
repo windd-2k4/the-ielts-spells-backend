@@ -1,0 +1,63 @@
+{
+  "the-ielts-spells-backend": {
+    "baseline_files": 1060,
+    "changed_existing_files": [
+      "scripts/mastery-simulation/__pycache__/run.cpython-312.pyc",
+      "src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveRecommendationEngine.java",
+      "src/main/resources/db/migration/V136__adaptive_recommendation_engine.sql",
+      "src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningApplicationService.java",
+      "src/main/java/com/theieltsspells/reporting/application/AdminDashboardService.java",
+      "src/main/java/com/theieltsspells/reporting/application/StudentLearningInsightsService.java",
+      "src/main/java/com/theieltsspells/shared/ai/AiGenerationResult.java",
+      "src/main/java/com/theieltsspells/shared/ai/AiModelClient.java",
+      "src/main/java/com/theieltsspells/shared/ai/AiProviderException.java",
+      "src/main/java/com/theieltsspells/shared/ai/AiProviderRouter.java",
+      "src/main/java/com/theieltsspells/shared/ai/infrastructure/AbstractHttpAiModelClient.java",
+      "src/main/java/com/theieltsspells/shared/ai/infrastructure/AdditionalAiModelClients.java",
+      "src/main/java/com/theieltsspells/shared/ai/infrastructure/GeminiAiModelClient.java",
+      "src/main/java/com/theieltsspells/shared/ai/infrastructure/NvidiaAiModelClient.java",
+      "src/main/java/com/theieltsspells/studentportal/application/StudentPortalService.java",
+      "src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningIntegrationTests.java"
+    ],
+    "changed_outside_task_allowlist": [
+      "scripts/mastery-simulation/__pycache__/run.cpython-312.pyc",
+      "src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveRecommendationEngine.java",
+      "src/main/resources/db/migration/V136__adaptive_recommendation_engine.sql",
+      "src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningApplicationService.java",
+      "src/main/java/com/theieltsspells/reporting/application/AdminDashboardService.java",
+      "src/main/java/com/theieltsspells/reporting/application/StudentLearningInsightsService.java",
+      "src/main/java/com/theieltsspells/studentportal/application/StudentPortalService.java",
+      "src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningIntegrationTests.java"
+    ],
+    "protected_finance_source_changes": []
+  },
+  "the-ielts-spells-frontend": {
+    "baseline_files": 620,
+    "changed_existing_files": [
+      "e2e/goal-gap-main-web.spec.ts",
+      "e2e/mastery-management-web.spec.ts",
+      "packages/contracts/src/adaptive-reason.ts",
+      "apps/main-web/src/features/student-settings/SettingsSidebar.tsx",
+      "apps/management-web/src/features/adaptive-studio/LearnerWorkspace.tsx",
+      "apps/management-web/src/pages/AiSettingsPage.tsx",
+      "packages/contracts/package.json",
+      "packages/contracts/src/index.ts",
+      "playwright.system-tests.config.ts"
+    ],
+    "changed_outside_task_allowlist": [
+      "e2e/goal-gap-main-web.spec.ts",
+      "e2e/mastery-management-web.spec.ts",
+      "packages/contracts/src/adaptive-reason.ts",
+      "apps/management-web/src/features/adaptive-studio/LearnerWorkspace.tsx",
+      "packages/contracts/package.json",
+      "playwright.system-tests.config.ts"
+    ],
+    "protected_finance_source_changes": []
+  },
+  "the-ielts-spells-mobile": {
+    "baseline_files": 399,
+    "changed_existing_files": [],
+    "changed_outside_task_allowlist": [],
+    "protected_finance_source_changes": []
+  }
+}

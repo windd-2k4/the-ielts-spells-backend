@@ -1,0 +1,147 @@
+{
+  "checked_at": "2026-12-15T16:27:19.020170+07:00",
+  "scope": "Documentation and source preservation only; not application tests",
+  "checks": [
+    {
+      "name": "the-ielts-spells-backend: baseline hashes",
+      "status": "FAIL",
+      "details": {
+        "files_checked": 1031,
+        "changed": [
+          "src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveRecommendationEngine.java",
+          "src/main/java/com/theieltsspells/adaptivelearning/application/dto/RecommendationReason.java",
+          "src/main/java/com/theieltsspells/adaptivelearning/domain/RecommendationPriority.java",
+          "src/test/java/com/theieltsspells/adaptivelearning/application/GoalGapBrowserTests.java",
+          ".env.example",
+          "src/main/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningApplicationService.java",
+          "src/main/resources/application.yml",
+          "src/test/java/com/theieltsspells/adaptivelearning/application/AdaptiveLearningIntegrationTests.java"
+        ]
+      }
+    },
+    {
+      "name": "the-ielts-spells-backend: git diff --check",
+      "status": "PASS",
+      "details": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "the-ielts-spells-backend: worktree status preserved",
+      "status": "PASS",
+      "details": {
+        "additional_changes_outside_phase0": false
+      }
+    },
+    {
+      "name": "the-ielts-spells-frontend: baseline hashes",
+      "status": "FAIL",
+      "details": {
+        "files_checked": 479,
+        "changed": [
+          "e2e/goal-gap-main-web.spec.ts",
+          "e2e/mastery-management-web.spec.ts"
+        ]
+      }
+    },
+    {
+      "name": "the-ielts-spells-frontend: git diff --check",
+      "status": "PASS",
+      "details": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "the-ielts-spells-frontend: worktree status preserved",
+      "status": "PASS",
+      "details": {
+        "additional_changes_outside_phase0": false
+      }
+    },
+    {
+      "name": "the-ielts-spells-mobile: baseline hashes",
+      "status": "PASS",
+      "details": {
+        "files_checked": 144,
+        "changed": []
+      }
+    },
+    {
+      "name": "the-ielts-spells-mobile: git diff --check",
+      "status": "PASS",
+      "details": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "the-ielts-spells-mobile: worktree status preserved",
+      "status": "PASS",
+      "details": {
+        "additional_changes_outside_phase0": false
+      }
+    },
+    {
+      "name": "Local Markdown links",
+      "status": "PASS",
+      "details": {
+        "links_checked": 43,
+        "missing": []
+      }
+    },
+    {
+      "name": "Twelve required design outputs",
+      "status": "PASS",
+      "details": {
+        "required": 12,
+        "present": 12
+      }
+    },
+    {
+      "name": "A-K handover sections",
+      "status": "PASS",
+      "details": {
+        "required": 11,
+        "present": 11
+      }
+    },
+    {
+      "name": "Four source-audit status labels",
+      "status": "PASS",
+      "details": [
+        "EXISTS",
+        "PARTIALLY_IMPLEMENTED",
+        "MISSING",
+        "REQUIRES_VERIFICATION"
+      ]
+    },
+    {
+      "name": "New Markdown whitespace",
+      "status": "PASS",
+      "details": {
+        "trailing_whitespace": []
+      }
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 2,
+    "skipped": 0
+  },
+  "product_test_execution": {
+    "unit": "NOT_RUN",
+    "integration": "NOT_RUN",
+    "api": "NOT_RUN",
+    "build": "NOT_RUN",
+    "frontend_typecheck": "NOT_RUN",
+    "e2e_browser": "NOT_RUN",
+    "ai_quality": "NOT_RUN"
+  },
+  "limitations": [
+    "Baseline hashes cover listed source/document/config file extensions, not every ignored or generated file.",
+    "No runtime database, credential, provider inference or financial action.",
+    "External URLs reviewed separately; local link check does not validate external content."
+  ]
+}

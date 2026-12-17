@@ -76,6 +76,10 @@ public class ZoomBasicSyncService {
             changed = jdbc.update("insert into zoom_presence_events(event_hash,job_id,participant_key,display_name,email,event_type,occurred_at) values(?,?,?,?,?,?,?) on conflict(event_hash) do nothing",hash,job.getId(),key,name,email.isBlank()?null:email,type,at) > 0;
         }
         if (changed && job.getAutoDraftedAt() != null) job.setErrorCode("BASIC_LATE_EVENT");
+        if (changed && job.getAutoDraftedAt() == null) {
+            jdbc.update("update zoom_attendance_sync_jobs set auto_draft_attempted_at=null where id=?",job.getId());
+            if ("BASIC_NEEDS_REVIEW".equals(job.getErrorCode())) job.setErrorCode(null);
+        }
         refresh(job);
     }
 
@@ -95,7 +99,7 @@ public class ZoomBasicSyncService {
             var evidence = combined(job);
             JsonNode node = json.valueToTree(evidence);
             job.setEvidence(node); job.setEvidenceHash(hash(job.getMeetingUuid()+node));
-            job.setStatus(job.getEndedAt()==null ? "LIVE" : job.getChatEvidence()==null ? "WAITING_CHAT" : "READY");
+            job.setStatus(job.getEndedAt()==null ? "LIVE" : "READY");
         }
         job.setUpdatedAt(OffsetDateTime.now()); jobs.saveAndFlush(job);
     }
@@ -173,7 +177,7 @@ public class ZoomBasicSyncService {
         var canonical=new ChatUpload(upload.people().stream().map(p -> new ChatPerson(p.name().strip(),p.messages())).sorted(Comparator.comparing(p -> ZoomFileParser.normalize(p.name()))).toList(),upload.privateMessages());
         JsonNode node=json.valueToTree(canonical);
         if(job.getChatEvidence()!=null && job.getChatEvidence().equals(node)) return new UploadResult(true,true,0,job.getAutoDraftedAt()==null);
-        if(job.getAutoDraftedAt()!=null) throw new ConflictException("Đã điền nháp từ bản chat trước. Kiểm tra thay đổi trong bảng điểm danh trước khi nhập lại.");
+        if(job.getAutoDraftedAt()!=null && job.getChatEvidence()!=null) throw new ConflictException("Đã điền nháp từ bản chat trước. Kiểm tra thay đổi trong bảng điểm danh trước khi nhập lại.");
         job.setChatEvidence(node); refresh(job);
         int count=files.autoDraftParsed(session.getCourseId(),session.getId(),store.evidence(job).parsed(),job.getEvidenceHash(),device.actor());
         if(count>0) job.setAutoDraftedAt(OffsetDateTime.now());
@@ -182,6 +186,33 @@ public class ZoomBasicSyncService {
     }
 
     private boolean settled(ZoomSyncJob job) { return job.getEndedAt()!=null && !job.getEndedAt().plusSeconds(60).isAfter(OffsetDateTime.now()); }
+    @org.springframework.scheduling.annotation.Scheduled(fixedDelayString="${app.zoom.poll-millis:20000}")
+    public void draftSettled() {
+        if (!props.isEnabled() || !props.basic()) return;
+        var ready = jdbc.queryForList("select id from zoom_attendance_sync_jobs where source='BASIC' and status='READY' and auto_drafted_at is null and auto_draft_attempted_at is null and ended_at < now()-interval '60 seconds' order by ended_at limit 50", UUID.class);
+        // Each job has an independent transaction; review-only jobs cannot starve later sessions.
+        for (var id : ready) {
+            try { draftTransaction.executeWithoutResult(status -> draftPresence(id)); }
+            catch (ConflictException ignored) { jdbc.update("update zoom_attendance_sync_jobs set auto_draft_attempted_at=now() where id=?", id); }
+        }
+    }
+    @org.springframework.beans.factory.annotation.Autowired
+    public void useTransactions(org.springframework.transaction.PlatformTransactionManager manager) {
+        draftTransaction = new org.springframework.transaction.support.TransactionTemplate(manager);
+        draftTransaction.setPropagationBehavior(org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+    }
+    private org.springframework.transaction.support.TransactionTemplate draftTransaction;
+    private void draftPresence(UUID id) {
+        var job = jobs.lockById(id).orElseThrow();
+        if (!settled(job) || job.getAutoDraftedAt()!=null || !"READY".equals(job.getStatus())) return;
+        jdbc.update("update zoom_attendance_sync_jobs set auto_draft_attempted_at=now() where id=?", id);
+        if ("BASIC_INCOMPLETE".equals(job.getErrorCode())) return;
+        var s = session(job);
+        int count = files.autoDraftParsed(s.getCourseId(),s.getId(),store.evidence(job).parsed(),job.getEvidenceHash(),null);
+        if (count > 0) job.setAutoDraftedAt(OffsetDateTime.now());
+        else if (job.getErrorCode()==null) job.setErrorCode("BASIC_NEEDS_REVIEW");
+        jobs.saveAndFlush(job);
+    }
     private ZoomSyncJob requireJob(UUID courseId,UUID sessionId,UUID id) {
         academic.session(courseId,sessionId).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy buổi học"));
         return jobs.lockById(id).filter(j -> sessionId.equals(j.getSessionId())).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy lần họp của buổi học"));

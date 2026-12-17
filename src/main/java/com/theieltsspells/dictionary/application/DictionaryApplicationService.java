@@ -50,10 +50,12 @@ public class DictionaryApplicationService {
     private final LibreTranslateClient libreTranslateClient;
     private final AiProviderRouter aiProviderRouter;
     private final DictionaryProperties properties;
+    private final DictionaryOnlineGuard onlineGuard = new DictionaryOnlineGuard();
 
     @Transactional(readOnly = true)
     public List<DictionarySuggestItemResponse> suggest(String query, DictionaryDirection requestedDirection, int limit) {
         String clean = query == null ? "" : query.trim();
+        requireLength(clean, 120);
         if (clean.isEmpty()) {
             return List.of();
         }
@@ -100,9 +102,11 @@ public class DictionaryApplicationService {
     @Transactional
     public DictionaryLookupResponse lookup(UUID userId, String word, DictionaryDirection requestedDirection) {
         String clean = word == null ? "" : word.trim();
+        requireLength(clean, 120);
         if (clean.isEmpty()) {
             throw new ResourceNotFoundException("Từ cần tra không được để trống");
         }
+        com.theieltsspells.shared.ai.AiDataDisclosurePolicy.requireSafe("",clean);
         DictionaryDirection resolved = DictionaryDirection.resolve(clean, requestedDirection);
         boolean saved = isSavedInNotebook(userId, clean);
         Optional<DictionaryLookupResponse> entry = cache.load(PublicReadCache.DICTIONARY,
@@ -152,7 +156,7 @@ public class DictionaryApplicationService {
                 ),
                 resolved.name(), lower, norm, lower);
         } catch (Exception ex) {
-            log.warn("Dictionary primary lookup skipped ({}): {}", clean, ex.getMessage());
+            log.warn("Dictionary primary lookup skipped ({})", ex.getClass().getSimpleName());
         }
 
         if (!rows.isEmpty()) {
@@ -185,7 +189,7 @@ public class DictionaryApplicationService {
                 ),
                 other.name(), lower, norm);
         } catch (Exception ex) {
-            log.warn("Dictionary cross lookup skipped ({}): {}", clean, ex.getMessage());
+            log.warn("Dictionary cross lookup skipped ({})", ex.getClass().getSimpleName());
         }
 
         if (!crossRows.isEmpty()) {
@@ -198,9 +202,19 @@ public class DictionaryApplicationService {
     @Transactional
     public TranslateTextResponse translate(UUID userId, TranslateTextRequest request) {
         String text = request.text().trim();
+        requireLength(text, 3000);
+        com.theieltsspells.shared.ai.AiDataDisclosurePolicy.requireSafe("",text);
         DictionaryDirection resolvedDir = resolveTranslateDirection(text, request.sourceLang(), request.targetLang());
         String sourceLang = resolvedDir == DictionaryDirection.EN_VI ? "en" : "vi";
         String targetLang = resolvedDir == DictionaryDirection.EN_VI ? "vi" : "en";
+
+        try (var ignored = onlineGuard.acquire(properties)) {
+            return translateOnline(userId, request, text, resolvedDir, sourceLang, targetLang);
+        }
+    }
+
+    private TranslateTextResponse translateOnline(UUID userId, TranslateTextRequest request, String text,
+            DictionaryDirection resolvedDir, String sourceLang, String targetLang) {
 
         Optional<String> libreResult = request.includeIeltsTip()
                 ? Optional.empty()
@@ -229,14 +243,17 @@ public class DictionaryApplicationService {
         }
 
         // Last resort retry LibreTranslate if includeIeltsTip was true and AI unavailable
-        Optional<String> retryLibre = libreTranslateClient.translate(text, sourceLang, targetLang);
+        Optional<String> retryLibre = request.includeIeltsTip()
+                ? libreTranslateClient.translate(text, sourceLang, targetLang) : Optional.empty();
         if (retryLibre.isPresent()) {
             String translated = retryLibre.get();
             recordHistory(userId, truncate(text, 200), resolvedDir.name(), "TRANSLATE", truncate(translated, 240));
             return new TranslateTextResponse(text, translated, sourceLang, targetLang, "LIBRETRANSLATE", null, List.of());
         }
 
-        throw new IllegalStateException("Dịch vụ dịch online hiện chưa sẵn sàng. Hãy bật LibreTranslate hoặc cấu hình GEMINI_API_KEY.");
+        throw new com.theieltsspells.shared.application.CodedApiException(
+                org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE, "TRANSLATION_UNAVAILABLE",
+                "Dịch vụ dịch trực tuyến chưa sẵn sàng. Vui lòng thử lại sau.");
     }
 
     @Transactional
@@ -402,6 +419,7 @@ public class DictionaryApplicationService {
     }
 
     private Optional<DictionaryLookupResponse> lookupViaAi(String word, DictionaryDirection direction, boolean saved) {
+        if (!properties.isPublicAiFallbackEnabled()) return Optional.empty();
         String systemPrompt = """
                 You are an IELTS English-Vietnamese bilingual dictionary engine.
                 Return ONLY valid JSON with this exact shape:
@@ -417,11 +435,15 @@ public class DictionaryApplicationService {
         String dirLabel = direction == DictionaryDirection.VI_EN ? "Vietnamese to English" : "English to Vietnamese";
         String userPrompt = "Look up (" + dirLabel + "): " + word;
 
-        try {
+        var permit = onlineGuard.acquire(properties);
+        try (permit) {
             AiGenerationRequest req = new AiGenerationRequest(
                     systemPrompt, userPrompt, 900, 0.2, "application/json", true, Duration.ofSeconds(15));
             return Optional.of(aiProviderRouter.execute(AiTaskType.DICTIONARY, req, result -> {
                 JsonNode root = objectMapper.readTree(stripJsonFences(result.content()));
+                if (!root.isObject() || !root.path("summary").isTextual() || root.path("summary").asText().isBlank()) {
+                    throw new IllegalArgumentException("Invalid dictionary response");
+                }
                 List<DictionaryLookupResponse.MeaningGroup> meanings = root.has("meanings")
                         ? objectMapper.convertValue(root.get("meanings"), new TypeReference<>() {})
                         : List.of();
@@ -440,13 +462,14 @@ public class DictionaryApplicationService {
                 );
             }));
         } catch (Exception ex) {
-            log.debug("AI dictionary fallback failed for '{}': {}", word, ex.getMessage());
+            log.debug("AI dictionary fallback failed ({})", ex.getClass().getSimpleName());
             return Optional.empty();
         }
     }
 
     private Optional<TranslateTextResponse> translateViaAi(
             String text, String sourceLang, String targetLang, boolean includeIeltsTip) {
+        if (!properties.isPublicAiFallbackEnabled()) return Optional.empty();
         String systemPrompt = """
                 You are an accurate English-Vietnamese translator for IELTS learners.
                 Return ONLY valid JSON:
@@ -469,6 +492,9 @@ public class DictionaryApplicationService {
                     systemPrompt, userPrompt, 1200, 0.2, "application/json", true, Duration.ofSeconds(20));
             return Optional.of(aiProviderRouter.execute(AiTaskType.DICTIONARY, req, result -> {
                 JsonNode root = objectMapper.readTree(stripJsonFences(result.content()));
+                if (!root.isObject() || !root.path("translatedText").isTextual() || root.path("translatedText").asText().isBlank()) {
+                    throw new IllegalArgumentException("Invalid translation response");
+                }
                 List<TranslateTextResponse.KeyVocabHighlight> highlights = root.has("keyVocabulary")
                         ? objectMapper.convertValue(root.get("keyVocabulary"), new TypeReference<>() {})
                         : List.of();
@@ -484,7 +510,7 @@ public class DictionaryApplicationService {
                 );
             }));
         } catch (Exception ex) {
-            log.debug("AI translation fallback failed: {}", ex.getMessage());
+            log.debug("AI translation fallback failed ({})", ex.getClass().getSimpleName());
             return Optional.empty();
         }
     }
@@ -527,6 +553,12 @@ public class DictionaryApplicationService {
     private static String truncate(String s, int maxLen) {
         if (s == null) return null;
         return s.length() <= maxLen ? s : s.substring(0, maxLen);
+    }
+
+    private static void requireLength(String value, int maximum) {
+        if (value.length() > maximum) throw new com.theieltsspells.shared.application.CodedApiException(
+                org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY, "DICTIONARY_INPUT_TOO_LARGE",
+                "Nội dung tra cứu vượt giới hạn cho phép.");
     }
 
     private static String stripJsonFences(String raw) {

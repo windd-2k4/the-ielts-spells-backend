@@ -28,6 +28,7 @@ import java.util.Set;
 @EnableAsync
 @ComponentScan(basePackages = "com.theieltsspells", excludeFilters = {
         @ComponentScan.Filter(type = FilterType.CUSTOM, classes = TypeExcludeFilter.class),
+        @ComponentScan.Filter(type = FilterType.ANNOTATION, classes = TestComponent.class),
         @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = IeltsCenterApplication.class),
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com\\.theieltsspells\\.billing\\..*")
 })
@@ -42,6 +43,17 @@ import java.util.Set;
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com\\.theieltsspells\\.billing\\..*"))
 public class NonFinancialIntegrationApplication {
     private static final Set<Integer> EXCLUDED_MIGRATIONS = Set.of(35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 87);
+
+    @Bean
+    static org.springframework.beans.factory.config.BeanFactoryPostProcessor disableAutomaticSchedulingInIsolatedTests() {
+        return factory -> {
+            // Boot may discover @EnableScheduling even with spring.task.scheduling.enabled=false.
+            // Keep real workers; tests drive their durable claims explicitly, without concurrent polling.
+            String processor="org.springframework.context.annotation.internalScheduledAnnotationProcessor";
+            if(factory instanceof org.springframework.beans.factory.support.BeanDefinitionRegistry registry
+                    && registry.containsBeanDefinition(processor))registry.removeBeanDefinition(processor);
+        };
+    }
 
     @Bean
     FlywayMigrationStrategy nonFinancialMigrations() {
@@ -79,7 +91,7 @@ public class NonFinancialIntegrationApplication {
     }
 
     @Bean
-    ApplicationRunner verifyFinancialTablesAbsent(JdbcTemplate jdbc) {
+    ApplicationRunner verifyFinancialTablesAbsent(JdbcTemplate jdbc,org.springframework.context.ApplicationContext context) {
         return args -> {
             var tables = jdbc.queryForList("""
                     select tablename from pg_tables where schemaname='public'
@@ -87,6 +99,8 @@ public class NonFinancialIntegrationApplication {
                         or tablename in ('orders','payment_transactions','bank_accounts'))
                     """, String.class);
             if (!tables.isEmpty()) throw new IllegalStateException("Financial tables present in isolated test DB: " + tables);
+            if(context.containsBean("org.springframework.context.annotation.internalScheduledAnnotationProcessor"))
+                throw new IllegalStateException("Automatic scheduling must be disabled in the isolated integration harness");
             System.out.println("NONFINANCIAL_SCOPE financial_tables=0; billing_components_excluded=true; scheduling_enabled=false");
         };
     }

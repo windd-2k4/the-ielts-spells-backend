@@ -38,9 +38,7 @@ public class SpeakingEvaluationAdminService {
     }
 
     public List<AdminSpeakingEvaluationResponse> list(UUID teacherId, boolean globalScope) {
-        String scope = globalScope ? "" : " and exists (select 1 from public.test_assignments teacher_assignment "
-                + "where teacher_assignment.id=attempt.test_assignment_id and exists (select 1 from public.course_teachers teacher_scope "
-                + "where teacher_scope.course_id=teacher_assignment.course_id and teacher_scope.teacher_id=?))";
+        String scope = globalScope ? "" : teacherScope();
         return jdbc.query(selectSql() + " where evaluation.question_key='" + SpeakingEvaluationService.ATTEMPT_KEY
                 + "' and (attempt.attempt_origin='SELF_PRACTICE' or not exists (select 1 from public.test_attempts newer "
                 + "where newer.test_assignment_id=attempt.test_assignment_id and newer.student_id=attempt.student_id "
@@ -54,13 +52,28 @@ public class SpeakingEvaluationAdminService {
     }
 
     public AdminSpeakingEvaluationResponse get(UUID id, UUID teacherId, boolean globalScope) {
-        String scope = globalScope ? "" : " and exists (select 1 from public.test_assignments teacher_assignment "
-                + "where teacher_assignment.id=attempt.test_assignment_id and exists (select 1 from public.course_teachers teacher_scope "
-                + "where teacher_scope.course_id=teacher_assignment.course_id and teacher_scope.teacher_id=?))";
+        String scope = globalScope ? "" : teacherScope();
         var values = jdbc.query(selectSql() + " where evaluation.id=?" + scope, this::map,
                 globalScope ? new Object[]{id} : new Object[]{id, teacherId});
         if (values.isEmpty()) throw new ResourceNotFoundException("Không tìm thấy bài Speaking cần chấm");
         return values.getFirst();
+    }
+
+    private static String teacherScope() {
+        return " " + """
+             and exists (select 1 from public.course_teachers teacher_scope
+               where teacher_scope.teacher_id=? and (
+                 exists (select 1 from public.test_assignments teacher_assignment
+                   where teacher_assignment.id=attempt.test_assignment_id
+                     and teacher_assignment.course_id=teacher_scope.course_id)
+                 or (attempt.attempt_origin='SELF_PRACTICE'
+                   and attempt.test_version_id='48cc9b26-ee76-445c-a6a5-4a770ed92a15'::uuid
+                   and exists (select 1 from public.student_placement_tests placement
+                     where placement.student_id=attempt.student_id and placement.speaking_attempt_id=attempt.id)
+                   and exists (select 1 from public.enrollments enrollment
+                     where enrollment.student_id=attempt.student_id
+                       and enrollment.course_id=teacher_scope.course_id and enrollment.status='ACTIVE'))))
+             """;
     }
 
     public SpeakingAudioService.AudioContent openAudio(UUID id, String questionKey, UUID teacherId,

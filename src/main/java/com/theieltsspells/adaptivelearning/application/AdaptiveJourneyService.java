@@ -20,8 +20,10 @@ import java.util.*;
 @Transactional(readOnly = true)
 public class AdaptiveJourneyService {
     private final JdbcTemplate jdbc;
+    private final MasteryPolicies policies;
     private final AdaptiveLearningApplicationService adaptive;
     private final AdaptiveReadingPractice testing;
+    private final AdaptiveRecommendationEngine engine;
 
     @Transactional
     public Journey refresh(UUID learner) {
@@ -33,12 +35,20 @@ public class AdaptiveJourneyService {
                   select 1 from adaptive_learner_knowledge_states state where state.learner_id=? and state.component_code=component.code))
                 order by component.name
                 """, (rs, ignored) -> new Skill(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getBoolean(5)), learner);
-        var codes = components.stream().map(Skill::code).collect(java.util.stream.Collectors.toSet());
-        var relations = jdbc.query("select prerequisite_code,target_code,relation_type from adaptive_knowledge_relations order by prerequisite_code,target_code",
-                (rs, ignored) -> new AdaptiveKnowledgeGraphResponse.Relation(rs.getString(1), rs.getString(2), rs.getString(3)))
-                .stream().filter(r -> codes.contains(r.prerequisiteCode()) && codes.contains(r.targetCode())).toList();
+        var relations = List.<AdaptiveKnowledgeGraphResponse.Relation>of();
         return new Journey(profile, adaptive.currentRecommendation(learner).orElse(null),
-                new Graph(components, relations, MasteryUpdatePolicy.MASTERY_THRESHOLD, MasteryUpdatePolicy.MODEL_VERSION));
+                new Graph(components, relations, MasteryUpdatePolicy.MASTERY_THRESHOLD, policies.activeVersion()),
+                engine.priorities(learner),engine.dueReview(learner),weeklyProgress(learner));
+    }
+
+    private WeeklyProgress weeklyProgress(UUID learner) {
+        var zone=java.time.ZoneId.of("Asia/Ho_Chi_Minh");
+        var start=java.time.LocalDate.now(zone).with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
+        var from=start.atStartOfDay(zone).toOffsetDateTime();
+        var until=start.plusDays(7).atStartOfDay(zone).toOffsetDateTime();
+        int graded=jdbc.queryForObject("select count(distinct attempt_id) from adaptive_learning_events where learner_id=? and occurred_at>=? and occurred_at<?",Integer.class,learner,from,until);
+        int micro=jdbc.queryForObject("select count(*) from adaptive_recommendations where learner_id=? and status='COMPLETED' and completed_at>=? and completed_at<?",Integer.class,learner,from,until);
+        return new WeeklyProgress(start,start.plusDays(6),graded,micro,zone.getId());
     }
 
     private static final String MISTAKES = """

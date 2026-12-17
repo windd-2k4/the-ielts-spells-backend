@@ -43,10 +43,12 @@ public class QuickSpeakingController {
     @Operation(summary = "Chấm điểm bài nói IELTS nhanh qua AI Router phía Backend")
     public ResponseEntity<?> evaluate(
             @RequestBody QuickSpeakingService.QuickSpeakingEvaluateRequest request,
-            @AuthenticationPrincipal Jwt jwt
+            @AuthenticationPrincipal Jwt jwt,org.springframework.security.core.Authentication authentication
     ) {
         try {
-            return ResponseEntity.ok(service.evaluate(UUID.fromString(jwt.getSubject()), request));
+            boolean student=authentication.getAuthorities().stream().anyMatch(a->"student".equals(a.getAuthority()));
+            boolean staff=authentication.getAuthorities().stream().anyMatch(a->java.util.Set.of("admin","manager","teacher","admissions").contains(a.getAuthority()));
+            return ResponseEntity.ok(service.evaluate(UUID.fromString(jwt.getSubject()), request,student&&!staff));
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
         }

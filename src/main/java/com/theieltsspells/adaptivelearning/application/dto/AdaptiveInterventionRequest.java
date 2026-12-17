@@ -8,6 +8,8 @@ import java.util.UUID;
 
 public record AdaptiveInterventionRequest(
         @NotNull UUID contentMappingId,
-        @NotBlank @Size(max = 1000) String reason
+        @NotBlank @Size(max = 1000) String reason,
+        @NotNull UUID courseId,
+        @NotNull @jakarta.validation.constraints.Future java.time.OffsetDateTime lockedUntil
 ) {
 }

@@ -71,7 +71,8 @@ class ZoomSyncIntegrationTests {
         mvc.perform(get(base).with(admin())).andExpect(status().isOk()).andExpect(jsonPath("$.jobs[0].status").value("READY"));
         var preview=mvc.perform(post(base+"/jobs/"+job+"/preview").with(admin())).andExpect(status().isOk()).andExpect(jsonPath("$.rows[0].interactionCount").value(1)).andReturn();
         var p=json.readTree(preview.getResponse().getContentAsString(StandardCharsets.UTF_8));
-        assertThat(p.path("alreadyImported").asBoolean()).isTrue();
+        // Automatic rows do not consume the manual review of unmatched participants.
+        assertThat(p.path("alreadyImported").asBoolean()).isFalse();
         mvc.perform(get("/api/v1/admin/courses/"+course+"/attendance/sessions/"+session).with(admin())).andExpect(status().isOk()).andExpect(jsonPath("$.students[0].source").value("ZOOM")).andExpect(jsonPath("$.session.sheetStatus").value("DRAFT"));
         assertThat(jdbc.queryForObject("select source from attendance_imports where session_id=?",String.class,session)).isEqualTo("zoom_api");
         String request=json.writeValueAsString(Map.of("fingerprint",p.path("fingerprint").asText(),"choices",List.of(Map.of("key","0","studentId",student,"status","PENDING"))));
@@ -87,10 +88,24 @@ class ZoomSyncIntegrationTests {
         assertThat(jdbc.queryForObject("select status from zoom_attendance_sync_jobs where meeting_uuid=?",String.class,occurrence)).isEqualTo("QUEUED");
     }
     @Test void readyCloudDataCanAutomaticallyFillTheDraft() throws Exception {
-        link(occurrence); deliver(event()); worker.runOnce();
+        link(occurrence); deliver(event().replace("recording.completed", "meeting.ended")); worker.runOnce();
         mvc.perform(get(base).with(admin())).andExpect(status().isOk()).andExpect(jsonPath("$.jobs[0].autoDraftedAt").isNotEmpty());
         assertThat(jdbc.queryForObject("select auto_drafted_at is not null from zoom_attendance_sync_jobs where meeting_uuid=?",Boolean.class,occurrence)).isTrue();
         assertThat(jdbc.queryForObject("select source from attendance_imports where session_id=?",String.class,session)).isEqualTo("zoom_api");
+    }
+    @Test void teacherCanMatchRemainingNamesAfterAutomaticRowsHaveAlreadyBeenImported() throws Exception {
+        jdbc.update("insert into student_profiles(user_id,student_code) values(?,?)",actor,"REVIEW-"+actor);
+        jdbc.update("insert into enrollments(course_id,student_id,status) values(?,?,'ACTIVE')",course,actor);
+        when(zoom.collect(occurrence)).thenReturn(ZoomFileParser.parse(null,
+                "Name,Join Time,Leave Time\nAn,2026-12-01T12:00:00Z,2026-12-01T13:00:00Z\nNickname,2026-12-01T12:00:00Z,2026-12-01T13:00:00Z",ZoneId.of("UTC")));
+        link(occurrence); deliver(event().replace("recording.completed", "meeting.ended")); worker.runOnce();
+        String job=jobId();
+        var preview=json.readTree(mvc.perform(post(base+"/jobs/"+job+"/preview").with(admin())).andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+        assertThat(preview.path("alreadyImported").asBoolean()).isFalse();
+        var skipped=new HashMap<String,Object>(); skipped.put("key","0");skipped.put("studentId",null);skipped.put("status","PENDING");
+        String request=json.writeValueAsString(Map.of("fingerprint",preview.path("fingerprint").asText(),"choices",List.of(skipped,Map.of("key","1","studentId",actor,"status","PRESENT"))));
+        mvc.perform(post(base+"/jobs/"+job+"/confirm").with(admin()).contentType("application/json").content(request)).andExpect(status().isOk());
+        assertThat(jdbc.queryForObject("select count(*) from attendance_records where session_id=? and participant_id is not null",Integer.class,session)).isEqualTo(2);
     }
     @Test void validatesChallengesAndRejectsUnsignedStaleAndWrongAccountEvents() throws Exception {
         String challenge="{\"event\":\"endpoint.url_validation\",\"payload\":{\"plainToken\":\"synthetic-challenge\"}}";

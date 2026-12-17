@@ -342,16 +342,20 @@ public class AiSettingsService {
         return new Runtime(active.revision(),active.keys(),enabled,configuration.tasks(),configuration.taskEnabled()==null?before.taskEnabled():configuration.taskEnabled(),configuration.policy()==null?active.policy():configuration.policy(),active.endpoints());
     }
 
-    public ProbeResult test(Probe input) {
+    public ProbeResult test(Probe input,java.util.function.Function<AiGenerationRequest,AiGenerationResult> execution) {
+        java.util.Objects.requireNonNull(execution);
         long version=repository.keyVersion(input.provider().name());
         var config=runtime(); var client=client(input.provider(),config);
         if (client==null || !Boolean.TRUE.equals(config.enabled().get(input.provider())) || config.keys().get(input.provider()).isBlank())
             throw new BusinessRuleException("Nhà cung cấp đang tắt hoặc chưa có API key. Lưu cấu hình trước khi kiểm tra.");
         long start=System.nanoTime();
         try {
-            client.generate(input.model(),new AiGenerationRequest("Reply briefly.","Say OK.",128,0.1,null,true,Duration.ofSeconds(20)),config.keys().get(input.provider()));
+            var request=new AiGenerationRequest("Reply briefly.","Say OK.",128,0.1,null,true,Duration.ofSeconds(20));
+            execution.apply(request);
             var result=new ProbeResult(true,"Kết nối thành công, model đã phản hồi.",(System.nanoTime()-start)/1_000_000,Instant.now(),input.model(),List.of());
             repository.probe(input.provider().name(),version,false,encodeValue(result));return result;
+        } catch (com.theieltsspells.shared.application.CodedApiException exception) {
+            throw exception;
         } catch (Exception exception) {
             String message="Không thể kết nối. Kiểm tra API key, model, hạn mức và thử lại.";
             if (exception instanceof AiProviderException e) message=switch(e.kind()) {

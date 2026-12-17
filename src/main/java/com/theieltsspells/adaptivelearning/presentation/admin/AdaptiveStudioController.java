@@ -28,6 +28,13 @@ import java.util.UUID;
 public class AdaptiveStudioController {
     private static final String MANAGE = "@permissionPolicy.has(authentication, 'adaptive_learning.manage')";
     private final AdaptiveStudioService service;
+    private final com.theieltsspells.adaptivelearning.application.RecommendationPolicies recommendationPolicies;
+    private final com.theieltsspells.adaptivelearning.application.AdaptiveRecommendationEngine engine;
+    @GetMapping("/recommendation-policy") @PreAuthorize(MANAGE)
+    public Map<String,Object> recommendationPolicy() {
+        return Map.of("version",recommendationPolicies.version(),"parameters",recommendationPolicies.active(),"overrideMaximumDays",engine.overrideMaximumDays());
+    }
+
 
     @GetMapping("/policy") public Policy policy() { return service.policy(); }
 

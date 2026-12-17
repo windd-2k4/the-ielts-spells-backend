@@ -1,0 +1,356 @@
+{
+  "checkedAt": "2026-12-15T17:17:59.086244+07:00",
+  "phase": 1,
+  "phase0AcceptedByUser": true,
+  "backend": {
+    "summary": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "passed": 81,
+    "suites": [
+      {
+        "name": "com.theieltsspells.aimentor.application.access.AiSourcePolicyTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "preferredPoliciesRequireExplicitPersonalSelectionAndConsent",
+          "allOfficialFeaturesAlwaysResolveSystemOnly",
+          "exclusivePoliciesNeverFallBackToAnotherSource"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "ageAndGlobalKillSwitchFailClosed",
+          "systemPreferredDoesNotUsePersonalWithoutConsentButUsesItAfterConsent",
+          "invalidPersonalKeyDoesNotAffectAnotherUserOrSystemRoutes",
+          "parsingErrorsDoNotExposeKeysOrRequestBodies",
+          "preferredSourceDoesNotRotateCredentialsToEvadeProviderRateLimits",
+          "providerRateLimitDoesNotFallBackToSystemOrPoisonOtherCredentials",
+          "consentAndModelAllowlistAreRequiredBeforeNetwork",
+          "staffCannotReadStudentKeysAndStudentsCannotConfigureAccess",
+          "actualPersonalInferenceTracksProviderModelSourceAndUsage(CapturedOutput)",
+          "officialQuotaAllocationCannotBeConsumedBySelfStudy",
+          "officialExecutionIgnoresPersonalConnectionReferences",
+          "officialAndExistingSelfStudyFeaturesCannotEnablePersonalPolicy",
+          "sourceFallbackHonorsTheExistingOperatingPolicy",
+          "ownerOnlyMetadataAndEncryptedStorage",
+          "disableAndDeleteRevokePersonalPreferences",
+          "quotaReservationsSerializeConcurrentRequestsAcrossTransactions",
+          "duplicateRequestsAndQuotaDoNotCauseAdditionalCalls"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.access.HybridAiBrowserTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "serveHybridAccess"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.access.PersonalAiCipherTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "financialOrSystemSecretsAreNeverFallbackKeys",
+          "rotationReadsOldKeysAndWritesActiveKey",
+          "authenticatedEncryptionBindsOwnerConnectionAndProvider"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.aimentor.application.access.PersonalAiTransportTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "secureRequestsAndUnrelatedRoutesContinue",
+          "productionCannotDisableTransportProtection",
+          "defaultRequiresHttpsAndDoesNotTrustClientForwardedHeader"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.ModularityTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "verifiesModuleBoundaries"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiOperatingPolicyTests",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "invalidInputNeverFallsBackEvenWithAllPoliciesEnabled",
+          "modelUnavailableFallsBackWithoutRetryingAndPreservesOrder",
+          "chainBudgetIsAWallClockLimitAndCancelsSlowCalls",
+          "retriesTransientErrorsEvenWhenCrossModelFallbackIsDisabled",
+          "fallbackPolicyStopsAfterRetriesAreExhausted"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiProviderRouterTests",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "openCircuitSkipsFailingModelOnFollowingRequest",
+          "invalidRequestStopsWithoutCallingAnotherProvider",
+          "providerAuthenticationFailureFallsBackAndOpensProviderCircuit",
+          "malformedAudioDataUrlIsRejected",
+          "imageRequestSkipsTextOnlyProvider",
+          "audioRequestSkipsTextOnlyProviderAndKeepsOriginalMimeType",
+          "unavailableModelFallsBackToNextModelOnSameProvider",
+          "defaultRoutesPreferGeminiBeforeNvidia",
+          "geminiFailureFallsBackToNvidia",
+          "timeoutRetriesThenFallsBackToNextProvider"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiSecretCipherTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "failsClosedWithoutARealMasterAndSupportsExistingServerKey",
+          "authenticatedEncryptionIsRandomAndRejectsWrongKey"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "directSupabaseRolesCannotReadKeysOrChangeRoutes",
+          "validationRollsBackAndClearNeverFallsBackToEnvironmentKey",
+          "refusesIncompatibleAudioRoutesAndDisablingLastCapableProvider",
+          "policiesAndDraftTrialAreAtomicAndAuditFiltersAreReal",
+          "credentialFlowIsImmediateAuditedAndInvalidatesSavedChecks",
+          "enforcesRateLimitsOnAllCheckEndpoints",
+          "publicNvidiaCatalogNeverCertifiesCredentials",
+          "encryptedKeysAuditRevisionRuntimeAndProbeUseRealClients",
+          "customProvidersPersistEncryptedCredentialsAndRouteIndependently",
+          "customProviderValidationConflictAndMissingProviderDoNotMutateConfiguration",
+          "additionalProvidersCatalogAndTaskSwitchArePersistedAndUsed",
+          "forbidsEveryOperationForNonAdminAndAnonymous"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.infrastructure.AbstractHttpAiModelClientTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "goneModelIsClassifiedAsUnavailableSoTheRouterCanFallBack"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "usesProviderProtocolAndRejectsErrorsWithoutExposingSecrets(AiProvider)[1]",
+          "usesProviderProtocolAndRejectsErrorsWithoutExposingSecrets(AiProvider)[2]",
+          "usesProviderProtocolAndRejectsErrorsWithoutExposingSecrets(AiProvider)[3]"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.shared.ai.infrastructure.CustomAiEndpointTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "rejectsUnsafeDestinationsAndOnlyAllowsPrivateServersWithExplicitServerConfiguration",
+          "customClientDoesNotFollowRedirectsWithCredentials"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.testing.application.AiTestParserServiceTests",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "offlineParserGroupsClassifiesAndNumbersReadingQuestions",
+          "offlineParserRejectsReadingTextWithoutQuestionsInsteadOfReportingSuccess",
+          "nvidiaNemotronRequestDisablesReasoningSoFinalJsonIsReturned",
+          "offlineParserRecognizesSpecificCompletionTypesAndWordLimit",
+          "promptIncludesEscapedTeacherGuidanceWithoutWeakeningParserRules",
+          "aiNormalizerRepairsLegacyQuestionNumbersAndMapsChoiceAnswersToOptionIds",
+          "nvidiaNonReasoningModelKeepsDeterministicExtractionSampling",
+          "offlineParserExtractsExplanationEvidenceAndKeywordsAndMapsAnswer",
+          "aiNormalizerExtractsExplanationEvidenceAndKeywords"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.testing.application.SpeakingAiEvaluatorTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "evaluatesFullResponseWithMetricsAndUpgrades",
+          "handlesMissingMetricsGracefullyForBackwardCompatibility"
+        ]
+      },
+      {
+        "name": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timestamp": null,
+        "cases": [
+          "rejectsWrongCriteriaAndInvalidConfidence",
+          "rejectsEmptyCriterionEvidenceNeededForStudentHighlights",
+          "appliesOfficialTwentyWordBoundaryWithoutCallingAModel",
+          "rejectsMissingStringAndOutOfRangeBandsInsteadOfCoercingToZero",
+          "doesNotCallTextModelWhenTaskContextIsMissingOrVisual",
+          "sendsTheManagedAcademicTaskOneVisualToTheModel",
+          "computesPracticeBandAndRequiresEvidenceFromStoredEssay"
+        ]
+      }
+    ],
+    "verificationLogs": [
+      "D:\\KLTN\\.qa\\spellie-phase1-build\\verify-complete.log",
+      "D:\\KLTN\\.qa\\spellie-phase1-build\\verify-browser-final.log"
+    ],
+    "scope": "Selected nonfinancial AI/access/regression/Modulith suites; isolated PostgreSQL 16; no full unrestricted suite"
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-12-15T10:13:39.771Z",
+      "duration": 111888.608,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "log": "D:\\KLTN\\.qa\\spellie-phase1-build\\browser-complete.log",
+    "scope": "Two real-backend UI flows; auth/portal fixtures; loopback fake inference provider"
+  },
+  "frontend": {
+    "commands": [
+      "pnpm typecheck",
+      "pnpm build"
+    ],
+    "exits": {
+      "buildExit": 0,
+      "typecheckExit": 0
+    },
+    "logs": [
+      "D:\\KLTN\\.qa\\spellie-phase1-build\\typecheck-complete.log",
+      "D:\\KLTN\\.qa\\spellie-phase1-build\\build-complete.log"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/admin-desktop.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "ed88c7969e9c2352c25192c5ed1903a4466e6d866b3747f3a87e37514b8f93ad"
+    },
+    {
+      "file": "screenshots/admin-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "435f9fc3330e3c2d4bd046cbce39299b6fce1ae82048fa9528949ed99e433893"
+    },
+    {
+      "file": "screenshots/student-desktop.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "1ee20cc86e40dee4cf460586b19b81105adc887be87fb662970694ce611a324b"
+    },
+    {
+      "file": "screenshots/student-mobile-dark.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "41ee43b2c56eafd6dd92ba3560d2c4857b1874e264629a07e210cbc00985d8af"
+    },
+    {
+      "file": "screenshots/student-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4337ed27a6f347f6c38d4ab77995132f9f6952c03532d6a731a72aca15e4ba29"
+    }
+  ],
+  "sourcePreservation": {
+    "report": "source-preservation.json",
+    "outsideTaskDriftObserved": true,
+    "financeSourceDriftObserved": false,
+    "note": "Task writes were restricted to AI access files, scoped AI transport extensions, frontend connection/admin integration and handover; external ongoing edits are preserved, not reset."
+  },
+  "documentationChecks": {
+    "localLinksChecked": 14,
+    "missingLocalLinks": [],
+    "trailingWhitespace": [],
+    "git": {
+      "the-ielts-spells-backend": {
+        "gitDiffCheckExit": 0
+      },
+      "the-ielts-spells-frontend": {
+        "gitDiffCheckExit": 0
+      },
+      "the-ielts-spells-mobile": {
+        "gitDiffCheckExit": 0
+      }
+    }
+  },
+  "productionActions": {
+    "databaseMigrationApplied": false,
+    "liveProviderInference": false,
+    "financialTransactions": false,
+    "deployment": false
+  },
+  "knownLimits": [
+    "BYOK defaults off; provider account/age/data/production eligibility requires operator review.",
+    "New quota/usage covers Hybrid Access, not legacy callers not migrated.",
+    "Token reservations are conservative, actual usage may be unknown; no provider balance claimed.",
+    "No bulk rotation/purge scheduler; backup retention and trusted HTTPS proxy configuration remain operational gates.",
+    "No specialist IELTS quality evaluation or exhaustive manual accessibility audit.",
+    "Concurrent worktree changes outside this task prevent an atomic frozen baseline."
+  ]
+}

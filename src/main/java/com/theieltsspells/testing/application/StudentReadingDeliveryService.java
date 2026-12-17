@@ -113,7 +113,7 @@ public class StudentReadingDeliveryService {
                     where question.test_version_id = version.id) total_questions,
                   (select count(*) from public.test_attempts attempt
                     where attempt.student_id = ? and attempt.test_version_id = version.id
-                      and attempt.attempt_origin = 'SELF_PRACTICE') attempts_count,
+                      and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null) attempts_count,
                   active_attempt.id active_attempt_id,
                   active_attempt.expires_at active_attempt_expires_at,
                   previous_attempt.final_score last_score
@@ -123,14 +123,14 @@ public class StudentReadingDeliveryService {
                   select attempt.id, attempt.expires_at
                   from public.test_attempts attempt
                   where attempt.student_id = ? and attempt.test_version_id = version.id
-                    and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.status = 'IN_PROGRESS'
+                    and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null and attempt.status = 'IN_PROGRESS'
                   order by attempt.started_at desc limit 1
                 ) active_attempt on true
                 left join lateral (
                   select attempt.final_score
                   from public.test_attempts attempt
                   where attempt.student_id = ? and attempt.test_version_id = version.id
-                    and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.status <> 'IN_PROGRESS'
+                    and attempt.attempt_origin = 'SELF_PRACTICE' and attempt.adaptive_recommendation_id is null and attempt.metadata->>'tutorProposalId' is null and attempt.status <> 'IN_PROGRESS'
                   order by attempt.submitted_at desc nulls last, attempt.started_at desc limit 1
                 ) previous_attempt on true
                 where test.status = 'PUBLISHED'
@@ -151,6 +151,8 @@ public class StudentReadingDeliveryService {
     public StudentReadingAttemptResponse startOrResume(UUID assignmentId, UUID studentId) {
         var assignment = loadAssignment(assignmentId, true);
         assertStudentMayAccess(assignment, studentId);
+        // Share the root-test lock with self-practice and confirmed Tutor creation.
+        jdbc.queryForList("select t.id from tests t join test_versions v on v.test_id=t.id where v.id=? for update of t",assignment.testVersionId());
         var now = now();
         assertWithinAssignmentWindow(assignment, now);
 
@@ -215,7 +217,7 @@ public class StudentReadingDeliveryService {
         var active = jdbc.query("""
                 select id from public.test_attempts
                 where test_version_id = ? and student_id = ?
-                  and attempt_origin = 'SELF_PRACTICE' and status = 'IN_PROGRESS'
+                  and attempt_origin = 'SELF_PRACTICE' and adaptive_recommendation_id is null and metadata->>'tutorProposalId' is null and status = 'IN_PROGRESS'
                 order by started_at desc limit 1
                 """, (rs, ignored) -> rs.getObject("id", UUID.class), testVersionId, studentId);
         if (!active.isEmpty()) {
@@ -227,7 +229,7 @@ public class StudentReadingDeliveryService {
 
         Integer used = jdbc.queryForObject("""
                 select count(*) from public.test_attempts
-                where test_version_id = ? and student_id = ? and attempt_origin = 'SELF_PRACTICE'
+                where test_version_id = ? and student_id = ? and attempt_origin = 'SELF_PRACTICE' and adaptive_recommendation_id is null and metadata->>'tutorProposalId' is null
                 """, Integer.class, testVersionId, studentId);
         var now = now();
         var expiresAt = now.plusMinutes(Math.max(1, version.durationMinutes()));
@@ -241,6 +243,73 @@ public class StudentReadingDeliveryService {
                 """, UUID.class, version.id(), studentId, attemptNo, now, expiresAt, now,
                 Math.max(1, version.durationMinutes()) * 60L);
         return attemptPayload(loadAttempt(attemptId, studentId, false));
+    }
+
+    @Transactional
+    public UUID startAdaptivePractice(UUID version, UUID student, UUID recommendation, String group,
+                                     List<String> questionKeys, int minutes) {
+        var versions=jdbc.queryForList("""
+                select v.id from test_versions v join tests t on t.current_published_version_id=v.id
+                where v.id=? and t.status='PUBLISHED' and v.primary_skill='READING' for update of t
+                """,UUID.class,version);
+        if(versions.isEmpty()) throw new ConflictException("Đề nguồn không còn được xuất bản");
+        var actual=jdbc.query("""
+                select q.question_key from test_version_questions q join test_version_question_groups g on g.id=q.group_id
+                where q.test_version_id=? and g.group_key=? order by q.question_no
+                """,(rs,i)->rs.getString(1),version,group);
+        if(actual.isEmpty() || !actual.equals(questionKeys)) throw new ConflictException("Nhóm câu không còn phù hợp; hãy cập nhật đề xuất");
+        var now=now();
+        UUID attempt=jdbc.queryForObject("""
+                insert into test_attempts(test_version_id,student_id,attempt_no,status,attempt_origin,
+                  adaptive_recommendation_id,started_at,expires_at,last_saved_at,metadata,paused_remaining_seconds)
+                values(?,?,1,'IN_PROGRESS','SELF_PRACTICE',?,?,?,?,cast(? as jsonb),?) returning id
+                """,UUID.class,version,student,recommendation,now,now.plusMinutes(minutes),now,
+                json(Map.of("adaptiveDurationSeconds",minutes*60)),minutes*60L);
+        for(String key:actual) jdbc.update("insert into test_attempt_question_selections values(?,?)",attempt,key);
+        return attempt;
+    }
+
+    private java.util.Set<String> selection(UUID attempt) {
+        return new java.util.HashSet<>(jdbc.query("select question_key from test_attempt_question_selections where attempt_id=?",(rs,i)->rs.getString(1),attempt));
+    }
+
+    /** Uses the existing micro-practice pipeline with no fabricated Adaptive recommendation FK. */
+    @Transactional
+    public UUID startTutorPractice(UUID version,UUID student,UUID proposal,String group,List<String> keys,int minutes,String kind) {
+        jdbc.queryForList("select t.id from tests t join test_versions v on v.test_id=t.id where v.id=? for update of t",version);
+        var previous=jdbc.queryForList("select id,test_version_id from test_attempts where student_id=? and metadata->>'tutorProposalId'=?",student,proposal.toString());
+        if(!previous.isEmpty()) {
+            UUID id=(UUID)previous.getFirst().get("id");
+            if(!version.equals(previous.getFirst().get("test_version_id"))||!selection(id).equals(new java.util.HashSet<>(keys)))throw new ConflictException("Mã thao tác đã dùng cho bài luyện khác.");
+            return id;
+        }
+        if(minutes<1||minutes>60||keys.isEmpty()||keys.size()>40)throw new ConflictException("Phạm vi bài luyện chưa hợp lệ.");
+        Boolean active=jdbc.queryForObject("""
+                select exists(select 1 from test_attempts a join test_versions av on av.id=a.test_version_id
+                  join test_versions wanted on wanted.test_id=av.test_id
+                  where wanted.id=? and a.student_id=? and a.status='IN_PROGRESS')
+                """,Boolean.class,version,student);
+        if(Boolean.TRUE.equals(active))throw new ConflictException("Bạn đang làm bài cùng nguồn; hãy hoàn tất trước khi tạo bài luyện.");
+        UUID id=startAdaptivePractice(version,student,null,group,keys,minutes);
+        jdbc.update("update test_attempts set metadata=metadata||cast(? as jsonb) where id=?",json(Map.of("tutorProposalId",proposal,"tutorPracticeKind",kind)),id);
+        return id;
+    }
+
+    private List<ReadingAutoGrader.QuestionDefinition> definitions(AttemptContext attempt) {
+        var keys=selection(attempt.id());
+        return definitions(attempt.testVersionId()).stream().filter(q->keys.isEmpty() || keys.contains(q.questionKey())).toList();
+    }
+
+    private List<Map<String,Object>> selectedSections(AttemptContext attempt) {
+        var sections=studentSections(attempt.testVersionId(),!"IN_PROGRESS".equals(attempt.status()) && attempt.showResultAfterSubmit());
+        var keys=selection(attempt.id());
+        if(keys.isEmpty()) return sections;
+        for(var section:sections) {
+            var groups=list(section,"questionGroups");
+            for(var group:groups) list(group,"questions").removeIf(q->!keys.contains(q.get("key")));
+            groups.removeIf(g->list(g,"questions").isEmpty());
+        }
+        return sections.stream().filter(s->!list(s,"questionGroups").isEmpty()).toList();
     }
 
     public StudentReadingAttemptResponse getAttempt(UUID attemptId, UUID studentId) {
@@ -359,7 +428,7 @@ public class StudentReadingDeliveryService {
             throw new BusinessRuleException("Đã hết thời gian làm bài; bài đã được chấm với các đáp án đã lưu");
         }
 
-        var questions = definitions(attempt.testVersionId()).stream()
+        var questions = definitions(attempt).stream()
                 .collect(Collectors.toMap(ReadingAutoGrader.QuestionDefinition::questionKey, value -> value));
         var seen = new java.util.HashSet<String>();
         for (var response : request.responses()) {
@@ -427,9 +496,14 @@ public class StudentReadingDeliveryService {
     }
 
     private ReadingAttemptGradedEvent gradedEvent(AttemptContext attempt) {
+        String evidenceSource = jdbc.queryForObject("""
+                select case when metadata->>'adaptiveEvidenceSource' in ('PLACEMENT', 'MOCK_TEST')
+                            then metadata->>'adaptiveEvidenceSource' else 'PRACTICE' end
+                  from public.test_attempts where id = ?
+                """, String.class, attempt.id());
         var responses = storedResponses(attempt.id()).stream()
                 .collect(Collectors.toMap(StoredResponse::questionKey, value -> value));
-        var evidence = definitions(attempt.testVersionId()).stream().map(question -> {
+        var evidence = definitions(attempt).stream().map(question -> {
             var response = responses.get(question.questionKey());
             boolean answered = response != null && !grader.normalizedValues(response.answer()).isEmpty();
             return new ReadingAttemptGradedEvent.QuestionEvidence(
@@ -439,7 +513,7 @@ public class StudentReadingDeliveryService {
         }).toList();
         return new ReadingAttemptGradedEvent(
                 attempt.id(), attempt.studentId(), attempt.testVersionId(), attempt.skill(),
-                attempt.title(), attempt.submittedAt(), evidence
+                attempt.title(), attempt.submittedAt(), evidence, evidenceSource
         );
     }
 
@@ -488,7 +562,7 @@ public class StudentReadingDeliveryService {
     }
 
     private void finalizeAttempt(AttemptContext attempt, String finalStatus) {
-        var definitions = definitions(attempt.testVersionId());
+        var definitions = definitions(attempt);
         var rawResponses = storedResponses(attempt.id());
         var slots = grader.multipleAnswerSlots(definitions, rawResponses.stream()
                 .collect(Collectors.toMap(StoredResponse::questionKey, StoredResponse::answer)));
@@ -548,7 +622,7 @@ public class StudentReadingDeliveryService {
     }
 
     private ReadingAttemptResultResponse result(AttemptContext attempt, boolean privileged) {
-        var definitions = definitions(attempt.testVersionId());
+        var definitions = definitions(attempt);
         var responses = storedResponses(attempt.id()).stream()
                 .collect(Collectors.toMap(StoredResponse::questionKey, value -> value));
         BigDecimal maxScore = definitions.stream().map(ReadingAutoGrader.QuestionDefinition::maxScore)
@@ -602,13 +676,14 @@ public class StudentReadingDeliveryService {
                 attempt.startedAt(), attempt.expiresAt(), effectiveRemainingSeconds(attempt),
                 attempt.mode(), Math.max(0, fullDurationSeconds(attempt) - effectiveRemainingSeconds(attempt)),
                 attempt.title(), attempt.description(), attempt.showResultAfterSubmit(),
-                studentSections(attempt.testVersionId(), !"IN_PROGRESS".equals(attempt.status()) && attempt.showResultAfterSubmit()), savedResponseDtos(storedResponses(attempt.id())),
+                selectedSections(attempt), savedResponseDtos(storedResponses(attempt.id())),
                 annotations(attempt.id()),
                 attempt.autoScore(), attempt.finalScore(),
                 jdbc.queryForObject("select (metadata->>'listeningReviewSeconds')::integer from public.test_attempts where id = ?",
                         Integer.class, attempt.id()),
                 Boolean.TRUE.equals(jdbc.queryForObject("select coalesce((metadata->>'listeningAudioFinished')::boolean, false) from public.test_attempts where id = ?", Boolean.class, attempt.id())),
-                attempt.assignmentId() != null && attempt.courseId() == null
+                attempt.assignmentId() != null && attempt.courseId() == null,
+                !selection(attempt.id()).isEmpty()
         );
     }
 
@@ -1071,7 +1146,7 @@ public class StudentReadingDeliveryService {
                   assignment.opens_at, assignment.closes_at,
                   coalesce(assignment.max_attempts, 32767) max_attempts,
                   case when assignment.audience='SYSTEM' then 'EXAM' else coalesce(assignment.mode::text, attempt.metadata->>'timerMode', 'PRACTICE') end mode,
-                  coalesce(assignment.duration_seconds, (attempt.metadata->>'listeningDurationSeconds')::integer) duration_seconds,
+                  coalesce(assignment.duration_seconds, (attempt.metadata->>'adaptiveDurationSeconds')::integer, (attempt.metadata->>'listeningDurationSeconds')::integer) duration_seconds,
                   coalesce(assignment.show_result_after_submit, true) show_result_after_submit,
                   assignment.archived_at,
                   version.title, version.description, version.duration_minutes, version.primary_skill

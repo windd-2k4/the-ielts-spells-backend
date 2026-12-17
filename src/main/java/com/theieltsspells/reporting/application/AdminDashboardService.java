@@ -370,6 +370,7 @@ public class AdminDashboardService {
                   select attempt.id, attempt.started_at::date activity_date, version.primary_skill::text skill,
                     case
                       when version.primary_skill in ('READING', 'LISTENING')
+                           and attempt.adaptive_recommendation_id is null
                            and maximum.max_score > 0 and coalesce(attempt.final_score, attempt.auto_score) is not null
                         then round(coalesce(attempt.final_score, attempt.auto_score) * 9.0 / maximum.max_score, 2)
                       when version.primary_skill = 'WRITING' then writing.score

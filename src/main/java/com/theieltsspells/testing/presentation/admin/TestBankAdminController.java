@@ -56,8 +56,8 @@ public class TestBankAdminController {
     }
     @PostMapping("/ai-parse")
     @PreAuthorize("@permissionPolicy.has(authentication, 'test.draft.create')")
-    public AiTestParseResponse aiParse(@Valid @RequestBody AiTestParseRequest request) {
-        return aiParserService.parse(request);
+    public AiTestParseResponse aiParse(@AuthenticationPrincipal Jwt jwt,@Valid @RequestBody AiTestParseRequest request) {
+        return aiParserService.parse(UUID.fromString(jwt.getSubject()),request);
     }
     @PutMapping("/{id}")
     @PreAuthorize("@permissionPolicy.has(authentication, 'test.draft.update_own')")

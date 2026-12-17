@@ -47,13 +47,15 @@ public class ZoomWebhookController {
             basic.receive(event.path("event").asText(),event.path("payload").path("object"));
             return Map.of("accepted",true);
         }
-        if(!event.path("event").asText().equals("recording.completed")) return Map.of("accepted",true);
+        String eventName = event.path("event").asText();
+        if(!Set.of("meeting.ended", "recording.completed").contains(eventName)) return Map.of("accepted",true);
         var meeting=event.path("payload").path("object");
         String id=meeting.path("id").asText(), uuid=meeting.path("uuid").asText();
         if(!id.matches("[0-9]{9,12}") || !uuid.matches("[A-Za-z0-9+/=_-]{8,200}")) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Định danh cuộc họp không hợp lệ");
         OffsetDateTime start;
         try { start=OffsetDateTime.parse(meeting.path("start_time").asText()); } catch(Exception e) { throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Thiếu thời gian buổi Zoom"); }
         store.enqueue(id,uuid,start);
+        if (eventName.equals("recording.completed")) store.requestChat(uuid);
         return Map.of("accepted",true);
     }
     private ResponseStatusException unauthorized() { return new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Không xác minh được thông báo Zoom"); }

@@ -102,6 +102,12 @@ public class StudentAdaptiveLearningController {
         return service.startRecommendation(recommendationId, UUID.fromString(jwt.getSubject()));
     }
 
+    @GetMapping("/recommendation-status")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
+    public com.theieltsspells.adaptivelearning.application.AdaptiveRecommendationEngine.Selection selection(@AuthenticationPrincipal Jwt jwt) {
+        return service.selection(UUID.fromString(jwt.getSubject()));
+    }
+
     @GetMapping("/recommendation")
     @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
     @Operation(summary = "Lấy hoạt động học tập thích ứng đang được ưu tiên")

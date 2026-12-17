@@ -107,7 +107,7 @@ class WritingDeliveryIntegrationTest {
         UUID evaluationId = submittedTaskTwo();
         UUID reviewerId = profile("reviewer-during-ai");
         var evaluator = org.mockito.Mockito.mock(com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluator.class);
-        org.mockito.Mockito.when(evaluator.evaluate(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString()))
+        org.mockito.Mockito.when(evaluator.evaluate(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.any(com.theieltsspells.shared.ai.AiBusinessAccess.Call.class)))
                 .thenAnswer(invocation -> {
                     evaluationService.review(evaluationId, review(true), reviewerId);
                     return aiResult();
@@ -124,7 +124,7 @@ class WritingDeliveryIntegrationTest {
     void aiResultIsReleasedAutomaticallyWhileTeacherResultWaitsForPublication() throws Exception {
         UUID evaluationId = submittedTaskTwo();
         var evaluator = org.mockito.Mockito.mock(com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluator.class);
-        org.mockito.Mockito.when(evaluator.evaluate(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString()))
+        org.mockito.Mockito.when(evaluator.evaluate(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.any(com.theieltsspells.shared.ai.AiBusinessAccess.Call.class)))
                 .thenReturn(aiResult());
         worker(evaluator).processNext();
         var evaluation = evaluationService.get(evaluationId);
@@ -145,7 +145,7 @@ class WritingDeliveryIntegrationTest {
     void failedAndInterruptedJobsAreRecoverableAndProviderDetailsStayPrivate() throws Exception {
         UUID id = submittedTaskTwo();
         var evaluator = org.mockito.Mockito.mock(com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluator.class);
-        org.mockito.Mockito.when(evaluator.evaluate(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString()))
+        org.mockito.Mockito.when(evaluator.evaluate(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.any(com.theieltsspells.shared.ai.AiBusinessAccess.Call.class)))
                 .thenThrow(new IllegalStateException("provider-secret-must-not-leak"));
         var worker = worker(evaluator);
         worker.processNext();
@@ -177,10 +177,12 @@ class WritingDeliveryIntegrationTest {
         assertEquals(before.courseCount(), options.courseCount());
     }
 
+    @org.springframework.beans.factory.annotation.Autowired com.theieltsspells.shared.ai.AiAssessmentJobs aiJobs;
+
     private com.theieltsspells.writingevaluation.application.WritingEvaluationWorker worker(
             com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluator evaluator) {
         return new com.theieltsspells.writingevaluation.application.WritingEvaluationWorker(jdbc, objectMapper, evaluator, transactionManager,
-                new com.theieltsspells.notification.WritingNotificationService(jdbc));
+                new com.theieltsspells.notification.WritingNotificationService(jdbc), aiJobs);
     }
 
     private com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluator.Result aiResult() {

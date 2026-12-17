@@ -27,14 +27,18 @@ import java.util.*;
 @Transactional(readOnly = true)
 public class AdaptiveStudioService {
     private final JdbcTemplate jdbc;
+    private final MasteryPolicies policies;
+    private final AssessmentPolicy assessment;
     private final ObjectMapper mapper;
     private final AdaptiveReadingPractice testing;
 
     public Policy policy() {
-        return new Policy(MasteryUpdatePolicy.MODEL_VERSION, MasteryUpdatePolicy.MASTERY_THRESHOLD,
-                MasteryUpdatePolicy.retainedWeight(), MasteryUpdatePolicy.evidenceWeight(), 10,
-                "Ưu tiên mastery thấp nhất dưới ngưỡng; cùng mastery chọn priority học liệu cao hơn, rồi học liệu được tạo trước.",
-                false, false);
+        return new Policy(policies.activeVersion(), MasteryUpdatePolicy.MASTERY_THRESHOLD,
+                policies.active().algorithm().equals("v1") ? MasteryUpdatePolicy.retainedWeight() : null,
+                policies.active().algorithm().equals("v1") ? MasteryUpdatePolicy.evidenceWeight() : null, policies.active().supportCap(),
+                "Điểm ưu tiên = mức yếu đã đủ bằng chứng × trọng số tác động + điểm ôn lại cho kiến thức đã đạt. Sơ bộ dùng ngân sách bổ sung bằng chứng; không dùng tiên quyết.",
+                false, false, mapper.convertValue(policies.active(),new TypeReference<Map<String,Object>>() {}),
+                "EVIDENCE_SUPPORT_NOT_CALIBRATED",2,jdbc.queryForList("select version from adaptive_mastery_policies order by version",String.class),assessment.confirmation(),assessment.version());
     }
 
     @Transactional
@@ -163,7 +167,7 @@ public class AdaptiveStudioService {
         String placeholders = String.join(",", Collections.nCopies(learners.size(), "?"));
         return jdbc.query("select * from adaptive_learner_knowledge_states where learner_id in (" + placeholders + ") order by learner_id,component_code",
                 (rs, ignored) -> new MatrixState(rs.getObject("learner_id", UUID.class), rs.getString("component_code"), rs.getBigDecimal("mastery_probability"),
-                        rs.getBigDecimal("confidence"), rs.getInt("evidence_count"), rs.getInt("correct_count"), rs.getObject("last_evidence_at", OffsetDateTime.class)), learners.toArray());
+                        rs.getBigDecimal("confidence"), rs.getInt("evidence_count"), rs.getInt("correct_count"), rs.getObject("last_evidence_at", OffsetDateTime.class),rs.getString("model_version"),assessment.confirmation()), learners.toArray());
     }
 
     public PageResponse<Evidence> evidence(UUID learner, String component, Boolean correct, int page, int size) {
@@ -175,7 +179,7 @@ public class AdaptiveStudioService {
                 select event.attempt_id,(event.payload->>'testVersionId')::uuid version_id,event.payload->>'title' title,
                   evidence->>'questionKey' question_key,evidence->>'questionType' question_type,
                   evidence->>'answered' answered,evidence->>'correct' correct,
-                  coalesce(explicit.component_code,fallback.component_code) component_code,event.occurred_at
+                  coalesce(explicit.component_code,fallback.component_code) component_code,event.occurred_at,event.source
                 from adaptive_learning_events event
                 cross join lateral jsonb_array_elements(event.payload->'evidence') evidence
                 left join adaptive_question_knowledge_mappings explicit on explicit.test_version_id=(event.payload->>'testVersionId')::uuid
@@ -185,7 +189,7 @@ public class AdaptiveStudioService {
                 (rs, ignored) -> new Evidence(rs.getObject("attempt_id", UUID.class), rs.getObject("version_id", UUID.class), rs.getString("title"),
                         rs.getString("question_key"), rs.getString("question_type"), rs.getString("component_code"),
                         rs.getString("correct") == null ? null : Boolean.valueOf(rs.getString("correct")), Boolean.parseBoolean(rs.getString("answered")),
-                        rs.getObject("occurred_at", OffsetDateTime.class)));
+                        rs.getObject("occurred_at", OffsetDateTime.class),rs.getString("source")));
     }
 
     public PageResponse<Decision> decisions(UUID learner, String status, int page, int size) {
@@ -204,7 +208,7 @@ public class AdaptiveStudioService {
                         rs.getBigDecimal("mastery_at_decision"), rs.getBigDecimal("confidence_at_decision"), rs.getObject("duration_minutes", Integer.class),
                         rs.getString("difficulty"), rs.getObject("source_attempt_id", UUID.class), rs.getObject("practice_attempt_id", UUID.class),
                         rs.getObject("created_at", OffsetDateTime.class), rs.getObject("accepted_at", OffsetDateTime.class), rs.getObject("completed_at", OffsetDateTime.class),
-                        rs.getBigDecimal("mastery_before"), rs.getBigDecimal("mastery_after"), rs.getObject("current_priority", Integer.class)));
+                        rs.getBigDecimal("mastery_before"), rs.getBigDecimal("mastery_after"), rs.getObject("current_priority", Integer.class),rs.getObject("confirmation_evidence_threshold",Integer.class),rs.getObject("evidence_count_after",Integer.class),rs.getString("assessment_policy_version"),rs.getObject("evidence_count_at_decision",Integer.class),readMap(rs.getString("reason_details"))));
     }
 
     public Simulation simulate(SimulationRequest request) {
@@ -213,21 +217,33 @@ public class AdaptiveStudioService {
         var titles = jdbc.query("select title from adaptive_content_mappings where component_code=? and active order by priority desc,created_at limit 1",
                 (rs, ignored) -> rs.getString(1), request.componentCode());
         var steps = new ArrayList<SimulationStep>();
-        BigDecimal mastery = request.initialMastery(); int count = request.initialEvidenceCount();
-        steps.add(step(0, null, mastery, count, active && !titles.isEmpty()));
-        for (boolean correct : request.answers()) {
-            mastery = MasteryUpdatePolicy.update(mastery, correct); count++;
-            steps.add(step(steps.size(), correct, mastery, count, active && !titles.isEmpty()));
+        String version=request.modelVersion()==null ? policies.activeVersion() : request.modelVersion();
+        var policy=policies.get(version);
+        var recent=request.initialRecentOutcomes()==null ? List.<Boolean>of() : request.initialRecentOutcomes();
+        if (policy.algorithm().equals("v2") && recent.size()!=Math.min(request.initialEvidenceCount(),policy.recentWindow()))
+            throw new ConflictException("Cần cung cấp đúng cửa sổ kết quả gần đây để mô phỏng v2");
+        if (request.questionTypes()!=null && request.questionTypes().size()!=request.answers().size())
+            throw new ConflictException("Mỗi đáp án cần một dạng câu tương ứng");
+        var state=new com.theieltsspells.adaptivelearning.domain.MasteryKernel.State(request.initialMastery(),request.initialEvidenceCount(),0,recent);
+        steps.add(step(0,null,state,policy,active && !titles.isEmpty()));
+        for (int i=0;i<request.answers().size();i++) {
+            boolean correct=request.answers().get(i);
+            String type=request.questionTypes()==null ? "UNSPECIFIED" : request.questionTypes().get(i);
+            state=com.theieltsspells.adaptivelearning.domain.MasteryKernel.update(policy,state,type,true,correct);
+            steps.add(step(steps.size(),correct,state,policy,active && !titles.isEmpty()));
         }
-        return new Simulation(MasteryUpdatePolicy.MODEL_VERSION, MasteryUpdatePolicy.MASTERY_THRESHOLD,
-                MasteryUpdatePolicy.retainedWeight(), MasteryUpdatePolicy.evidenceWeight(), steps,
-                titles.isEmpty() ? null : titles.getFirst(), active,
-                "Chỉ mô phỏng cập nhật của đơn vị kiến thức đã chọn. Đề xuất thật còn so sánh các đơn vị kiến thức khác và kiểm tra nội dung tại lúc bắt đầu. Quan hệ tiên quyết chưa tham gia xếp hạng.");
+        return new Simulation(version,MasteryUpdatePolicy.MASTERY_THRESHOLD,
+                policy.algorithm().equals("v1") ? MasteryUpdatePolicy.retainedWeight() : null,
+                policy.algorithm().equals("v1") ? MasteryUpdatePolicy.evidenceWeight() : null, steps,
+                titles.isEmpty() ? null : titles.getFirst(),active,
+                "Chung kernel với engine và tính lại. Chỉ số hỗ trợ bằng chứng không phải xác suất hiệu chuẩn. Dưới 2 câu chưa đánh giá. Không quy đổi mastery thành band.");
     }
 
-    private SimulationStep step(int index, Boolean correct, BigDecimal mastery, int count, boolean mapped) {
-        return new SimulationStep(index, correct, mastery, MasteryUpdatePolicy.confidence(count), count,
-                count > 0 && mapped && mastery.compareTo(MasteryUpdatePolicy.MASTERY_THRESHOLD) < 0);
+    private SimulationStep step(int index,Boolean correct,com.theieltsspells.adaptivelearning.domain.MasteryKernel.State state,
+            com.theieltsspells.adaptivelearning.domain.MasteryKernel.Policy policy,boolean mapped) {
+        return new SimulationStep(index,correct,state.mastery(),
+                com.theieltsspells.adaptivelearning.domain.MasteryKernel.support(policy,state),state.count(),
+                mapped && com.theieltsspells.adaptivelearning.domain.AssessmentRules.eligible(state.mastery().doubleValue(),state.count(),assessment.confirmation(),policy.algorithm().equals("v1") ? 1 : 2),assessment.confirmation());
     }
 
     @Transactional

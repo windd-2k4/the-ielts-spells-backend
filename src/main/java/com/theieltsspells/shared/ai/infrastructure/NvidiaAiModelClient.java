@@ -35,6 +35,13 @@ public class NvidiaAiModelClient extends AbstractHttpAiModelClient implements Ai
         return verifyModels(properties.getNvidia().getBaseUrl(),headers,false);
     }
 
+    @Override public boolean supportsExplicitCredentials() { return true; }
+        @Override public boolean supportsTextStreaming() { return !provider().custom(); }
+        @Override public com.theieltsspells.shared.ai.AiGenerationResult stream(String model,com.theieltsspells.shared.ai.AiChatRequest request,String key,
+                com.theieltsspells.shared.ai.AiCancellation cancellation,com.theieltsspells.shared.ai.AiTextStream listener) {
+            return AiHttpTextStream.execute(objectMapper,provider(),properties.getNvidia().getBaseUrl(),model,key,request,cancellation,listener);
+        }
+
     @Override
     public boolean isConfigured() {
         return !properties.getNvidia().getApiKey().isBlank();
@@ -83,7 +90,7 @@ public class NvidiaAiModelClient extends AbstractHttpAiModelClient implements Ai
                 throw new AiProviderException(AiProviderException.Kind.INVALID_RESPONSE,
                         "NVIDIA response has no content");
             }
-            return new AiGenerationResult(provider(), model, content);
+            return new AiGenerationResult(provider(), model, content,AiGenerationResult.tokens(response.get("usage"),"prompt_tokens"),AiGenerationResult.tokens(response.get("usage"),"completion_tokens"));
         } catch (AiProviderException exception) {
             throw exception;
         } catch (RestClientException exception) {

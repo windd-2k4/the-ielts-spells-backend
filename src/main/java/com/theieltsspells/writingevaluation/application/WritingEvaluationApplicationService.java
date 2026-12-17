@@ -43,6 +43,7 @@ public class WritingEvaluationApplicationService {
     private final ObjectMapper objectMapper;
     private final com.theieltsspells.notification.WritingNotificationService notifications;
     private final com.theieltsspells.academic.application.AcademicMembershipService memberships;
+    private final com.theieltsspells.shared.ai.AiAssessmentJobs aiJobs;
 
     @EventListener
     @Transactional(propagation = org.springframework.transaction.annotation.Propagation.MANDATORY)
@@ -60,6 +61,8 @@ public class WritingEvaluationApplicationService {
                   'ielts-writing-public-may-2023-v1', 'writing-evaluator-v3')
                 on conflict (test_attempt_response_id) where test_attempt_response_id is not null do nothing
                 """, source.responseId(), source.taskType(), source.essayText(), json(source.taskContext()), "NOT_ELIGIBLE");
+        var context=jdbc.queryForMap("select e.id,r.attempt_id from writing_evaluations e join test_attempt_responses r on r.id=e.test_attempt_response_id where r.id=?",source.responseId());
+        aiJobs.register((UUID)context.get("id"),(UUID)context.get("attempt_id"),studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.WRITING,false);
     }
 
     @Transactional
@@ -97,6 +100,7 @@ public class WritingEvaluationApplicationService {
                 order by evaluation.created_at for update of evaluation
                 """, UUID.class, attemptId);
         if (requestable.isEmpty()) return 0;
+        requestable.forEach(id->aiJobs.register(id,attemptId,studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.WRITING,false));
         access.consume(studentId,com.theieltsspells.identity.StudentPlanService.Feature.WRITING_EVALUATION,attemptId);
         return jdbc.update("""
                 update public.writing_evaluations evaluation set status='QUEUED', error_message=null, ai_requested_at=now(), updated_at=now()
@@ -124,6 +128,7 @@ public class WritingEvaluationApplicationService {
                 where id=? and status='FAILED'
                 """, id);
         if (updated != 1) throw new ConflictException("Chỉ có thể thử lại bài AI chấm lỗi");
+        aiJobs.register(id,evaluation.attemptId(),evaluation.studentId(),com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.WRITING,true);
         return get(id, teacherId, globalScope);
     }
 

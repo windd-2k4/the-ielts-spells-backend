@@ -1,0 +1,586 @@
+{
+  "snapshot": "rc6",
+  "screenshots": [
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-actual-mast-78d13-eason-and-System-multi-turn__adaptive-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-actual-mast-78d13-eason-and-System-multi-turn/adaptive-desktop.png",
+      "sha256": "d11d4b590f4cbbef6313818b8a7ead4b6f5522528ba319b29ceca78221c83096",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-actual-mast-78d13-eason-and-System-multi-turn__adaptive-knowledge.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-actual-mast-78d13-eason-and-System-multi-turn/adaptive-knowledge.png",
+      "sha256": "a1c2b836fc0d6a48499f88939b9917116befcaa4a780a70b19c79019f5b27d8a",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-actual-mast-78d13-eason-and-System-multi-turn__adaptive-recommendation.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-actual-mast-78d13-eason-and-System-multi-turn/adaptive-recommendation.png",
+      "sha256": "28d17d34797a6ce2c7349037ad06b89ba60b87b4e3fbcde6323819022b608393",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery__adaptive-empty.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery/adaptive-empty.png",
+      "sha256": "14e822f76eddb4ff8fbfd679738d26a898a54f776c09f152ac7d3212522a9b52",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery__adaptive-error.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery/adaptive-error.png",
+      "sha256": "ded631cd12c442b4a4e4113e1dcbc87ed6948a93a12f6f79546655cb1ee00929",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery__adaptive-mobile-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery/adaptive-mobile-dark.png",
+      "sha256": "839d826371a78e4f6d451a36993cfcf0e6a041f9f4f4db91f7129f1efbc85837",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery__adaptive-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-empty-state-9d256-ile-dark-and-error-recovery/adaptive-mobile.png",
+      "sha256": "6c61177b0e97540a86cbf8c4317ba732e3b86d7678f0b223bcd25701f3aefbf7",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-existing-pr-50188-generate-uses-fresh-context__adaptive-refreshed.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-existing-pr-50188-generate-uses-fresh-context/adaptive-refreshed.png",
+      "sha256": "f626d1fa0030fe81e66dca4929b4b3266095f8b43fce2c7b222690719abfbc94",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "adaptive__artifacts__tutor-adaptive-ownership-a-59c38-cannot-replay-or-regenerate__adaptive-quota.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/adaptive/artifacts/tutor-adaptive-ownership-a-59c38-cannot-replay-or-regenerate/adaptive-quota.png",
+      "sha256": "bf86e0cb40e46895f968bc1fc265ba56ea627da2e32e12b3c3eca5f827df06e8",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "analysis__artifacts__tutor-analysis-ownership-r-8e886-recoverable-request-failure__analysis-error.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/analysis/artifacts/tutor-analysis-ownership-r-8e886-recoverable-request-failure/analysis-error.png",
+      "sha256": "722efbbd226ef205ab440df9c53097bc3489fe947ba81686f4da35023d424bba",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "analysis__artifacts__tutor-analysis-range-empty-3095f-ates-retain-backend-metrics__analysis-empty.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/analysis/artifacts/tutor-analysis-range-empty-3095f-ates-retain-backend-metrics/analysis-empty.png",
+      "sha256": "432082b7aac45da792b8a92bbb0f0b23de92bbfbeccf40027df01fb57635f487",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "analysis__artifacts__tutor-analysis-range-empty-3095f-ates-retain-backend-metrics__analysis-mobile-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/analysis/artifacts/tutor-analysis-range-empty-3095f-ates-retain-backend-metrics/analysis-mobile-dark.png",
+      "sha256": "f8b5f23140d32e1c0b604dd425925d552a3a30cf84c4da083602b4a97545c4f9",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "analysis__artifacts__tutor-analysis-range-empty-3095f-ates-retain-backend-metrics__analysis-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/analysis/artifacts/tutor-analysis-range-empty-3095f-ates-retain-backend-metrics/analysis-mobile.png",
+      "sha256": "dfd649cfe0516750494828d0a045ac2b7774ddc52e3624768345f57621ac72e1",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "analysis__artifacts__tutor-analysis-structured--a8b08-tion-and-consent-gated-chat__analysis-chart.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/analysis/artifacts/tutor-analysis-structured--a8b08-tion-and-consent-gated-chat/analysis-chart.png",
+      "sha256": "59cca73690c140efa769471d4a3bbfed232a79e4fd538251c2854fb8065eb765",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "analysis__artifacts__tutor-analysis-structured--a8b08-tion-and-consent-gated-chat__analysis-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/analysis/artifacts/tutor-analysis-structured--a8b08-tion-and-consent-gated-chat/analysis-desktop.png",
+      "sha256": "9d64c6484b74d9aa9f1c97e734e965ee9df1cec5cb4267d01815fdb08634da2c",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Context-owne-e6e62-der-failures-quota-and-Stop__context-quota-state.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Context-owne-e6e62-der-failures-quota-and-Stop/context-quota-state.png",
+      "sha256": "0fbe3f1764cc10a800ff733eb2d95a86b63d8ecca0f0144176dccdc2ba587cbc",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Listening-tr-94e4b-Speaking-published-feedback__context-sidebar-mobile-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Listening-tr-94e4b-Speaking-published-feedback/context-sidebar-mobile-dark.png",
+      "sha256": "bc16941a4ff55c7d179e810e467238288a7960b06a61434d6528d23a00a9d550",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Listening-tr-94e4b-Speaking-published-feedback__context-sidebar-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Listening-tr-94e4b-Speaking-published-feedback/context-sidebar-mobile.png",
+      "sha256": "350fb874e0d8b02eebd52bfaf96b8d7c889ad3d72b079562c0408e573c88fe15",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Listening-tr-94e4b-Speaking-published-feedback__listening-sidebar.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Listening-tr-94e4b-Speaking-published-feedback/listening-sidebar.png",
+      "sha256": "3a171cde02509804cee75c96a45f56f47f99cf2673f4d30f59c04672840af39d",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Listening-tr-94e4b-Speaking-published-feedback__speaking-sidebar.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Listening-tr-94e4b-Speaking-published-feedback/speaking-sidebar.png",
+      "sha256": "09971ea7e9a77469ee1a309a359ddb7a1b26713ce316aef31886dc0e36fe2f6f",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Listening-tr-94e4b-Speaking-published-feedback__writing-sidebar.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Listening-tr-94e4b-Speaking-published-feedback/writing-sidebar.png",
+      "sha256": "ef204f9f00569b31495e6a8497b5b86fc4bc1516ccd449cb2d14791455727a0d",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Mistake-Note-1d343-uestion-in-the-shared-Tutor__mistake-notebook-sidebar.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Mistake-Note-1d343-uestion-in-the-shared-Tutor/mistake-notebook-sidebar.png",
+      "sha256": "cdacd28c659228ddd6bdee7d205ef61c2d64cb5ea528f20d4b45242f9f436ce5",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Reading-revi-4ab88-witch-and-workspace-refresh__context-workspace-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Reading-revi-4ab88-witch-and-workspace-refresh/context-workspace-desktop.png",
+      "sha256": "11f200a880284bb2f125721e4ad0779bee2f4405fe8e16020a879fd590d653c9",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "context__artifacts__tutor-context-Reading-revi-4ab88-witch-and-workspace-refresh__reading-sidebar-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/context/artifacts/tutor-context-Reading-revi-4ab88-witch-and-workspace-refresh/reading-sidebar-desktop.png",
+      "sha256": "1d9c188abc0a8648ef9a981dbb62375a47bbde58aad34d4d9f5e7b4df9f8360d",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "hybrid__artifacts__hybrid-ai-access-AI-admini-320e8-d-shows-real-usage-metadata__admin-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/hybrid/artifacts/hybrid-ai-access-AI-admini-320e8-d-shows-real-usage-metadata/admin-desktop.png",
+      "sha256": "c7e5d8b860b68d0b3a0b51f3ecedf6be21340ca05c117942bd22505a0bab11b9",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "hybrid__artifacts__hybrid-ai-access-AI-admini-320e8-d-shows-real-usage-metadata__admin-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/hybrid/artifacts/hybrid-ai-access-AI-admini-320e8-d-shows-real-usage-metadata/admin-mobile.png",
+      "sha256": "84bc620345daec211f64ee99bce89ee257db366b1696c4bc7c61811e0a1ce0f6",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "hybrid__artifacts__hybrid-ai-access-student-c-eddcf-redential-revoke-and-delete__student-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/hybrid/artifacts/hybrid-ai-access-student-c-eddcf-redential-revoke-and-delete/student-desktop.png",
+      "sha256": "c25c78e0a96449eee65d9f3015aed6b79314c1299fb346980ed84c5d1c89902b",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "hybrid__artifacts__hybrid-ai-access-student-c-eddcf-redential-revoke-and-delete__student-mobile-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/hybrid/artifacts/hybrid-ai-access-student-c-eddcf-redential-revoke-and-delete/student-mobile-dark.png",
+      "sha256": "afdead246b28880a6f8f8b9e249ac4da400e55c9c33a094fae9bb72f29cc4436",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "hybrid__artifacts__hybrid-ai-access-student-c-eddcf-redential-revoke-and-delete__student-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/hybrid/artifacts/hybrid-ai-access-student-c-eddcf-redential-revoke-and-delete/student-mobile.png",
+      "sha256": "ec1950c4fb46a249a33d11b80b7af0b236b84e9183510a16fa4f64d3947c4046",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Main-sepa-1790f-s-actual-personal-inference__main-connections-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Main-sepa-1790f-s-actual-personal-inference/main-connections-mobile.png",
+      "sha256": "2148465bd55e9514c8fb3609734f5ecedc302084c836dd594174dfb172229f40",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Main-sepa-1790f-s-actual-personal-inference__main-personal-data-consent.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Main-sepa-1790f-s-actual-personal-inference/main-personal-data-consent.png",
+      "sha256": "039aa4e1c7d3536602655281092d7074214eb0e72560ea2b326958f9220c600b",
+      "dimensionsPx": [
+        1366,
+        1718
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Managemen-eff08-k-preserves-Personal-choice__management-inference-statistics.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Managemen-eff08-k-preserves-Personal-choice/management-inference-statistics.png",
+      "sha256": "ae3f787cee11c1d1df7dff2c96258ab5c61fba96e010d6ec0152b856c2d7df65",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Managemen-eff08-k-preserves-Personal-choice__management-rollout-and-usage.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Managemen-eff08-k-preserves-Personal-choice/management-rollout-and-usage.png",
+      "sha256": "dd116e704020cde29676d0292882eaf449056fd65a86ca43c70d2a7de51f38dd",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Mobile-di-076c3-her-owner-has-no-connection__mobile-rollout-blocked.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Mobile-di-076c3-her-owner-has-no-connection/mobile-rollout-blocked.png",
+      "sha256": "159fd61460391a054d9d733bad725934c465d589bed7acd17c35dc06847ff3d7",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Mobile-Fl-dfc1f-ount-source-model-and-quota__mobile-shared-personal-source.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Mobile-Fl-dfc1f-ount-source-model-and-quota/mobile-shared-personal-source.png",
+      "sha256": "0ea3f8e1e08ffd8b4319a376a1d8053efcef82b91191d0d1249a4647749c5889",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Phase-7-F-c13e2-e-quota-and-rollout-failure__mobile-mentor-personal-source.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Phase-7-F-c13e2-e-quota-and-rollout-failure/mobile-mentor-personal-source.png",
+      "sha256": "9f61f7581a605d85b7056626ebdcd5e111a314b8b3a65d209e78d28023bfb7ec",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Phase-7-F-c13e2-e-quota-and-rollout-failure__mobile-mentor-quota-error.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Phase-7-F-c13e2-e-quota-and-rollout-failure/mobile-mentor-quota-error.png",
+      "sha256": "c200eb4c83e149bd46831a761d9a939e4a6a2ce249ce341ae1e986d25c6c2132",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "migration__artifacts__phase7-migration-Phase-7-F-c13e2-e-quota-and-rollout-failure__mobile-mentor-rollout-error.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/migration/artifacts/phase7-migration-Phase-7-F-c13e2-e-quota-and-rollout-failure/mobile-mentor-rollout-error.png",
+      "sha256": "b7e003edee96b3ad218779a6b43761e8d66a3f505c359bd806f2a760546207ce",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-actual-Readin-67f37-wnership-and-source-release__tools-practice-preview.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-actual-Readin-67f37-wnership-and-source-release/tools-practice-preview.png",
+      "sha256": "5c010f4519914cabfdcc9f5671d3e998b8d30f3311e091aae4ed38ba6f63e399",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-actual-Readin-67f37-wnership-and-source-release__tools-practice-result.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-actual-Readin-67f37-wnership-and-source-release/tools-practice-result.png",
+      "sha256": "b067c06b6022e33ddb5f033acdd7192a10b6f471655905d6bab7945fdb44a3ca",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-denied-source-fc711-ion-do-not-create-resources__tools-source-denied.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-denied-source-fc711-ion-do-not-create-resources/tools-source-denied.png",
+      "sha256": "d7cdafe812f5ddccbae2d4e0cae7288a260ef8e531132737191fc4498eb218cb",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-flashcard-use-f94a2-le-dark-and-read-only-tools__tools-mobile-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-flashcard-use-f94a2-le-dark-and-read-only-tools/tools-mobile-dark.png",
+      "sha256": "f01129399ebefb0d4209455b2d18181c34a0827b47470a7dfd577a0d9c334c59",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-flashcard-use-f94a2-le-dark-and-read-only-tools__tools-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-flashcard-use-f94a2-le-dark-and-read-only-tools/tools-mobile.png",
+      "sha256": "7daeaeb8e17b8ba1d6321786def698e7f5ad226d90597fc9ab991ee9d3afd37a",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-1366-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-1366-dark.png",
+      "sha256": "82a4fcae11877c2d06e0fb23ba138286dee9d3a13e15dab49c82b26af6869fba",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-1366-light.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-1366-light.png",
+      "sha256": "55c6a414101f8a4036ae5d2435dfe284cbcec58b1e60d885c1cd0c2f4fa6ceca",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-1440-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-1440-dark.png",
+      "sha256": "ca9fcf5e967be8a9bfabca669d1a2398f741179ca38db11309eb66a627317041",
+      "dimensionsPx": [
+        1440,
+        900
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-1440-light.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-1440-light.png",
+      "sha256": "c7a39e53596eef08eb1647e0267e75a8964fc71c0a9783ef47388513d3f3ea7f",
+      "dimensionsPx": [
+        1440,
+        900
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-390-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-390-dark.png",
+      "sha256": "b7dff2f91bd7f4a0df4b62a32b5412c623cc5a238b7528290aba686a0737b57e",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-390-light.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-390-light.png",
+      "sha256": "d2f2b96552bfbc7ba991041231cca23f889553267b51bf351d297f9056050ec6",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-768-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-768-dark.png",
+      "sha256": "0e64c62842132c6aa24da3ee6ada71917dbfea8471a6ebc9ecb777740a197cca",
+      "dimensionsPx": [
+        768,
+        1024
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review__tutor-768-light.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-Phase-7-real--e0456-nt-keyboard-and-dark-review/tutor-768-light.png",
+      "sha256": "0c6bb2ae2f496725bf1113fad8f3e99088d1df636ca56a10924863d866c881dd",
+      "dimensionsPx": [
+        768,
+        1024
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-real-vocabula-ed154-t-and-ordinary-regeneration__tool-vocabulary-preview.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-real-vocabula-ed154-t-and-ordinary-regeneration/tool-vocabulary-preview.png",
+      "sha256": "68e52d72660b412d80b2a9b5951a3db97696df55b80406a66f84d52b3c0cb946",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-real-vocabula-ed154-t-and-ordinary-regeneration__tools-notebook-saved.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-real-vocabula-ed154-t-and-ordinary-regeneration/tools-notebook-saved.png",
+      "sha256": "7ffcaa65e97293479fe6690cf53c2780b9cdfcdc55ea9d247175bf3191c6aff1",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tools__artifacts__phase7-tools-real-vocabula-ed154-t-and-ordinary-regeneration__tools-vocabulary-receipt.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tools/artifacts/phase7-tools-real-vocabula-ed154-t-and-ordinary-regeneration/tools-vocabulary-receipt.png",
+      "sha256": "4376493229cbdf7d163886f1d7958c2e6a6a25d48c97f6e442e4d8eb84c4aa4e",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tutor__artifacts__tutor-workspace-ordinary-m-df202-on-and-responsive-workspace__chat-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tutor/artifacts/tutor-workspace-ordinary-m-df202-on-and-responsive-workspace/chat-desktop.png",
+      "sha256": "277da775f193aa193a84b81e56fda414a516db673f2ca32555db925f7cd7bd39",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tutor__artifacts__tutor-workspace-ordinary-m-df202-on-and-responsive-workspace__chat-mobile-dark.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tutor/artifacts/tutor-workspace-ordinary-m-df202-on-and-responsive-workspace/chat-mobile-dark.png",
+      "sha256": "aaa9da5a3c8757366c8183fb48ecf5bc9f986490898a7cbdd728fe1daab2a169",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tutor__artifacts__tutor-workspace-ordinary-m-df202-on-and-responsive-workspace__chat-mobile.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tutor/artifacts/tutor-workspace-ordinary-m-df202-on-and-responsive-workspace/chat-mobile.png",
+      "sha256": "d0cf3d8f14ca7905d0e330b219268816fa284b33fb98a90a59925d3e742ba05b",
+      "dimensionsPx": [
+        390,
+        844
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    },
+    {
+      "file": "tutor__artifacts__tutor-workspace-ordinary-m-df202-on-and-responsive-workspace__welcome-desktop.png",
+      "source": ".qa/spellie-phase7/rc6-browsers/tutor/artifacts/tutor-workspace-ordinary-m-df202-on-and-responsive-workspace/welcome-desktop.png",
+      "sha256": "5d3fbdf18ef800acf539c02def2497bbb562d950655704ab936a8968b0284ac7",
+      "dimensionsPx": [
+        1366,
+        768
+      ],
+      "kind": "Actual browser screenshot, synthetic QA account and local provider. Not design mockup."
+    }
+  ],
+  "count": 58
+}

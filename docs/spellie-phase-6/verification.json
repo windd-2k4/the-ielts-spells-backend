@@ -1,0 +1,1908 @@
+{
+  "capturedAt": "2026-12-16T15:46:37.575611+07:00",
+  "environment": "Java 21, disposable PostgreSQL 16 Testcontainers, existing nonfinancial bootstrap, local fake native provider, Chrome headless on local production Main build",
+  "commercialInference": "NOT_RUN",
+  "liveFinancialTransactions": "NOT_RUN",
+  "productionDeployment": "NOT_RUN",
+  "fullSourceVerify": {
+    "status": "BLOCKED",
+    "command": "mvn -f .qa/spellie-phase6-build/pom.xml verify",
+    "reason": "GoalGapBrowserTests.java:85, existing Tampering constructor requires JdbcTemplate + AdaptiveRecommendationEngine but factory passes JdbcTemplate only. No testExcludes and no edit to that helper.",
+    "log": "logs/verify-all-sources-final.log"
+  },
+  "backendUniqueCases": 250,
+  "backendFailed": 0,
+  "backendSkipped": 0,
+  "backendCases": [
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolCrossUserProposalAndTeacherAuthorityCannotConfirmOrReadPrivateArguments",
+      "status": "PASS",
+      "seconds": "4.553",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolAllowlistAndArgumentSchemaRejectModelForgedConfirmationOwnerAndPriority",
+      "status": "PASS",
+      "seconds": "3.348",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolExistingWordIsKeptWithoutOverwritingTeacherOrLearnerContent",
+      "status": "PASS",
+      "seconds": "4.077",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolExpiredCancelledAndUnknownExecutingOutcomesNeverExecuteAutomatically",
+      "status": "PASS",
+      "seconds": "4.327",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolOwnerWriteAndSuccessReceiptRollbackTogetherThenRequireANewPreviewForRetry",
+      "status": "PASS",
+      "seconds": "6.504",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolChangedAndDeletedReadSourcesMaskHistoryAndNeverReplayPrivateOldData",
+      "status": "PASS",
+      "seconds": "3.719",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolRevisedProposalInvalidatesTheOldConfirmationAndUsesNewCanonicalArguments",
+      "status": "PASS",
+      "seconds": "4.664",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolOrdinaryMarkdownJsonNeverDispatchesAndRegenerateDoesNotCreateNewActions",
+      "status": "PASS",
+      "seconds": "4.783",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolFlashcardEntersTheActualNewCardQueueWithoutAnyFsrsRatingOrScheduleWrite",
+      "status": "PASS",
+      "seconds": "3.771",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolConsentApprovalUnsupportedModelQuotaAndProviderFailuresKeepHybridPolicy",
+      "status": "PASS",
+      "seconds": "6.29",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolAnalysisRawAttemptReferencesBecomeDeniedWhenTheirPublicationIsWithdrawn",
+      "status": "PASS",
+      "seconds": "0.761",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolPracticePreviewShowsWholeGroupCountAndCommitsARealSelectedAttemptWithoutFakeRecommendation",
+      "status": "PASS",
+      "seconds": "5.058",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolCreatedMicroPracticeUsesActualHumanSubmissionPipelineAndCannotBePlacementOrFullResume",
+      "status": "PASS",
+      "seconds": "4.145",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolNativeMultiStepChainPinsCredentialSourceAndIsBoundedWithoutAutonomousWrites",
+      "status": "PASS",
+      "seconds": "8.212",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolDoubleAndConcurrentConfirmationsCreateOneResourceAndRetriesReturnTheDurableReceipt",
+      "status": "PASS",
+      "seconds": "7.517",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolAllRegisteredReadsUseActualOwnerFacadesAndDoNotChangeLearningState",
+      "status": "PASS",
+      "seconds": "1.128",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolReadCallsUseActualOwnerDataAndOnlyInferenceConsumesProviderUsage",
+      "status": "PASS",
+      "seconds": "2.946",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolSourceWithdrawalAndActiveExamBlockConfirmationAndReplayBeforeAnyWrite",
+      "status": "PASS",
+      "seconds": "7.768",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolCredentialRotationStopsContinuationAndPreventsConfirmWithoutFallback",
+      "status": "PASS",
+      "seconds": "4.431",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolStreamingStopDoesNotCreateAnUnconfirmedDomainWrite",
+      "status": "PASS",
+      "seconds": "3.602",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolUnsupportedNativeModelLeavesOrdinaryChatAvailableAndDoesNotReserveInference",
+      "status": "PASS",
+      "seconds": "2.384",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolVocabularyPreviewCancelAndConfirmedOwnerWriteAreRealAndNeverInvokeAnExtraProvider",
+      "status": "PASS",
+      "seconds": "6.539",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolDeletedConversationLeavesCreatedVocabularyAndDurableReceiptIntact",
+      "status": "PASS",
+      "seconds": "3.482",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolPersonalCredentialSourceIsUsedAndConfirmationDoesNotCallTheProviderAgain",
+      "status": "PASS",
+      "seconds": "2.546",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests#toolMistakeReviewUsesReleasedOwnedIncorrectQuestionAndLeavesOldAttemptUntouched",
+      "status": "PASS",
+      "seconds": "4.62",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.tools.LearningToolRegistryTests#strictSchemaRejectsUnknownOwnerPriorityNullAndOversizedArguments",
+      "status": "PASS",
+      "seconds": "0.253",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.tools.LearningToolRegistryTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.tools.LearningToolRegistryTests#disabledToolsAndUnknownModelStayUnavailableWithoutChangingOrdinaryChatCapabilities",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.tools.LearningToolRegistryTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.tools.LearningToolRegistryTests#fixedRegistryContainsFourConfirmedWritesAndNoArbitraryExecutionOrConfirmationTool",
+      "status": "PASS",
+      "seconds": "0.031",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.tools.LearningToolRegistryTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.ModularityTests#verifiesModuleBoundaries",
+      "status": "PASS",
+      "seconds": "15.448",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.ModularityTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests#geminiUsesNativeDeclarationsAndWholeFunctionArguments",
+      "status": "PASS",
+      "seconds": "0.053",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests#duplicateFieldsTrailingJsonOversizedAndNonObjectArgumentsAreRejected",
+      "status": "PASS",
+      "seconds": "0.057",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests#openAiAndNvidiaAssembleArgumentsOnlyAfterACompleteNativeStream",
+      "status": "PASS",
+      "seconds": "0.027",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests#anthropicNativeInputFragmentsAreAssembledAndUnknownUsageStaysNull",
+      "status": "PASS",
+      "seconds": "0.015",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests#nativeMetadataWithoutDeclarationsOrTerminalIsRejected",
+      "status": "PASS",
+      "seconds": "0.032",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests#invalidNativeArgumentFragmentTypesAndFractionalIndicesAreRejected",
+      "status": "PASS",
+      "seconds": "0.031",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.TutorToolTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#preliminaryHighMasteryStillGetsPracticeAndBlanksStaySeparate",
+      "status": "PASS",
+      "seconds": "2.468",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#historicalGradesStartPracticeAndCompletionCloseTheLearningLoop",
+      "status": "PASS",
+      "seconds": "2.357",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#historicalEventPayloadWithoutSourceDefaultsToPractice",
+      "status": "PASS",
+      "seconds": "0.089",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#v2EngineSimulationReplayAndRollbackUseTheSameKernel",
+      "status": "PASS",
+      "seconds": "1.457",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#studioSimulationUsesRealKernelAndDoesNotWriteLearnerData",
+      "status": "PASS",
+      "seconds": "0.226",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#placementRejectsAnotherLearnersAttemptAndWrongVersion",
+      "status": "PASS",
+      "seconds": "0.112",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#priorityUsesImpactThenFallsBackAndReportsExhaustedContent",
+      "status": "PASS",
+      "seconds": "0.242",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#gradedEventIsProcessedOnceAndMistakesAreOwnedByTheLearner",
+      "status": "PASS",
+      "seconds": "0.246",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#teacherOverrideIsCourseScopedLockedAuditedAndCancellable",
+      "status": "PASS",
+      "seconds": "0.99",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#gapUsesOnlyBackendVerifiedSnapshotAndExistingPortalGoal",
+      "status": "PASS",
+      "seconds": "0.082",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#completingAnAlreadyCompletedPlacementTwicePreservesStoredResult",
+      "status": "PASS",
+      "seconds": "0.053",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#interventionAndRecalculationPersistHistoryAndDoNotCountEvidenceTwice",
+      "status": "PASS",
+      "seconds": "0.246",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#placementSourceSurvivesRefreshWithoutDuplicatingEvidence",
+      "status": "PASS",
+      "seconds": "0.204",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#studioQuestionOverridesRestoreFallbackAndRejectUnknownQuestions",
+      "status": "PASS",
+      "seconds": "0.097",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#studentJourneyAndNotebookAreOwnedAndGroupTheWholeEvidenceSet",
+      "status": "PASS",
+      "seconds": "0.276",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#microPracticeDeliversAndGradesOnlyItsPinnedGroup",
+      "status": "PASS",
+      "seconds": "0.454",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#managementMutationsRequireAdminAndValidEvidence",
+      "status": "PASS",
+      "seconds": "0.31",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#studioModelWritesValidateCyclesAndPersistAudit",
+      "status": "PASS",
+      "seconds": "0.118",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#notebookReviewRechecksResultVisibilityAndNeverUpdatesMastery",
+      "status": "PASS",
+      "seconds": "0.193",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#aPublishedMappingWithoutEligibleContentReturnsAnHonestConflict",
+      "status": "PASS",
+      "seconds": "0.099",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#concurrentRefreshKeepsOneActiveAndOneEvidenceEvent",
+      "status": "PASS",
+      "seconds": "1.203",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests#refreshDoesNotExposeGradesUntilTheAssignmentAllowsResults",
+      "status": "PASS",
+      "seconds": "0.134",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.application.AdaptiveLearningIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.AssessmentRulesTests#confirmationIsConfigurableAndSupportLabelsAreNotProbabilities",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.AssessmentRulesTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.AssessmentRulesTests#twoCorrectOpenAnswersArePreliminaryEvenWhenTheScoreExceedsThreshold",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.AssessmentRulesTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.MasteryKernelTests#unansweredDoesNotCountAndStableSequenceHasMoreSupportThanAlternating",
+      "status": "PASS",
+      "seconds": "0.007",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.MasteryKernelTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.MasteryKernelTests#allCorrectAndIncorrectAreBoundedAndMonotonicForFewAndManyAnswers",
+      "status": "PASS",
+      "seconds": "0.079",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.MasteryKernelTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.MasteryKernelTests#adaptiveLearningRateDecaysAndGuessDiscountIsExplicit",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.MasteryKernelTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.MasteryKernelTests#batchingAndSequentialReplayAreIdenticalAndV1RemainsExact",
+      "status": "PASS",
+      "seconds": "0.006",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.MasteryKernelTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.RecommendationPriorityTests#reviewOnlyForConfirmedReachedKnowledgeAndPreliminaryDoesNotPretendWeakness",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.RecommendationPriorityTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.adaptivelearning.domain.RecommendationPriorityTests#weaknessTimesImpactChangesPriority",
+      "status": "PASS",
+      "seconds": "0.003",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.adaptivelearning.domain.RecommendationPriorityTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.AiSourcePolicyTests#preferredPoliciesRequireExplicitPersonalSelectionAndConsent",
+      "status": "PASS",
+      "seconds": "0.01",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.AiSourcePolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.AiSourcePolicyTests#allOfficialFeaturesAlwaysResolveSystemOnly",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.AiSourcePolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.AiSourcePolicyTests#exclusivePoliciesNeverFallBackToAnotherSource",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.AiSourcePolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#ageAndGlobalKillSwitchFailClosed",
+      "status": "PASS",
+      "seconds": "0.071",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#systemPreferredDoesNotUsePersonalWithoutConsentButUsesItAfterConsent",
+      "status": "PASS",
+      "seconds": "1.768",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#invalidPersonalKeyDoesNotAffectAnotherUserOrSystemRoutes",
+      "status": "PASS",
+      "seconds": "0.597",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#parsingErrorsDoNotExposeKeysOrRequestBodies",
+      "status": "PASS",
+      "seconds": "0.044",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#preferredSourceDoesNotRotateCredentialsToEvadeProviderRateLimits",
+      "status": "PASS",
+      "seconds": "0.102",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#providerRateLimitDoesNotFallBackToSystemOrPoisonOtherCredentials",
+      "status": "PASS",
+      "seconds": "0.17",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#consentAndModelAllowlistAreRequiredBeforeNetwork",
+      "status": "PASS",
+      "seconds": "0.082",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#staffCannotReadStudentKeysAndStudentsCannotConfigureAccess",
+      "status": "PASS",
+      "seconds": "0.055",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#actualPersonalInferenceTracksProviderModelSourceAndUsage(CapturedOutput)",
+      "status": "PASS",
+      "seconds": "0.124",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#officialQuotaAllocationCannotBeConsumedBySelfStudy",
+      "status": "PASS",
+      "seconds": "0.086",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#officialExecutionIgnoresPersonalConnectionReferences",
+      "status": "PASS",
+      "seconds": "0.415",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#officialAndExistingSelfStudyFeaturesCannotEnablePersonalPolicy",
+      "status": "PASS",
+      "seconds": "0.063",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#sourceFallbackHonorsTheExistingOperatingPolicy",
+      "status": "PASS",
+      "seconds": "0.412",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#ownerOnlyMetadataAndEncryptedStorage",
+      "status": "PASS",
+      "seconds": "0.118",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#disableAndDeleteRevokePersonalPreferences",
+      "status": "PASS",
+      "seconds": "0.101",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#quotaReservationsSerializeConcurrentRequestsAcrossTransactions",
+      "status": "PASS",
+      "seconds": "0.096",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests#duplicateRequestsAndQuotaDoNotCauseAdditionalCalls",
+      "status": "PASS",
+      "seconds": "0.18",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.HybridAiAccessIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.PersonalAiCipherTests#financialOrSystemSecretsAreNeverFallbackKeys",
+      "status": "PASS",
+      "seconds": "0.011",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.PersonalAiCipherTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.PersonalAiCipherTests#rotationReadsOldKeysAndWritesActiveKey",
+      "status": "PASS",
+      "seconds": "0.006",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.PersonalAiCipherTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.PersonalAiCipherTests#authenticatedEncryptionBindsOwnerConnectionAndProvider",
+      "status": "PASS",
+      "seconds": "0.006",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.PersonalAiCipherTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.PersonalAiTransportTests#secureRequestsAndUnrelatedRoutesContinue",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.PersonalAiTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.PersonalAiTransportTests#productionCannotDisableTransportProtection",
+      "status": "PASS",
+      "seconds": "0.008",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.PersonalAiTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.access.PersonalAiTransportTests#defaultRequiresHttpsAndDoesNotTrustClientForwardedHeader",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.access.PersonalAiTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveSavedGoalsAreOwnerScopedAndInvalidateOldAdvice",
+      "status": "PASS",
+      "seconds": "6.64",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveEvidenceReleaseAndActiveExamBlockBeforeProvider",
+      "status": "PASS",
+      "seconds": "4.74",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveActualMasteryAndStoredReasonAreReadWithoutMutations",
+      "status": "PASS",
+      "seconds": "1.282",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveContextDoesNotContainQuestionsAnswersOrOtherAccountInformation",
+      "status": "PASS",
+      "seconds": "1.238",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveOwnerActivityChangesMasteryThroughExistingEventMechanism",
+      "status": "PASS",
+      "seconds": "0.96",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveMissingDataAndInsufficientEvidenceAreSeparateFromLowMastery",
+      "status": "PASS",
+      "seconds": "0.441",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveRecommendationUpdateIsStaleButWithdrawnEvidenceIsDenied",
+      "status": "PASS",
+      "seconds": "3.383",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveResourcePublicationAndCourseScopeAreRechecked",
+      "status": "PASS",
+      "seconds": "0.687",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveStaleNumericUpdateIsNotRevocationAndRegeneratesFresh",
+      "status": "PASS",
+      "seconds": "4.769",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveConsentApprovalQuotaAndProviderFailuresKeepExistingAccessPolicy",
+      "status": "PASS",
+      "seconds": "5.688",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveCourseRestrictedRecommendationCannotCrossEnrollment",
+      "status": "PASS",
+      "seconds": "0.357",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveContextSwitchPinnedAndCancellationDoNotWriteLearningState",
+      "status": "PASS",
+      "seconds": "0.473",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptivePromptInjectionRemainsDataAndCannotChangeMasteryOrPriority",
+      "status": "PASS",
+      "seconds": "2.839",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveRevisionIgnoresBookkeepingTimestampsButTracksMeaningfulData",
+      "status": "PASS",
+      "seconds": "0.211",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveEvidenceAssignmentReleaseAndEnrollmentCannotBeBypassed",
+      "status": "PASS",
+      "seconds": "0.249",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveKnowledgeRelationshipsAreScopedDescriptiveAndDoNotChangePriority",
+      "status": "PASS",
+      "seconds": "0.312",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveLiveGuardUsesNoGraphOrMasteryProjectionPerDelta",
+      "status": "PASS",
+      "seconds": "2.451",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests#adaptiveOwnerRoleSkillAndMetricForgeryAreDeniedOrIgnored",
+      "status": "PASS",
+      "seconds": "0.384",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.AdaptiveTutorIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationContextWindowTests#userCannotIntroduceSystemRoleAndOversizedLastTurnIsRejected",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationContextWindowTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationContextWindowTests#retainsLatestTurnsWithinByteAndMessageBudgetWithoutExtraInference",
+      "status": "PASS",
+      "seconds": "0.003",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationContextWindowTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#personalKeyRequiresCurrentConsentAndShowsActualSource",
+      "status": "PASS",
+      "seconds": "2.655",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#geminiAndAnthropicStreamingProtocolsUseRealDeltas",
+      "status": "PASS",
+      "seconds": "5.737",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#cancellationPersistsPartialAndStopsAcceptingProviderDeltas",
+      "status": "PASS",
+      "seconds": "3.588",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#quotaKillSwitchApprovalModelAndAgeGatesFailBeforeProvider",
+      "status": "PASS",
+      "seconds": "4.262",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#prematureProviderEofIsInterruptedAndRecoveryReplaysWithoutNewCall",
+      "status": "PASS",
+      "seconds": "1.334",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#timeoutAndStaleWorkerNeverBecomeSuccessfulReplies",
+      "status": "PASS",
+      "seconds": "3.278",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#searchRenameArchiveAndDeleteHaveRealPersistence",
+      "status": "PASS",
+      "seconds": "0.145",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#provider401And429NeverSwitchCredentialsOrProduceCompletedResponses",
+      "status": "PASS",
+      "seconds": "2.631",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#regenerationHasNewGenerationAndPreservesEarlierReplyAndFeedback",
+      "status": "PASS",
+      "seconds": "3.384",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#duplicateAndConcurrentSendDoNotAmplifyCalls",
+      "status": "PASS",
+      "seconds": "3.488",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#ownershipBlocksEveryResourceAndRoleBypass",
+      "status": "PASS",
+      "seconds": "1.492",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#realStreamingMultiTurnPersistenceAndUsage(CapturedOutput)",
+      "status": "PASS",
+      "seconds": "2.928",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests#malformedSelectionAndForgedClientRoleCannotAlterServerFeature",
+      "status": "PASS",
+      "seconds": "1.376",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.ConversationIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisCountsUnknownSeparatelyAndUsesWeightedQuestionAccuracy",
+      "status": "PASS",
+      "seconds": "0.258",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisActiveOtherVersionOfRootTestRemovesHistoricalMetrics",
+      "status": "PASS",
+      "seconds": "0.172",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisCourseAndAssignmentSnapshotsRespectActiveEnrollmentAndPublication",
+      "status": "PASS",
+      "seconds": "0.22",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisMicroPracticeExcludesQuestionsOutsidePersistedSelection",
+      "status": "PASS",
+      "seconds": "0.146",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisCapIsDeclaredAndChartsUseExactlySameSample",
+      "status": "PASS",
+      "seconds": "0.541",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisSourceChangeRedactsHistoryAndBlocksReplayBeforeProvider",
+      "status": "PASS",
+      "seconds": "2.097",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisVocabularyCurrentSnapshotReviewWindowAndOwnership",
+      "status": "PASS",
+      "seconds": "0.184",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisPublishedBandsUseExistingStudentProjectionAndExcludeTeacherDraft",
+      "status": "PASS",
+      "seconds": "0.259",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisAccuracyWeightsQuestionsInsteadOfAveragingAttemptPercentages",
+      "status": "PASS",
+      "seconds": "0.138",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisOwnerRoleAndRangeCannotBeForged",
+      "status": "PASS",
+      "seconds": "0.171",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisConsentProviderApprovalAndExistingTutorFeatureAreEnforced",
+      "status": "PASS",
+      "seconds": "1.972",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisDateWindowUsesBusinessDayAndRejectsUnsubmittedStatuses",
+      "status": "PASS",
+      "seconds": "0.161",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisReleaseEnrollmentArchiveAndPublicationAreRequired",
+      "status": "PASS",
+      "seconds": "0.194",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests#analysisNoDataIsNotZeroAndMissingSrsIsNotZeroDue",
+      "status": "PASS",
+      "seconds": "0.151",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningAnalysisIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextReadingEvidenceAndFollowUpUseSameEngine",
+      "status": "PASS",
+      "seconds": "4.342",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextConsentCannotBeInheritedFromOrdinaryChat",
+      "status": "PASS",
+      "seconds": "1.928",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextWritingAndSpeakingOnlyExposeStudentProjection",
+      "status": "PASS",
+      "seconds": "0.189",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextPublishedTeacherFeedbackCannotExposeLaterDraft",
+      "status": "PASS",
+      "seconds": "0.162",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextActiveNewVersionOfSameTestAlsoBlocksOldConversation",
+      "status": "PASS",
+      "seconds": "0.12",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextSharedOptionBankAndGapFillInstructionsComeFromOwnedGroup",
+      "status": "PASS",
+      "seconds": "0.141",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextPromptInjectionRemainsUntrustedAndBudgetDoesNotTruncateEvidence",
+      "status": "PASS",
+      "seconds": "1.78",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextSameBankActiveAttemptCannotUseOlderReview",
+      "status": "PASS",
+      "seconds": "0.132",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextMistakeAndVocabularyAreOwnedReadOnly",
+      "status": "PASS",
+      "seconds": "0.155",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextOwnershipQuestionAndVersionAreServerAuthoritative",
+      "status": "PASS",
+      "seconds": "0.172",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextChangedOrDeletedSourceInvalidatesSavedResponse",
+      "status": "PASS",
+      "seconds": "1.979",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextStructuredInvalidReferenceIsDiscarded",
+      "status": "PASS",
+      "seconds": "1.793",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextMockAndPublicationBlockBeforeProviderAndReplay",
+      "status": "PASS",
+      "seconds": "1.814",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextInvalidEvidenceOffsetsAndMissingSourcesAreHonest",
+      "status": "PASS",
+      "seconds": "0.163",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextEvidenceUsesExistingBrowserTextContentOffsetsAcrossParagraphs",
+      "status": "PASS",
+      "seconds": "0.132",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextTimestampMustBeWithinSourceDuration",
+      "status": "PASS",
+      "seconds": "0.168",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextPinnedSwitchAndGeneralDoNotMixAttempts",
+      "status": "PASS",
+      "seconds": "2.232",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextExplanationFeatureCannotBypassItsOwnPolicy",
+      "status": "PASS",
+      "seconds": "0.467",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextOldTurnsAreNotSentAgainAfterSourceFingerprintChanges",
+      "status": "PASS",
+      "seconds": "3.463",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextLearningProviderApprovalIsSeparateAndDefaultOff",
+      "status": "PASS",
+      "seconds": "0.194",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests#contextEnrollmentAndUnpublishedAssignmentAreRechecked",
+      "status": "PASS",
+      "seconds": "0.153",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningContextIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyFsrsSchedulerTests#longMixedHistoryKeepsFiniteValidMemoryStates",
+      "status": "PASS",
+      "seconds": "0.006",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyFsrsSchedulerTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyFsrsSchedulerTests#usesFsrs6ReferenceInitialStatesAndShortLearningSteps",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyFsrsSchedulerTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyFsrsSchedulerTests#retrievabilityDecaysAndForgottenCardsRelearnInsteadOfUsingFixedDayBuckets",
+      "status": "PASS",
+      "seconds": "0.003",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyFsrsSchedulerTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#concurrentReviewsOfOneCardOnlyCommitOnce",
+      "status": "PASS",
+      "seconds": "0.126",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#legacyVocabularyIsUnchangedAndMissingMeaningsDoNotEnterTheQueue",
+      "status": "PASS",
+      "seconds": "0.137",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#simultaneousNewCardsCannotExceedTheDailyLimitAcrossTopics",
+      "status": "PASS",
+      "seconds": "0.459",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#realHttpWithSignedBearerTokenSchedulesAndPersistsToPostgres",
+      "status": "PASS",
+      "seconds": "1.383",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#dueCardsComeBeforeNewCardsAndFutureCardsStayOutOfTheQueue",
+      "status": "PASS",
+      "seconds": "0.098",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#allFourRatingsPersistAtomicStateAndRetriesAreIdempotent",
+      "status": "PASS",
+      "seconds": "0.214",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#endpointsEnforceOwnershipPermissionsAndInputValidation",
+      "status": "PASS",
+      "seconds": "0.175",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#reusingAReviewIdForAnotherRatingOrCardDoesNotChangeMemory",
+      "status": "PASS",
+      "seconds": "0.059",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.progress.application.VocabularyStudyIntegrationTests#dailyNewLimitIsSharedAcrossTopicsAndNeverBlocksDueReviews",
+      "status": "PASS",
+      "seconds": "0.434",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.progress.application.VocabularyStudyIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiOperatingPolicyTests#invalidInputNeverFallsBackEvenWithAllPoliciesEnabled",
+      "status": "PASS",
+      "seconds": "0.388",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiOperatingPolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiOperatingPolicyTests#modelUnavailableFallsBackWithoutRetryingAndPreservesOrder",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiOperatingPolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiOperatingPolicyTests#chainBudgetIsAWallClockLimitAndCancelsSlowCalls",
+      "status": "PASS",
+      "seconds": "1.008",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiOperatingPolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiOperatingPolicyTests#retriesTransientErrorsEvenWhenCrossModelFallbackIsDisabled",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiOperatingPolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiOperatingPolicyTests#fallbackPolicyStopsAfterRetriesAreExhausted",
+      "status": "PASS",
+      "seconds": "0.003",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiOperatingPolicyTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#openCircuitSkipsFailingModelOnFollowingRequest",
+      "status": "PASS",
+      "seconds": "0.006",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#invalidRequestStopsWithoutCallingAnotherProvider",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#providerAuthenticationFailureFallsBackAndOpensProviderCircuit",
+      "status": "PASS",
+      "seconds": "0.003",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#malformedAudioDataUrlIsRejected",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#imageRequestSkipsTextOnlyProvider",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#audioRequestSkipsTextOnlyProviderAndKeepsOriginalMimeType",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#unavailableModelFallsBackToNextModelOnSameProvider",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#defaultRoutesPreferGeminiBeforeNvidia",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#geminiFailureFallsBackToNvidia",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiProviderRouterTests#timeoutRetriesThenFallsBackToNextProvider",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiProviderRouterTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSecretCipherTests#failsClosedWithoutARealMasterAndSupportsExistingServerKey",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSecretCipherTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSecretCipherTests#authenticatedEncryptionIsRandomAndRejectsWrongKey",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSecretCipherTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#directSupabaseRolesCannotReadKeysOrChangeRoutes",
+      "status": "PASS",
+      "seconds": "0.054",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#validationRollsBackAndClearNeverFallsBackToEnvironmentKey",
+      "status": "PASS",
+      "seconds": "1.286",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#refusesIncompatibleAudioRoutesAndDisablingLastCapableProvider",
+      "status": "PASS",
+      "seconds": "0.473",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#policiesAndDraftTrialAreAtomicAndAuditFiltersAreReal",
+      "status": "PASS",
+      "seconds": "1.983",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#credentialFlowIsImmediateAuditedAndInvalidatesSavedChecks",
+      "status": "PASS",
+      "seconds": "1.085",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#enforcesRateLimitsOnAllCheckEndpoints",
+      "status": "PASS",
+      "seconds": "1.91",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#publicNvidiaCatalogNeverCertifiesCredentials",
+      "status": "PASS",
+      "seconds": "0.442",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#encryptedKeysAuditRevisionRuntimeAndProbeUseRealClients",
+      "status": "PASS",
+      "seconds": "0.868",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#customProvidersPersistEncryptedCredentialsAndRouteIndependently",
+      "status": "PASS",
+      "seconds": "1.544",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#customProviderValidationConflictAndMissingProviderDoNotMutateConfiguration",
+      "status": "PASS",
+      "seconds": "0.095",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#additionalProvidersCatalogAndTaskSwitchArePersistedAndUsed",
+      "status": "PASS",
+      "seconds": "2.898",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.AiSettingsIntegrationTests#forbidsEveryOperationForNonAdminAndAnonymous",
+      "status": "PASS",
+      "seconds": "0.242",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.AiSettingsIntegrationTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.AbstractHttpAiModelClientTests#goneModelIsClassifiedAsUnavailableSoTheRouterCanFallBack",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.AbstractHttpAiModelClientTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests#usesProviderProtocolAndRejectsErrorsWithoutExposingSecrets(AiProvider)[1]",
+      "status": "PASS",
+      "seconds": "0.073",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests#usesProviderProtocolAndRejectsErrorsWithoutExposingSecrets(AiProvider)[2]",
+      "status": "PASS",
+      "seconds": "0.055",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests#usesProviderProtocolAndRejectsErrorsWithoutExposingSecrets(AiProvider)[3]",
+      "status": "PASS",
+      "seconds": "0.048",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.AdditionalAiModelClientsTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.CustomAiEndpointTests#rejectsUnsafeDestinationsAndOnlyAllowsPrivateServersWithExplicitServerConfiguration",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.CustomAiEndpointTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.CustomAiEndpointTests#customClientDoesNotFollowRedirectsWithCredentials",
+      "status": "PASS",
+      "seconds": "0.007",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.CustomAiEndpointTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.ai.infrastructure.TutorStreamingTransportTests#openAiChunksAreDeliveredBeforeTerminalEventAndUsageIsPreserved",
+      "status": "PASS",
+      "seconds": "0.007",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.ai.infrastructure.TutorStreamingTransportTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.shared.application.ReadingAttemptGradedEventTests#oldEventJsonWithoutSourceIsPractice",
+      "status": "PASS",
+      "seconds": "0.007",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.shared.application.ReadingAttemptGradedEventTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.studentportal.application.StudentPlacementServiceTests#startsWithoutTargetBandOrExamDateWithoutInventingValues",
+      "status": "PASS",
+      "seconds": "0.465",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.studentportal.application.StudentPlacementServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.studentportal.application.StudentPlacementServiceTests#objectiveBandMatchesMainWebLegacyConversionAtEveryBoundary",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.studentportal.application.StudentPlacementServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.studentportal.application.StudentPlacementServiceTests#rejectsUnpublishedAndIncompleteResults",
+      "status": "PASS",
+      "seconds": "0.014",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.studentportal.application.StudentPlacementServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.studentportal.application.StudentPlacementServiceTests#calculatesBandFromPersistedScoreAndIgnoresSpoofedClientBand",
+      "status": "PASS",
+      "seconds": "0.013",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.studentportal.application.StudentPlacementServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.studentportal.application.StudentPlacementServiceTests#linksOwnedReadingAttemptBeforeSubmissionAndRejectsSubmittedAttempt",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.studentportal.application.StudentPlacementServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.studentportal.application.StudentPlacementServiceTests#rejectsPlacementWithMissingAttemptAndCompletedRequestIsIdempotent",
+      "status": "PASS",
+      "seconds": "0.008",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.studentportal.application.StudentPlacementServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.studentportal.application.StudentPlacementServiceTests#oldRecordsWithoutTargetOrExamDateCanBeReadAndBandThresholdsRemainStable",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.studentportal.application.StudentPlacementServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#offlineParserGroupsClassifiesAndNumbersReadingQuestions",
+      "status": "PASS",
+      "seconds": "0.026",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#offlineParserRejectsReadingTextWithoutQuestionsInsteadOfReportingSuccess",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#nvidiaNemotronRequestDisablesReasoningSoFinalJsonIsReturned",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#offlineParserRecognizesSpecificCompletionTypesAndWordLimit",
+      "status": "PASS",
+      "seconds": "0.003",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#promptIncludesEscapedTeacherGuidanceWithoutWeakeningParserRules",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#aiNormalizerRepairsLegacyQuestionNumbersAndMapsChoiceAnswersToOptionIds",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#nvidiaNonReasoningModelKeepsDeterministicExtractionSampling",
+      "status": "PASS",
+      "seconds": "0.0",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#offlineParserExtractsExplanationEvidenceAndKeywordsAndMapsAnswer",
+      "status": "PASS",
+      "seconds": "0.01",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.AiTestParserServiceTests#aiNormalizerExtractsExplanationEvidenceAndKeywords",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.AiTestParserServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAttemptTimingTests#excludesTimeSpentPausedAndBoundsExpiredAttempts",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAttemptTimingTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#acceptsEachTextVariantWithoutRequiringAllVariantsTogether",
+      "status": "PASS",
+      "seconds": "0.006",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#acceptsTextAnswerRegardlessOfCaseWhitespaceAndPunctuation",
+      "status": "PASS",
+      "seconds": "0.0",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#acceptsOptionCodesForModernKeysAndRequiresCompleteMultipleAnswerSet",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#doesNotShareChoicesBetweenSeparateClustersOrAcceptUnlimitedChoices",
+      "status": "PASS",
+      "seconds": "0.011",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#scoresTwoCorrectChoicesOnceAndLeavesMissingSlotsUnanswered",
+      "status": "PASS",
+      "seconds": "0.009",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#requiresExactSetForMultipleAnswers",
+      "status": "PASS",
+      "seconds": "0.0",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#acceptsConfiguredAlternativeAnswer",
+      "status": "PASS",
+      "seconds": "0.0",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingAutoGraderTests#gradesLegacyMapLettersAgainstSubmittedOptionKeys",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingAutoGraderTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingEvidenceOffsetsTests#retainsUtf16OffsetsAndUsesContextForRepeatedQuotes",
+      "status": "PASS",
+      "seconds": "0.018",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingEvidenceOffsetsTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.ReadingEvidenceOffsetsTests#repairsOversizedEndAndMatchesBrowserTextWithoutInventingParagraphSpaces",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.ReadingEvidenceOffsetsTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.SpeakingAiEvaluatorTests#evaluatesFullResponseWithMetricsAndUpgrades",
+      "status": "PASS",
+      "seconds": "0.351",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.SpeakingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.SpeakingAiEvaluatorTests#handlesMissingMetricsGracefullyForBackwardCompatibility",
+      "status": "PASS",
+      "seconds": "0.005",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.SpeakingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests#usesWritingTaskOneImageAsCatalogCover",
+      "status": "PASS",
+      "seconds": "0.004",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests#detectsListeningAuthoringTypesUnderCatalogCategories",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests#keepsConfiguredCoverForOtherSkills",
+      "status": "PASS",
+      "seconds": "0.001",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests#keepsCatalogDescriptionCompact",
+      "status": "PASS",
+      "seconds": "0.003",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests#resolvesListeningAudioModeWithPerPartDefaultForLegacyTests",
+      "status": "PASS",
+      "seconds": "0.0",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests#buildsCatalogDescriptionsFromPublishedTestContent",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.testing.application.StudentPracticeCatalogServiceTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests#rejectsWrongCriteriaAndInvalidConfidence",
+      "status": "PASS",
+      "seconds": "0.061",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests#rejectsEmptyCriterionEvidenceNeededForStudentHighlights",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests#appliesOfficialTwentyWordBoundaryWithoutCallingAModel",
+      "status": "PASS",
+      "seconds": "0.02",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests#rejectsMissingStringAndOutOfRangeBandsInsteadOfCoercingToZero",
+      "status": "PASS",
+      "seconds": "0.006",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests#doesNotCallTextModelWhenTaskContextIsMissingOrVisual",
+      "status": "PASS",
+      "seconds": "0.004",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests#sendsTheManagedAcademicTaskOneVisualToTheModel",
+      "status": "PASS",
+      "seconds": "0.016",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    },
+    {
+      "test": "com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests#computesPracticeBandAndRequiresEvidenceFromStoredEssay",
+      "status": "PASS",
+      "seconds": "0.002",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.writingevaluation.infrastructure.WritingAiEvaluatorTests.xml",
+      "stage": "accepted-regression"
+    }
+  ],
+  "browserFixtureTests": [
+    {
+      "test": "com.theieltsspells.aimentor.application.conversation.LearningToolBrowserTests#serveLearningTools",
+      "status": "PASS",
+      "seconds": "184.777",
+      "report": ".qa/spellie-phase6-build/snapshots/accepted-regression/TEST-com.theieltsspells.aimentor.application.conversation.LearningToolBrowserTests.xml",
+      "stage": "accepted-regression"
+    }
+  ],
+  "browser": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "retries": 0,
+    "productionBuild": true,
+    "report": "logs/browser-results.json"
+  },
+  "build": {
+    "workspace": "PASS_MAIN_AND_MANAGEMENT",
+    "qaMainProduction": "PASS"
+  },
+  "typecheck": {
+    "status": "PASS_MAIN_AND_MANAGEMENT",
+    "note": "Final source checked with pnpm typecheck, then pnpm build for Main and Management; QA Main production build and UI use the compact tool-mode controls."
+  },
+  "sourceManifests": [
+    ".qa/spellie-phase6-build/snapshots/accepted-backend/source-hashes.json",
+    ".qa/spellie-phase6-build/snapshots/accepted-ui/source-hashes.json",
+    ".qa/spellie-phase6-build/snapshots/accepted-regression/source-hashes.json"
+  ],
+  "attemptNotes": [
+    "Initial 27-case run found deletion FK and native context-budget defects; corrected with forward V143 and compact bounded prompts/results.",
+    "31-case run found repeated result accumulation and a credential-rotation fixture that revoked consent; de-duplicate prompt results and explicitly renew test consent to exercise the stricter pin check.",
+    "34-case development run had one invalid human-answer fixture (scalar instead of object); fixed the fixture contract; accepted 34-case run has zero failures.",
+    "Native transport was subsequently hardened for non-string fragments/fractional indices and all six transport tests pass.",
+    "First browser worker exited before executing tests with Node allocation failure. Docker was later unavailable after a session continuation; opened Docker Desktop without reset.",
+    "First completed browser run had two passing tests and a wrong Reading submit-button selector; the following dependent case was blocked by its active attempt. Corrected the test to the real Complete -> Submit flow and run all four again on fresh disposable data.",
+    "Final UI additionally exercises committed confirmation with lost HTTP response, actual human Reading submission, and compact desktop/mobile context controls. No assertion or timeout was weakened."
+  ],
+  "logs": [
+    {
+      "path": "logs/verify-all-sources.log",
+      "sha256": "79f6cfda8175467afca91309915d8606f29a606f6f7014d6d37fdabbac1e1b21"
+    },
+    {
+      "path": "logs/verify-all-sources-final.log",
+      "sha256": "754f1da84eb4fccf8f867b2314d384f3545bf415364983ced2d18086dc73ef2d"
+    },
+    {
+      "path": "logs/focused-accepted.log",
+      "sha256": "6dcf4b91e45d38f8d5c39cee6e2b86d365f46b88d87f60ffc70d9ac12b5858ac"
+    },
+    {
+      "path": "logs/focused-all-fixed.log",
+      "sha256": "569025a44542f615677f5842283797d25564991259eda36fdaf7048b3cc2f174"
+    },
+    {
+      "path": "logs/focused-expanded.log",
+      "sha256": "e13764caac4386545e89dac5ab0785db77a9331f7c92da02d9c4f23a73ea2056"
+    },
+    {
+      "path": "logs/focused-final.log",
+      "sha256": "ce8020e3d60cbbb5d6bae5383f4b4299acbd7f95daac865e545e27f835499489"
+    },
+    {
+      "path": "logs/browser-backend.log",
+      "sha256": "389b8f3c6952e8503ee4cebcc19cd51a93ff3ca8d7cc785f67e6a46c9de1ad46"
+    },
+    {
+      "path": "logs/browser.log",
+      "sha256": "6544d6b6b2b7b3d5a3324c7ed12bf0835764262c44ccbabf441ac38694c43c9e"
+    },
+    {
+      "path": "logs/browser-first-ui.log",
+      "sha256": "eb0b3a356b483052040ff99d6129903b747aa1a56cc7f7eea3a30f4e29cf5f7e"
+    },
+    {
+      "path": "logs/browser-worker-oom.log",
+      "sha256": "963cc1abff49aab8dd48c1f8995fd26cc91b864dd7807bf03e28a6b77dbb5288"
+    },
+    {
+      "path": "logs/browser-docker-unavailable.log",
+      "sha256": "ee786684d1e55eab0489840b5bad2035de82ea7410673d9a1321f968583898b3"
+    },
+    {
+      "path": "logs/verify-regression-final.log",
+      "sha256": "106b54b1bae89e219ad0dae260b0801e22dcdd5758d4fb4b6dfb128cc1a54e7d"
+    },
+    {
+      "path": "logs/build-workspace-final.log",
+      "sha256": "0446089cc3608dd32938bd826ce4da242a0285a587a61710564ead53eeef29e0"
+    },
+    {
+      "path": "logs/build-workspace-accepted.log",
+      "sha256": "a9f482232c9f3c48b15f57d9a7ba7ecf21693447a6f39bb8291acb3c9b994722"
+    },
+    {
+      "path": "logs/build-browser-production-compact.log",
+      "sha256": "fe28692be941fa8d6300cd933c25d29821c62e1c993aa4f9c187f7e1ca717ca0"
+    },
+    {
+      "path": "logs/typecheck-final.log",
+      "sha256": "003751281721f5f04e374bd525426924c745242b61f393fc1bfcc7bc3c19dc5f"
+    },
+    {
+      "path": "logs/typecheck-accepted.log",
+      "sha256": "d65972115e31182b6383db001cb7d8991c8f98179b55d6f794e6117b0893f5fd"
+    },
+    {
+      "path": "logs/transport-test-compile-error.log",
+      "sha256": "0ebad7c72c0bb13a4e9b01efd568e84000a369e140da0032ad3613bbd32f4ef2"
+    },
+    {
+      "path": "logs/recheck-two.log",
+      "sha256": "850a08ed84320184edb5bde90c7da835eaf5a174516edc4af3659d3ffeba4490"
+    },
+    {
+      "path": "logs/test-compile-all-phase6.log",
+      "sha256": "6321b5d714c7c2d510b482b9890e9837dd7ec925372e041934e40c7f9f230fae"
+    },
+    {
+      "path": "logs/compile-main.log",
+      "sha256": "7c4429aa2ca0a023da254c5ec66b3a1f1b95557025aa06aa05c5e5fc46e4a831"
+    },
+    {
+      "path": "logs/compile-command-error.log",
+      "sha256": "ac003ac77e4b580bb960662738f81e9e9fc8996fc5b3e25cb0b24b0ef69d25cd"
+    },
+    {
+      "path": "logs/browser-port-configuration.log",
+      "sha256": "e34e8df8d10137446ba137ea85a28ffeb233be95263562833c7c7f2976817b39"
+    }
+  ],
+  "backendRegressionRun": {
+    "passed": 216,
+    "failed": 0,
+    "skipped": 0,
+    "log": "logs/verify-regression-final.log"
+  }
+}

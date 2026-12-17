@@ -22,7 +22,6 @@ import java.util.Map;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
 public class QuickSpeakingService {
 
@@ -174,6 +173,12 @@ public class QuickSpeakingService {
 
     private final AiProviderRouter aiProviderRouter;
     private final ObjectMapper objectMapper;
+    private final com.theieltsspells.shared.ai.AiBusinessAccess access;
+    @org.springframework.beans.factory.annotation.Autowired
+    public QuickSpeakingService(AiProviderRouter router,ObjectMapper mapper,com.theieltsspells.shared.ai.AiBusinessAccess access) {
+        this.aiProviderRouter=router;this.objectMapper=mapper;this.access=access;
+    }
+    public QuickSpeakingService(AiProviderRouter router,ObjectMapper mapper) {this(router,mapper,null);}
 
     public SpeakingPromptDto getPrompt(String cefrLevel, String excludeId) {
         String level = cefrLevel == null ? "B1" : cefrLevel.trim().toUpperCase(Locale.ROOT);
@@ -205,6 +210,9 @@ public class QuickSpeakingService {
     }
 
     public Map<String, Object> evaluate(UUID studentId, QuickSpeakingEvaluateRequest req) {
+        return evaluate(studentId,req,true);
+    }
+    public Map<String,Object> evaluate(UUID studentId,QuickSpeakingEvaluateRequest req,boolean student) {
         if (req == null || req.questionPrompt() == null || req.questionPrompt().isBlank()) {
             throw new IllegalArgumentException("Thiếu câu hỏi đề bài (questionPrompt).");
         }
@@ -256,7 +264,13 @@ public class QuickSpeakingService {
                             systemPrompt, userPrompt, 2048, 0.2, "application/json", true,
                             Duration.ofSeconds(20));
 
-            Map<String, Object> result = !audioInputs.isEmpty()
+            Map<String, Object> result = access!=null
+                    ? access.execute(new com.theieltsspells.shared.ai.AiBusinessAccess.Call(studentId,student?com.theieltsspells.shared.ai.AiBusinessAccess.BusinessFeature.QUICK_SPEAKING:com.theieltsspells.shared.ai.AiBusinessAccess.BusinessFeature.OPERATIONS,
+                            UUID.randomUUID(),AiTaskType.QUIZ,audioInputs.isEmpty()?null:List.of(AiProvider.GEMINI),java.util.Set.of(com.theieltsspells.shared.ai.AiBusinessAccess.Data.TRANSCRIPT)),
+                            aiReq,res->decodeResponse(res.provider().name(),res.content(),speechText),(value,metadata)->{
+                                var decorated=new java.util.LinkedHashMap<>(value);decorated.put("aiAccess",metadata);return decorated;
+                            })
+                    : !audioInputs.isEmpty()
                     ? aiProviderRouter.execute(AiTaskType.QUIZ, List.of(AiProvider.GEMINI), aiReq,
                             res -> decodeResponse(res.provider().name(), res.content(), speechText))
                     : aiProviderRouter.execute(AiTaskType.QUIZ, aiReq,
@@ -267,12 +281,14 @@ public class QuickSpeakingService {
                         "Dịch vụ AI chưa trả về kết quả đánh giá thực tế. Vui lòng thử lại.");
             }
             return result;
+        } catch (com.theieltsspells.shared.application.CodedApiException ex) {
+            throw ex;
         } catch (ResponseStatusException ex) {
             throw ex;
         } catch (Exception ex) {
-            log.warn("Quick Speaking AI evaluation failed for student {}: {}", studentId, ex.getMessage());
+            log.warn("Quick Speaking AI evaluation failed for student {}", studentId);
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
-                    "Không thể chấm điểm bài nói từ âm thanh thực tế lúc này (" + ex.getMessage() + "). Vui lòng thử lại.");
+                    "Không thể chấm điểm bài nói từ âm thanh thực tế lúc này. Vui lòng kiểm tra kết nối rồi thử lại.");
         }
     }
 
@@ -292,6 +308,9 @@ public class QuickSpeakingService {
             throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
                     "Không nghe thấy giọng nói rõ ràng trong bản ghi âm. Vui lòng kiểm tra Micro và nói rõ hơn.");
         }
+
+        if(!root.path("pronunciationScore").isNumber()||!root.path("fluencyScore").isNumber()||!root.path("overallScore").isNumber())
+            throw new IllegalArgumentException("Missing Quick Speaking scores");
 
         List<Map<String, Object>> words = root.has("mispronouncedWords") && root.get("mispronouncedWords").isArray()
                 ? objectMapper.convertValue(root.get("mispronouncedWords"), new TypeReference<>() {})

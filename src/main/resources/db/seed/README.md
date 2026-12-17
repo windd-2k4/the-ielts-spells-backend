@@ -98,3 +98,24 @@ psql $env:DATABASE_URL -v ON_ERROR_STOP=1 -f src/main/resources/db/seed/seed_jun
 ```
 
 Do not execute this file against production Supabase Auth. Real student accounts must be created through the approved account/invitation workflow.
+
+## NOV 1 cohort seed
+
+`seed_nov1_cohort.sql` imports the Nov 1 Drive attendance sheet and teacher
+notes into one Listening/Reading course with 39 named roster records, 10
+sessions, attendance sheets/records, and curriculum activities. The source has
+no per-student scores or activity-completion data, so the seed does not invent
+learning results; activity attempts remain absent until verified results are
+entered. Student identities use non-deliverable `@seed.theieltsspells.local`
+aliases and are for local/disposable databases only.
+
+`seed_nov1_progress.sql` is the follow-up import for the companion BTVN
+progress workbook. It imports 105 scored Listening/Reading activities and only
+the 1,353 numeric student results present in the workbook. Finish with
+`fix_nov1_schedule.sql`: it uses the dated progress sequence as the official
+timetable, corrects the duplicated Listening `SESSION 2` label, and leaves
+review blocks without a source date unscheduled.
+
+```powershell
+psql $env:DATABASE_URL -v ON_ERROR_STOP=1 -f src/main/resources/db/seed/seed_nov1_cohort.sql
+```

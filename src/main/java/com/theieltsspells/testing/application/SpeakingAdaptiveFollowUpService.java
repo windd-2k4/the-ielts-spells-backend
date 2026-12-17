@@ -24,7 +24,6 @@ import java.util.regex.Pattern;
  * Always falls back to the banked route when AI is unconfigured, slow, or produces invalid output.
  */
 @Service
-@RequiredArgsConstructor
 @Slf4j
 public class SpeakingAdaptiveFollowUpService {
     private static final int MIN_TRANSCRIPT_WORDS = 6;
@@ -41,11 +40,21 @@ public class SpeakingAdaptiveFollowUpService {
 
     private final AiProviderRouter router;
     private final ObjectMapper objectMapper;
+    private final com.theieltsspells.shared.ai.AiBusinessAccess access;
+    @org.springframework.beans.factory.annotation.Autowired
+    public SpeakingAdaptiveFollowUpService(AiProviderRouter router,ObjectMapper objectMapper,com.theieltsspells.shared.ai.AiBusinessAccess access) {
+        this.router=router;this.objectMapper=objectMapper;this.access=access;
+    }
+    public SpeakingAdaptiveFollowUpService(AiProviderRouter router,ObjectMapper objectMapper) {this(router,objectMapper,null);}
 
     @Value("${app.speaking-examiner.adaptive-follow-up-timeout-ms:6000}")
     private long timeoutMs;
 
     public Optional<Proposal> propose(Context context) {
+        return propose(context,null);
+    }
+    public Optional<Proposal> propose(Context context,com.theieltsspells.shared.ai.AiBusinessAccess.Call call) {
+        if(call==null&&access!=null)throw new IllegalArgumentException("Server-owned Examiner context required");
         if (context == null) return Optional.empty();
         String transcript = normalizeSpaces(context.studentTranscript());
         if (wordCount(transcript) < MIN_TRANSCRIPT_WORDS) {
@@ -66,7 +75,13 @@ public class SpeakingAdaptiveFollowUpService {
                     true,
                     timeout
             );
-            Optional<Proposal> decoded = router.execute(AiTaskType.SPEAKING_FOLLOW_UP, request,
+            Optional<Proposal> decoded = call!=null?access.execute(call,request,
+                    result->{
+                        String raw=result.content().trim().replaceFirst("^```(?:json)?\\s*", "").replaceFirst("\\s*```$", "");
+                        if(!objectMapper.readTree(raw).isObject())throw new IllegalArgumentException("Invalid follow-up JSON");
+                        return decodeAndValidate(result.content(),context.existingPrompts(),context.remainingFollowUps());
+                    })
+                    : router.execute(AiTaskType.SPEAKING_FOLLOW_UP, request,
                     result -> decodeAndValidate(result.content(), context.existingPrompts(),
                             context.remainingFollowUps()));
             long elapsedMs = (System.nanoTime() - started) / 1_000_000;
@@ -77,10 +92,12 @@ public class SpeakingAdaptiveFollowUpService {
                 log.info("event=speaking_adaptive_followup_declined elapsedMs={}", elapsedMs);
             }
             return decoded;
+        } catch (com.theieltsspells.shared.application.CodedApiException exception) {
+            throw exception;
         } catch (RuntimeException exception) {
             long elapsedMs = (System.nanoTime() - started) / 1_000_000;
             log.warn("event=speaking_adaptive_followup_fallback elapsedMs={} reason={}",
-                    elapsedMs, exception.getMessage());
+                    elapsedMs, exception.getClass().getSimpleName());
             return Optional.empty();
         }
     }
@@ -108,7 +125,7 @@ public class SpeakingAdaptiveFollowUpService {
             String rationale = normalizeSpaces(root.path("rationale").asText(""));
             return Optional.of(new Proposal(ProposalType.FOLLOW_UP, cleaned, rationale));
         } catch (Exception exception) {
-            log.warn("event=speaking_adaptive_followup_invalid_json reason={}", exception.getMessage());
+            log.warn("event=speaking_adaptive_followup_invalid_json reason={}", exception.getClass().getSimpleName());
             return Optional.empty();
         }
     }

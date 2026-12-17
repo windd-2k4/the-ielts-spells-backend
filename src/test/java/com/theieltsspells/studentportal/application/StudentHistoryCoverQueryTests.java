@@ -18,6 +18,8 @@ class StudentHistoryCoverQueryTests {
             jdbc.execute("create table test_versions(id uuid primary key,title text,primary_skill text,builder_content jsonb)");
             jdbc.execute("create table test_assignments(id uuid primary key)");
             jdbc.execute("create table test_attempts(id uuid primary key,student_id uuid,test_assignment_id uuid,test_version_id uuid,attempt_origin text,status text,started_at timestamptz,submitted_at timestamptz,last_saved_at timestamptz,final_score numeric,auto_score numeric)");
+            jdbc.execute("alter table test_attempts add column adaptive_recommendation_id uuid");
+            jdbc.execute("create table test_attempt_question_selections(attempt_id uuid,question_key text,primary key(attempt_id,question_key))");
             jdbc.execute("create table test_version_questions(id uuid primary key,test_version_id uuid,question_key text,max_score numeric)");
             jdbc.execute("create table test_attempt_responses(id uuid primary key,attempt_id uuid,question_key text,is_correct boolean)");
             UUID student = UUID.randomUUID(), other = UUID.randomUUID(), reading = UUID.randomUUID(), writing = UUID.randomUUID();

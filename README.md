@@ -1,5 +1,7 @@
 # The IELTS Spells Backend
 
+Zoom hiện hỗ trợ cấu hình tập trung từ giao diện, tạo/mở phòng theo buổi và điểm danh độc lập với chat. Xem [hướng dẫn Zoom hiện hành](docs/zoom-classroom.md) để cấu hình V151, khóa mã hóa, scopes/webhooks và khôi phục yêu cầu tạo phòng bị gián đoạn. Hướng dẫn này thay thế các yêu cầu chờ chat trong các giai đoạn Zoom cũ bên dưới.
+
 ## Mail lời mời nhân sự
 
 Mail nhân sự dùng SMTP riêng qua `STAFF_INVITATION_MAIL_*`, có STARTTLS/SSL

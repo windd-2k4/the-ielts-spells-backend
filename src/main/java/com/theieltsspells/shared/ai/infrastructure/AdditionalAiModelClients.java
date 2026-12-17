@@ -44,6 +44,12 @@ public class AdditionalAiModelClients {
             else headers.setBearerAuth(apiKey);
             return verifyModels(endpoint(),headers,false);
         }
+        @Override public boolean supportsExplicitCredentials() { return true; }
+        @Override public boolean supportsTextStreaming() { return !provider.custom(); }
+        @Override public com.theieltsspells.shared.ai.AiGenerationResult stream(String model,com.theieltsspells.shared.ai.AiChatRequest request,String key,
+                com.theieltsspells.shared.ai.AiCancellation cancellation,com.theieltsspells.shared.ai.AiTextStream listener) {
+            return AiHttpTextStream.execute(objectMapper,provider,endpoint(),model,key,request,cancellation,listener);
+        }
         @Override public boolean isConfigured() { return !properties.provider(provider).getApiKey().isBlank(); }
         @Override public AiGenerationResult generate(String model,AiGenerationRequest request) {
             return generate(model,request,properties.provider(provider).getApiKey());
@@ -85,7 +91,7 @@ public class AdditionalAiModelClients {
                     content=Objects.toString(message.get("content"),"").trim();
                 }
                 if (content.isBlank()) throw invalid();
-                return new AiGenerationResult(provider,model,content);
+                return new AiGenerationResult(provider,model,content,AiGenerationResult.tokens(response.get("usage"),anthropic?"input_tokens":"prompt_tokens"),AiGenerationResult.tokens(response.get("usage"),anthropic?"output_tokens":"completion_tokens"));
             } catch (RestClientException exception) {
                 throw translate(provider.name(),model,exception);
             }

@@ -50,7 +50,8 @@ class MobileBackendFixesTests {
 
     @Test
     void aiMentorAndQuickSpeakingRequireAuthentication() throws NoSuchMethodException {
-        Method chat = AiMentorController.class.getMethod("chat", com.theieltsspells.aimentor.application.dto.AiMentorChatRequest.class);
+        Method chat = AiMentorController.class.getMethod("chat", org.springframework.security.oauth2.jwt.Jwt.class,
+                org.springframework.security.core.Authentication.class, UUID.class, com.theieltsspells.aimentor.application.dto.AiMentorChatRequest.class);
         Method prompt = QuickSpeakingController.class.getMethod("getPrompt", String.class, String.class);
         assertThat(chat.getAnnotation(PreAuthorize.class).value()).isEqualTo("isAuthenticated()");
         assertThat(prompt.getAnnotation(PreAuthorize.class).value()).isEqualTo("isAuthenticated()");

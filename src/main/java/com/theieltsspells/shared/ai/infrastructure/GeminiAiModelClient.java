@@ -35,6 +35,13 @@ public class GeminiAiModelClient extends AbstractHttpAiModelClient implements Ai
         return verifyModels(properties.getGemini().getBaseUrl(),headers,true);
     }
 
+    @Override public boolean supportsExplicitCredentials() { return true; }
+        @Override public boolean supportsTextStreaming() { return !provider().custom(); }
+        @Override public com.theieltsspells.shared.ai.AiGenerationResult stream(String model,com.theieltsspells.shared.ai.AiChatRequest request,String key,
+                com.theieltsspells.shared.ai.AiCancellation cancellation,com.theieltsspells.shared.ai.AiTextStream listener) {
+            return AiHttpTextStream.execute(objectMapper,provider(),properties.getGemini().getBaseUrl(),model,key,request,cancellation,listener);
+        }
+
     @Override
     public boolean isConfigured() {
         return !properties.getGemini().getApiKey().isBlank();
@@ -122,7 +129,7 @@ public class GeminiAiModelClient extends AbstractHttpAiModelClient implements Ai
                 throw new AiProviderException(AiProviderException.Kind.INVALID_RESPONSE,
                         "Gemini response has empty content");
             }
-            return new AiGenerationResult(provider(), model, content);
+            return new AiGenerationResult(provider(), model, content, AiGenerationResult.tokens(response.get("usageMetadata"),"promptTokenCount"),AiGenerationResult.tokens(response.get("usageMetadata"),"candidatesTokenCount"));
         } catch (AiProviderException exception) {
             throw exception;
         } catch (RestClientException exception) {

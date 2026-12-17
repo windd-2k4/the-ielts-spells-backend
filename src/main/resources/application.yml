@@ -99,6 +99,7 @@ app:
     dictionary-ttl: ${PUBLIC_READ_CACHE_DICTIONARY_TTL:6h}
     suggest-ttl: ${PUBLIC_READ_CACHE_SUGGEST_TTL:5m}
   zoom:
+    host-id: ${ZOOM_HOST_ID:}
     mode: ${ZOOM_MODE:CLOUD}
     enabled: ${ZOOM_ENABLED:false}
     account-id: ${ZOOM_ACCOUNT_ID:}
@@ -157,6 +158,10 @@ app:
     max-duration-seconds: ${SPEAKING_AUDIO_MAX_DURATION_SECONDS:180}
   adaptive-learning:
     enabled: ${ADAPTIVE_LEARNING_ENABLED:true}
+    mastery-version: ${ADAPTIVE_MASTERY_VERSION:weighted-average-v2}
+    confirmation-evidence: ${ADAPTIVE_CONFIRMATION_EVIDENCE:5}
+    recommendation-version: ${ADAPTIVE_RECOMMENDATION_VERSION:priority-frequency-v2}
+    override-max-days: ${ADAPTIVE_OVERRIDE_MAX_DAYS:30}
   dictionary:
     seed-path: ${DICTIONARY_SEED_PATH:./data/dictionary/dictionary_entries.jsonl.gz}
     sqlite-bundle-path: ${DICTIONARY_SQLITE_BUNDLE_PATH:./data/dictionary/ielts_dict.sqlite}

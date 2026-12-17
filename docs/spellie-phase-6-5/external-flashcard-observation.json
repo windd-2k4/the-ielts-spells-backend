@@ -1,0 +1,26 @@
+[
+  {
+    "path": "apps/main-web/src/features/flashcards/FlashcardStudy.tsx",
+    "baseline": "97a2aa2c3f587286feb4cd91f7ee732aa57e34e4f221de3417cc6efca9f26bef",
+    "observed": "4cc3e8fd2a26177147c5f5ed16e9e05fef79809004abf72f6cb3ccc152879a01",
+    "phase65Edited": false
+  },
+  {
+    "path": "apps/main-web/src/features/flashcards/FlashcardNotebook.tsx",
+    "baseline": "fb281a1fe7b125a24a1a64c7f52e362a76c8d1829357a765407595f4f9770102",
+    "observed": "fb281a1fe7b125a24a1a64c7f52e362a76c8d1829357a765407595f4f9770102",
+    "phase65Edited": false
+  },
+  {
+    "path": "apps/main-web/src/features/flashcards/FlashcardStudy.module.css",
+    "baseline": "49c9d294058826b07457654c62d17a916f18adbcf23453fdad683e6910bddeb8",
+    "observed": "7569e119133d04e1d6ff4c9efc26ba4d97f03fc979d5a0a158d474294999702e",
+    "phase65Edited": false
+  },
+  {
+    "path": "packages/contracts/src/vocabulary.ts",
+    "baseline": "c3e27627e816ef608fa11768af0bee64edd6eb80d5442a281a70fe00b0152d4e",
+    "observed": "c3e27627e816ef608fa11768af0bee64edd6eb80d5442a281a70fe00b0152d4e",
+    "phase65Edited": false
+  }
+]

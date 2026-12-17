@@ -111,8 +111,8 @@ public class AttendanceFileImportService {
     }
     @Transactional
     public AttendanceSheetResponse autoDraft(UUID courseId, UUID sessionId, MultipartFile chat, MultipartFile csv, UUID actor) {
-        if (chat == null || chat.isEmpty() || csv == null || csv.isEmpty())
-            throw new BusinessRuleException("Chọn đủ file chat TXT và báo cáo người tham gia CSV.");
+        if (csv == null || csv.isEmpty())
+            throw new BusinessRuleException("Chọn báo cáo người tham gia CSV. File chat là tùy chọn.");
         attendance.initialize(courseId, sessionId, actor);
         var preview = prepare(courseId, sessionId, chat, csv);
         var parsed = ZoomFileParser.parse(read(chat, ".txt"), read(csv, ".csv"), ZoneId.of(preview.rules().timeZone()));
@@ -188,13 +188,15 @@ public class AttendanceFileImportService {
         return autoDraftParsed(courseId, sessionId, parsed, hash, actor, "zoom_api");
     }
     private int autoDraftParsed(UUID courseId, UUID sessionId, ZoomFileParser.Parsed parsed, String hash, UUID actor, String source) {
+        // Keep the original evidence available for manually matching the remaining people.
+        hash = hash + "-auto";
         var preview = previewParsed(courseId, sessionId, parsed, hash, actor);
         if (preview.alreadyImported()) return 0;
         var eligible = attendance.getSheet(courseId, sessionId).students().stream()
                 .filter(AttendanceStudentRowResponse::importEligible).map(AttendanceStudentRowResponse::studentId)
                 .collect(java.util.stream.Collectors.toSet());
         var choices = preview.rows().stream().map(row -> new Choice(row.key(),
-                eligible.contains(row.suggestedStudentId()) ? row.suggestedStudentId() : null,
+                eligible.contains(row.suggestedStudentId()) && preview.rows().stream().filter(other -> Objects.equals(other.suggestedStudentId(), row.suggestedStudentId())).count() == 1 ? row.suggestedStudentId() : null,
                 // Multiple aliases can require a teacher to reconcile durations/status. Do not guess.
                 preview.rows().stream().filter(other -> Objects.equals(other.suggestedStudentId(), row.suggestedStudentId())).count() > 1
                         ? AttendanceStatus.PENDING : row.suggestedStatus())).toList();

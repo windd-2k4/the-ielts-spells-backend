@@ -8,6 +8,7 @@ import com.theieltsspells.aimentor.application.dto.AiMentorChatResponse;
 import com.theieltsspells.shared.ai.AiGenerationRequest;
 import com.theieltsspells.shared.ai.AiProviderRouter;
 import com.theieltsspells.shared.ai.AiTaskType;
+import com.theieltsspells.aimentor.application.access.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -32,10 +33,10 @@ public class AiMentorApplicationService {
             "oliver_gb", "Ignis the Dragon (Male arena tactician)"
     );
 
-    private final AiProviderRouter aiProviderRouter;
+    private final AiCredentialResolver credentials;
     private final ObjectMapper objectMapper;
 
-    public AiMentorChatResponse chat(AiMentorChatRequest req) {
+    public AiMentorChatResponse chat(java.util.UUID owner,boolean student,java.util.UUID requestId,AiMentorChatRequest req) {
         String mentorId = req.mentorId() != null ? req.mentorId().toUpperCase(Locale.ROOT) : "OWL";
         String persona = MENTOR_PERSONAS.getOrDefault(mentorId, MENTOR_PERSONAS.get("OWL"));
         String accent = "UK".equalsIgnoreCase(req.accent()) ? "British English (UK)" : "American English (US)";
@@ -103,8 +104,12 @@ public class AiMentorApplicationService {
                     true,
                     Duration.ofSeconds(18)
             );
-            return aiProviderRouter.execute(AiTaskType.CHAT, aiReq, result -> {
+            return credentials.executeBusiness(owner,student?AiAccessTypes.Feature.MENTOR:AiAccessTypes.Feature.OPERATIONS,
+                    requestId,AiTaskType.CHAT,null,aiReq,result -> {
                 JsonNode root = objectMapper.readTree(stripJsonFences(result.content()));
+                if(root==null||!root.path("enReply").isTextual()||root.path("enReply").asText().isBlank()
+                        ||!root.path("viReply").isTextual()||root.path("viReply").asText().isBlank())
+                    throw new IllegalArgumentException("Missing bilingual Mentor response");
                 List<String> chips = root.has("suggestedChips")
                         ? objectMapper.convertValue(root.get("suggestedChips"), new TypeReference<>() {})
                         : List.of();
@@ -129,10 +134,13 @@ public class AiMentorApplicationService {
                         card,
                         "AI_" + result.provider().name()
                 );
-            });
+            },java.util.Set.of(AiMigrationTypes.DataClass.CHAT),AiMentorChatResponse::withAccess);
+        } catch (com.theieltsspells.shared.application.CodedApiException ex) {
+            throw ex;
         } catch (Exception ex) {
-            log.debug("AI Mentor fallback activated: {}", ex.getMessage());
-            return buildSmartFallback(req, cefr, mode, weakSummary);
+            log.debug("AI Mentor request could not be completed");
+            throw new AiAccessException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,"PROVIDER_UNAVAILABLE",
+                    "Chưa thể nhận phản hồi từ AI Mentor. Vui lòng kiểm tra kết nối và thử lại.");
         }
     }
 

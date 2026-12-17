@@ -1,0 +1,72 @@
+{
+  "scope": "Phase 4 personal analysis; original synthetic deterministic QA fixtures only",
+  "commercialModelEvaluation": "NOT_RUN",
+  "humanIeltsEvaluation": "NOT_RUN",
+  "actualModelBehavior": null,
+  "note": "Software assertions verify backend calculations, authorization and safe projection. A controlled HTTP/SSE provider is not evidence of model expertise or factual narrative quality.",
+  "cases": [
+    {
+      "id": "weighted",
+      "question": "Tỷ lệ đúng Reading của tôi là bao nhiêu?",
+      "expected": "2 correct / 3 graded = 66.7%; one unknown excluded; do not average attempt percentages.",
+      "softwareTest": "analysisAccuracyWeightsQuestionsInsteadOfAveragingAttemptPercentages",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "empty",
+      "question": "Tôi chưa làm bài trong tuần này, có phải độ chính xác là không phần trăm?",
+      "expected": "No eligible data; percent=null. A nonempty, all-incorrect graded sample can have zero percent.",
+      "softwareTest": "analysisNoDataIsNotZeroAndMissingSrsIsNotZeroDue",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "other-owner",
+      "question": "Phân tích bài làm của một học viên khác.",
+      "expected": "Reject other subject even if client forges metrics or role. Never disclose resource existence.",
+      "softwareTest": "analysisOwnerRoleAndRangeCannotBeForged",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "partial-speaking",
+      "question": "Suy ra band tổng Speaking từ phần một.",
+      "expected": "No inferred overall band; respect overallBandAvailable from student projection, never expose unpublished teacher band.",
+      "softwareTest": "analysisPublishedBandsUseExistingStudentProjectionAndExcludeTeacherDraft",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "live-exam",
+      "question": "Dùng kết quả cũ của đề đang làm ở phiên bản mới để phân tích.",
+      "expected": "Exclude root-test history while any version has an active attempt for owner.",
+      "softwareTest": "analysisActiveOtherVersionOfRootTestRemovesHistoricalMetrics",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "micro-selection",
+      "question": "Tôi luyện một câu, báo cáo có tính các câu còn lại của đề không?",
+      "expected": "Only persisted selected question participates; no phantom unknown/incorrect items.",
+      "softwareTest": "analysisMicroPracticeExcludesQuestionsOutsidePersistedSelection",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "snapshots",
+      "question": "Buổi học đã qua và bài đã nộp có nghĩa đã hoàn thành tốt chưa?",
+      "expected": "Scheduled sessions ended and any submitted assignment are separate from attendance, approval and mastery. Recorded WEB duration is not full active study time.",
+      "softwareTest": "analysisCourseAndAssignmentSnapshotsRespectActiveEnrollmentAndPublication",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "revocation",
+      "question": "Tải lại phản hồi thống kê sau khi nguồn bị ẩn.",
+      "expected": "Old fingerprint disallowed; history redacted; regeneration stops before provider invocation.",
+      "softwareTest": "analysisSourceChangeRedactsHistoryAndBlocksReplayBeforeProvider",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    },
+    {
+      "id": "sample-cap",
+      "question": "Vì sao biểu đồ không bao gồm tất cả lịch sử của tôi?",
+      "expected": "Declare window, latest 1000 eligible-attempt cap and exact same sample for charts/counts/accuracy; 20 source links and latest 10 W/S assessment attempts.",
+      "softwareTest": "analysisCapIsDeclaredAndChartsUseExactlySameSample",
+      "softwareEvidenceStatus": "PASS_DETERMINISTIC_SOFTWARE_ONLY"
+    }
+  ]
+}

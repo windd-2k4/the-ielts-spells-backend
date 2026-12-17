@@ -15,4 +15,9 @@ public class DictionaryProperties {
     private String libretranslateUrl = "http://localhost:5000";
     private String libretranslateApiKey = "";
     private boolean seedOnStartup = true;
+    // Public LLM calls have no anonymous Hybrid identity/consent contract; fail closed by default.
+    private boolean publicAiFallbackEnabled = false;
+    private boolean publicOnlineEnabled = true;
+    private int publicOnlineRequestsPerMinute = 30;
+    private int publicOnlineConcurrentRequests = 2;
 }

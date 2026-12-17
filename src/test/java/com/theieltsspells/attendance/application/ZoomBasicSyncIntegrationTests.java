@@ -39,6 +39,7 @@ class ZoomBasicSyncIntegrationTests {
     @Autowired JdbcTemplate jdbc;
     @Autowired ObjectMapper json;
     @Autowired ZoomSyncWorker worker;
+    @Autowired ZoomBasicSyncService basicSync;
     @MockitoBean ZoomApiClient cloud;
     @org.springframework.boot.test.web.server.LocalServerPort int port;
     UUID actor,student,course,session;
@@ -78,6 +79,29 @@ class ZoomBasicSyncIntegrationTests {
         deliver("meeting.participant_joined","device-a","2026-11-30T12:35:00Z");
         deliver("meeting.participant_left","device-a",end);
         deliver("meeting.ended","",end);
+    }
+    @Test void attendanceIsDraftedWithoutChatAndLaterChatNeverOverwritesTheDraft() throws Exception {
+        completeMeeting();
+        basicSync.draftSettled();
+        assertThat(jdbc.queryForObject("select duration_seconds from attendance_records where session_id=? and student_id=?",Integer.class,session,student)).isEqualTo(3300);
+        assertThat(jdbc.queryForObject("select chat_evidence is null from zoom_attendance_sync_jobs where id=?",Boolean.class,job())).isTrue();
+        basicSync.draftSettled();
+        assertThat(jdbc.queryForObject("select count(*) from attendance_imports where session_id=?",Integer.class,session)).isEqualTo(1);
+        String token = ticket();
+        mvc.perform(post("/api/v1/webhooks/zoom/local-chat").contentType("application/json").header("X-Zoom-Sync-Token",token).content(chat())).andExpect(status().isOk()).andExpect(jsonPath("$.draftedStudents").value(0));
+        assertThat(jdbc.queryForObject("select interaction_count from attendance_records where session_id=? and student_id=?",Integer.class,session,student)).isZero();
+        assertThat(jdbc.queryForObject("select chat_evidence is not null from zoom_attendance_sync_jobs where id=?",Boolean.class,job())).isTrue();
+    }
+    @Test void unmatchableJobsDoNotStarveLaterSessionsAndNewEvidenceCanRetryThem() throws Exception {
+        jdbc.update("update profiles set full_name='Different student' where id=?",student);
+        completeMeeting(); basicSync.draftSettled(); basicSync.draftSettled();
+        assertThat(jdbc.queryForObject("select auto_draft_attempted_at is not null from zoom_attendance_sync_jobs where id=?",Boolean.class,job())).isTrue();
+        assertThat(jdbc.queryForObject("select auto_drafted_at is null from zoom_attendance_sync_jobs where id=?",Boolean.class,job())).isTrue();
+        jdbc.update("update profiles set full_name='An' where id=?",student);
+        deliver("meeting.participant_joined","device-a","2026-11-30T12:31:00Z");
+        deliver("meeting.participant_left","device-a","2026-11-30T12:34:00Z");
+        basicSync.draftSettled();
+        assertThat(jdbc.queryForObject("select count(*) from attendance_records where session_id=? and participant_id is not null",Integer.class,session)).isEqualTo(1);
     }
     @Test void basicWebhookAndScopedChatAutomaticallyFillOneDraftWithoutCloudOrDoubleCounting() throws Exception {
         completeMeeting();String token=ticket();

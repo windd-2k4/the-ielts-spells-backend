@@ -26,7 +26,13 @@ public class AiMentorController {
     @PostMapping("/chat")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Trò chuyện song ngữ cá nhân hóa cùng Spells Mentor AI")
-    public AiMentorChatResponse chat(@Valid @RequestBody AiMentorChatRequest request) {
-        return service.chat(request);
+    public AiMentorChatResponse chat(@org.springframework.security.core.annotation.AuthenticationPrincipal org.springframework.security.oauth2.jwt.Jwt jwt,
+            org.springframework.security.core.Authentication authentication,
+            @org.springframework.web.bind.annotation.RequestHeader(value="X-AI-Request-ID",required=false) java.util.UUID requestId,
+            @Valid @RequestBody AiMentorChatRequest request) {
+        boolean student=authentication.getAuthorities().stream().anyMatch(a->"student".equals(a.getAuthority()));
+        boolean staff=authentication.getAuthorities().stream().anyMatch(a->java.util.Set.of("admin","manager","teacher","admissions").contains(a.getAuthority()));
+        return service.chat(java.util.UUID.fromString(jwt.getSubject()),student&&!staff,
+                requestId==null?java.util.UUID.randomUUID():requestId,request);
     }
 }

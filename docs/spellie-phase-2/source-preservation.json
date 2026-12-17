@@ -1,0 +1,47 @@
+{
+  "the-ielts-spells-backend": {
+    "baseline_head": "660c82717773d37d4f54df753d3e50290c112664",
+    "baseline_files": 1062,
+    "task_existing_files_changed": [
+      "src/main/java/com/theieltsspells/aimentor/application/access/AiAccessTypes.java",
+      "src/main/java/com/theieltsspells/aimentor/application/access/AiCredentialResolver.java",
+      "src/main/java/com/theieltsspells/aimentor/application/access/AiUsageService.java",
+      "src/main/java/com/theieltsspells/aimentor/presentation/access/AiAccessErrorHandler.java",
+      "src/main/java/com/theieltsspells/shared/ai/AiModelClient.java",
+      "src/main/java/com/theieltsspells/shared/ai/AiProviderRouter.java",
+      "src/main/java/com/theieltsspells/shared/ai/infrastructure/AdditionalAiModelClients.java",
+      "src/main/java/com/theieltsspells/shared/ai/infrastructure/GeminiAiModelClient.java",
+      "src/main/java/com/theieltsspells/shared/ai/infrastructure/NvidiaAiModelClient.java"
+    ],
+    "outside_task_drift": [],
+    "finance_source_changes": [],
+    "baseline_files_missing": []
+  },
+  "the-ielts-spells-frontend": {
+    "baseline_head": "e818428b7d665dcddd66f15aaeb2290abb773c1d",
+    "baseline_files": 487,
+    "task_existing_files_changed": [
+      "apps/main-web/src/features/ai-connections/AiConnectionsPage.tsx",
+      "apps/management-web/src/components/settings/AiHybridAccessPanel.tsx",
+      "apps/main-web/package.json",
+      "apps/main-web/src/app/student/ai-tutor/page.tsx",
+      "apps/main-web/src/features/student-hub/StudentAiStatusCard.tsx",
+      "apps/main-web/src/features/student-hub/StudentMobileNav.tsx",
+      "apps/main-web/src/features/student-hub/StudentSidebar.tsx",
+      "apps/main-web/src/lib/api.ts",
+      "packages/contracts/src/index.ts",
+      "pnpm-lock.yaml"
+    ],
+    "outside_task_drift": [],
+    "finance_source_changes": [],
+    "baseline_files_missing": []
+  },
+  "the-ielts-spells-mobile": {
+    "baseline_head": "d7f60ed862a1a0d09729fb4cecf4178926b7377a",
+    "baseline_files": 144,
+    "task_existing_files_changed": [],
+    "outside_task_drift": [],
+    "finance_source_changes": [],
+    "baseline_files_missing": []
+  }
+}

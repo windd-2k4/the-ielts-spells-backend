@@ -11,10 +11,18 @@ public record ReadingAttemptGradedEvent(
         String skill,
         String title,
         OffsetDateTime submittedAt,
-        List<QuestionEvidence> evidence
+        List<QuestionEvidence> evidence,
+        String source
 ) {
     public ReadingAttemptGradedEvent {
         evidence = List.copyOf(evidence);
+        source = source == null ? "PRACTICE" : source;
+    }
+
+    public ReadingAttemptGradedEvent(UUID attemptId, UUID learnerId, UUID testVersionId,
+                                     String skill, String title, OffsetDateTime submittedAt,
+                                     List<QuestionEvidence> evidence) {
+        this(attemptId, learnerId, testVersionId, skill, title, submittedAt, evidence, "PRACTICE");
     }
 
     public record QuestionEvidence(

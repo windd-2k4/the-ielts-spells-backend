@@ -1,0 +1,334 @@
+{
+  "capturedAt": "2026-12-16T15:46:27.125620+07:00",
+  "baseline": "baseline.json",
+  "financeSourceChanges": [],
+  "baselineFilesMissing": [],
+  "taskChanges": [
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": ".env.example",
+      "before": "5b2ab1856d496912823c25f09dedd5ad657eb55806c304bdd1bcedb3a9eaaf99",
+      "after": "91970356d7e6e37df0924838718d876f0364609e1bc7f80e1c0d8ce0215708c3"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/adaptivelearning/TutorAdaptiveSource.java",
+      "before": "6e3d25d8f8d237e75d4d479b6e8dbf3fc9acf1c47ac54e95f04c6e6cae5a5c5c",
+      "after": "b994d0538fac7061318dfbf0295ec93733d1a892180ae2ccae117e581e05517d"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/access/AiCredentialResolver.java",
+      "before": "df0335df26614d5c6232373dfcbc228211fc60bd5562bf21b3cf1a82fc6f86e7",
+      "after": "edc9357fa817f3a5e7cd9571cbb0dcecb32412c827a9cec3e8d52c8e161d0a9a"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationGenerationService.java",
+      "before": "138f92dbb75d821fd8c0f6a4276939b9fe8712733ab009c7c25668c1ff3a8b70",
+      "after": "53c2ccc382e4f52cb66085d4cbe41033fe930ad8ec14fca3f5ef9ce76f13d7d6"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationService.java",
+      "before": "4b8f6e4ddef50928f9df305f2f949a6fc92f29814bd97d1c45f2bd08139a0547",
+      "after": "254fd2eaee9f8dd4f4f9d3b2526a28a7f699852a5f3b016854af35b5646a243f"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/conversation/ConversationTypes.java",
+      "before": "64f608562b2637ee00da9a3ec933d97ed103143f600536a62311352796f11c8e",
+      "after": "f9a36ee0985bce8f1a5cf25c36df214d82f4a9be6a8b45b259b627f713e68988"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/conversation/LearningContextService.java",
+      "before": "ac2edf1fc0b6478d0c2c6cd204fb57661ad7b55a12852fe257d91a4f451f6862",
+      "after": "98d8499799d59f529f45cfd0162727a7e842584c26e4f7b91982c231dc0dab0a"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/tools/LearningAction.java",
+      "before": null,
+      "after": "9693ea45bf96d1766acf9877720391911903e52df03141dbb4f4cbcfbcd1ee96"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/tools/LearningToolActionService.java",
+      "before": null,
+      "after": "e7194175b787a8f4c9cea7a97b352cf8d004cdef19750fc902af9407a6f218d6"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/tools/LearningToolInvoker.java",
+      "before": null,
+      "after": "74a058afabe72e59e9c3dd8a61c3b514f6d1958bf65ae3bbd01f722493fcffe9"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/tools/LearningToolRegistry.java",
+      "before": null,
+      "after": "8dd8ecc2279fcdb9132912dd63f0433147594e49d331711d1aa77ce635f27d91"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/application/tools/LearningToolRunner.java",
+      "before": null,
+      "after": "dc878576cfe8e29e02c23abcf1e861ab198b705e750442b6be712504c734824f"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/infrastructure/conversation/ConversationRepository.java",
+      "before": "cbf8199dce40687f63530ffbf1fc8454e0da1206fb5b38166c023aa67cd37ea7",
+      "after": "c34a5803bafc5ffa65dc6f12beff77259fafcd521bb6c5e28ce78a8d19dd0e73"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/infrastructure/conversation/LearningActionRepository.java",
+      "before": null,
+      "after": "747fd2dd80721937921cfa6885d2443cc8802b41b0785a198308249163a6d468"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/aimentor/presentation/conversation/LearningToolController.java",
+      "before": null,
+      "after": "b6d2bf90ca65aaf01737b98fa244fdec51cd960dcf91821b6a236497cf35067d"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/progress/TutorVocabularyActions.java",
+      "before": null,
+      "after": "71d52449edfce89af7f1e73479eebf473fcb93561cac88d49c0369c7e33385f5"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/progress/application/StudentVocabularyApplicationService.java",
+      "before": "e2a94e9b1a85778cd6cabb393e8ac5f40535c3ab144ba378f1c022891697884e",
+      "after": "10d9a0b13272b33d0d50650d19252171b57852db7337fd6193d04a165e7bbbab"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/shared/ai/AiChatRequest.java",
+      "before": "34c8f8c461db02006c0da03daef16bf716adecda3cc0192a162d8bc68fbc55cb",
+      "after": "09367194db3a3094dcac17a6e21a4079b0f957b99cbb83f832481b3e4e84bec3"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/shared/ai/AiTextStream.java",
+      "before": "3d620acf46e8cfdc15b4417f41ed6aa99159692b68f15f4e755d37b2f630a489",
+      "after": "dab0fb8a7265552da11cf988a15d87909e65950fd9961be804a04febe28908d5"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/shared/ai/AiToolCall.java",
+      "before": null,
+      "after": "4026b8b042470a9b350126be26fd46f000d88c34885310ac7e4341a555f72f10"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/shared/ai/AiToolDefinition.java",
+      "before": null,
+      "after": "9b3194474cb342234ba27a9305284d06d7973fec41c33258a75864671793975d"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/shared/ai/infrastructure/AiHttpTextStream.java",
+      "before": "fc4fbb645ba38f555c68b8dd677399b2847733fc0e38235a354adf699986240d",
+      "after": "d5ab181660daba1cf8d3fbffaa4bc02bd40370d5bc590fe630a0d5a0dd93b28a"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/shared/ai/infrastructure/AiToolCallBuffer.java",
+      "before": null,
+      "after": "33791048a595f331b409fa66d2d479260a97d298fd9bf4975860d0f61ca2e267"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/testing/PlacementAttemptAccess.java",
+      "before": "d2bcbf1165a24b3a14c92e75903b1357883020ab42d1a0bf8493b55fd9ae6188",
+      "after": "d23cc12b2fe66d275393f4890af80323eae5b74c9d1973c774ed5058785001f9"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/testing/TutorLearningSources.java",
+      "before": "1be8413fc49d878b5258d2907567ff243b10d13eb71cece65272ebb4c3d4c530",
+      "after": "79ed987a28952b34cd690a027026daffe2529d35696be06a4f1cd3f40bcecd6f"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/testing/TutorPracticeActions.java",
+      "before": null,
+      "after": "b8c7db672629cae9b8e893368f63da693cf22087c4a9625382f8dbcf01cb74b8"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/testing/application/StudentPracticeCatalogService.java",
+      "before": "182ad42e2da2044728aa02e40832b929501f49a01a769cb2733dae38e0a1a053",
+      "after": "f508de5845acc91202f06db8e855c556bc7a5b73cb57429a9b275f9b4c08325e"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/java/com/theieltsspells/testing/application/StudentReadingDeliveryService.java",
+      "before": "5f6eeb4d7ba0e3b884d160fbfc35d2fd0426634c330843fb5583ab56923ff5c3",
+      "after": "499bdceedcac1ddef51d82aa56ba1067d6a2c23b099f74a9188a01131628d3c2"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/resources/db/migration/V142__spellie_learning_actions.sql",
+      "before": null,
+      "after": "19abe0831255791fb82c9c0e6e22935b797d61e60187673bca90980c75134c57"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/main/resources/db/migration/V143__spellie_action_generation_delete.sql",
+      "before": null,
+      "after": "85a1c03d8d9a7d86ad5bf82bdb1c41892ef2604a036fe08570479fcce70ac5a3"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/aimentor/application/conversation/LearningToolBrowserTests.java",
+      "before": null,
+      "after": "6620f81a4b090a9dffa987138d0c517b99bd493b6b0d155fec5f44694cdf1f6c"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/aimentor/application/conversation/LearningToolIntegrationTests.java",
+      "before": null,
+      "after": "0563160f60f95ef1ba2586bef85775bfda5d3479f9a17686b32c10d5a1723ad7"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/aimentor/application/tools/LearningToolRegistryTests.java",
+      "before": null,
+      "after": "4e54c3883192a6022906cb9ccce94b25bfa56eb84029a0be60644eb8be077748"
+    },
+    {
+      "repository": "the-ielts-spells-backend",
+      "path": "src/test/java/com/theieltsspells/shared/ai/infrastructure/TutorToolTransportTests.java",
+      "before": null,
+      "after": "3d68d4d135f97b1666a157987de7b18cdc30880bcfbab9abaa17794c61325067"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/TutorContextPanel.tsx",
+      "before": "5b031df74249aad87e658c412c44cd39b80a8172b96578dfd90a3ad2c3027d17",
+      "after": "6cdd556749a9875695a15eb5f3034483b013ef2a2850952ba35b49831c85526b"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/TutorToolActions.module.css",
+      "before": null,
+      "after": "c1c4e5456e7c54815be4e4700225b0d590a37eae3fbd05a0c7ffe8f8d6f4774d"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/TutorToolActions.tsx",
+      "before": null,
+      "after": "fce40095ea26859046e993605ead048924efd436b795b1fb9aca3b65f6897a0e"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/TutorToolSwitch.tsx",
+      "before": null,
+      "after": "c09ece6e12212042fe9bde90d58b19b37a5540781e0f8876cf41a6f4c9f583f4"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/TutorWorkspace.tsx",
+      "before": "5f4d10b22e1f4e318a5c429ea67aad117c8ef64714de0677e54761d341e8a079",
+      "after": "8d77d3f79a30e324c228d572d041d5899c98fbdeb0ae804440c87956858821e7"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/tutorApi.ts",
+      "before": "3c1023f63f247e82bf66ccb8e0e94230cdb0d6c82924ea39f004719446b5ba28",
+      "after": "7851d08d465cbd31df76165c2a3a9d326cf2055e1826a7a0716202f57405d106"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/tutorToolsApi.ts",
+      "before": null,
+      "after": "041e084daf1439e8c0d3960d958da8fcc0b017ba819ef0255ce46bdbbcc7fbcd"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "apps/main-web/src/features/ai-tutor/useTutorWorkspace.ts",
+      "before": "f60d35bf4543d9498ca7fc2764dccc9ae35f7584a99ca022141d78bbf622fd7a",
+      "after": "f20862390ed9b1e4ae8618c6a0b689bc560ec76dab6704885293ad58cfbfd4d6"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "e2e/tutor-adaptive.spec.ts",
+      "before": "f9e682e7228b9eea9dc34dca0384c7f3ff6899f851779eebc558fac6b50e6c12",
+      "after": "84cf33e6b9627f8387dc065704cced8ba565fe948020729af1127f1b9f5c33e1"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "e2e/tutor-analysis.spec.ts",
+      "before": "029b69b595f29722bfb20a4aeeac763a3fea19a4d54049b0b206df1e4004f3fb",
+      "after": "80c72dfde935f04b89a794efed3e8ce2a3196b153570c5ae20e0eedb24287b52"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "e2e/tutor-context.spec.ts",
+      "before": "003689b826ceeeadd16ceb8f4abd30e5cad53b13b0f2e3c936afe10c56033fbe",
+      "after": "e6097ca26e752c46c791471fd1e0a7f8f528eafb9604eb89a24c6b8eae99fa10"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "e2e/tutor-tools.spec.ts",
+      "before": null,
+      "after": "4c1265c165d519a8cb369759b7f3a81efc433203dc96e1feca26adc82749527d"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "packages/contracts/src/ai-conversations.ts",
+      "before": "39b896a431fa5100fb835ec2503222c7523452338325ed56bdab423652ab9561",
+      "after": "4f35812749bec3ff8f88c7725b5fa1d300b6f29264b4c966ba816f313b933ada"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "packages/contracts/src/index.ts",
+      "before": "4ddb0c55b3673f850d77a32b301c11c814948411e75581d56d8aa30d37ec1c82",
+      "after": "3b2711d59e955f9f67e9f0a75e1d060c7f04d84951edd7d63e235f4c72d9e8b2"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "packages/contracts/src/tutor-tools.ts",
+      "before": null,
+      "after": "6a0ae008662d3d987f6eba6df1abec199835227d18e4b0378108145c7b1464b3"
+    },
+    {
+      "repository": "the-ielts-spells-frontend",
+      "path": "playwright.tutor-tools.config.ts",
+      "before": null,
+      "after": "403374cf9f37ed9dfdfd1502f86f3f9405bd826512e09893b48c86150c53f346"
+    }
+  ],
+  "concurrentChangesPreserved": [],
+  "repositories": {
+    "the-ielts-spells-backend": {
+      "baselineFiles": 1083,
+      "currentFiles": 1101,
+      "changedOrAdded": 34,
+      "headUnchanged": true
+    },
+    "the-ielts-spells-frontend": {
+      "baselineFiles": 525,
+      "currentFiles": 532,
+      "changedOrAdded": 16,
+      "headUnchanged": true
+    },
+    "the-ielts-spells-mobile": {
+      "baselineFiles": 159,
+      "currentFiles": 159,
+      "changedOrAdded": 0,
+      "headUnchanged": true
+    }
+  },
+  "notes": [
+    "Baseline is immutable, includes dirty/untracked preexisting sources. Hash drift outside the explicit task file list is preserved and disclosed, not attributed to this task.",
+    "The file list classifies ownership; detailed hunks in files already dirty must still be reviewed. Shared .env.example was only appended with the three tool flags; no financial setting changed.",
+    "Generated artifacts and docs are outside source hash scope. Finance is inspected by source-path matching and task diffs; no live financial verification is performed."
+  ]
+}

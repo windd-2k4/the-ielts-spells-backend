@@ -62,6 +62,7 @@ class SpeakingEvaluationAnalyticsIntegrationTests {
     @Autowired JdbcTemplate jdbc;
     @Autowired MockMvc mvc;
     @Autowired SpeakingEvaluationWorker worker;
+    @Autowired SpeakingEvaluationAdminService adminService;
     @MockBean SpeakingAiEvaluator evaluator;
     @MockBean com.theieltsspells.notification.WritingNotificationService notifications;
 
@@ -69,13 +70,60 @@ class SpeakingEvaluationAnalyticsIntegrationTests {
     private UUID attemptId;
     private UUID evaluationId;
 
+    @Test
+    void placementSpeakingIsScopedToActiveEnrollmentAndOwningTeacher() throws Exception {
+        UUID teacher = UUID.randomUUID(), outsider = UUID.randomUUID(), course = UUID.randomUUID();
+        for (UUID person : List.of(teacher, outsider)) {
+            jdbc.update("insert into auth.users(id) values (?)", person);
+            jdbc.update("insert into profiles(id,full_name,email) values (?,'Scope teacher',?)", person, person + "@example.test");
+            jdbc.update("insert into teacher_profiles(user_id,teacher_code) values (?,?)", person, person.toString());
+        }
+        jdbc.update("insert into courses(id,code,name,skill_pair,total_sessions,capacity,starts_on,status) values (?,?, 'Scope course','SPEAKING_WRITING',12,30,current_date,'OPEN')", course, course.toString());
+        jdbc.update("insert into course_teachers(course_id,teacher_id,teaching_role) values (?,?,'TEACHER')", course, teacher);
+        UUID otherCourse = UUID.randomUUID();
+        jdbc.update("insert into courses(id,code,name,skill_pair,total_sessions,capacity,starts_on,status) values (?,?, 'Other scope course','SPEAKING_WRITING',12,30,current_date,'OPEN')", otherCourse, otherCourse.toString());
+        jdbc.update("insert into course_teachers(course_id,teacher_id,teaching_role) values (?,?,'TEACHER')", otherCourse, outsider);
+        jdbc.update("insert into enrollments(course_id,student_id,status) values (?,?,'ACTIVE')", course, studentId);
+        jdbc.update("""
+            insert into test_versions(id,test_id,version_number,version_label,title,duration_minutes,primary_skill,test_type,tags,builder_content,published_by)
+            select '48cc9b26-ee76-445c-a6a5-4a770ed92a15'::uuid,test_id,999,'scope','Scope placement',15,primary_skill,test_type,tags,builder_content,published_by
+            from test_versions where id=(select test_version_id from test_attempts where id=?)
+            on conflict(id) do nothing
+            """, attemptId);
+        jdbc.update("update test_attempts set test_version_id='48cc9b26-ee76-445c-a6a5-4a770ed92a15' where id=?", attemptId);
+        UUID placement = UUID.randomUUID();
+        jdbc.update("insert into student_placement_tests(id,student_id,speaking_attempt_id) values (?,?,?)", placement, studentId, attemptId);
+        assertThat(adminService.list(teacher, false)).extracting(value -> value.id()).contains(evaluationId);
+        assertThat(adminService.list(outsider, false)).extracting(value -> value.id()).doesNotContain(evaluationId);
+        mvc.perform(get("/api/v1/admin/speaking-evaluations/{id}", evaluationId)
+                .with(jwt().jwt(token -> token.subject(teacher.toString())).authorities(new SimpleGrantedAuthority("teacher"))))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/v1/admin/speaking-evaluations/{id}", evaluationId)
+                .with(jwt().jwt(token -> token.subject(outsider.toString())).authorities(new SimpleGrantedAuthority("teacher"))))
+                .andExpect(status().isNotFound());
+        var request = new com.theieltsspells.testing.application.dto.ReviewSpeakingEvaluationRequest(
+                new BigDecimal("6.5"), new BigDecimal("6.5"), new BigDecimal("6.5"), new BigDecimal("6.5"), new BigDecimal("6.5"),
+                Map.of(), "Scoped review", List.of(), List.of(), true);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> adminService.review(evaluationId, request, outsider, false))
+                .isInstanceOf(com.theieltsspells.shared.application.ResourceNotFoundException.class);
+        adminService.review(evaluationId, request, teacher, false);
+        assertThat(jdbc.queryForObject("select reviewed_by from speaking_evaluations where id=?", UUID.class, evaluationId)).isEqualTo(teacher);
+        jdbc.update("update enrollments set status='WITHDRAWN' where course_id=? and student_id=?", course, studentId);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> adminService.get(evaluationId, teacher, false))
+                .isInstanceOf(com.theieltsspells.shared.application.ResourceNotFoundException.class);
+        jdbc.update("update enrollments set status='ACTIVE' where course_id=? and student_id=?", course, studentId);
+        jdbc.update("update student_placement_tests set speaking_attempt_id=null where id=?", placement);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> adminService.get(evaluationId, teacher, false))
+                .isInstanceOf(com.theieltsspells.shared.application.ResourceNotFoundException.class);
+    }
+
     @BeforeEach
     void setUp() {
         studentId = UUID.randomUUID();
         attemptId = UUID.randomUUID();
         evaluationId = UUID.randomUUID();
         seedAttempt();
-        when(evaluator.evaluate(anyList(), any())).thenReturn(result());
+        when(evaluator.evaluate(anyList(), any(), any(com.theieltsspells.shared.ai.AiBusinessAccess.Call.class))).thenReturn(result());
     }
 
     @Test
@@ -91,7 +139,7 @@ class SpeakingEvaluationAnalyticsIntegrationTests {
         assertThat(jdbc.queryForObject(
                 "select overall_band from public.speaking_evaluations where id=?",
                 BigDecimal.class, evaluationId)).isNull();
-        verify(evaluator).evaluate(anyList(), eq(SpeakingSessionVariant.PART_1));
+        verify(evaluator).evaluate(anyList(), eq(SpeakingSessionVariant.PART_1), any(com.theieltsspells.shared.ai.AiBusinessAccess.Call.class));
 
         mvc.perform(get("/api/v1/student/speaking/attempts/{attemptId}/result", attemptId)
                         .with(jwt().jwt(token -> token.subject(studentId.toString()))
@@ -140,7 +188,7 @@ class SpeakingEvaluationAnalyticsIntegrationTests {
                 select overall_band is null and speech_metrics = '{}'::jsonb
                 from public.speaking_evaluations where id=?
                 """, Boolean.class, evaluationId)).isTrue();
-        verify(evaluator, never()).evaluate(anyList(), any());
+        verify(evaluator, never()).evaluate(anyList(), any(), any(com.theieltsspells.shared.ai.AiBusinessAccess.Call.class));
     }
 
     private SpeakingAiEvaluator.Result result() {

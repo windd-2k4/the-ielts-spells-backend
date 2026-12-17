@@ -7,11 +7,11 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /** Offsets use browser textContent (UTF-16), without Jsoup's inserted block whitespace. */
-final class ReadingEvidenceOffsets {
+public final class ReadingEvidenceOffsets {
     record Range(int start, int end) {}
     private record Text(String value, ArrayList<Integer> starts, ArrayList<Integer> ends) {}
 
-    static String passageText(String html) {
+    public static String passageText(String html) {
         var result = new StringBuilder();
         appendText(Jsoup.parseBodyFragment(html == null ? "" : html).body(), result);
         return result.toString();

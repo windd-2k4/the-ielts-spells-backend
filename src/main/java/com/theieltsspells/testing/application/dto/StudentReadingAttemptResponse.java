@@ -29,7 +29,7 @@ public record StudentReadingAttemptResponse(
         BigDecimal finalScore,
         Integer listeningReviewSeconds,
         boolean listeningAudioFinished,
-        boolean examInterfaceRequired
+        boolean examInterfaceRequired, boolean adaptivePractice
 ) {
     public record SavedReadingResponse(
             String questionKey,

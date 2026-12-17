@@ -23,7 +23,6 @@ import java.util.regex.Pattern;
 
 /** Model adapter. No persistence or publication decisions belong here. */
 @Component
-@RequiredArgsConstructor
 public class WritingAiEvaluator {
     public static final String PROMPT_VERSION = "writing-evaluator-v4";
     public static final String RUBRIC_VERSION = "ielts-writing-public-may-2023-v1";
@@ -32,8 +31,18 @@ public class WritingAiEvaluator {
     private final ObjectMapper objectMapper;
     private final AiProviderRouter router;
     private final MediaAssetContentReader mediaAssets;
+    private final com.theieltsspells.shared.ai.AiBusinessAccess access;
+    @org.springframework.beans.factory.annotation.Autowired
+    public WritingAiEvaluator(ObjectMapper objectMapper,AiProviderRouter router,MediaAssetContentReader mediaAssets,com.theieltsspells.shared.ai.AiBusinessAccess access) {
+        this.objectMapper=objectMapper;this.router=router;this.mediaAssets=mediaAssets;this.access=access;
+    }
+    public WritingAiEvaluator(ObjectMapper objectMapper,AiProviderRouter router,MediaAssetContentReader mediaAssets) {this(objectMapper,router,mediaAssets,null);}
 
     public Result evaluate(String taskType, String essay, String contextJson) throws Exception {
+        return evaluate(taskType,essay,contextJson,null);
+    }
+    public Result evaluate(String taskType,String essay,String contextJson,com.theieltsspells.shared.ai.AiBusinessAccess.Call call) throws Exception {
+        if(call==null&&access!=null)throw new IllegalArgumentException("Server-owned Writing context required");
         var expected = criterionKeys(taskType);
         JsonNode context = objectMapper.readTree(contextJson);
         String promptHtml = context.path("promptHtml").asText("");
@@ -51,6 +60,7 @@ public class WritingAiEvaluator {
         input.put("essay", essay);
         var request = new AiGenerationRequest(systemPrompt(taskType), objectMapper.writeValueAsString(input),
                 4000, 0.1, "application/json", true, router.timeoutFor(AiTaskType.WRITING), images);
+        if(call!=null)return access.execute(call,request,result->decode(result.provider().name(),result.model(),result.content(),taskType,essay),Result::withAccess);
         return router.execute(AiTaskType.WRITING, request,
                 result -> decode(result.provider().name(), result.model(), result.content(), taskType, essay));
     }
@@ -241,7 +251,15 @@ public class WritingAiEvaluator {
     public record Criterion(BigDecimal band, String feedback, List<String> evidence) { }
     public record Result(String provider, String model, BigDecimal overallBand, Map<String, Criterion> criteria,
                          List<String> strengths, List<String> improvements, List<String> detectedErrors,
-                         BigDecimal confidence, JsonNode raw) { }
+                         BigDecimal confidence, JsonNode raw,com.theieltsspells.shared.ai.AiExecutionMetadata aiAccess) {
+        public Result(String provider,String model,BigDecimal overallBand,Map<String,Criterion> criteria,List<String> strengths,
+                List<String> improvements,List<String> detectedErrors,BigDecimal confidence,JsonNode raw) {
+            this(provider,model,overallBand,criteria,strengths,improvements,detectedErrors,confidence,raw,null);
+        }
+        public Result withAccess(com.theieltsspells.shared.ai.AiExecutionMetadata access) {
+            return new Result(provider,model,overallBand,criteria,strengths,improvements,detectedErrors,confidence,raw,access);
+        }
+    }
     public static class MissingContextException extends RuntimeException {
         public MissingContextException(String message) { super(message); }
     }

@@ -22,6 +22,7 @@ public class SpeakingEvaluationService {
     private final ObjectMapper objectMapper;
     private final AcademicMembershipService memberships;
     private final com.theieltsspells.identity.StudentPlanService access;
+    private final com.theieltsspells.shared.ai.AiAssessmentJobs aiJobs;
 
     @Transactional
     public void registerAttempt(UUID attemptId, UUID studentId) {
@@ -67,6 +68,7 @@ public class SpeakingEvaluationService {
                 where attempt_id=? and question_key=? and status in ('NOT_ELIGIBLE','FAILED') for update
                 """, UUID.class, attemptId, ATTEMPT_KEY);
         if (requestable.isEmpty()) return 0;
+        requestable.forEach(id->aiJobs.register(id,attemptId,studentId,com.theieltsspells.shared.ai.AiAssessmentJobs.Kind.SPEAKING,false));
         access.consume(studentId,com.theieltsspells.identity.StudentPlanService.Feature.SPEAKING_EVALUATION,attemptId);
         return jdbc.update("""
                 update public.speaking_evaluations set status='QUEUED', error_message=null,
