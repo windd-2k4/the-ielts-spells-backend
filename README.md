@@ -474,6 +474,10 @@ Backend gọi Speaches qua API tương thích OpenAI để nhận dạng WebM/Op
 | `SPEECH_TTS_VOICE` | Voice examiner |
 | `SPEECH_CONNECT_TIMEOUT`, `SPEECH_READ_TIMEOUT` | Giới hạn kết nối và xử lý; dùng giá trị Duration như `3s`, `120s` |
 
+#### Hugging Face Inference Providers
+
+Để thay Speaches bằng Hugging Face mà không đổi API phiên thi, đặt `SPEECH_PROVIDER=huggingface` và cấu hình `HF_TOKEN` chỉ trong môi trường backend. Mặc định dùng STT `openai/whisper-large-v3-turbo`, TTS `hexgrad/Kokoro-82M` với voice `af_heart`; có thể thay qua `HF_STT_MODEL`, `HF_TTS_MODEL`, `HF_TTS_VOICE`. Router mặc định là `https://router.huggingface.co`. Token cần quyền gọi Inference Providers và tài khoản cần có credits hoặc bật thanh toán. Audio học viên sẽ được gửi tới Hugging Face và provider được định tuyến; không bật adapter trong production trước khi cấu hình token và chính sách đồng ý dữ liệu phù hợp.
+
 ## Database và migration
 
 - PostgreSQL local dùng cho phát triển, thử migration và dữ liệu test.

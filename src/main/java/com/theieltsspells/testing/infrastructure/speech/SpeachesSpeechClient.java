@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.ResourceAccessException;
@@ -27,7 +28,8 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class SpeachesSpeechClient {
+@ConditionalOnProperty(prefix = "app.speech", name = "provider", havingValue = "speaches", matchIfMissing = true)
+public class SpeachesSpeechClient implements SpeechProviderClient {
     private static final String WAV_CONTENT_TYPE = "audio/wav";
 
     private final SpeechRuntimeProperties properties;
@@ -56,6 +58,7 @@ public class SpeachesSpeechClient {
                 .build();
     }
 
+    @Override
     public Transcription transcribe(byte[] audio) {
         if (audio == null || audio.length == 0) throw new BusinessRuleException("Bản ghi âm Speaking bị rỗng");
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
@@ -91,6 +94,7 @@ public class SpeachesSpeechClient {
         }
     }
 
+    @Override
     public SpeechAudio synthesize(String text) {
         if (text == null || text.isBlank()) throw new BusinessRuleException("Nội dung giọng examiner bị rỗng");
         if (text.length() > 4_096) throw new BusinessRuleException("Nội dung giọng examiner vượt quá 4096 ký tự");

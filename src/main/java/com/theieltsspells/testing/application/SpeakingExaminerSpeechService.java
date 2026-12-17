@@ -4,6 +4,7 @@ import com.theieltsspells.shared.application.CodedApiException;
 import com.theieltsspells.shared.application.ResourceNotFoundException;
 import com.theieltsspells.shared.storage.FileStorage;
 import com.theieltsspells.testing.infrastructure.speech.SpeachesSpeechClient;
+import com.theieltsspells.testing.infrastructure.speech.SpeechProviderClient;
 import com.theieltsspells.testing.infrastructure.speech.SpeechRuntimeProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,7 +30,7 @@ public class SpeakingExaminerSpeechService {
     private final JdbcTemplate jdbc;
     private final SpeakingAudioService audioService;
     private final FileStorage storage;
-    private final SpeachesSpeechClient speechClient;
+    private final SpeechProviderClient speechClient;
     private final SpeechRuntimeProperties properties;
 
     @Value("${app.speaking-audio.storage-bucket:speaking-audio-private}")

@@ -145,10 +145,16 @@ app:
     rubric-version: ${AI_SPEAKING_EXAMINER_RUBRIC_VERSION:ielts-speaking-public-v1}
     feature-extractor-version: ${AI_SPEAKING_EXAMINER_FEATURE_EXTRACTOR_VERSION:unconfigured}
   speech:
+    provider: ${SPEECH_PROVIDER:speaches}
     base-url: ${SPEECH_SERVICE_BASE_URL:http://localhost:8000}
     stt-model: ${SPEECH_STT_MODEL:Systran/faster-distil-whisper-small.en}
     tts-model: ${SPEECH_TTS_MODEL:speaches-ai/Kokoro-82M-v1.0-ONNX}
     tts-voice: ${SPEECH_TTS_VOICE:bf_emma}
+    hugging-face-base-url: ${HF_INFERENCE_BASE_URL:https://router.huggingface.co}
+    hugging-face-token: ${HF_TOKEN:}
+    hugging-face-stt-model: ${HF_STT_MODEL:openai/whisper-large-v3-turbo}
+    hugging-face-tts-model: ${HF_TTS_MODEL:hexgrad/Kokoro-82M}
+    hugging-face-tts-voice: ${HF_TTS_VOICE:af_heart}
     connect-timeout: ${SPEECH_CONNECT_TIMEOUT:3s}
     read-timeout: ${SPEECH_READ_TIMEOUT:120s}
     warmup-enabled: ${SPEECH_WARMUP_ENABLED:false}

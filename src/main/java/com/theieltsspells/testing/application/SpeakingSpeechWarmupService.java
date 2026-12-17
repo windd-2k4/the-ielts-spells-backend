@@ -1,6 +1,6 @@
 package com.theieltsspells.testing.application;
 
-import com.theieltsspells.testing.infrastructure.speech.SpeachesSpeechClient;
+import com.theieltsspells.testing.infrastructure.speech.SpeechProviderClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @ConditionalOnProperty(name = "app.speech.warmup-enabled", havingValue = "true")
 class SpeakingSpeechWarmupService {
-    private final SpeachesSpeechClient speechClient;
+    private final SpeechProviderClient speechClient;
 
     @Async
     @EventListener(ApplicationReadyEvent.class)
