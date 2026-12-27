@@ -2,6 +2,7 @@ package com.theieltsspells.identity.infrastructure.persistence;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Instant;
 import java.util.UUID;
 
 public interface StudentDirectoryProjection {
@@ -20,4 +21,5 @@ public interface StudentDirectoryProjection {
     String getCurrentCourseName();
     Long getEnrollmentCount();
     LocalDate getJoinedAt();
+    Instant getJoinedAtTime();
 }

@@ -53,23 +53,44 @@ public class LearningLibraryApplicationService {
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
 
+    // Count the same three kinds of content as the chart. Standalone uploads are
+    // published on creation, so only a reference makes those files "in use".
+    private static final String INVENTORY = """
+            with referenced_files as (
+              select distinct asset.parts[1] as id
+              from public.tests test
+              join public.test_versions version on version.id = test.current_published_version_id
+              cross join lateral regexp_matches(version.builder_content::text,
+                '(?:/library/files/|"assetId": ")([a-f0-9-]{36})', 'g') asset(parts)
+              where test.status = 'PUBLISHED'
+            ), inventory as (
+              select 'resource' kind, status::text state
+              from public.learning_resources where category <> 'MEDIA' and status <> 'ARCHIVED'
+              union all
+              select 'test', status::text from public.tests where status <> 'ARCHIVED'
+              union all
+              select 'media', case
+                when resource.category <> 'MEDIA' then resource.status
+                when ref.id is not null or exists (
+                  select 1 from public.course_session_items item where item.source_resource_id = resource.id
+                ) then 'PUBLISHED'
+                else 'UNUSED' end
+              from public.learning_resource_files file
+              join public.learning_resources resource on resource.id = file.resource_id
+              left join referenced_files ref on ref.id = file.id::text
+              where file.archived_at is null and resource.status <> 'ARCHIVED'
+            ), totals as (
+              select count(*) filter (where kind = 'resource') resources,
+                count(*) filter (where kind = 'test') tests,
+                count(*) filter (where kind = 'media') media,
+                count(*) filter (where state in ('DRAFT', 'SCHEDULED')) awaiting_review,
+                count(*) filter (where state = 'PUBLISHED') in_use
+              from inventory
+            )
+            """;
+
     public ContentHubSummaryResponse summary() {
-        return jdbc.queryForObject("""
-                select
-                  (select count(*) from public.learning_resources where status <> 'ARCHIVED' and category <> 'MEDIA') resources,
-                  (select count(*) from public.tests where status <> 'ARCHIVED') tests,
-                  (select count(*) from public.learning_resource_files where archived_at is null) media,
-                  ((select count(*) from public.learning_resources where status = 'DRAFT')
-                    + (select count(*) from public.exercise_templates where status = 'DRAFT')
-                    + (select count(*) from public.tests where status = 'SCHEDULED')) awaiting_review,
-                  (select count(*) from (
-                    select source_resource_id id, 'RESOURCE' source_type
-                    from public.course_session_items where source_resource_id is not null
-                    union
-                    select source_exercise_template_id id, 'EXERCISE' source_type
-                    from public.course_session_items where source_exercise_template_id is not null
-                  ) used_content) in_use
-                """, (rs, ignored) -> new ContentHubSummaryResponse(
+        return jdbc.queryForObject(INVENTORY + "select * from totals", (rs, ignored) -> new ContentHubSummaryResponse(
                 rs.getLong("resources"),
                 rs.getLong("tests"),
                 rs.getLong("media"),
@@ -79,24 +100,11 @@ public class LearningLibraryApplicationService {
     }
 
     public ContentHubDashboardResponse dashboard() {
-        String payload = jdbc.queryForObject("""
+        String payload = jdbc.queryForObject(INVENTORY + """
                 select jsonb_build_object(
                   'summary', jsonb_build_object(
-                    'resources', (select count(*) from public.learning_resources where status <> 'ARCHIVED' and category <> 'MEDIA'),
-                    'tests', (select count(*) from public.tests where status <> 'ARCHIVED'),
-                    'media', (select count(*) from public.learning_resource_files where archived_at is null),
-                    'awaitingReview', (
-                      (select count(*) from public.learning_resources where status = 'DRAFT')
-                      + (select count(*) from public.exercise_templates where status = 'DRAFT')
-                      + (select count(*) from public.tests where status = 'SCHEDULED')
-                    ),
-                    'inUse', (select count(*) from (
-                      select source_resource_id id, 'RESOURCE' source_type
-                      from public.course_session_items where source_resource_id is not null
-                      union
-                      select source_exercise_template_id id, 'EXERCISE' source_type
-                      from public.course_session_items where source_exercise_template_id is not null
-                    ) used_content)
+                    'resources', resources, 'tests', tests, 'media', media,
+                    'awaitingReview', awaiting_review, 'inUse', in_use
                   ),
                   'recentResources', coalesce((
                     select jsonb_agg(jsonb_build_object(
@@ -149,7 +157,7 @@ public class LearningLibraryApplicationService {
                       limit 5
                     ) draft
                   ), '[]'::jsonb)
-                )::text
+                )::text from totals
                 """, String.class);
         try {
             return objectMapper.readValue(payload, ContentHubDashboardResponse.class);

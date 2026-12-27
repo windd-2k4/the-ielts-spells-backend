@@ -111,4 +111,20 @@ class ReadingAutoGraderTests {
         assertThat(grader.evaluate(question, objectMapper.readTree("{\"values\":[\"C\",\"A\"]}")).correct()).isTrue();
         assertThat(grader.evaluate(question, objectMapper.readTree("{\"values\":[\"shared-a\",\"shared-b\"]}")).correct()).isFalse();
     }
+
+    @Test
+    void scoresEachNumberedSlotWhenEquivalentChoicesHaveDifferentOptionKeys() throws Exception {
+        var first = new ReadingAutoGrader.QuestionDefinition("q7", "group", 7, "MULTIPLE_ANSWERS",
+                List.of("first-earplugs", "first-boots"), List.of(), "", BigDecimal.ONE,
+                Map.of("first-earplugs", "earplugs", "first-boots", "boots",
+                        "second-earplugs", "earplugs", "second-boots", "boots"));
+        var second = new ReadingAutoGrader.QuestionDefinition("q8", "group", 8, "MULTIPLE_ANSWERS",
+                List.of("second-earplugs", "second-boots"), List.of(), "", BigDecimal.ONE,
+                first.optionCodes());
+        var payload = objectMapper.readTree("{\"values\":[\"first-earplugs\",\"first-boots\"]}");
+        var slots = grader.multipleAnswerSlots(List.of(first, second), Map.of("q7", payload, "q8", payload));
+
+        assertThat(grader.evaluate(first, objectMapper.valueToTree(Map.of("value", slots.get("q7")))).correct()).isTrue();
+        assertThat(grader.evaluate(second, objectMapper.valueToTree(Map.of("value", slots.get("q8")))).correct()).isTrue();
+    }
 }

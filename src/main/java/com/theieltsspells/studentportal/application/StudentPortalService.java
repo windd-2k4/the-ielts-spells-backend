@@ -40,6 +40,18 @@ public class StudentPortalService {
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
 
+    @Transactional
+    public void recordVisit(UUID studentId) {
+        jdbc.update("""
+                insert into public.student_portal_visits(student_id)
+                select student.user_id from public.student_profiles student
+                join public.profiles profile on profile.id = student.user_id and profile.is_active
+                where student.user_id = ?
+                on conflict (student_id) do update set last_seen_at = excluded.last_seen_at
+                where student_portal_visits.last_seen_at < excluded.last_seen_at - interval '1 minute'
+                """, studentId);
+    }
+
     public StudentPortalOverviewResponse overview(UUID studentId) {
         try {
             String payload = jdbc.queryForObject(overviewSql(), String.class, studentId);

@@ -14,5 +14,12 @@ public record TestBankRequest(
         @NotBlank String testType,
         @Min(1) Integer durationMinutes, String version, List<String> tags,
         Map<String, Object> builderContent,
-        @Positive Integer draftRevision
-) {}
+        @Positive Integer draftRevision,
+        String collection
+) {
+    public TestBankRequest(String title, String description, SkillType skill, String testType,
+                           Integer durationMinutes, String version, List<String> tags,
+                           Map<String, Object> builderContent, Integer draftRevision) {
+        this(title, description, skill, testType, durationMinutes, version, tags, builderContent, draftRevision, null);
+    }
+}

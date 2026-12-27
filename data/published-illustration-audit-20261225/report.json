@@ -1,0 +1,1156 @@
+{
+  "publishedTests": 195,
+  "publishedGroups": 533,
+  "imageGroups": 40,
+  "uniqueAssets": 40,
+  "groups": [
+    {
+      "code": "TST-000148",
+      "title": "[VOL 10] IELTS Listening Test 2",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 1–3",
+      "questionRange": [
+        1,
+        3
+      ],
+      "questionCount": 3,
+      "reference": {
+        "altText": "Plan of an electronics store showing the locations of DVD players, DVDs and portable CD players.",
+        "assetId": "29c6757f-d52d-413f-9dfa-72a8a93a9ad3",
+        "fileUrl": "/admin/library/files/29c6757f-d52d-413f-9dfa-72a8a93a9ad3/content",
+        "filename": "image.png"
+      },
+      "asset": {
+        "id": "29c6757f-d52d-413f-9dfa-72a8a93a9ad3",
+        "httpStatus": 200,
+        "width": 1013,
+        "height": 740,
+        "format": "PNG",
+        "bytes": 623253,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\29c6757f-d52d-413f-9dfa-72a8a93a9ad3.png"
+      }
+    },
+    {
+      "code": "TST-000151",
+      "title": "[VOL 10] IELTS Listening Test 3",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 16–20",
+      "questionRange": [
+        16,
+        20
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Map of Silverton Resort showing the car park, villas, pond, picnic area and labelled facilities A–H.",
+        "assetId": "7725aacd-95aa-4b28-abf6-855dffcd25bf",
+        "fileUrl": "/admin/library/files/7725aacd-95aa-4b28-abf6-855dffcd25bf/content",
+        "filename": "image-2.png"
+      },
+      "asset": {
+        "id": "7725aacd-95aa-4b28-abf6-855dffcd25bf",
+        "httpStatus": 200,
+        "width": 763,
+        "height": 552,
+        "format": "PNG",
+        "bytes": 397501,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\7725aacd-95aa-4b28-abf6-855dffcd25bf.png"
+      }
+    },
+    {
+      "code": "TST-000152",
+      "title": "[VOL 10] IELTS Reading Test 10",
+      "skill": "READING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 1–4",
+      "questionRange": [
+        1,
+        4
+      ],
+      "questionCount": 4,
+      "reference": {
+        "altText": "Zoetrope diagram with four numbered labels: the rotating body, its handle, the picture strip and viewing openings.",
+        "assetId": "f798b330-6c1c-4d9d-b62b-2abb2ec82df4",
+        "fileUrl": "/admin/library/files/f798b330-6c1c-4d9d-b62b-2abb2ec82df4/content",
+        "filename": "zoetrope-questions-1-4.png"
+      },
+      "asset": {
+        "id": "f798b330-6c1c-4d9d-b62b-2abb2ec82df4",
+        "httpStatus": 200,
+        "width": 1414,
+        "height": 1251,
+        "format": "PNG",
+        "bytes": 374181,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\f798b330-6c1c-4d9d-b62b-2abb2ec82df4.png"
+      }
+    },
+    {
+      "code": "TST-000153",
+      "title": "[VOL 10] IELTS Listening Test 4",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Bankside Cultural Complex",
+      "questionRange": [
+        15,
+        20
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Map of Bankside Cultural Complex showing the river, ponds, plaza, swimming pool, buildings and locations A–I.",
+        "assetId": "0e0d1030-1ae5-42e7-b0be-3b06b2160dd0",
+        "fileUrl": "/admin/library/files/0e0d1030-1ae5-42e7-b0be-3b06b2160dd0/content",
+        "filename": "image-3.png"
+      },
+      "asset": {
+        "id": "0e0d1030-1ae5-42e7-b0be-3b06b2160dd0",
+        "httpStatus": 200,
+        "width": 717,
+        "height": 464,
+        "format": "PNG",
+        "bytes": 327840,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\0e0d1030-1ae5-42e7-b0be-3b06b2160dd0.png"
+      }
+    },
+    {
+      "code": "TST-000155",
+      "title": "[VOL 10] IELTS Listening Test 6",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Education House",
+      "questionRange": [
+        21,
+        26
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Education House diagram showing the cooling tower, weather station, shower tower, basement tank, balcony and windows, with positions 21–26.",
+        "assetId": "ba409fca-6cc1-43be-b46b-1751276d31cf",
+        "fileUrl": "/admin/library/files/ba409fca-6cc1-43be-b46b-1751276d31cf/content",
+        "filename": "image-1.png"
+      },
+      "asset": {
+        "id": "ba409fca-6cc1-43be-b46b-1751276d31cf",
+        "httpStatus": 200,
+        "width": 698,
+        "height": 581,
+        "format": "PNG",
+        "bytes": 213176,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\ba409fca-6cc1-43be-b46b-1751276d31cf.png"
+      }
+    },
+    {
+      "code": "TST-000156",
+      "title": "[VOL 10] IELTS Listening Test 7",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Clifton Bird Park",
+      "questionRange": [
+        16,
+        20
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Map of Clifton Bird Park with locations A–H, ponds, the railway line, station, car parks, main gate, paths and picnic area.",
+        "assetId": "0422a496-62e6-4f93-8d24-63ed06a4395d",
+        "fileUrl": "/admin/library/files/0422a496-62e6-4f93-8d24-63ed06a4395d/content",
+        "filename": "image-2-1-.png"
+      },
+      "asset": {
+        "id": "0422a496-62e6-4f93-8d24-63ed06a4395d",
+        "httpStatus": 200,
+        "width": 653,
+        "height": 665,
+        "format": "PNG",
+        "bytes": 470535,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\0422a496-62e6-4f93-8d24-63ed06a4395d.png"
+      }
+    },
+    {
+      "code": "TST-000157",
+      "title": "[VOL 10] IELTS Listening Test 8",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Plan of the gym",
+      "questionRange": [
+        15,
+        20
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Plan of the gym with locations A–J, river, first aid room, shop, yoga studio, cardio studio, manager’s office, reception, entrance and car park.",
+        "assetId": "80b515f2-3d03-4b58-81c8-a5e151fcb035",
+        "fileUrl": "/admin/library/files/80b515f2-3d03-4b58-81c8-a5e151fcb035/content",
+        "filename": "image-3-1-.png"
+      },
+      "asset": {
+        "id": "80b515f2-3d03-4b58-81c8-a5e151fcb035",
+        "httpStatus": 200,
+        "width": 848,
+        "height": 691,
+        "format": "PNG",
+        "bytes": 438373,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\80b515f2-3d03-4b58-81c8-a5e151fcb035.png"
+      }
+    },
+    {
+      "code": "TST-000158",
+      "title": "[VOL 10] IELTS Listening Test 9",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Irrigation machine",
+      "questionRange": [
+        26,
+        30
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Diagram of an irrigation machine, 40 cm high, with parts labelled A–H.",
+        "assetId": "5751bccd-a7a4-4c21-9cdc-47c2e73fbbf1",
+        "fileUrl": "/admin/library/files/5751bccd-a7a4-4c21-9cdc-47c2e73fbbf1/content",
+        "filename": "image-2-2-.png"
+      },
+      "asset": {
+        "id": "5751bccd-a7a4-4c21-9cdc-47c2e73fbbf1",
+        "httpStatus": 200,
+        "width": 730,
+        "height": 479,
+        "format": "PNG",
+        "bytes": 349318,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\5751bccd-a7a4-4c21-9cdc-47c2e73fbbf1.png"
+      }
+    },
+    {
+      "code": "TST-000159",
+      "title": "[VOL 10] IELTS Listening Test 10",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Area to be redeveloped",
+      "questionRange": [
+        15,
+        20
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "",
+        "assetId": "2d9cdce7-6412-4254-97cd-b64dd061307d",
+        "fileUrl": "/admin/library/files/2d9cdce7-6412-4254-97cd-b64dd061307d/content",
+        "filename": "image-4.png"
+      },
+      "asset": {
+        "id": "2d9cdce7-6412-4254-97cd-b64dd061307d",
+        "httpStatus": 200,
+        "width": 718,
+        "height": 623,
+        "format": "PNG",
+        "bytes": 314432,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\2d9cdce7-6412-4254-97cd-b64dd061307d.png"
+      }
+    },
+    {
+      "code": "TST-000162",
+      "title": "FINAL TEST - FOUNDATION | Listening",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 16–20",
+      "questionRange": [
+        16,
+        20
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Original Orana Wildlife Park plan, with location markers A–I, main entrance, paths, bus route and existing animal enclosures. Use this plan for Questions 16–20.",
+        "assetId": "e0f5c138-e3c6-4df6-92f9-6fb9464b6599",
+        "fileUrl": "/admin/library/files/e0f5c138-e3c6-4df6-92f9-6fb9464b6599/content",
+        "filename": "image1.png"
+      },
+      "asset": {
+        "id": "e0f5c138-e3c6-4df6-92f9-6fb9464b6599",
+        "httpStatus": 200,
+        "width": 1626,
+        "height": 752,
+        "format": "PNG",
+        "bytes": 1996889,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\e0f5c138-e3c6-4df6-92f9-6fb9464b6599.png"
+      }
+    },
+    {
+      "code": "TST-000170",
+      "title": "Rivermead School: facilities open to the public",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Rivermead School Campus",
+        "assetId": "6685e005-a819-4ce5-a22c-80d4157fbf06",
+        "fileUrl": "/admin/library/files/6685e005-a819-4ce5-a22c-80d4157fbf06/content",
+        "filename": "rivermead_map.jpeg"
+      },
+      "asset": {
+        "id": "6685e005-a819-4ce5-a22c-80d4157fbf06",
+        "httpStatus": 200,
+        "width": 517,
+        "height": 564,
+        "format": "JPEG",
+        "bytes": 28870,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\6685e005-a819-4ce5-a22c-80d4157fbf06.jpg"
+      }
+    },
+    {
+      "code": "TST-000171",
+      "title": "Bibliostack",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 1–5",
+      "questionRange": [
+        1,
+        5
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Bibliostack ground floor",
+        "assetId": "40000000-0000-0000-0000-000000000001",
+        "fileUrl": "/admin/library/files/40000000-0000-0000-0000-000000000001/content",
+        "filename": "session2_bibliostack_map.png"
+      },
+      "asset": {
+        "id": "40000000-0000-0000-0000-000000000001",
+        "httpStatus": 200,
+        "width": 694,
+        "height": 586,
+        "format": "PNG",
+        "bytes": 291318,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\40000000-0000-0000-0000-000000000001.png"
+      }
+    },
+    {
+      "code": "TST-000172",
+      "title": "Sports Information for Parents",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Cross country running event",
+        "assetId": "2ee54f59-8bbd-43c7-945e-4c0e267bc231",
+        "fileUrl": "/admin/library/files/2ee54f59-8bbd-43c7-945e-4c0e267bc231/content",
+        "filename": "sports.png"
+      },
+      "asset": {
+        "id": "2ee54f59-8bbd-43c7-945e-4c0e267bc231",
+        "httpStatus": 200,
+        "width": 892,
+        "height": 590,
+        "format": "PNG",
+        "bytes": 213964,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\2ee54f59-8bbd-43c7-945e-4c0e267bc231.png"
+      }
+    },
+    {
+      "code": "TST-000173",
+      "title": "Forest Lake Campsite",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 1–6",
+      "questionRange": [
+        1,
+        6
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Forest Lake Campsite",
+        "assetId": "72144866-0373-4d18-a3e3-b70fd2daacae",
+        "fileUrl": "/admin/library/files/72144866-0373-4d18-a3e3-b70fd2daacae/content",
+        "filename": "forest.png"
+      },
+      "asset": {
+        "id": "72144866-0373-4d18-a3e3-b70fd2daacae",
+        "httpStatus": 200,
+        "width": 1308,
+        "height": 1112,
+        "format": "PNG",
+        "bytes": 1495964,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\72144866-0373-4d18-a3e3-b70fd2daacae.png"
+      }
+    },
+    {
+      "code": "TST-000174",
+      "title": "Starting work at Hollies supermarket",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Hollies supermarket",
+        "assetId": "f32610f5-2fc9-49f2-8b6a-e3fe052196d0",
+        "fileUrl": "/admin/library/files/f32610f5-2fc9-49f2-8b6a-e3fe052196d0/content",
+        "filename": "hollies.png"
+      },
+      "asset": {
+        "id": "f32610f5-2fc9-49f2-8b6a-e3fe052196d0",
+        "httpStatus": 200,
+        "width": 586,
+        "height": 598,
+        "format": "PNG",
+        "bytes": 394049,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\f32610f5-2fc9-49f2-8b6a-e3fe052196d0.png"
+      }
+    },
+    {
+      "code": "TST-000175",
+      "title": "Bankside Cultural Complex",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Bankside Cultural Complex",
+        "assetId": "765ec79b-5b47-41a7-a319-e8de384ab031",
+        "fileUrl": "/admin/library/files/765ec79b-5b47-41a7-a319-e8de384ab031/content",
+        "filename": "bankside.png"
+      },
+      "asset": {
+        "id": "765ec79b-5b47-41a7-a319-e8de384ab031",
+        "httpStatus": 200,
+        "width": 1362,
+        "height": 884,
+        "format": "PNG",
+        "bytes": 1264990,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\765ec79b-5b47-41a7-a319-e8de384ab031.png"
+      }
+    },
+    {
+      "code": "TST-000176",
+      "title": "Linwood Apartment Complex",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Linwood Apartment Complex",
+        "assetId": "5cfc349a-f342-46d2-bf98-7df9bab2c921",
+        "fileUrl": "/admin/library/files/5cfc349a-f342-46d2-bf98-7df9bab2c921/content",
+        "filename": "linwood.png"
+      },
+      "asset": {
+        "id": "5cfc349a-f342-46d2-bf98-7df9bab2c921",
+        "httpStatus": 200,
+        "width": 1058,
+        "height": 852,
+        "format": "PNG",
+        "bytes": 885591,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\5cfc349a-f342-46d2-bf98-7df9bab2c921.png"
+      }
+    },
+    {
+      "code": "TST-000177",
+      "title": "Information for Volunteers at Clifton Bird Park",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Clifton Bird Park",
+        "assetId": "c6717974-3627-4e37-9412-bd26984928d2",
+        "fileUrl": "/admin/library/files/c6717974-3627-4e37-9412-bd26984928d2/content",
+        "filename": "clifton.png"
+      },
+      "asset": {
+        "id": "c6717974-3627-4e37-9412-bd26984928d2",
+        "httpStatus": 200,
+        "width": 850,
+        "height": 844,
+        "format": "PNG",
+        "bytes": 917924,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\c6717974-3627-4e37-9412-bd26984928d2.png"
+      }
+    },
+    {
+      "code": "TST-000183",
+      "title": "Plan of Community Centre",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Plan of Community Centre",
+        "assetId": "40000000-0000-0000-0000-000000000005",
+        "fileUrl": "/admin/library/files/40000000-0000-0000-0000-000000000005/content",
+        "filename": "session2_community_centre_map.png"
+      },
+      "asset": {
+        "id": "40000000-0000-0000-0000-000000000005",
+        "httpStatus": 200,
+        "width": 644,
+        "height": 284,
+        "format": "PNG",
+        "bytes": 23609,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\40000000-0000-0000-0000-000000000005.png"
+      }
+    },
+    {
+      "code": "TST-000184",
+      "title": "Information Day: Training courses for workers in the hospitality industry",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Information Day college plan",
+        "assetId": "91c586ce-37e0-51b1-aeb4-1d417b0791e4",
+        "fileUrl": "/admin/library/files/91c586ce-37e0-51b1-aeb4-1d417b0791e4/content",
+        "filename": "session2_listening_information_day.png"
+      },
+      "asset": {
+        "id": "91c586ce-37e0-51b1-aeb4-1d417b0791e4",
+        "httpStatus": 200,
+        "width": 1122,
+        "height": 972,
+        "format": "PNG",
+        "bytes": 152782,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\91c586ce-37e0-51b1-aeb4-1d417b0791e4.png"
+      }
+    },
+    {
+      "code": "TST-000213",
+      "title": "R5_The History of Chocolate",
+      "skill": "READING",
+      "format": "FLOW_CHART_COMPLETION",
+      "groupTitle": "Questions 11–14",
+      "questionRange": [
+        11,
+        14
+      ],
+      "questionCount": 4,
+      "reference": {
+        "altText": "Ảnh đề 6 - R5 - The History of Chocolate",
+        "assetId": "b4e7f924-5519-500d-b3cd-76a6f932a297",
+        "fileUrl": "/admin/library/files/b4e7f924-5519-500d-b3cd-76a6f932a297/content",
+        "filename": "doc0_tab012_09.png"
+      },
+      "asset": {
+        "id": "b4e7f924-5519-500d-b3cd-76a6f932a297",
+        "httpStatus": 200,
+        "width": 792,
+        "height": 567,
+        "format": "PNG",
+        "bytes": 49878,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\b4e7f924-5519-500d-b3cd-76a6f932a297.png"
+      }
+    },
+    {
+      "code": "TST-000233",
+      "title": "L3_The Montana Resort Hotel",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Ảnh đề 4 - L3- The Montana Resort Hotel",
+        "assetId": "b645285e-7ccd-58c4-8ff5-67cab7a17c0f",
+        "fileUrl": "/admin/library/files/b645285e-7ccd-58c4-8ff5-67cab7a17c0f/content",
+        "filename": "doc0_tab032_07.png"
+      },
+      "asset": {
+        "id": "b645285e-7ccd-58c4-8ff5-67cab7a17c0f",
+        "httpStatus": 200,
+        "width": 1004,
+        "height": 874,
+        "format": "PNG",
+        "bytes": 352926,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\b645285e-7ccd-58c4-8ff5-67cab7a17c0f.png"
+      }
+    },
+    {
+      "code": "TST-000234",
+      "title": "L3_Bridge to Brisbane Fun Run",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Ảnh đề 5 - L3 - Bridge to Brisbane Fun Run",
+        "assetId": "7eec19da-dae1-5913-9d9a-19f8255191d1",
+        "fileUrl": "/admin/library/files/7eec19da-dae1-5913-9d9a-19f8255191d1/content",
+        "filename": "doc0_tab033_03.png"
+      },
+      "asset": {
+        "id": "7eec19da-dae1-5913-9d9a-19f8255191d1",
+        "httpStatus": 200,
+        "width": 1086,
+        "height": 851,
+        "format": "PNG",
+        "bytes": 400941,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\7eec19da-dae1-5913-9d9a-19f8255191d1.png"
+      }
+    },
+    {
+      "code": "TST-000235",
+      "title": "L3_Talk to New Employees at a Strawberry Farm",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Ảnh đề 4 - L3 - Talk to New Employees at a Strawberry Farm",
+        "assetId": "805841ff-7511-5816-a477-9e9274bf08b4",
+        "fileUrl": "/admin/library/files/805841ff-7511-5816-a477-9e9274bf08b4/content",
+        "filename": "doc0_tab034_01.png"
+      },
+      "asset": {
+        "id": "805841ff-7511-5816-a477-9e9274bf08b4",
+        "httpStatus": 200,
+        "width": 1147,
+        "height": 871,
+        "format": "PNG",
+        "bytes": 124257,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\805841ff-7511-5816-a477-9e9274bf08b4.png"
+      }
+    },
+    {
+      "code": "TST-000236",
+      "title": "L3_Beach Clean-up Day",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Ảnh đề 5 - L3 - Beach Clean-up Day",
+        "assetId": "4ec27a71-4d0c-58c0-aec5-dded7f7ba6ae",
+        "fileUrl": "/admin/library/files/4ec27a71-4d0c-58c0-aec5-dded7f7ba6ae/content",
+        "filename": "doc0_tab035_01.png"
+      },
+      "asset": {
+        "id": "4ec27a71-4d0c-58c0-aec5-dded7f7ba6ae",
+        "httpStatus": 200,
+        "width": 887,
+        "height": 659,
+        "format": "PNG",
+        "bytes": 604376,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\4ec27a71-4d0c-58c0-aec5-dded7f7ba6ae.png"
+      }
+    },
+    {
+      "code": "TST-000237",
+      "title": "L3_Trip to an outdoor education center",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 7–10",
+      "questionRange": [
+        7,
+        10
+      ],
+      "questionCount": 4,
+      "reference": {
+        "altText": "Ảnh đề 5 - L3 - Trip to an outdoor education center",
+        "assetId": "431854ff-3e6a-5721-823c-d2d64099c053",
+        "fileUrl": "/admin/library/files/431854ff-3e6a-5721-823c-d2d64099c053/content",
+        "filename": "doc0_tab036_05.png"
+      },
+      "asset": {
+        "id": "431854ff-3e6a-5721-823c-d2d64099c053",
+        "httpStatus": 200,
+        "width": 866,
+        "height": 649,
+        "format": "PNG",
+        "bytes": 516190,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\431854ff-3e6a-5721-823c-d2d64099c053.png"
+      }
+    },
+    {
+      "code": "TST-000238",
+      "title": "L4_Bicycle Centre Plan",
+      "skill": "LISTENING",
+      "format": "FLOW_CHART_COMPLETION",
+      "groupTitle": "Questions 1–5",
+      "questionRange": [
+        1,
+        5
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Ảnh đề 1 - L4 - Bicycle Centre Plan",
+        "assetId": "d3e404da-0707-5fb9-b85f-b91690b1654f",
+        "fileUrl": "/admin/library/files/d3e404da-0707-5fb9-b85f-b91690b1654f/content",
+        "filename": "doc0_tab037_12.png"
+      },
+      "asset": {
+        "id": "d3e404da-0707-5fb9-b85f-b91690b1654f",
+        "httpStatus": 200,
+        "width": 790,
+        "height": 537,
+        "format": "PNG",
+        "bytes": 64188,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\d3e404da-0707-5fb9-b85f-b91690b1654f.png"
+      }
+    },
+    {
+      "code": "TST-000238",
+      "title": "L4_Bicycle Centre Plan",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Ảnh đề 4 - L4 - Bicycle Centre Plan",
+        "assetId": "8af60b4e-0440-56e5-a6e3-9710972ea8de",
+        "fileUrl": "/admin/library/files/8af60b4e-0440-56e5-a6e3-9710972ea8de/content",
+        "filename": "doc0_tab037_09.png"
+      },
+      "asset": {
+        "id": "8af60b4e-0440-56e5-a6e3-9710972ea8de",
+        "httpStatus": 200,
+        "width": 1810,
+        "height": 1573,
+        "format": "PNG",
+        "bytes": 1238097,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\8af60b4e-0440-56e5-a6e3-9710972ea8de.png"
+      }
+    },
+    {
+      "code": "TST-000239",
+      "title": "L4_Communities in Action programme",
+      "skill": "LISTENING",
+      "format": "FLOW_CHART_COMPLETION",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Ảnh đề 2 - L4 - Communities in Action programme",
+        "assetId": "d4cdb36d-a818-5951-b564-ccbb5d6ce2d7",
+        "fileUrl": "/admin/library/files/d4cdb36d-a818-5951-b564-ccbb5d6ce2d7/content",
+        "filename": "doc0_tab038_04.png"
+      },
+      "asset": {
+        "id": "d4cdb36d-a818-5951-b564-ccbb5d6ce2d7",
+        "httpStatus": 200,
+        "width": 861,
+        "height": 470,
+        "format": "PNG",
+        "bytes": 62208,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\d4cdb36d-a818-5951-b564-ccbb5d6ce2d7.png"
+      }
+    },
+    {
+      "code": "TST-000241",
+      "title": "L4_Re-creating life in an Iron Age village",
+      "skill": "LISTENING",
+      "format": "FLOW_CHART_COMPLETION",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Sơ đồ - L4 - Re-creating life in an Iron Age village",
+        "assetId": "674f0dbb-71cb-5c98-8eb5-2cc48bbffb6d",
+        "fileUrl": "/admin/library/files/674f0dbb-71cb-5c98-8eb5-2cc48bbffb6d/content",
+        "filename": "L4 Iron Age village.png"
+      },
+      "asset": {
+        "id": "674f0dbb-71cb-5c98-8eb5-2cc48bbffb6d",
+        "httpStatus": 200,
+        "width": 582,
+        "height": 480,
+        "format": "PNG",
+        "bytes": 40192,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\674f0dbb-71cb-5c98-8eb5-2cc48bbffb6d.png"
+      }
+    },
+    {
+      "code": "TST-000247",
+      "title": "L6_A presentation on design development",
+      "skill": "LISTENING",
+      "format": "MATCHING_FEATURES",
+      "groupTitle": "Questions 7–10",
+      "questionRange": [
+        7,
+        10
+      ],
+      "questionCount": 4,
+      "reference": {
+        "crop": {
+          "x": 0,
+          "y": 62,
+          "width": 652,
+          "height": 427,
+          "sourceWidth": 1000,
+          "sourceHeight": 495
+        },
+        "altText": "Sơ đồ - L6 - A presentation on design development",
+        "assetId": "a113e70a-f7ad-5333-9575-a204df3a5e2b",
+        "fileUrl": "/admin/library/files/a113e70a-f7ad-5333-9575-a204df3a5e2b/content",
+        "filename": "L6 - A presentation on design development.png"
+      },
+      "asset": {
+        "id": "a113e70a-f7ad-5333-9575-a204df3a5e2b",
+        "httpStatus": 200,
+        "width": 1000,
+        "height": 495,
+        "format": "PNG",
+        "bytes": 56436,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\a113e70a-f7ad-5333-9575-a204df3a5e2b.png"
+      }
+    },
+    {
+      "code": "TST-000279",
+      "title": "L12_Product Development Presentation: Mosquito Net",
+      "skill": "LISTENING",
+      "format": "FLOW_CHART_COMPLETION",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Flow chart for questions 6 to 10",
+        "fileUrl": "/admin/library/files/ea723a90-411e-4a16-ab7f-de576038d187/content"
+      },
+      "asset": {
+        "id": "ea723a90-411e-4a16-ab7f-de576038d187",
+        "httpStatus": 200,
+        "width": 1493,
+        "height": 584,
+        "format": "PNG",
+        "bytes": 60947,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\ea723a90-411e-4a16-ab7f-de576038d187.png"
+      }
+    },
+    {
+      "code": "TST-000285",
+      "title": "L13_Research Project on Maths Ability",
+      "skill": "LISTENING",
+      "format": "TABLE_COMPLETION",
+      "groupTitle": "Questions 4–10",
+      "questionRange": [
+        4,
+        10
+      ],
+      "questionCount": 7,
+      "reference": {
+        "altText": "Original tables for questions 4 to 10",
+        "fileUrl": "/admin/library/files/de6d8403-f399-44bb-a1aa-4c40db39e4c0/content"
+      },
+      "asset": {
+        "id": "de6d8403-f399-44bb-a1aa-4c40db39e4c0",
+        "httpStatus": 200,
+        "width": 1493,
+        "height": 730,
+        "format": "PNG",
+        "bytes": 74342,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\de6d8403-f399-44bb-a1aa-4c40db39e4c0.png"
+      }
+    },
+    {
+      "code": "TST-000294",
+      "title": "L16_T1_Scientific techniques: works of art",
+      "skill": "LISTENING",
+      "format": "FLOW_CHART_COMPLETION",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "altText": "Flow chart for questions 5, 6, 7, 8, 9, 10",
+        "fileUrl": "/admin/library/files/74d5c2db-8368-4571-984d-c189492b82ac/content"
+      },
+      "asset": {
+        "id": "74d5c2db-8368-4571-984d-c189492b82ac",
+        "httpStatus": 200,
+        "width": 900,
+        "height": 575,
+        "format": "PNG",
+        "bytes": 53638,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\74d5c2db-8368-4571-984d-c189492b82ac.png"
+      }
+    },
+    {
+      "code": "TST-000296",
+      "title": "L16_T1_City Bookshop",
+      "skill": "LISTENING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 1–6",
+      "questionRange": [
+        1,
+        6
+      ],
+      "questionCount": 6,
+      "reference": {
+        "crop": {
+          "x": 195,
+          "y": 106,
+          "width": 540,
+          "height": 314,
+          "sourceWidth": 1872,
+          "sourceHeight": 473
+        },
+        "altText": "Sơ đồ - L16_T1_City Bookshop",
+        "assetId": "1df16402-b3f3-503d-8d2b-db587e0191ec",
+        "fileUrl": "/admin/library/files/1df16402-b3f3-503d-8d2b-db587e0191ec/content",
+        "filename": "L16_T1_City Bookshop_1.png",
+        "additionalViews": [
+          {
+            "crop": {
+              "x": 195,
+              "y": 205,
+              "width": 540,
+              "height": 200,
+              "sourceWidth": 1872,
+              "sourceHeight": 473
+            },
+            "fileUrl": "/admin/library/files/284d0ee7-d7d2-59d0-beab-80b1cef0b91a/content"
+          }
+        ]
+      },
+      "asset": {
+        "id": "1df16402-b3f3-503d-8d2b-db587e0191ec",
+        "httpStatus": 200,
+        "width": 1872,
+        "height": 473,
+        "format": "PNG",
+        "bytes": 282643,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\1df16402-b3f3-503d-8d2b-db587e0191ec.png"
+      }
+    },
+    {
+      "code": "TST-000298",
+      "title": "L16_T2_Rosedale Library",
+      "skill": "LISTENING",
+      "format": "MATCHING_FEATURES",
+      "groupTitle": "Questions 6–10",
+      "questionRange": [
+        6,
+        10
+      ],
+      "questionCount": 5,
+      "reference": {
+        "crop": {
+          "x": 33,
+          "y": 0,
+          "width": 830,
+          "height": 455,
+          "sourceWidth": 1872,
+          "sourceHeight": 473
+        },
+        "altText": "Sơ đồ - L16_T2_Rosedale Library",
+        "assetId": "0ab58e69-9155-51c7-bd23-b2a241414091",
+        "fileUrl": "/admin/library/files/0ab58e69-9155-51c7-bd23-b2a241414091/content",
+        "filename": "L16_T2_Rosedale Library_7.png"
+      },
+      "asset": {
+        "id": "0ab58e69-9155-51c7-bd23-b2a241414091",
+        "httpStatus": 200,
+        "width": 1872,
+        "height": 473,
+        "format": "PNG",
+        "bytes": 400906,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\0ab58e69-9155-51c7-bd23-b2a241414091.png"
+      }
+    },
+    {
+      "code": "TST-000306",
+      "title": "L18_T2_Pioneer Historical Village",
+      "skill": "LISTENING",
+      "format": "MATCHING_FEATURES",
+      "groupTitle": "Questions 5–10",
+      "questionRange": [
+        5,
+        10
+      ],
+      "questionCount": 6,
+      "reference": {
+        "crop": {
+          "x": 99,
+          "y": 110,
+          "width": 739,
+          "height": 455,
+          "sourceWidth": 1872,
+          "sourceHeight": 585
+        },
+        "altText": "Sơ đồ - L18_T2_Pioneer Historical Village",
+        "assetId": "8814953d-be3c-51e9-af6c-e79b605b78e9",
+        "fileUrl": "/admin/library/files/8814953d-be3c-51e9-af6c-e79b605b78e9/content",
+        "filename": "L18_T2_Pioneer Historical Village_2.png"
+      },
+      "asset": {
+        "id": "8814953d-be3c-51e9-af6c-e79b605b78e9",
+        "httpStatus": 200,
+        "width": 1872,
+        "height": 585,
+        "format": "PNG",
+        "bytes": 240206,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\8814953d-be3c-51e9-af6c-e79b605b78e9.png"
+      }
+    },
+    {
+      "code": "TST-000316",
+      "title": "R11_Roller coaster: the great fairground attractio",
+      "skill": "READING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 1–3",
+      "questionRange": [
+        1,
+        3
+      ],
+      "questionCount": 3,
+      "reference": {
+        "crop": {
+          "x": 974,
+          "y": 225,
+          "width": 816,
+          "height": 200,
+          "sourceWidth": 1872,
+          "sourceHeight": 673
+        },
+        "altText": "Sơ đồ - R11_Roller coaster: the great fairground attractio",
+        "assetId": "c04e1e27-ac6d-5184-9cb0-7bd293fc3105",
+        "fileUrl": "/admin/library/files/c04e1e27-ac6d-5184-9cb0-7bd293fc3105/content",
+        "filename": "R11_Roller coaster_1.png",
+        "additionalViews": [
+          {
+            "crop": {
+              "x": 974,
+              "y": 225,
+              "width": 816,
+              "height": 325,
+              "sourceWidth": 1872,
+              "sourceHeight": 673
+            },
+            "fileUrl": "/admin/library/files/cdadd2c0-2c16-5c27-9641-94a1ceaf2e44/content"
+          }
+        ],
+        "sourceQuestionStart": 14
+      },
+      "asset": {
+        "id": "c04e1e27-ac6d-5184-9cb0-7bd293fc3105",
+        "httpStatus": 200,
+        "width": 1872,
+        "height": 673,
+        "format": "PNG",
+        "bytes": 391791,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\c04e1e27-ac6d-5184-9cb0-7bd293fc3105.png"
+      }
+    },
+    {
+      "code": "TST-000326",
+      "title": "R14_Termite Mounds",
+      "skill": "READING",
+      "format": "DIAGRAM_LABELING",
+      "groupTitle": "Questions 8–11",
+      "questionRange": [
+        8,
+        11
+      ],
+      "questionCount": 4,
+      "reference": {
+        "crop": {
+          "x": 958,
+          "y": 243,
+          "width": 886,
+          "height": 382,
+          "sourceWidth": 1872,
+          "sourceHeight": 673
+        },
+        "altText": "Sơ đồ - R14_Termite Mounds",
+        "assetId": "0ed4ffc5-0287-5aaf-9634-5b2f2dd46e1c",
+        "fileUrl": "/admin/library/files/0ed4ffc5-0287-5aaf-9634-5b2f2dd46e1c/content",
+        "filename": "R14_Termite Mounds.png",
+        "sourceQuestionStart": 34
+      },
+      "asset": {
+        "id": "0ed4ffc5-0287-5aaf-9634-5b2f2dd46e1c",
+        "httpStatus": 200,
+        "width": 1872,
+        "height": 673,
+        "format": "PNG",
+        "bytes": 317604,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\0ed4ffc5-0287-5aaf-9634-5b2f2dd46e1c.png"
+      }
+    },
+    {
+      "code": "TST-000330",
+      "title": "R15_T2_The history of the pencil",
+      "skill": "READING",
+      "format": "FLOW_CHART_COMPLETION",
+      "groupTitle": "Questions 9–13",
+      "questionRange": [
+        9,
+        13
+      ],
+      "questionCount": 5,
+      "reference": {
+        "altText": "Flow chart for questions 9, 10, 11, 12, 13",
+        "fileUrl": "/admin/library/files/0b1dad24-acef-43e0-a5e5-2a9c77764961/content"
+      },
+      "asset": {
+        "id": "0b1dad24-acef-43e0-a5e5-2a9c77764961",
+        "httpStatus": 200,
+        "width": 795,
+        "height": 560,
+        "format": "PNG",
+        "bytes": 44747,
+        "localPath": "data\\published-illustration-audit-20261225\\assets\\0b1dad24-acef-43e0-a5e5-2a9c77764961.png"
+      }
+    }
+  ]
+}

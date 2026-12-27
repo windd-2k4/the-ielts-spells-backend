@@ -45,10 +45,11 @@ public class LeadApplicationService {
         lead.setCurrentLevel(request.currentLevel());
         lead.setTargetBand(request.targetBand());
         lead.setInterestedProgram(switch (request.interestedProgram()) {
-            case "stepping-stone" -> "Khoá Stepping Stone (24 buổi)";
+            case "kickstart" -> "IELTS Kickstart (32 buổi)";
+            case "stepping-stone" -> "IELTS Stepping Stone 4.0 → 5.0+ (32 buổi)";
             case "foundation-lr" -> "Khoá Xây nền LR - Đầu vào 4.0+ (12 buổi)";
-            case "sw-intensive" -> "Khoá Chuyên sâu SW (22 buổi)";
-            case "lr-intensive" -> "Khoá Chuyên sâu LR (18 buổi)";
+            case "sw-intensive" -> "Intensive Writing & Speaking (30 buổi)";
+            case "lr-intensive" -> "Intensive Listening & Reading (20 buổi)";
             default -> throw new BusinessRuleException("Khóa học quan tâm không hợp lệ");
         });
         lead.setNotes(request.notes() == null || request.notes().isBlank() ? null : request.notes().trim());

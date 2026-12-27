@@ -124,6 +124,14 @@ app:
     max-upload-bytes: ${FILE_STORAGE_MAX_UPLOAD_BYTES:52428800}
     local-directory: ${FILE_STORAGE_LOCAL_DIRECTORY:./data/uploads}
     supabase-bucket: ${SUPABASE_STORAGE_BUCKET:learning-library}
+    r2-endpoint: ${R2_ENDPOINT:}
+    r2-region: ${R2_REGION:auto}
+    r2-access-key-id: ${R2_ACCESS_KEY_ID:}
+    r2-secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+    r2-bucket: ${R2_BUCKET_NAME:theieltssells}
+    r2-ssm-region: ${R2_SSM_REGION:ap-southeast-1}
+    r2-access-key-id-parameter: ${R2_ACCESS_KEY_ID_PARAMETER:/the-ielts-spells/prod/R2_ACCESS_KEY_ID}
+    r2-secret-access-key-parameter: ${R2_SECRET_ACCESS_KEY_PARAMETER:/the-ielts-spells/prod/R2_SECRET_ACCESS_KEY}
   writing-evaluation:
     enabled: ${WRITING_EVALUATION_ENABLED:true}
     poll-millis: ${WRITING_EVALUATION_POLL_MILLIS:10000}

@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "answer": [],
+      "html": "<p class=\"ql-align-justify\"><strong>1 - Raindrops</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: He understood why the plant did not respond to_______</strong></p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">Yet sundews, he observed, ignored raindrops. To react to such a false alarm, he reasoned, would obviously be a great evil to the plant. This was no accident. This was adaptation.</p>\n<p class=\"ql-align-justify\">Tuy nhiên, ông nhận thấy rằng cây gọng vó (sundew) phớt lờ những giọt mưa. Ông lý luận rằng, phản ứng với một báo động giả như vậy rõ ràng sẽ là một điều tai hại đối với cây. Điều này không phải là ngẫu nhiên. Đó là một sự thích nghi.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>ignored= did not respond to</strong></p>\n<p class=\"ql-align-justify\">Từ cần điền: “<strong>Raindrops</strong>”</p>"
+    },
+    {
+      "answer": [],
+      "html": "<p class=\"ql-align-justify\"><strong>2 - Stomach</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: He demonstrated how leaves close and then, for a short period, act like a______</strong></p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">He showed that when one of its leaves snapped shut, it formed itself into a temporary ‘stomach’.</p>\n<p class=\"ql-align-justify\">Ông chứng minh rằng khi một chiếc lá khép lại, nó tự biến thành một “dạ dày” tạm thời.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>Temporary = short period.</strong></p>\n<p class=\"ql-align-justify\">Từ cần điền: “<strong>Stomach</strong>”</p>"
+    },
+    {
+      "answer": [],
+      "html": "<p class=\"ql-align-justify\"><strong>3 - Pores</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: The charge enters fluid-filled tunnels, causing _____in the cell walls to open.</strong></p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">……electric charge travels down fluid-filled tunnels in a leaf, which opens up pores in cell membranes.</p>\n<p class=\"ql-align-justify\">……điện tích di chuyển xuống các đường hầm chứa chất lỏng bên trong lá, khiến các lỗ nhỏ (pores) trên màng tế bào mở ra.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>Wall = membranes.</strong></p>\n<p class=\"ql-align-justify\">Từ cần điền:<strong> </strong>“<strong>Pores</strong>”</p>"
+    },
+    {
+      "answer": [],
+      "html": "<p class=\"ql-align-justify\"><strong>4 - Vacuum</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: When water is pumped out of bladder cells, a_____ builds up inside.</strong></p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">The cells in the bladder then begin to pump water out again, creating a new vacuum.</p>\n<p class=\"ql-align-justify\">Các tế bào trong bọng (bladder) sau đó bắt đầu bơm nước ra ngoài một lần nữa, tạo ra một khoảng chân không mới.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>Creating = build up.</strong></p>\n<p class=\"ql-align-justify\">Từ cần điền: “<strong>Vacuum</strong>”</p>"
+    },
+    {
+      "answer": [],
+      "html": "<p class=\"ql-align-justify\"><strong>5 - Frogs</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: Some plants are big enough to capture and eat______</strong></p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">Some of the largest have pitchers up to 30cm deep and can consume whole frogs unlucky enough to fall into them.</p>\n<p class=\"ql-align-justify\">Một số loài lớn nhất có bẫy hình bình sâu tới 30 cm và có thể nuốt trọn những con ếch xấu số rơi vào trong đó.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>Eat = consume.</strong></p>\n<p class=\"ql-align-justify\">Từ cần điền: “<strong>Frogs</strong>”</p>"
+    },
+    {
+      "answer": [
+        "TRUE"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>6 - TRUE</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: Pitcher plants increase in size after they have digested a lot of insects.</strong></p>\n<p class=\"ql-align-justify\">(Cây nắp ấm sẽ lớn hơn sau khi chúng tiêu hóa nhiều côn trùng.)</p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">Carnivorous plants clearly benefit from eating animals; when scientists feed pitcher plants extra bugs, the plants get bigger.</p>\n<p class=\"ql-align-justify\">Các loài cây ăn thịt rõ ràng có lợi khi ăn động vật; khi các nhà khoa học cho cây nắp ấm ăn thêm côn trùng, cây sẽ lớn hơn.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>increase in size = get bigger</strong></p>\n<p class=\"ql-align-justify\">Đáp án là <strong>TRUE</strong></p>",
+      "number": "6"
+    },
+    {
+      "answer": [
+        "TRUE"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>7 - TRUE</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: Carnivorous plants produce light-harvesting enzymes with the nutrients they extract from animals</strong>.</p>\n<p class=\"ql-align-justify\">(Các loài cây ăn thịt tạo ra các enzyme hấp thụ ánh sáng nhờ những chất dinh dưỡng mà chúng lấy được từ động vật.)</p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">Carnivorous plants, however, take nitrogen and phosphorus from the flesh in order to build light-harvesting enzymes.</p>\n<p class=\"ql-align-justify\">Tuy nhiên, cây ăn thịt lấy nitơ và phốt pho từ thịt động vật để tạo ra các enzyme hấp thụ ánh sáng.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>nutrients = nitrogen and phosphorus</strong></p>\n<p class=\"ql-align-justify\">Đáp án là <strong>TRUE</strong></p>",
+      "number": "7"
+    },
+    {
+      "answer": [
+        "FALSE"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>8 - FALSE</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi:</strong><strong style=\"color: black;\"> </strong><strong> Pitcher plants and Venus flytraps are more efficient at photosynthesis than plants with ordinary leaves.</strong></p>\n<p class=\"ql-align-justify\">(Cây nắp ấm và cây bắt ruồi Venus quang hợp hiệu quả hơn các loài cây có lá thông thường.)</p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">A pitcher or a flytrap is not very good at photosynthesis because, unlike plants with ordinary leaves, they do not have flat solar panels that can absorb lots of sunlight.</p>\n<p class=\"ql-align-justify\">Cây nắp ấm hoặc cây bắt ruồi Venus không giỏi quang hợp vì không có lá phẳng hấp thu nhiều ánh sáng như các cây bình thường.</p>\n<p class=\"ql-align-justify\">Keywords: <strong>are more efficient at photosynthesis ≠is not very good at photosynthesis</strong></p>\n<p class=\"ql-align-justify\">Đáp án là <strong>FALSE</strong></p>",
+      "number": "8"
+    },
+    {
+      "answer": [
+        "NOT GIVEN"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>9 - NOT GIVEN</strong></p>\n<p class=\"ql-align-justify\">Câu hỏi: <strong>Venus flytraps are better adapted to the soil of swamps and bogs than other carnivorous plants.</strong></p>\n<p class=\"ql-align-justify\">(Cây bắt ruồi Venus thích nghi tốt hơn các loài cây ăn thịt khác trong đất của đầm lầy và bãi than bùn.)</p>\n<p class=\"ql-align-justify\"><strong><em>Giải thích:</em></strong></p>\n<p class=\"ql-align-justify\">Bài có nói rằng các loài cây ăn thịt nói chung sống tốt ở đầm lầy nghèo dinh dưỡng, nhưng không so sánh riêng Venus flytrap với các loài khác.</p>\n<p class=\"ql-align-justify\">Không có thông tin để khẳng định hay phủ nhận.</p>\n<p class=\"ql-align-justify\">Không có đoạn nào nói Venus flytrap thích nghi tốt hơn các cây ăn thịt khác</p>\n<p class=\"ql-align-justify\">Đáp án là <strong>NOT GIVEN.</strong></p>",
+      "number": "9"
+    },
+    {
+      "answer": [
+        "FALSE"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>10 - FALSE</strong></p>\n<p class=\"ql-align-justify\">Câu hỏi: Carnivorous plants frequently find it difficult to photosynthesise in bogs due to a lack of sunlight.</p>\n<p class=\"ql-align-justify\">(Cây ăn thịt thường gặp khó khăn khi quang hợp trong các đầm lầy vì thiếu ánh sáng mặt trời.)</p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">Also, bogs are often flooded with sunshine, so even an inefficient carnivorous plant can carry out enough photosynthesis to survive.</p>\n<p class=\"ql-align-justify\">Ngoài ra, đầm lầy thường ngập tràn ánh nắng, nên ngay cả cây ăn thịt kém quang hợp cũng có thể sống được.</p>\n<p class=\"ql-align-justify\"><strong><em>Giải thích:</em></strong></p>\n<p class=\"ql-align-justify\">Đầm lầy tràn ngập ánh sáng mặt trời, chứ không thiếu ánh sáng. Vì vậy câu nói là sai.</p>\n<p class=\"ql-align-justify\">Đáp án là <strong>FALSE.</strong></p>",
+      "number": "10"
+    },
+    {
+      "answer": [
+        "NOT GIVEN"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>11 - NOT GIVEN</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: Scientists have campaigned to reduce the amount of nitrogen that is released into the soil by agricultural practices.</strong></p>\n<p class=\"ql-align-justify\">(Các nhà khoa học đã vận động giảm lượng nitơ thải vào đất từ hoạt động nông nghiệp.)</p>\n<p class=\"ql-align-justify\"><strong><em>Giải thích:</em></strong></p>\n<p class=\"ql-align-justify\">Bài chỉ nói rằng phân bón và ô nhiễm từ nhà máy làm tăng lượng nitơ, gây hại cho cây ăn thịt — không đề cập việc các nhà khoa học vận động giảm nitơ.</p>\n<p class=\"ql-align-justify\">Đáp án là <strong>NOT GIVEN.</strong></p>",
+      "number": "11"
+    },
+    {
+      "answer": [
+        "TRUE"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>12 - TRUE</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: A lot of exotic carnivorous plants are sold illegally.</strong></p>\n<p class=\"ql-align-justify\">(Nhiều loài cây ăn thịt quý hiếm được bán bất hợp pháp.)</p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">The black market trade in exotic carnivorous plants is strong...</p>\n<p class=\"ql-align-justify\">Thị trường chợ đen buôn bán các loài cây ăn thịt quý hiếm đang rất mạnh.</p>\n<p class=\"ql-align-justify\">Đáp án là <b>TRUE.</b></p>",
+      "number": "12"
+    },
+    {
+      "answer": [
+        "FALSE"
+      ],
+      "html": "<p class=\"ql-align-justify\"><strong>13 - FALSE</strong></p>\n<p class=\"ql-align-justify\"><strong>Câu hỏi: Preventing wildfires is beneficial to the Venus flytrap.</strong></p>\n<p class=\"ql-align-justify\">(Việc ngăn chặn cháy rừng có lợi cho cây bắt ruồi Venus.)</p>\n<p class=\"ql-align-justify\"><em><u>Đoạn chứa đáp án:</u></em></p>\n<p class=\"ql-align-justify\">The suppression of wildfires by government agencies allows other plants to grow quickly and outcompete the Venus flytrap</p>\n<p class=\"ql-align-justify\">Việc các cơ quan nhà nước ngăn cháy rừng cho phép cây khác phát triển nhanh và cạnh tranh, làm cây Venus flytrap bị thua thiệt.</p>\n<p class=\"ql-align-justify\">Đáp án là <strong>FALSE.</strong></p>",
+      "number": "13"
+    }
+  ],
+  "title": "Lịch sử làm bài - REAL IELTS",
+  "url": "https://realieltsexams.com/lich-su-lam-bai/?history=3050113"
+}

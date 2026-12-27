@@ -118,6 +118,15 @@ public class StudentWritingDeliveryService {
     @Transactional
     public StudentWritingAttemptResponse startOrResumeSelfPractice(UUID testVersionId, UUID studentId,
                                                                    boolean restart) {
+        return startOrResumeSelfPractice(testVersionId, studentId, restart, null);
+    }
+
+    @Transactional
+    public StudentWritingAttemptResponse startOrResumeSelfPractice(UUID testVersionId, UUID studentId,
+                                                                   boolean restart, Integer durationMinutes) {
+        if (durationMinutes != null && (durationMinutes < 5 || durationMinutes > 120 || durationMinutes % 5 != 0)) {
+            throw new BusinessRuleException("Thời gian luyện tập phải từ 5 đến 120 phút, theo bước 5 phút");
+        }
         var versions = jdbc.query("""
                 select version.id, version.duration_minutes, version.primary_skill
                 from public.tests test join public.test_versions version on version.id=test.current_published_version_id
@@ -128,8 +137,11 @@ public class StudentWritingDeliveryService {
             throw new ResourceNotFoundException("Không tìm thấy đề Writing đã xuất bản");
         }
         var active = activeAttempt("test_version_id = ? and attempt_origin = 'SELF_PRACTICE'", testVersionId, studentId);
+        Integer previousDuration = null;
         if (active != null) {
             if (!restart) return payload(loadAttempt(active, studentId, false));
+            previousDuration = jdbc.queryForObject("select (metadata->>'practiceDurationSeconds')::integer / 60 from public.test_attempts where id = ?",
+                    Integer.class, active);
             finalizeAttempt(loadAttempt(active, studentId, true), "EXPIRED");
         }
         Integer used = jdbc.queryForObject("""
@@ -137,14 +149,16 @@ public class StudentWritingDeliveryService {
                   and attempt_origin='SELF_PRACTICE'
                 """, Integer.class, testVersionId, studentId);
         var now = now();
-        var expiresAt = now.plusMinutes(Math.max(1, versions.getFirst().durationMinutes()));
+        int selectedMinutes = durationMinutes != null ? durationMinutes
+                : previousDuration != null ? previousDuration : Math.max(1, versions.getFirst().durationMinutes());
+        var expiresAt = now.plusMinutes(selectedMinutes);
         UUID attemptId = jdbc.queryForObject("""
                 insert into public.test_attempts(test_assignment_id, test_version_id, student_id, attempt_no,
-                  status, started_at, expires_at, last_saved_at, attempt_origin, paused_remaining_seconds)
-                values (null, ?, ?, ?, 'IN_PROGRESS', ?, ?, ?, 'SELF_PRACTICE', ?) returning id
+                  status, started_at, expires_at, last_saved_at, attempt_origin, paused_remaining_seconds, metadata)
+                values (null, ?, ?, ?, 'IN_PROGRESS', ?, ?, ?, 'SELF_PRACTICE', ?, cast(? as jsonb)) returning id
                 """, UUID.class, testVersionId, studentId,
                 (short) Math.min(Short.MAX_VALUE, (used == null ? 0 : used) + 1), now, expiresAt, now,
-                Math.max(1, versions.getFirst().durationMinutes()) * 60L);
+                selectedMinutes * 60L, json(Map.of("practiceDurationSeconds", selectedMinutes * 60)));
         return payload(loadAttempt(attemptId, studentId, false));
     }
 
@@ -472,7 +486,7 @@ public class StudentWritingDeliveryService {
                 select attempt.id, attempt.test_assignment_id, attempt.test_version_id, attempt.student_id,
                   attempt.attempt_origin, attempt.status::text status, attempt.started_at, attempt.submitted_at,
                   attempt.expires_at, attempt.paused_remaining_seconds, assignment.course_id, coalesce(assignment.show_result_after_submit, true) show_result,
-                  version.title, version.description, version.duration_minutes, version.primary_skill,
+                  version.title, version.description, coalesce((attempt.metadata->>'practiceDurationSeconds')::integer / 60, version.duration_minutes) duration_minutes, version.primary_skill,
                   version.builder_content::text builder_content
                 from public.test_attempts attempt
                 left join public.test_assignments assignment on assignment.id=attempt.test_assignment_id

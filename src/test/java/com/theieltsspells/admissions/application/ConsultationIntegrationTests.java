@@ -47,7 +47,7 @@ class ConsultationIntegrationTests {
 
     private static final String BODY = """
             {"fullName":"  Nguyễn An  ","phone":"0901234567","email":null,
-             "currentLevel":"3.0-5.0","targetBand":7.5,"interestedProgram":"foundation-lr",
+             "currentLevel":"3.0-5.0","targetBand":7.5,"interestedProgram":"kickstart",
              "notes":"  Học buổi tối  "}
             """;
 
@@ -67,7 +67,7 @@ class ConsultationIntegrationTests {
                     .andExpect(jsonPath("$.content[0].status").value("NEW"))
                     .andExpect(jsonPath("$.content[0].currentBand").isEmpty())
                     .andExpect(jsonPath("$.content[0].currentLevel").value("3.0-5.0"))
-                    .andExpect(jsonPath("$.content[0].interestedProgram").value("Khoá Xây nền LR - Đầu vào 4.0+ (12 buổi)"))
+                    .andExpect(jsonPath("$.content[0].interestedProgram").value("IELTS Kickstart (32 buổi)"))
                     .andExpect(jsonPath("$.content[0].notes").value("Học buổi tối"));
         } finally { jdbc.update("delete from leads where id=?", id); }
     }
@@ -78,7 +78,7 @@ class ConsultationIntegrationTests {
         mvc.perform(post("/api/v1/public/leads").contentType(MediaType.APPLICATION_JSON)
                 .content(BODY.replace("0901234567", "invalid"))).andExpect(status().isBadRequest());
         mvc.perform(post("/api/v1/public/leads").contentType(MediaType.APPLICATION_JSON)
-                .content(BODY.replace("foundation-lr", "unknown"))).andExpect(status().isBadRequest());
+                .content(BODY.replace("kickstart", "unknown"))).andExpect(status().isBadRequest());
         assertThat(jdbc.queryForObject("select count(*) from leads", Long.class)).isEqualTo(before);
     }
 }

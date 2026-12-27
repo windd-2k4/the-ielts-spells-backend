@@ -39,7 +39,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Tag(name = "Student - Reading tests")
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("@permissionPolicy.has(authentication, 'assessment.attempt')")
+@PreAuthorize("isAuthenticated()")
 public class StudentReadingTestController {
 
     private final StudentReadingDeliveryService service;
@@ -60,8 +60,9 @@ public class StudentReadingTestController {
     @PostMapping("/catalog/{testVersionId}/attempts")
     public StudentReadingAttemptResponse startOrResumeSelfPractice(@PathVariable UUID testVersionId,
                                                                   @RequestParam(defaultValue = "false") boolean restart,
+                                                                  @RequestParam(required = false) Integer durationMinutes,
                                                                   @AuthenticationPrincipal Jwt jwt) {
-        return service.startOrResumeSelfPractice(testVersionId, studentId(jwt), restart);
+        return service.startOrResumeSelfPractice(testVersionId, studentId(jwt), restart, durationMinutes);
     }
 
     @PostMapping("/assignments/{assignmentId}/attempts")
@@ -131,7 +132,7 @@ public class StudentReadingTestController {
     }
 
     @GetMapping("/attempts/{attemptId}/result")
-    @PreAuthorize("@permissionPolicy.has(authentication, 'assessment.result.read')")
+    @PreAuthorize("isAuthenticated()")
     public ReadingAttemptResultResponse result(@PathVariable UUID attemptId, @AuthenticationPrincipal Jwt jwt) {
         return service.getResult(attemptId, studentId(jwt));
     }

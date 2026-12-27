@@ -13,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.net.URI;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -192,19 +191,14 @@ class ReadingVersionMaterializer {
     private void insertEvidenceSpans(UUID testVersionId, UUID questionId, String questionKey,
                                      Map<String, Object> question, SolutionDraft solution) {
         var evidence = evidenceSpans(question, questionKey, solution);
-        var seenIds = new HashSet<UUID>();
         for (int index = 0; index < evidence.size(); index++) {
             var item = evidence.get(index);
-            UUID evidenceId = item.id();
-            while (!seenIds.add(evidenceId)) {
-                evidenceId = UUID.randomUUID();
-            }
             jdbc.update("""
                     insert into public.test_version_question_evidence(
                       id, test_version_id, question_id, evidence_order, start_offset, end_offset,
                       quote, prefix_text, suffix_text, paragraph_key, label, evidence_mode
                     ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """, evidenceId, testVersionId, questionId, index, item.start(), item.end(),
+                    """, UUID.randomUUID(), testVersionId, questionId, index, item.start(), item.end(),
                     item.quote(), item.prefix(), item.suffix(), item.paragraphKey(), item.label(), item.mode().name());
         }
     }
@@ -241,7 +235,7 @@ class ReadingVersionMaterializer {
                     + "' phải có vị trí bắt đầu và kết thúc hợp lệ");
         }
         return new EvidenceDraft(
-                uuid(source.get("id")), start, end, nullableText(source.get("quote")),
+                start, end, nullableText(source.get("quote")),
                 nullableText(source.get("prefix")), nullableText(source.get("suffix")),
                 nullableText(source.get("paragraphKey")), nullableText(source.get("label")), mode
         );
@@ -459,18 +453,6 @@ class ReadingVersionMaterializer {
         }
     }
 
-    private UUID uuid(Object value) {
-        String raw = nullableText(value);
-        if (raw != null) {
-            try {
-                return UUID.fromString(raw);
-            } catch (IllegalArgumentException ignored) {
-                // Builder draft identifiers can be legacy/non-UUID values.
-            }
-        }
-        return UUID.randomUUID();
-    }
-
     private BigDecimal decimal(Object value) {
         if (value instanceof Number number) {
             return new BigDecimal(number.toString());
@@ -501,7 +483,6 @@ class ReadingVersionMaterializer {
     }
 
     private record EvidenceDraft(
-            UUID id,
             Integer start,
             Integer end,
             String quote,

@@ -1,0 +1,335 @@
+{
+  "id": "58a10817-7fbc-47f1-bb30-1c08bf0aaef9",
+  "revision": 3,
+  "builderContent": {
+    "parts": [
+      {
+        "id": "listening-part-f395bdda-52eb-4aef-b009-2d6e22b40a46",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000101/content",
+        "audioFilename": "Bibliostack.mp3",
+        "questionGroups": [
+          {
+            "id": "group-281d9305-6a9d-4776-b5a6-b09a30296a9c",
+            "title": "Questions 1–5",
+            "questions": [
+              {
+                "id": "question-ffa2df4d-766d-4d2c-9b12-819760497b1e",
+                "number": 1,
+                "prompt": "seating area",
+                "options": [
+                  {
+                    "id": "option-89facbb4-77f1-4273-9a9e-9ce5835725fe",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-519a53ad-e087-4cc0-9ed8-9be557536789",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-383a488e-798d-4d23-93ec-52acf2a10ce3",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-c9ef5823-05ad-4ce7-ab6d-1c06db913662",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-74704d85-05d3-48ff-920f-839200aec006",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-93c494d7-a077-4e3b-be0d-11a97df80d20",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-9b1c57d8-4b52-4a5c-b488-fba7bef9495d",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-a0dc17c3-dac5-48ca-83c6-09463be549a8",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-383a488e-798d-4d23-93ec-52acf2a10ce3"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-fb9c9fed-7089-4aae-9197-412a26112667",
+                "number": 2,
+                "prompt": "cushions",
+                "options": [
+                  {
+                    "id": "option-03ed766f-7369-4058-8024-f1014344feaf",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-cdc4411c-24b3-493f-95e3-df3f6582e2d5",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-7f826fc1-0eb8-4668-b406-90c8f0bd9a72",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-91fcdf96-4963-4b29-a851-2495bf9251bb",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-01f6f358-5c7e-4d7b-9460-564182d380c4",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-3659163f-ac41-4555-9e10-70b2328e04a5",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-caab3e9c-0656-47e9-9846-c870db5d2372",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-9e6a623c-5f36-481d-9457-4c74dfd3e893",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-3659163f-ac41-4555-9e10-70b2328e04a5"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-5f1101de-18e0-4ea4-824c-3df90560aa5b",
+                "number": 3,
+                "prompt": "computer bench",
+                "options": [
+                  {
+                    "id": "option-71941519-e26a-4fbe-8d36-bc8594be929d",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-84bd566a-e745-4eda-9760-d03e09e12c54",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-3e45f5b0-d55b-496d-83ed-7728751fa404",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-2af3f277-5ef9-445f-969c-8fecb2b369d5",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-3cdfc43e-4e83-4427-ab99-1fe447f617ca",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-67d2b5d9-2dd6-4de1-95fa-266aba2b3846",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-ae9584f9-325e-4b9c-89a9-57964d631374",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-d3a227bc-62eb-4df9-8fec-95f627cc67f8",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-2af3f277-5ef9-445f-969c-8fecb2b369d5"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-c17aff60-06fa-4ba9-a3a8-09646daee661",
+                "number": 4,
+                "prompt": "cafe bar",
+                "options": [
+                  {
+                    "id": "option-e6bbbfef-b212-4a0e-975b-d509fb2a63b7",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-0744843d-d162-4530-bc23-1f8870db79c9",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-b5ba3bf4-420c-4d5c-80c1-c1798858d91a",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-0f9ddc5e-5d1d-419c-baf1-5b9527bdd716",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-26bf6935-e1ad-40df-9ae8-090fce418fe0",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-fd0c47d5-74a8-4cf1-8b70-c2c008eff1a5",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-d66e0784-8509-46e1-a6fe-766bacf5a087",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-5e7060a4-0c67-44bf-bf31-187f2c9678a1",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-e6bbbfef-b212-4a0e-975b-d509fb2a63b7"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-5b6d1391-e52c-48b1-8cb9-34b24bcc0b52",
+                "number": 5,
+                "prompt": "newspapers",
+                "options": [
+                  {
+                    "id": "option-bfb5d2ee-1a6d-4615-acb4-c08ab51c878f",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-0c7cb645-18a7-47f3-bcd8-7626bf638671",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-8e0e1c4b-dbff-46fe-b16e-898b44ea0e48",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-1968842b-8977-4cb4-824f-1fe921479429",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-f9abb4e5-fc43-4cc1-abb9-303ec726365b",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-a094783f-aecb-4c8b-a162-acc406721454",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-88ed15ad-1eb7-487a-8e98-d8d01b139975",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-eb9ef2b9-2236-4e7c-b0cd-05d4a11bc4a1",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-eb9ef2b9-2236-4e7c-b0cd-05d4a11bc4a1"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "DIAGRAM_LABELING",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "illustration": {
+              "altText": "Bibliostack ground floor",
+              "assetId": "40000000-0000-0000-0000-000000000001",
+              "fileUrl": "/admin/library/files/40000000-0000-0000-0000-000000000001/content",
+              "filename": "session2_bibliostack_map.png"
+            },
+            "instructions": "Label the map below. Choose the correct letter, A–H, for each question.",
+            "endQuestionNo": 5,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  }
+}

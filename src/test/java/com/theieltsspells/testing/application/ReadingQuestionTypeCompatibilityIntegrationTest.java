@@ -77,6 +77,9 @@ class ReadingQuestionTypeCompatibilityIntegrationTest {
     private StudentReadingDeliveryService studentDeliveryService;
 
     @Autowired
+    private PracticeBankAccessService practiceBankAccessService;
+
+    @Autowired
     private JdbcTemplate jdbc;
 
     @Autowired
@@ -310,6 +313,10 @@ class ReadingQuestionTypeCompatibilityIntegrationTest {
         UUID studentId = createProfile("compat-student");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)",
                 studentId, "CT-" + studentId.toString().substring(0, 8));
+        var code = practiceBankAccessService.create(
+                new com.theieltsspells.testing.application.dto.PracticeBankAccessDtos.CreateCodeRequest(
+                        "Question compatibility", "INTERNAL", null, 1), studentId);
+        practiceBankAccessService.redeem(code.code(), studentId);
         return studentId;
     }
 

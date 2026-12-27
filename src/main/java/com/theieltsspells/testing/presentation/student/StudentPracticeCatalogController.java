@@ -2,12 +2,16 @@ package com.theieltsspells.testing.presentation.student;
 
 import com.theieltsspells.shared.persistence.enums.SkillType;
 import com.theieltsspells.shared.web.PageResponse;
+import com.theieltsspells.shared.security.PermissionPolicy;
 import com.theieltsspells.testing.application.StudentPracticeCatalogService;
+import com.theieltsspells.testing.application.PracticeBankAccessService;
 import com.theieltsspells.testing.application.dto.StudentPracticeCatalogItemResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,10 +26,12 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Tag(name = "Student - Practice catalog")
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("@permissionPolicy.has(authentication, 'assessment.attempt')")
+@PreAuthorize("isAuthenticated()")
 public class StudentPracticeCatalogController {
 
     private final StudentPracticeCatalogService service;
+    private final PracticeBankAccessService practiceAccess;
+    private final PermissionPolicy permissionPolicy;
 
     @GetMapping
     public PageResponse<StudentPracticeCatalogItemResponse> list(
@@ -35,11 +41,19 @@ public class StudentPracticeCatalogController {
             @RequestParam(defaultValue = "ALL") String format,
             @RequestParam(defaultValue = "") String questionTypes,
             @RequestParam(defaultValue = "ALL") String progress,
+            @RequestParam(defaultValue = "ALL") String collection,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "24") int size,
-            @AuthenticationPrincipal Jwt jwt
+            @AuthenticationPrincipal Jwt jwt,
+            Authentication authentication
     ) {
-        return service.list(UUID.fromString(jwt.getSubject()), skill, query, testType, format,
-                questionTypes, progress, page, size);
+        UUID userId = UUID.fromString(jwt.getSubject());
+        if (skill == SkillType.READING || skill == SkillType.LISTENING) {
+            practiceAccess.requireAccess(userId);
+        } else if (!permissionPolicy.has(authentication, "assessment.attempt")) {
+            throw new AccessDeniedException("Không có quyền truy cập danh sách đề này");
+        }
+        return service.list(userId, skill, query, testType, format,
+                questionTypes, progress, page, size, collection);
     }
 }

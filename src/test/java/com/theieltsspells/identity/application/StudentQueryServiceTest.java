@@ -1,5 +1,6 @@
 package com.theieltsspells.identity.application;
 
+import com.theieltsspells.identity.application.dto.StudentDirectorySort;
 import com.theieltsspells.identity.infrastructure.persistence.StudentDirectoryProjection;
 import com.theieltsspells.identity.infrastructure.persistence.StudentProfileRepository;
 import org.junit.jupiter.api.Test;
@@ -7,6 +8,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import java.util.List;
+import java.time.Instant;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -29,17 +31,20 @@ class StudentQueryServiceTest {
         when(student.getActive()).thenReturn(true);
         when(student.getLifecycleStatus()).thenReturn("ACTIVE");
         when(student.getEnrollmentCount()).thenReturn(1L);
-        when(repository.searchDirectory("0346 953", "0346953", null, null, pageable))
+        var joinedAtTime = Instant.parse("2026-12-24T09:45:30Z");
+        when(student.getJoinedAtTime()).thenReturn(joinedAtTime);
+        when(repository.searchDirectory("0346 953", "0346953", null, null, "JOINED_DESC", pageable))
                 .thenReturn(new PageImpl<>(List.of(student), pageable, 1));
 
-        var result = new StudentQueryService(repository).search(" 0346 953 ", null, null, pageable);
+        var result = new StudentQueryService(repository).search(" 0346 953 ", null, null, StudentDirectorySort.JOINED_DESC, pageable);
 
         assertThat(result.getContent()).singleElement().satisfies(item -> {
             assertThat(item.id()).isEqualTo(id);
             assertThat(item.fullName()).isEqualTo("Nguyễn Minh Anh");
             assertThat(item.studentCode()).isEqualTo("JUNE2-022");
             assertThat(item.lifecycleStatus().name()).isEqualTo("ACTIVE");
+            assertThat(item.joinedAtTime()).isEqualTo(joinedAtTime);
         });
-        verify(repository).searchDirectory("0346 953", "0346953", null, null, pageable);
+        verify(repository).searchDirectory("0346 953", "0346953", null, null, "JOINED_DESC", pageable);
     }
 }

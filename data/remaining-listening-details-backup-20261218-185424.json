@@ -1,0 +1,828 @@
+{
+  "Rivermead School: facilities open to the public": {
+    "parts": [
+      {
+        "id": "listening-part-c494e7de-0592-4f17-8ee2-03a8a9970cdf",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000002/content",
+        "audioFilename": "Rivermead School: facilities open to the public.mp3",
+        "questionGroups": [
+          {
+            "id": "group-9639fde9-09fc-4ded-b36a-6a8b250ce6f1",
+            "title": "Questions 1–4",
+            "questions": [
+              {
+                "id": "question-839ec234-67dc-4304-836d-c0a5264cfbbf",
+                "number": 1,
+                "prompt": "What is the main aim of the school's new theatre?",
+                "options": [
+                  {
+                    "id": "option-4e0ffbcd-e94f-4045-a53b-cead61ae5b86",
+                    "text": "to gain an international reputation",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-a3cb8836-ba8a-4a4b-943a-663806948f3d",
+                    "text": "to give local people access to good performances",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-0e28c0df-5071-41d5-be53-9636c4d2a902",
+                    "text": "to provide support for talented amateur actors",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-a3cb8836-ba8a-4a4b-943a-663806948f3d"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-25030376-d557-491b-b49b-6c088882ac95",
+                "number": 2,
+                "prompt": "The first season's theatre programme will include",
+                "options": [
+                  {
+                    "id": "option-3ec900cf-3b82-4105-a007-1cd2e35d0f49",
+                    "text": "plays by modern writers.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-bf0f3a77-eb15-4c2b-886c-13022708f7dd",
+                    "text": "displays by Chinese acrobats.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-e7fe49d1-4b86-4b24-87e5-ad395b2fe22a",
+                    "text": "concerts performed by schoolchildren.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-3ec900cf-3b82-4105-a007-1cd2e35d0f49"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-4fed1f40-6b55-40df-828b-c16503d98dd2",
+                "number": 3,
+                "prompt": "Most of theatre's funding will come from",
+                "options": [
+                  {
+                    "id": "option-556c63b6-058b-4669-987c-19c533ef8675",
+                    "text": "sponsors.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-f48c848a-703a-4e69-adda-a8c65f7f14b5",
+                    "text": "government grants.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-c1c2c45f-fb3f-4f17-984f-e6a466403d6c",
+                    "text": "ticket sales.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-c1c2c45f-fb3f-4f17-984f-e6a466403d6c"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-4ee52ce0-3b89-46bf-b1ae-f4e1095339f0",
+                "number": 4,
+                "prompt": "Which facility at the school is open to the public on a limited basis only?",
+                "options": [
+                  {
+                    "id": "option-497f39e0-cb00-4434-857b-c8596f3c68d0",
+                    "text": "the sports hall",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-00c09df9-e44c-4189-876c-772fa57a25a4",
+                    "text": "the museum",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-0e37a608-3d61-411d-a333-c85015165d97",
+                    "text": "the cafeteria",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-497f39e0-cb00-4434-857b-c8596f3c68d0"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_CHOICE",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose the correct answer, A, B or C.",
+            "endQuestionNo": 4,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-fd027c7b-0f27-4b0d-8a3b-39cb67eee2d4",
+            "title": "Questions 5–10",
+            "questions": [
+              {
+                "id": "question-bba035e8-77d0-4b7e-8d3d-3967d4a975db",
+                "number": 5,
+                "prompt": "Theatre",
+                "options": [
+                  {
+                    "id": "option-3eccf84b-4135-4145-b4a2-d28d3bf66bfd",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-9754dfcf-60fd-44cb-9993-cf39581c6f1e",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-6d78ae1f-f6cc-4a6c-8705-2c6a4c15fb75",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-eb008053-acfc-47ea-9e51-12bd6c5c7758",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-ee2265ab-7630-4b1f-9cea-7611806fb077",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-49df697d-8195-465f-8b8c-444c2522e250",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-3f4d421a-74d1-484c-be0a-a42dccba0491",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-b1e291b9-6bd3-4fe7-a495-bc22e16a0549",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-31787dcd-c385-4314-bb9d-7053c3e20995",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-a7698096-8e1e-476f-b625-07c21ad8fd36",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-6d78ae1f-f6cc-4a6c-8705-2c6a4c15fb75"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-2aa0de12-cc7e-4420-909d-78760f672282",
+                "number": 6,
+                "prompt": "New car park",
+                "options": [
+                  {
+                    "id": "option-cf9e037f-d539-4d15-aadf-0e9a4ea7de94",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-e89c0a66-3210-458b-a1dd-f40a79e21aff",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-c696fa95-27ca-4938-96ca-b9da6269e906",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-c207e4c6-ab68-4a43-ba51-45e4033c3607",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-2732b1f7-ca77-4c4b-86fa-c6d890309063",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-ec4523e5-5cd4-4cf2-862c-5047ed84db57",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-9e81231d-d7b9-4ffc-a0a9-d537ee3fe82d",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-73154d03-c74c-409f-b8a9-6465a14d7684",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-7212c405-5a24-4eb7-867c-883eb28a61f3",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-e864de6a-6fb0-4442-bc66-fed15ff91ffe",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-2732b1f7-ca77-4c4b-86fa-c6d890309063"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-169546e8-c3d7-4b40-8481-bde9dc27025a",
+                "number": 7,
+                "prompt": "Bus stop",
+                "options": [
+                  {
+                    "id": "option-ec7a2a9e-1f48-47c3-b157-4736948dd41b",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-cdc10d86-d5c0-4b48-989b-f902a81de0b8",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-c97098a5-8449-43a4-b4bc-1e4f183330df",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-28919432-9690-4cec-a000-42fc77341929",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-690eb43c-40ba-424e-80d0-8fb12ac7fb4e",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-f087a2bf-7aec-43bb-9d08-9739d9df4aa1",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-0cef4460-9417-491d-bbf0-7fec2b48ff61",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-2c544df7-1803-41ea-a0c5-fa68c1a7cf7d",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-c5e2e056-d763-4d2f-86be-db1d4eb2c603",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-0bd35766-a891-4b10-a936-5a847a0891fe",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-0cef4460-9417-491d-bbf0-7fec2b48ff61"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-252b2b47-f0f1-482f-aa5e-406f130977fe",
+                "number": 8,
+                "prompt": "Sports hall",
+                "options": [
+                  {
+                    "id": "option-6054f198-956b-4253-b000-05a83f8922cd",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-1b2ef386-0772-4320-ac84-25a8af36a433",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-d305386d-34ec-43cf-b3f5-3c26805d050e",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-a5e8bbee-6fee-4819-89d1-c2c1efc6d392",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-128b6fc7-4e52-4e9f-9658-739a913a5f09",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-47377bc7-8228-4fc8-b7d2-02f025fc9cb0",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-f129bf1c-27b4-43de-8802-f0cf5357e3e3",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-84b0b2ff-2cd7-4add-9304-59b1e0efb54d",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-b70df355-324b-41f8-947f-79995570ab55",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-047d1023-1992-45d5-97b5-175c5504eb60",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-84b0b2ff-2cd7-4add-9304-59b1e0efb54d"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-37740ce4-6719-4f4b-a45c-a622c493d592",
+                "number": 9,
+                "prompt": "Cafeteria",
+                "options": [
+                  {
+                    "id": "option-1c850e0c-8304-488e-bd73-73e0334752fa",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-ca73e9f7-6810-44fb-b0b8-040c7828ef00",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-a8376a55-0c5a-4cf4-bb09-1128a1968a09",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-4d83146e-9257-4184-90fb-0b6822324642",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-bded541b-7a9e-497e-af2c-bbaaeff64a89",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-191d739e-ce73-4849-b39b-049f9c6392cc",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-c9710b6a-f8c8-45a5-870c-2b85139de711",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-18adc67a-42ad-4bee-b9be-67e05d975662",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-e91437a0-86c0-47e2-9ec9-43dfd48e56a2",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-06b67bdc-9f33-4533-b86f-e03e5145d500",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-191d739e-ce73-4849-b39b-049f9c6392cc"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-8aec49e0-684f-49b2-9b8f-5febb82e3238",
+                "number": 10,
+                "prompt": "Museum",
+                "options": [
+                  {
+                    "id": "option-1205f81b-bea7-4fbd-9ecb-bcb8a6b938fa",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-e2a87f17-891b-451d-be75-51cb07979c82",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-7254b063-db93-4359-adb8-9c50bd03c528",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-69a796aa-c48e-444c-bd54-32137329845d",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-56350310-08b5-46c4-a599-fe9477c50771",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-40556c9d-2498-4799-a039-4a116581d42f",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-8f7c9b5a-0a16-4af6-977f-985987cb31aa",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-114d43d7-698b-4cf9-bd12-3ec13628c17a",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-f677baa4-ba8e-40a5-ab2a-c4e23a214433",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-c2db4c60-df27-4122-8dda-14468a5c1a3d",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-e2a87f17-891b-451d-be75-51cb07979c82"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "CUSTOM",
+            "typeFormat": "DIAGRAM_LABELING",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "illustration": {
+              "altText": "Rivermead School Campus",
+              "assetId": "6685e005-a819-4ce5-a22c-80d4157fbf06",
+              "fileUrl": "/admin/library/files/6685e005-a819-4ce5-a22c-80d4157fbf06/content",
+              "filename": "rivermead_map.jpeg"
+            },
+            "instructions": "Label the map below. Choose the correct letter, A–J, for each question.",
+            "endQuestionNo": 10,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 5,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "<p>Good morning and welcome to Rivermead School. What I'd like to do at this meeting is tell you about the new facilities we've developed here, which are open not just to our students and staff, but to the wider public as well.</p><p>First of all, our new theatre. As you know, the main aim is to give local people access to good performances, so they don't have to travel into the city centre or wait for occasional touring companies to visit. But there'll also be opportunities to host national and international companies, and we hope to build up a reputation beyond our immediate locality in the future. Details of our first season's theatre programme are already online. We've got a really exciting mix of events lined up. As well as music and dance, there'll be drama from modern writers and there'll also be a high proportion of shows aimed at children and families. In later seasons we're hoping to introduce events such as circus skills and acrobatics, maybe even Chinese acrobats, but for now we're focusing on our core programme.</p><p>Now, we're often asked about the theatre's sources of funding. Well, a limited amount of money will come from various government subsidies, but the bulk of the revenue will be generated by the sale of tickets. In addition, there are opportunities for individuals and local businesses to support the theatre through its sponsorship scheme.</p><p>But the new theatre isn't the only facility which is open to everyone. The school also has a small museum, which is housed in one of our historic buildings. This holds various objects that were found when the ground was excavated to build the new school buildings. Entrance to this is free. We also have a state-of-the-art sports hall. This is reserved for our students during term time, but anyone can use it in the school holidays. And our cafeteria is worth a visit. It has a varied menu and it's open all day to visitors, as well as staff and students.</p><p>Right, I'll just point out some things on the map of the school campus I've given you. First of all, the theatre. That's opposite car park P2 on the south side. You're not allowed to park anywhere except in the car parks. There are two marked on your map, P1 and P2. But there's a new car park which has only just been completed, and that's at the most northern end of the campus.</p><p>Some people might want to consider coming by bus. There's a good service from the city centre to the school, and the bus stops at the roundabout. That's where it turns round to go back.</p><p>Then to get to the sports hall, you take the right fork after the main entrance and just keep going past the classroom block, go straight across the roundabout, and it's on the right-hand side of that road.</p><p>Our cafeteria is on the northern side of the main building, just across from the classroom block. And lastly, the museum is in that historic brick building on the west side of the campus, just past car park P1.</p>",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  },
+  "Presentation on Foot Injuries among Sports Players": {
+    "parts": [
+      {
+        "id": "listening-part-8f7b8c26-113a-485d-b8ff-e91672188652",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000004/content",
+        "audioFilename": "session1_foot_injuries.mp3",
+        "questionGroups": [
+          {
+            "id": "group-c4fbc8ba-a07b-4666-8afc-120529384753",
+            "title": "Questions 1–2",
+            "questions": [
+              {
+                "id": "question-319bf951-97e9-4284-95a3-68b72aeda7dc",
+                "number": 1,
+                "prompt": "Which TWO treatment techniques did the female runner find useful for her swollen heel?",
+                "options": [
+                  {
+                    "id": "option-26cd6cc0-1612-4470-bd4f-50207d93f64b",
+                    "text": "massage",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-675ae8a7-2a40-4610-afa7-d04ec60a95a8",
+                    "text": "ultrasound",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-34356843-47a3-4e88-92e5-fa2bb125c8b9",
+                    "text": "rest",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-604fa215-53a8-410c-b5d1-f353cc0e6b6e",
+                    "text": "balancing exercises",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-9ddb801c-dc89-44dd-b2f7-8d40f65169eb",
+                    "text": "ice",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-26cd6cc0-1612-4470-bd4f-50207d93f64b",
+                  "option-34356843-47a3-4e88-92e5-fa2bb125c8b9"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-03b47815-7570-4168-919d-f2b5b9cfaa86",
+                "number": 2,
+                "prompt": "Which TWO treatment techniques did the female runner find useful for her swollen heel?",
+                "options": [
+                  {
+                    "id": "option-615d8f25-b3f6-41bb-846e-fc3a51328ec2",
+                    "text": "massage",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-f5b543d6-7db8-444a-b888-c5119b296a93",
+                    "text": "ultrasound",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-01d7a0f6-8444-449d-94a4-06c31ce49fb8",
+                    "text": "rest",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-dcc3f44f-a1ed-4f22-90d8-e9dfd0a948f7",
+                    "text": "balancing exercises",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-7f1b264d-bd2b-4647-95b9-8a98ce233253",
+                    "text": "ice",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-615d8f25-b3f6-41bb-846e-fc3a51328ec2",
+                  "option-01d7a0f6-8444-449d-94a4-06c31ce49fb8"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 2,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-bbdf90e5-bdfa-4059-b203-ccaa4c28695d",
+            "title": "Questions 3–4",
+            "questions": [
+              {
+                "id": "question-4a7329f5-f5ab-44b0-8475-6f47693e56d7",
+                "number": 3,
+                "prompt": "Which TWO sports did the male sprinter find most effective during his rehabilitation programme?",
+                "options": [
+                  {
+                    "id": "option-a4130fbb-f626-461f-969c-55f82cc8c135",
+                    "text": "swimming",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-cd6fef92-da0f-4319-a776-5dca39fb9fa5",
+                    "text": "weight-training",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-428395dc-da7f-499e-a4b8-ab25cf3c889d",
+                    "text": "running on grass",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-ea9e831b-db88-4567-8d00-f55d6e8ae34f",
+                    "text": "cycling",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-43a9f0b3-2d6f-4f57-a54a-5ed5325818ff",
+                    "text": "jumping",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-cd6fef92-da0f-4319-a776-5dca39fb9fa5",
+                  "option-ea9e831b-db88-4567-8d00-f55d6e8ae34f"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-93c781ac-626a-4bb2-8c33-bce39c43e24b",
+                "number": 4,
+                "prompt": "Which TWO sports did the male sprinter find most effective during his rehabilitation programme?",
+                "options": [
+                  {
+                    "id": "option-efc112c5-ff2b-40e0-a67f-b88cf2fe2c4f",
+                    "text": "swimming",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-0c83a2d9-2eb2-4d40-858d-8b8469d7ddfd",
+                    "text": "weight-training",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-32f089e3-7aef-4db5-b62d-b2d6a908596c",
+                    "text": "running on grass",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-5042511a-eec5-4df9-aa5c-149e976bc0cf",
+                    "text": "cycling",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-6737ae82-d91e-45dd-8601-ad3ad4b61a6f",
+                    "text": "jumping",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-0c83a2d9-2eb2-4d40-858d-8b8469d7ddfd",
+                  "option-5042511a-eec5-4df9-aa5c-149e976bc0cf"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 4,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 3,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  }
+}

@@ -1,0 +1,2282 @@
+{
+  "Bibliostack": {
+    "parts": [
+      {
+        "id": "listening-part-f395bdda-52eb-4aef-b009-2d6e22b40a46",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000101/content",
+        "audioFilename": "Bibliostack.mp3",
+        "questionGroups": [
+          {
+            "id": "group-281d9305-6a9d-4776-b5a6-b09a30296a9c",
+            "title": "Questions 1–5",
+            "questions": [
+              {
+                "id": "question-ffa2df4d-766d-4d2c-9b12-819760497b1e",
+                "number": 1,
+                "prompt": "seating area",
+                "options": [
+                  {
+                    "id": "option-89facbb4-77f1-4273-9a9e-9ce5835725fe",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-519a53ad-e087-4cc0-9ed8-9be557536789",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-383a488e-798d-4d23-93ec-52acf2a10ce3",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-c9ef5823-05ad-4ce7-ab6d-1c06db913662",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-74704d85-05d3-48ff-920f-839200aec006",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-93c494d7-a077-4e3b-be0d-11a97df80d20",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-9b1c57d8-4b52-4a5c-b488-fba7bef9495d",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-a0dc17c3-dac5-48ca-83c6-09463be549a8",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-383a488e-798d-4d23-93ec-52acf2a10ce3"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-fb9c9fed-7089-4aae-9197-412a26112667",
+                "number": 2,
+                "prompt": "cushions",
+                "options": [
+                  {
+                    "id": "option-03ed766f-7369-4058-8024-f1014344feaf",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-cdc4411c-24b3-493f-95e3-df3f6582e2d5",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-7f826fc1-0eb8-4668-b406-90c8f0bd9a72",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-91fcdf96-4963-4b29-a851-2495bf9251bb",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-01f6f358-5c7e-4d7b-9460-564182d380c4",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-3659163f-ac41-4555-9e10-70b2328e04a5",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-caab3e9c-0656-47e9-9846-c870db5d2372",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-9e6a623c-5f36-481d-9457-4c74dfd3e893",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-3659163f-ac41-4555-9e10-70b2328e04a5"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-5f1101de-18e0-4ea4-824c-3df90560aa5b",
+                "number": 3,
+                "prompt": "computer bench",
+                "options": [
+                  {
+                    "id": "option-71941519-e26a-4fbe-8d36-bc8594be929d",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-84bd566a-e745-4eda-9760-d03e09e12c54",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-3e45f5b0-d55b-496d-83ed-7728751fa404",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-2af3f277-5ef9-445f-969c-8fecb2b369d5",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-3cdfc43e-4e83-4427-ab99-1fe447f617ca",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-67d2b5d9-2dd6-4de1-95fa-266aba2b3846",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-ae9584f9-325e-4b9c-89a9-57964d631374",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-d3a227bc-62eb-4df9-8fec-95f627cc67f8",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-2af3f277-5ef9-445f-969c-8fecb2b369d5"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-c17aff60-06fa-4ba9-a3a8-09646daee661",
+                "number": 4,
+                "prompt": "cafe bar",
+                "options": [
+                  {
+                    "id": "option-e6bbbfef-b212-4a0e-975b-d509fb2a63b7",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-0744843d-d162-4530-bc23-1f8870db79c9",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-b5ba3bf4-420c-4d5c-80c1-c1798858d91a",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-0f9ddc5e-5d1d-419c-baf1-5b9527bdd716",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-26bf6935-e1ad-40df-9ae8-090fce418fe0",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-fd0c47d5-74a8-4cf1-8b70-c2c008eff1a5",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-d66e0784-8509-46e1-a6fe-766bacf5a087",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-5e7060a4-0c67-44bf-bf31-187f2c9678a1",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-e6bbbfef-b212-4a0e-975b-d509fb2a63b7"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-5b6d1391-e52c-48b1-8cb9-34b24bcc0b52",
+                "number": 5,
+                "prompt": "newspapers",
+                "options": [
+                  {
+                    "id": "option-bfb5d2ee-1a6d-4615-acb4-c08ab51c878f",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-0c7cb645-18a7-47f3-bcd8-7626bf638671",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-8e0e1c4b-dbff-46fe-b16e-898b44ea0e48",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-1968842b-8977-4cb4-824f-1fe921479429",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-f9abb4e5-fc43-4cc1-abb9-303ec726365b",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-a094783f-aecb-4c8b-a162-acc406721454",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-88ed15ad-1eb7-487a-8e98-d8d01b139975",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-eb9ef2b9-2236-4e7c-b0cd-05d4a11bc4a1",
+                    "text": "H",
+                    "label": "H"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-eb9ef2b9-2236-4e7c-b0cd-05d4a11bc4a1"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "DIAGRAM_LABELING",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "illustration": {
+              "altText": "Bibliostack ground floor",
+              "assetId": "40000000-0000-0000-0000-000000000001",
+              "fileUrl": "/admin/library/files/40000000-0000-0000-0000-000000000001/content",
+              "filename": "session2_bibliostack_map.png"
+            },
+            "instructions": "Label the map below. Choose the correct letter, A–H, for each question.",
+            "endQuestionNo": 5,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-24238efe-3108-44e5-9238-9467d75f621b",
+            "title": "Questions 6–10",
+            "questions": [
+              {
+                "id": "question-b16ca11c-fe4e-4a96-9272-e8222b750056",
+                "number": 6,
+                "prompt": "The bookshop aims to",
+                "options": [
+                  {
+                    "id": "option-ef8c5151-1f58-4dff-91b7-1d475f1d98cb",
+                    "text": "sell as many books as possible.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-2c15cbcc-ad6b-43ad-847e-9507fdece365",
+                    "text": "create an energetic environment.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-c2f239cd-f6e7-46b2-b378-19790f1f41d5",
+                    "text": "attract people to remain in the shop.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-c2f239cd-f6e7-46b2-b378-19790f1f41d5"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-7f9fb633-999c-4164-850f-b9e8ab0b3876",
+                "number": 7,
+                "prompt": "Children's books are located on the",
+                "options": [
+                  {
+                    "id": "option-1acc0bef-6d36-4c9b-ac3e-edd289830421",
+                    "text": "ground floor.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-e890757d-9231-4644-adad-1b7f7e241165",
+                    "text": "highest level.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-a19b169c-1508-4718-a4e3-3178c5ca3e7e",
+                    "text": "middle floors.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-e890757d-9231-4644-adad-1b7f7e241165"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-086439ac-58bb-4020-b7bd-b1def9c2238f",
+                "number": 8,
+                "prompt": "To allow parents to relax, the bookshop provides",
+                "options": [
+                  {
+                    "id": "option-2367fd6b-4ad6-46c2-85cb-60e8f3a55f63",
+                    "text": "floor staff to supervise children.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-5c8bdbe6-a25f-45bb-b886-6be7b1af2702",
+                    "text": "a free nursery service.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-23a7055e-2c8a-46f8-8740-f738fb0d96e8",
+                    "text": "professional child care.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-23a7055e-2c8a-46f8-8740-f738fb0d96e8"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-34ed37af-933b-4695-a9db-c9fe756139ce",
+                "number": 9,
+                "prompt": "The aim of the regular book readings is",
+                "options": [
+                  {
+                    "id": "option-62c644b7-9e2e-4291-b4c0-ae5973abb11a",
+                    "text": "to sell more books.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-9c887c21-d903-425b-a444-27a3b38771e5",
+                    "text": "to bring authors together.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-b438dfdc-b7d7-4507-87c8-5d4b129b8e1f",
+                    "text": "to charge visitors for entry.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-62c644b7-9e2e-4291-b4c0-ae5973abb11a"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-e0b7280b-6742-49cf-aad1-ed193c70ccd3",
+                "number": 10,
+                "prompt": "At the poetry workshop, participants were able to",
+                "options": [
+                  {
+                    "id": "option-d0ff25bd-8e26-4439-b09e-edd07b9b8206",
+                    "text": "have their work published.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-f850f02a-562d-40af-a08f-d6ae617624a5",
+                    "text": "become professional poets.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-c23bf988-fbe4-4039-aa5d-d21431153f2a",
+                    "text": "read their poems to an expert.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-c23bf988-fbe4-4039-aa5d-d21431153f2a"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_CHOICE",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose the correct answer, A, B or C.",
+            "endQuestionNo": 10,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 6,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "<p>Part two. You will hear the manager of a bookshop called Bibliostack talking to a group of young people about the way the bookshop is organised.</p><p>Good morning, everyone, and a big welcome to Bibliostack. Firstly, I&#x27;ll explain the plan of the store to you. The building is on seven floors and is circular, as you can see, and we&#x27;re here on the ground floor in its entrance hall. Right in the centre of this floor, but behind the bookshelf so you can&#x27;t see it very well from here, is our main seating area, where people are encouraged to sit and read for as long as they like.</p><p>But they&#x27;re under no pressure to buy what they&#x27;re reading. That&#x27;s not how we operate. And if you look to your immediate left, past the first double row of shelves, you&#x27;ll see piles of coloured cushions in front of the window there. We provide those so that people can sit wherever they want. Lots of people like to sit close to the bookshelves, and if they want to sit on the floor there, we want them to be as comfortable as possible.</p><p>On your right, between the two larger bookshelves, you&#x27;ll see the computer bench, where our visitors can search through our entire catalogue. We pride ourselves in being the largest bookshop in the country, so our sales assistants can&#x27;t possibly know all the available titles. Although the room in front of you is dominated by the bookshelves, at the far end, just in front of the lift, you&#x27;ll see that we provide a small cafe bar here too. And just to your right, there&#x27;s a door to the cloakroom, where people can leave their coats. Then after that, there&#x27;s a stand where we keep a selection of local and national newspapers. Customers are welcome to browse through them, and we also have some for sale. We really want people to feel as though they&#x27;re browsing through books in the comfort of their own home.</p><p>Right, now I suggest we walk slowly up through the building, and I&#x27;ll give you more information as we go. We&#x27;re open 12 hours a day. We don&#x27;t mind if people spend the whole day here, but leave without buying anything. Of course, we hope they&#x27;ll buy something, but our purpose is to draw people in, to provide the kind of environment which makes them want to stay and read.</p><p>Look at how busy each floor is, but how quiet. You may be wondering whether there are any children in the building. We debated about locating children&#x27;s books on the ground floor, or halfway up the building, like the third or fourth floor, but in the end we decided to put them on the very top level, and I can assure you it&#x27;s not the least bit quiet up there.</p><p>Of course, many parents would prefer to spend time on other floors, and so we provide a supervised area for children under two in the basement, so parents can wander around the shop for a few hours and not worry. But they do have to pay for this service, because although we thought about using some of our own assistants, we decided to employ qualified nursery staff for parents&#x27; complete peace of mind.</p><p>Now, we&#x27;re just passing the fiction section, and you&#x27;ve probably noticed a small crowd of people beginning to gather. That&#x27;s because a well-known author is going to read from her latest novel. We try to hold events like this at least once or twice a week, and as you can imagine, they&#x27;re very popular. We don&#x27;t make a charge for people to attend, but we obviously hope that some of them will want to purchase the book after listening to part of it being read aloud.</p><p>Other events which are proving to be very popular are our workshops. Last week, we held a poetry workshop, and people came along with poems that they&#x27;d written. One of the country&#x27;s best-known poets ran the workshop, and the participants read their poems aloud to him. He was kind and encouraging, and many people felt inspired by his advice. It&#x27;s extremely difficult to earn your living as a professional poet, and even published poets have other jobs. Now, we&#x27;re going to take a look at our section on audiobooks.</p>",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  },
+  "A tour guide from Travel-lite Travel Agency": {
+    "parts": [
+      {
+        "id": "listening-part-900be8b6-e830-4b43-8045-763685e1fe00",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000003/content",
+        "audioFilename": "session1_travel_lite.mp3",
+        "questionGroups": [
+          {
+            "id": "group-add95743-24e8-46ab-bc10-80a7f5d3e1e3",
+            "title": "Questions 1–2",
+            "questions": [
+              {
+                "id": "question-fd278dbe-a558-4a91-894b-2739679a7284",
+                "number": 1,
+                "prompt": "Which TWO types of accommodation are available on a weekly basis?",
+                "options": [
+                  {
+                    "id": "option-7a0323ae-5b31-4631-8e5e-eb0308811b5e",
+                    "text": "lighthouse",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-97a6d423-37c0-4d5c-bd5a-8fb93fc32065",
+                    "text": "hostel",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-9eb4e246-16c4-4547-a91f-4b269e26bc71",
+                    "text": "castle",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-6ccf37c6-2abf-4562-8eab-535c1a7b621c",
+                    "text": "cottages",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-6c373463-b861-4a7a-9e14-62abfa0dd818",
+                    "text": "bed and breakfast",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-97a6d423-37c0-4d5c-bd5a-8fb93fc32065",
+                  "option-6ccf37c6-2abf-4562-8eab-535c1a7b621c"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-021c9e82-09c5-4ebc-a625-016587189ba7",
+                "number": 2,
+                "prompt": "Which TWO types of accommodation are available on a weekly basis?",
+                "options": [
+                  {
+                    "id": "option-c35acb61-64f8-41a3-81ab-d9ef4fdb6649",
+                    "text": "lighthouse",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-8697b572-72e2-45ba-b9db-49c9a2e7bef8",
+                    "text": "hostel",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-d812c8e6-f6d3-477e-9839-bd0000525f08",
+                    "text": "castle",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-5df4bd75-a84b-4e01-ad9f-e165f6e3a669",
+                    "text": "cottages",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-ef0eca94-b245-4682-b86a-90b44ebe6381",
+                    "text": "bed and breakfast",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-8697b572-72e2-45ba-b9db-49c9a2e7bef8",
+                  "option-5df4bd75-a84b-4e01-ad9f-e165f6e3a669"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 2,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-044e0762-b58d-4eca-9e54-b34100dc60a9",
+            "title": "Questions 3–4",
+            "questions": [
+              {
+                "id": "question-43a9f724-cb37-4930-8f72-6f144c54eeec",
+                "number": 3,
+                "prompt": "Which TWO benefits can all the members get?",
+                "options": [
+                  {
+                    "id": "option-3cbf1097-1d0f-49be-92d3-32c43e54a7bd",
+                    "text": "free entry to some castles",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-d5787261-d950-4704-b8d6-e574f21768b9",
+                    "text": "subscription of Scottish magazines",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-7d787a95-be2b-4712-acb0-c6496753f783",
+                    "text": "discount of apartment rent",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-3747cca2-8c29-4a2f-a30a-4fc0f30d93cb",
+                    "text": "free visitor guide",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-a17842d4-0492-428b-806e-ac531a323903",
+                    "text": "free parking",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-d5787261-d950-4704-b8d6-e574f21768b9",
+                  "option-3747cca2-8c29-4a2f-a30a-4fc0f30d93cb"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-9b2c79c2-7aec-468e-8703-dc25cfd3d51d",
+                "number": 4,
+                "prompt": "Which TWO benefits can all the members get?",
+                "options": [
+                  {
+                    "id": "option-fc8c94a9-8b5f-4fd8-a276-742418d0c122",
+                    "text": "free entry to some castles",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-08bef278-c7cd-45ea-ba9b-56699579adb0",
+                    "text": "subscription of Scottish magazines",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-99e0f540-12b3-42ce-a61f-a45d7edd1667",
+                    "text": "discount of apartment rent",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-c9f9b4cf-c31c-42a6-a051-adfa48f1ebed",
+                    "text": "free visitor guide",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-4a363627-b94f-41a2-8348-31758e2a18b0",
+                    "text": "free parking",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-08bef278-c7cd-45ea-ba9b-56699579adb0",
+                  "option-c9f9b4cf-c31c-42a6-a051-adfa48f1ebed"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 4,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 3,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  },
+  "Summer Sports Camp: talk to job applicants": {
+    "parts": [
+      {
+        "id": "listening-part-181a0788-711d-41bc-ab1f-04e0a71242c8",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000005/content",
+        "audioFilename": "Summer Sports Camp: talk to job applicants.mp3",
+        "questionGroups": [
+          {
+            "id": "group-e17ef80e-9c3a-458e-9b70-073bf5308fe4",
+            "title": "Questions 1–6",
+            "questions": [
+              {
+                "id": "question-550f6d73-4360-4abb-8c33-f319fc771fe4",
+                "number": 1,
+                "prompt": "The speaker is happy to answer questions during his talk about",
+                "options": [
+                  {
+                    "id": "option-72f4eea4-cad8-4434-8f57-feeb3a0f66de",
+                    "text": "the general operation of the camp",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-19b83a6d-e54b-4239-9d67-52f2bf9f2259",
+                    "text": "the children who attend",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-82c3c116-62ff-408b-a0ed-5714fc071c86",
+                    "text": "the job responsibilities",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-72f4eea4-cad8-4434-8f57-feeb3a0f66de"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-e8205c3b-cf27-497f-886a-0f647d3f14f3",
+                "number": 2,
+                "prompt": "Why do parents send children again and again?",
+                "options": [
+                  {
+                    "id": "option-fb411d1d-a798-4ad1-b3f0-72adb1842df6",
+                    "text": "They like the fact that it is cheaper than other camps.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-5180dba7-6f37-4245-b5a6-b8b426b018d0",
+                    "text": "They are pleased with the wide range of facilities on offer.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-869e2d8a-2cc6-4135-b6cb-0b7273898028",
+                    "text": "They know their children will be looked after at the camp.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-869e2d8a-2cc6-4135-b6cb-0b7273898028"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-c5c16f33-5b3d-4e6d-a7b3-44b0be63681c",
+                "number": 3,
+                "prompt": "One special thing about the camp is",
+                "options": [
+                  {
+                    "id": "option-7bb58760-0c8d-40da-afd7-e0b026b36865",
+                    "text": "the number of international students",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-85d2e61e-2a77-4bd7-80fe-85dc7a92f63b",
+                    "text": "the preparation for professional sports",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-97cebb6c-0b97-4492-810c-fa653d93f7e2",
+                    "text": "the inclusion of non-sports activities",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-85d2e61e-2a77-4bd7-80fe-85dc7a92f63b"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-e3c60d86-61ff-4b40-bd7b-6bc55fa4159c",
+                "number": 4,
+                "prompt": "This year the camp needs people who",
+                "options": [
+                  {
+                    "id": "option-6c6094bd-8b31-423c-a505-59e5e38a146c",
+                    "text": "who would like to work in the office",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-a9436873-c0b2-44de-80ed-d63e7e2c888b",
+                    "text": "who have experience of cooking",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-8df91d46-e9d4-44f8-a847-8ec3886afdb6",
+                    "text": "who young children can talk to",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-8df91d46-e9d4-44f8-a847-8ec3886afdb6"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-cbaefc4e-3e48-478d-b000-79a2fe07e512",
+                "number": 5,
+                "prompt": "The new camera person should have",
+                "options": [
+                  {
+                    "id": "option-48babd85-941c-46ed-aa96-46e599a73fe1",
+                    "text": "artistic talents",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-24d91696-2c24-41fc-a561-f735910da634",
+                    "text": "good camera equipment",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-b92d4669-4e73-4dc1-ac73-3f311ca2930c",
+                    "text": "a qualification in photography",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-48babd85-941c-46ed-aa96-46e599a73fe1"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-824a9591-717b-44a7-accb-69b78a5cfcbf",
+                "number": 6,
+                "prompt": "Which statement about working conditions is correct?",
+                "options": [
+                  {
+                    "id": "option-2c2695e8-299e-4a21-9434-f629a322aa38",
+                    "text": "Sports coaches earn the most.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-321d0d76-a2a8-45e4-89a3-d23174584aab",
+                    "text": "Kitchen staff work the longest hours.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-4a524031-e262-49ea-894b-a54971370b0e",
+                    "text": "Cleaners work in the mornings and evenings.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-2c2695e8-299e-4a21-9434-f629a322aa38"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_CHOICE",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose the correct answer, A, B or C.",
+            "endQuestionNo": 6,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-d4a0e199-1b1e-4a91-8f66-18cd81cc943c",
+            "title": "Questions 7–8",
+            "questions": [
+              {
+                "id": "question-f3cbf4e7-b7b6-460b-9fd8-c1754dfbf51c",
+                "number": 7,
+                "prompt": "Which TWO benefits are free?",
+                "options": [
+                  {
+                    "id": "option-ec092c6a-330b-4c6a-a8c8-67f2e6c4e3a4",
+                    "text": "a sports bag",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-2fec8024-c0d3-46d0-9e77-d839188da093",
+                    "text": "a T-shirt",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-c4c58850-a82d-4eac-9562-894c19c07271",
+                    "text": "use of sports facilities",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-95cf60ed-9b76-4fdd-a370-8085361158bd",
+                    "text": "meals",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-2ba15840-bf29-4473-895f-24e94675ab47",
+                    "text": "internet access",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-2fec8024-c0d3-46d0-9e77-d839188da093",
+                  "option-c4c58850-a82d-4eac-9562-894c19c07271"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-d8addb21-534a-435c-9748-4335c92d74dd",
+                "number": 8,
+                "prompt": "Which TWO benefits are free?",
+                "options": [
+                  {
+                    "id": "option-5c82358b-f6b1-44f8-9587-98a9ae6353ab",
+                    "text": "a sports bag",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-9b4cf6a4-cf62-45cd-b331-c50d6fb20b7f",
+                    "text": "a T-shirt",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-8a89a0a5-696d-473a-9393-7dd9190d1b8d",
+                    "text": "use of sports facilities",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-4291f02c-49fb-495b-aacd-549904519880",
+                    "text": "meals",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-f2a8e9b8-d4a3-4e19-bc9c-f2f52bc09a7c",
+                    "text": "internet access",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-9b4cf6a4-cf62-45cd-b331-c50d6fb20b7f",
+                  "option-8a89a0a5-696d-473a-9393-7dd9190d1b8d"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 8,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 7,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-ad9a30d8-bc23-4335-abde-c257c253c051",
+            "title": "Questions 9–10",
+            "questions": [
+              {
+                "id": "question-a5162dfa-28ca-4836-b508-c8373cea263a",
+                "number": 9,
+                "prompt": "Which TWO things do applicants need?",
+                "options": [
+                  {
+                    "id": "option-7eb524d3-77ba-4445-819d-7086edf9caaf",
+                    "text": "experience of working with children",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-a6c4ce05-1985-4827-b3ad-3f9413e744c3",
+                    "text": "an ability to make decisions on their own",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-7f2fe0eb-2934-4bae-a474-d9e69853fcb9",
+                    "text": "a friendly personality",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-3a17301c-a07a-4b09-822d-00f329ecf7ee",
+                    "text": "relevant qualifications",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-2bb09891-534a-4839-8572-86343a68c0ba",
+                    "text": "to be over a certain age",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-7f2fe0eb-2934-4bae-a474-d9e69853fcb9",
+                  "option-2bb09891-534a-4839-8572-86343a68c0ba"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-8359c8e4-b5da-4ed0-921c-aaa5f74fe784",
+                "number": 10,
+                "prompt": "Which TWO things do applicants need?",
+                "options": [
+                  {
+                    "id": "option-13160202-67b5-4770-8171-7157424753e2",
+                    "text": "experience of working with children",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-c46fca28-15a1-46a6-806c-97a0741ab0d4",
+                    "text": "an ability to make decisions on their own",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-2d98d5c2-426f-47cf-ac4a-42a7ebbcbb38",
+                    "text": "a friendly personality",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-aa843c75-0427-4892-ae00-aafe564ae86f",
+                    "text": "relevant qualifications",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-71e3f13b-c247-4adc-926e-1926333df269",
+                    "text": "to be over a certain age",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-2d98d5c2-426f-47cf-ac4a-42a7ebbcbb38",
+                  "option-71e3f13b-c247-4adc-926e-1926333df269"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 10,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 9,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "<p>Welcome to this talk about the UK summer sports camp. I&#x27;m going to tell you about our summer sports camp for children and something about the children who come. Later on I&#x27;ll tell you how to apply if you&#x27;d like to work with us this year.</p><p>Feel free to interrupt if there&#x27;s anything you don&#x27;t understand about the way the camp is administered, though please save questions about the work itself until the end. The camp offers courses for children aged 6 to 16, with a wide range of sports and activities. Our aim is a fun, safe experience.</p><p>Parents trust us and send their children summer after summer. We aren&#x27;t the cheapest camp, but our caring and enthusiastic team brings them back. We have students from all over the country and offer arts and music as well as sports. We also provide special coaching for those who may make a career in their chosen sport.</p><p>We need people to teach activities and fill non-coaching roles. This summer we particularly need people to look after younger children, making sure they are happy and have someone to talk to. We have enough office staff. We also need a camera person with video and photography skills and creative abilities; we supply the equipment.</p><p>Daytime coaching roles pay the highest wages because of the sports skills and longer hours. Kitchen staff work breakfast and lunch or dinner. Cleaners work in the morning before activities start at 10 a.m.</p><p>All staff may use our facilities free of charge, including swimming and football. Internet access has a small charge and meals are discounted. Everyone receives a UK summer camp T-shirt to wear at work. Sports bags are available for a small fee.</p><p>Formal certificates are not required. Experience with children is an advantage but not essential. You should be sociable and enjoy meeting people. A supervisor is available for important decisions. Applicants must be at least 18 years old.</p>",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  },
+  "Queensland Festival": {
+    "parts": [
+      {
+        "id": "listening-part-c47fa130-a624-4f9c-a466-b120f44d4eaa",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000006/content",
+        "audioFilename": "session1_queensland_festival.mp3",
+        "questionGroups": [
+          {
+            "id": "group-ad03c8c1-3f02-4568-963f-335299566b8e",
+            "title": "Questions 1–6",
+            "questions": [
+              {
+                "id": "question-4eef0717-20b2-430f-8e81-4490b35d8617",
+                "number": 1,
+                "prompt": "Why visit the Music Tent on Tuesday?",
+                "options": [
+                  {
+                    "id": "option-9fdc0161-5efd-4fb9-abfb-5fda7a14bd09",
+                    "text": "There will be free entry.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-b88d28d6-08a3-4477-9ac2-fb2789e756aa",
+                    "text": "There will be fewer people.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-cf6c95d8-35ad-44c1-9afb-dfdede76a0ee",
+                    "text": "There will be special classes.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-b88d28d6-08a3-4477-9ac2-fb2789e756aa"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-e533cc82-90d2-40fc-bacd-e6aba3f26c69",
+                "number": 2,
+                "prompt": "When are educational workshops held?",
+                "options": [
+                  {
+                    "id": "option-d87ccca0-6778-45ff-93ea-d203929bdc1f",
+                    "text": "weekends only",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-40ebddbc-b9f0-449f-a453-c2b4c629069e",
+                    "text": "every evening",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-c276ec21-6145-4b9e-846c-220538a63835",
+                    "text": "every afternoon",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-c276ec21-6145-4b9e-846c-220538a63835"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-e92c7dee-081f-422e-8352-8bbd73dbe05e",
+                "number": 3,
+                "prompt": "Why buy a ticket at a library?",
+                "options": [
+                  {
+                    "id": "option-7d73e08b-aec4-4b5b-8ef9-e7f6e3921501",
+                    "text": "The tickets will be cheaper there",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-708be385-bbe1-480b-a63c-94064c7523cc",
+                    "text": "You can get tickets in advance there",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-e4adb066-9519-44bc-ab38-d8111270c13d",
+                    "text": "It's easier to get tickets there than in the city",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-7d73e08b-aec4-4b5b-8ef9-e7f6e3921501"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-df34523c-1c07-4c37-9408-3debda9f5de9",
+                "number": 4,
+                "prompt": "What interests history lovers at Macquarie House?",
+                "options": [
+                  {
+                    "id": "option-663235f5-705b-4d3c-ad8b-1339dd8757dd",
+                    "text": "its gardens",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-cc874be5-7d94-41d0-8c4f-d60f0415398c",
+                    "text": "its architecture",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-08b16442-0aab-41de-81aa-67cb9d36c27b",
+                    "text": "its location",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-08b16442-0aab-41de-81aa-67cb9d36c27b"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-f38e73a3-67ee-41f5-b6ce-bbc8aba8b8b7",
+                "number": 5,
+                "prompt": "How is the Big Barbecue different?",
+                "options": [
+                  {
+                    "id": "option-801a1989-8b55-4339-98d2-24a5c838d634",
+                    "text": "it will be much larger than before.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-b34b80cd-9e8b-4662-93d0-5457f98dd8cd",
+                    "text": "there will be free entertainment.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-6c45b6ec-6bdb-4a4f-a033-3dacca9b90be",
+                    "text": "the food will be cooked by international chefs.",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-b34b80cd-9e8b-4662-93d0-5457f98dd8cd"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-70803402-3baf-4f6f-9783-33ee6086a052",
+                "number": 6,
+                "prompt": "What can you do at the Railway Museum?",
+                "options": [
+                  {
+                    "id": "option-1cbc8dad-ca8e-4775-b325-9300343f82da",
+                    "text": "see a steam engine working",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-97d02f65-cc08-48bc-aaa0-5d1754684f0f",
+                    "text": "dress up in a railway worker's uniform",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-0e2d40e9-372a-4c8e-b4e6-ec95526b9d3e",
+                    "text": "have a meal inside an old train",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-0e2d40e9-372a-4c8e-b4e6-ec95526b9d3e"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_CHOICE",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose the correct answer, A, B or C.",
+            "endQuestionNo": 6,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-8ee3d60e-9e3d-43c4-83d3-3eec5cb52f8f",
+            "title": "Questions 7–8",
+            "questions": [
+              {
+                "id": "question-edd0ef5a-50f4-49b2-88b5-73154d640d8f",
+                "number": 7,
+                "prompt": "Which TWO free things come with a family steam-train ticket?",
+                "options": [
+                  {
+                    "id": "option-45ab978d-32c4-4c48-957f-62134740b9ba",
+                    "text": "an educational talk",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-bd97a108-52f0-4d2f-a2a1-0157fef04a49",
+                    "text": "a children's book",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-67d22de0-fd03-4892-ace4-8615c7b2b972",
+                    "text": "a short film",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-e1e48c99-5b62-489e-a0d7-7405dd1d4ab6",
+                    "text": "a flag",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-b9fd89c0-1e64-4d99-a929-aa0fde7eb5c2",
+                    "text": "a tour of the Ipswich Museum",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-bd97a108-52f0-4d2f-a2a1-0157fef04a49",
+                  "option-e1e48c99-5b62-489e-a0d7-7405dd1d4ab6"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-b07a69ce-38a4-4197-9616-d5dccc4d600e",
+                "number": 8,
+                "prompt": "Which TWO free things come with a family steam-train ticket?",
+                "options": [
+                  {
+                    "id": "option-7bf7d8ff-282e-47b4-8661-e7fb30be2ba7",
+                    "text": "an educational talk",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-60dc1689-5cab-4d02-a908-5f63b1a07dc1",
+                    "text": "a children's book",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-a680361d-fd68-4fcb-957b-8a79bbdcc6f8",
+                    "text": "a short film",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-17642e51-64c3-4177-805b-fd23cc8ff4e9",
+                    "text": "a flag",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-0b87f7cd-fb37-45ae-9f89-7bf732da3b3a",
+                    "text": "a tour of the Ipswich Museum",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-60dc1689-5cab-4d02-a908-5f63b1a07dc1",
+                  "option-17642e51-64c3-4177-805b-fd23cc8ff4e9"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 8,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 7,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-68347850-5ebc-440f-9561-6148e9683f47",
+            "title": "Questions 9–10",
+            "questions": [
+              {
+                "id": "question-28b90989-44fb-48ba-948c-c229cd8bc4b0",
+                "number": 9,
+                "prompt": "Which TWO rules apply when voting?",
+                "options": [
+                  {
+                    "id": "option-031a06f3-1d5e-4c01-a44f-9c6f94dd2286",
+                    "text": "People of any age may vote.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-34e72216-2cab-43f7-897e-99294fcf8d68",
+                    "text": "You may send in your vote by email.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-de6b1de2-b4a2-4a08-a8b0-c3775bb8bc4f",
+                    "text": "Only local residents may vote.",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-53419030-b00d-4f0d-a7f7-3ec8d589b2cd",
+                    "text": "You may vote several times.",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-97b5c918-cb5b-4dea-a5eb-759b8415359c",
+                    "text": "Voting ends at midnight on Saturday.",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-031a06f3-1d5e-4c01-a44f-9c6f94dd2286",
+                  "option-53419030-b00d-4f0d-a7f7-3ec8d589b2cd"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-bf3a259e-2476-4cef-ac2e-b96c2edaea20",
+                "number": 10,
+                "prompt": "Which TWO rules apply when voting?",
+                "options": [
+                  {
+                    "id": "option-d3cddf77-363e-45d1-a394-c9d441699ff4",
+                    "text": "People of any age may vote.",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-cf81038a-b872-4d85-878d-9649b970210b",
+                    "text": "You may send in your vote by email.",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-87bcb07a-6f60-4ca5-802e-2e2b58009cda",
+                    "text": "Only local residents may vote.",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-a1b6557c-77e8-4a54-bcf7-2d413823b1ca",
+                    "text": "You may vote several times.",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-a8ccc067-c6db-421c-884a-dcce71e43dca",
+                    "text": "Voting ends at midnight on Saturday.",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-d3cddf77-363e-45d1-a394-c9d441699ff4",
+                  "option-a1b6557c-77e8-4a54-bcf7-2d413823b1ca"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 10,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 9,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  },
+  "Plan of Community Centre": {
+    "parts": [
+      {
+        "id": "listening-part-7e7736b6-7802-49b4-8b23-eb49fcc58056",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/20000000-0000-0000-0000-000000000105/content",
+        "audioFilename": "Plan of Community Centre.mp3",
+        "questionGroups": [
+          {
+            "id": "group-80e26ef7-1920-408a-9945-01814f1190fd",
+            "title": "Questions 1–2",
+            "questions": [
+              {
+                "id": "question-ecdbe866-9365-4982-81d2-99aed4a1500f",
+                "number": 1,
+                "prompt": "Which TWO items will participants receive at check-in?",
+                "options": [
+                  {
+                    "id": "option-cf8ab27e-313a-4bb0-805f-b5c103e63820",
+                    "text": "a class list",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-372c959d-5a56-48c4-8e6e-eed0d9bf7479",
+                    "text": "a face towel",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-06d9cdfb-a258-4601-9b4f-6d57a18e329a",
+                    "text": "a name tag",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-16cb6c13-fc8c-4b07-befb-86623edad48a",
+                    "text": "a shoe bag",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-10e860b8-5f6a-49db-8811-d9db7a23f234",
+                    "text": "a water bottle",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-cf8ab27e-313a-4bb0-805f-b5c103e63820",
+                  "option-16cb6c13-fc8c-4b07-befb-86623edad48a"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-d64c2f5c-25b2-4db1-8c9e-02fe88e48ad4",
+                "number": 2,
+                "prompt": "Which TWO items will participants receive at check-in?",
+                "options": [
+                  {
+                    "id": "option-af5431ba-3b4c-48e7-8bab-582ee9fafd27",
+                    "text": "a class list",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-f2acd18c-99f4-4ad9-9bf0-549ec67017f6",
+                    "text": "a face towel",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-55cd1d58-121c-416d-bd7f-b03eb91d5a73",
+                    "text": "a name tag",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-11470b81-dd4a-43d8-82c5-c65ac130d88f",
+                    "text": "a shoe bag",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-3e5a3fa3-edf6-48a4-9558-1c8d7017969c",
+                    "text": "a water bottle",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-af5431ba-3b4c-48e7-8bab-582ee9fafd27",
+                  "option-11470b81-dd4a-43d8-82c5-c65ac130d88f"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 2,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-7b49b96e-b8e6-4e18-b7f8-09baf517531c",
+            "title": "Questions 3–4",
+            "questions": [
+              {
+                "id": "question-6cfda337-baa4-4c56-aca5-447929679fea",
+                "number": 3,
+                "prompt": "Which TWO activities are hosted first afternoon/evening?",
+                "options": [
+                  {
+                    "id": "option-0e3aed9f-7e55-4054-8124-285588f87f5f",
+                    "text": "costume making",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-bad548ab-8df8-4457-a22d-fa08b1ce33dc",
+                    "text": "a musical show",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-e40b7292-1765-43d1-a003-08dbf53e71f7",
+                    "text": "an informal dance",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-834e6aa3-79ee-489e-b158-ba9301723efd",
+                    "text": "a talk on dance history",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-df6064a0-68ba-44ba-be1d-7882391f481a",
+                    "text": "a dance test",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-e40b7292-1765-43d1-a003-08dbf53e71f7",
+                  "option-834e6aa3-79ee-489e-b158-ba9301723efd"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-fdd73526-a30e-4975-988a-15db66ef4534",
+                "number": 4,
+                "prompt": "Which TWO activities are hosted first afternoon/evening?",
+                "options": [
+                  {
+                    "id": "option-39630430-c5cf-47ce-b93d-984b9010ed28",
+                    "text": "costume making",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-746d9460-8f12-4c84-8418-f06e85b5b38e",
+                    "text": "a musical show",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-7766c93d-87f3-403c-be25-3359e012965e",
+                    "text": "an informal dance",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-88c43de8-f082-4dc3-96e9-c2577889d2b6",
+                    "text": "a talk on dance history",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-1698f6f2-fe6b-4575-a0e4-a91d42aac10f",
+                    "text": "a dance test",
+                    "label": "E"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_ANSWERS",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-7766c93d-87f3-403c-be25-3359e012965e",
+                  "option-88c43de8-f082-4dc3-96e9-c2577889d2b6"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_ANSWERS",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose TWO correct answers.",
+            "endQuestionNo": 4,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 3,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": 2,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          },
+          {
+            "id": "group-9c022253-865e-4606-af64-7d4a184294fa",
+            "title": "Questions 5–10",
+            "questions": [
+              {
+                "id": "question-5c63c9c9-d01f-4141-94b5-ed2e18faccdf",
+                "number": 5,
+                "prompt": "shower room",
+                "options": [
+                  {
+                    "id": "option-9b76e3be-51c5-454d-b18f-e8354792b874",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-cf07578c-ced3-48f1-8c32-e8db6b075f50",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-770ba992-fe77-4349-8a0a-40b9b56426c7",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-782185ae-fe17-4b0e-bb7f-b9f798aae879",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-46158a11-7821-4856-8e02-dd9029bca6ea",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-879e645c-eedf-44af-aad1-f60bdab91373",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-5e4290bd-1408-4c4f-a295-cbc00b34df50",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-693ba3d7-ec7f-46cf-8a7e-f8d9e2ec7418",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-9e221467-c311-4b80-8e7c-c2ea3e5d54e8",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-3f8c4a5f-7888-4a78-ac98-14f1fae602cd",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-770ba992-fe77-4349-8a0a-40b9b56426c7"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-4560354b-5e2d-4682-b863-20c2e58beda9",
+                "number": 6,
+                "prompt": "bunkroom",
+                "options": [
+                  {
+                    "id": "option-1561835a-a140-46f1-9249-98f93015aca0",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-ec01eb6b-354f-4c2a-a556-4421208058cb",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-d8625e75-0b20-4d08-b09b-9e2573ef91fe",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-fe7ecbc4-2443-42e8-889b-67609a3e6f22",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-680619d9-f138-4600-aff4-26943c7b8c1a",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-2d4cc9f8-2da0-42b3-b558-ac732d1488cf",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-71eb0967-d7a4-4796-a5b7-e2f4672e85dc",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-e645c5f5-00a4-4511-bb8f-23edcf984114",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-1692f505-07c4-4677-9f9c-f5fd8d65e8d1",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-dad48616-420d-441a-9dd9-d23abea5aca9",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-680619d9-f138-4600-aff4-26943c7b8c1a"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-29fede38-a8b4-47f3-b04a-1efbc3e98c92",
+                "number": 7,
+                "prompt": "games room",
+                "options": [
+                  {
+                    "id": "option-0cf4a042-10b2-417e-9505-7a1530fe43aa",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-b39a4677-67d6-4379-b06d-5fc7a7ed66bd",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-3ea4da63-1b0d-4add-99fb-d9ba16bcd5fa",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-449deaaf-7308-4663-872b-e5a787655cec",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-b5ccbe63-59c2-42b4-a935-a6fa627b016a",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-15336690-58fd-4463-9228-05f9f4f80153",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-5742b4bd-6e33-4efd-82e7-da3a50d2049f",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-a4dd24e5-1ad1-4427-bbd3-80844c433166",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-d1dde198-d881-40df-bbbc-fa9b7a1f59c6",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-04864865-0923-41f8-9eed-68d9512a784e",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-d1dde198-d881-40df-bbbc-fa9b7a1f59c6"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-cde99c76-964a-4fd3-a15a-ff9126614e1f",
+                "number": 8,
+                "prompt": "reception",
+                "options": [
+                  {
+                    "id": "option-fb8ece7f-31ee-458a-8914-9ad905d4f35b",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-261982c7-aefe-44ce-bae2-d50c7d640c72",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-9dc53559-a784-40f1-9ff8-fe3f9f3d4f52",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-cb817cd4-628e-48c2-bb4c-9c4f26f290b4",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-7bba3616-d9c8-450d-b133-3601b0647d72",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-e80ddf73-5a1c-4eb1-8ee9-673ed582c3dc",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-649157fa-f1f2-457b-94bf-e5b1328ced96",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-fcc5a084-dcf4-447b-b8b7-f1f7ea793526",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-ea383109-03b3-4c43-85b3-0accc528895c",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-18412f8b-3924-41e8-be79-100a074b4a69",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-e80ddf73-5a1c-4eb1-8ee9-673ed582c3dc"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-d4796844-4398-4bb7-9655-ea3f614a4121",
+                "number": 9,
+                "prompt": "medical centre",
+                "options": [
+                  {
+                    "id": "option-0435afbb-dab6-43a7-9803-626f86d3941f",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-7972b3e1-9d44-48cb-bc50-76a08b5072b4",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-868c82ca-fe11-4fcc-a93c-47ec1d53da99",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-7a0f3e7a-4498-4203-900e-ccbdfc9fab5f",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-454f2b47-3224-4bd1-924c-8cad8ee5228b",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-b82dbcda-45ea-46e0-9426-fa1fd8554a05",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-7a1abee1-fcdb-4fa8-88ec-d95cd8034fce",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-90f5b93b-8ca5-47b8-9e0a-da03e08909b4",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-576c1eba-f3c4-4418-b3d2-869244f15809",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-c8302bd7-c23e-4dea-b5fa-575b6cb3ca87",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-7a0f3e7a-4498-4203-900e-ccbdfc9fab5f"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-5593b0a1-35f1-4b59-af37-40c8d8b23d1a",
+                "number": 10,
+                "prompt": "store",
+                "options": [
+                  {
+                    "id": "option-cae90e40-31c6-4aa6-a2db-a441ccaee1f5",
+                    "text": "A",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-4f4cb979-85f3-4f51-a5a5-fb3db973d9e4",
+                    "text": "B",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-fcdd88b7-2875-432a-b827-0c8c69378367",
+                    "text": "C",
+                    "label": "C"
+                  },
+                  {
+                    "id": "option-0967677c-b084-4ed9-8728-f89db2112d9e",
+                    "text": "D",
+                    "label": "D"
+                  },
+                  {
+                    "id": "option-2a2c0a25-aa74-4748-bbc4-98f5e90cb1d0",
+                    "text": "E",
+                    "label": "E"
+                  },
+                  {
+                    "id": "option-34197fc0-bc8a-491e-8808-0688042fd1af",
+                    "text": "F",
+                    "label": "F"
+                  },
+                  {
+                    "id": "option-f761d6c8-8e31-4d1f-9211-9b2e9d933e39",
+                    "text": "G",
+                    "label": "G"
+                  },
+                  {
+                    "id": "option-f6eadb13-1534-4acd-b0c4-3e2b462f94f9",
+                    "text": "H",
+                    "label": "H"
+                  },
+                  {
+                    "id": "option-02d02a25-e2f1-4ce6-8844-026b2746f622",
+                    "text": "I",
+                    "label": "I"
+                  },
+                  {
+                    "id": "option-46b3b3cf-b294-4a61-8849-b4e968cae4bd",
+                    "text": "J",
+                    "label": "J"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "DIAGRAM_LABELING",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-4f4cb979-85f3-4f51-a5a5-fb3db973d9e4"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "DIAGRAM_LABELING",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "illustration": {
+              "altText": "Plan of Community Centre",
+              "assetId": "40000000-0000-0000-0000-000000000005",
+              "fileUrl": "/admin/library/files/40000000-0000-0000-0000-000000000005/content",
+              "filename": "session2_community_centre_map.png"
+            },
+            "instructions": "Label the map below. Choose the correct letter, A–J, for each question.",
+            "endQuestionNo": 10,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": null,
+            "startQuestionNo": 5,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "<p>First, you have some time to look at questions 11 to 14.</p><p>Now, listen carefully and answer questions 11 to 14.</p><p>On behalf of our community center, I&#x27;d like to welcome you all here today.</p><p>My name is Mary Linden.</p><p>As you can see here, this multipurpose (đa năng) hall is a great venue (địa điểm) for various events</p><p>including banquets (tiệc), seminars (hội thảo), or dances.</p><p>The center provides services for all ages.</p><p>As the majority of you have already signed up for our dance workshops,</p><p>I&#x27;ll introduce relevant (liên quan) information first before we start the tour</p><p>and get ourselves oriented (định hướng).</p><p>Okay.</p><p>Now, when participants checking in for their first dancing session,</p><p>they will be given a class list,</p><p>printed with available seasonal classes ranging from Zumba to ballet,</p><p>as well as detailed descriptions and schedules.</p><p>The dance studio will also give you a complementary (miễn phí) shoe bag to store your dance shoes.</p><p>Every week will be a surprise in cardio (tim mạch) movement.</p><p>Our fitness professional will guide you through an upbeat, heart-pumping, lively dance class.</p><p>Therefore, it is highly advised to bring a face towel and a water bottle with you.</p><p>As things get mixed up easily, you might also want to attach a name tag to your belongings.</p><p>It will be sent to you by mail in advance.</p><p>Now, let us get a closer look at our dance workshops and its curriculum (chương trình giảng dạy).</p><p>There is a list of activities to participate during and after each session.</p><p>You&#x27;ll have the chance to make your own costume,</p><p>but it won&#x27;t be held until tomorrow.</p><p>You can also practice dance with music whenever the studio is available.</p><p>In the first afternoon and evening of your dance class,</p><p>there will be an introduction to the development of dance for the past few decades.</p><p>Then, we&#x27;ll warm up with an informal dance.</p><p>I know you don&#x27;t have much experience in dancing, but we&#x27;ll get there soon.</p><p>Rest assured, there won&#x27;t be a dance test until the end of the course.</p><p>Before you hear the rest of the talk,</p><p>you have some time to look at questions 15 to 20.</p><p>Now listen and answer questions 15 to 20.</p><p>Okay.</p><p>Now, a word about the layout (bố cục) of the center.</p><p>Our beautiful facility (cơ sở vật chất) has 25 rooms altogether,</p><p>which are both very functional (thiết thực) and aesthetically (thẩm mỹ) pleasing.</p><p>We are standing here right at the entrance.</p><p>To your left, you can see two rooms in a row.</p><p>After each dance session, you&#x27;re probably soaking in sweat (ướt đẫm mồ hôi) and in desperate need of a shower.</p><p>Just go straight ahead, turn left, and the shower room is on your left hand side.</p><p>If you just want to take a nap, there is a six-bed bunk room (phòng giường tầng).</p><p>It&#x27;s immediately to the left of where you are standing, right before the shower room.</p><p>We also have a games room with dartboards (bảng phi tiêu), table tennis, pool, and card games.</p><p>It is a good place to have fun with friends.</p><p>Just take the first right, it is the second area to your right.</p><p>You can explore it well later during our tour.</p><p>Further ahead, in the corner, there are the bike racks.</p><p>You can either park your bike here or hire one if you want to ride.</p><p>The first hour is free.</p><p>Part of our dance sessions will take place in the music room.</p><p>It has a large mirror with various musical instruments and state-of-the-art stereos.</p><p>If you want to get there, just go straight, take the second right,</p><p>and it&#x27;s the second area to your left.</p><p>Our friendly reception team is an invaluable (vô giá) resource for any visitor to the center.</p><p>If your mobile phone needs charging,</p><p>we have several adapters (bộ chuyển đổi) and can easily get your phone back up and running again.</p><p>We also offer a range of chargeable services, including photocopy, scanning, and faxing.</p><p>The reception is located in the center to the south of the music room.</p><p>There is a medical center providing a full spectrum (phạm vi) of care and treatment.</p><p>Especially for sports injuries like a sprained (bong gân) knee.</p><p>It&#x27;s right opposite the reception to the left of the music room.</p><p>Now, I have to tell you about our gym, where some of our dance sessions take place.</p><p>It is also equipped with the latest equipment,</p><p>including exercise bikes, treadmills, rowing machines, etc.</p><p>If you walk straight ahead before you come to the end and turn right,</p><p>it&#x27;s the second room to your left.</p><p>And speaking of food, if you ever feel hungry,</p><p>you can either cook in the kitchen or grab a snack at the store.</p><p>To reach it, keep straight on until you get to the third passageway,</p><p>turn right, and it&#x27;s the one after the gym.</p><p>And the kitchen sits right next to the gym on the same side of the passageway.</p><p>It has all the utensils (dụng cụ) you&#x27;ll need, spatulas (phới), frying pans (chảo rán), ladles (muôi), and plates.</p><p>You name it. Just feel free to use it.</p><p>By the way, if you have coats, umbrellas, or any large bags with you,</p><p>the cloakroom (phòng giữ đồ) is available.</p><p>It&#x27;s the room in the top right corner on the far side.</p><p>Right.</p><p>Well, if you&#x27;re ready, we&#x27;ll start the tour of our lovely community center.</p>",
+        "audioDurationSeconds": 0
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+    }
+  }
+}

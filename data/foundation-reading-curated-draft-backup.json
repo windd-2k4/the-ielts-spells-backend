@@ -1,0 +1,1814 @@
+{
+  "format": "PRACTICE",
+  "passages": [
+    {
+      "id": "passage-6b267c39-4798-4b9f-b96f-51396c9e7958",
+      "title": "Roman shipbuilding and navigation",
+      "content": "<p>READING PASSAGE 1<br/>Roman shipbuilding and navigation</p><p>Shipbuilding today is based on science and ships are built using computers and sophisticated tools. Shipbuilding in ancient Rome, however, was more of an art relying on estimation, inherited techniques and personal experience. The Romans were not traditionally sailors but mostly land-based people, who learned to build ships from the people that they conquered, namely the Greeks and the Egyptians.</p><p>There are a few surviving written documents that give descriptions and representations of ancient Roman ships, including the sails and rigging. Excavated vessels also provide some clues about ancient shipbuilding techniques. Studies of these have taught us that ancient Roman shipbuilders built the outer hull first, then proceeded with the frame and the rest of the ship. Planks used to build the outer hull were initially sewn together. Starting from the 6th century BCE, they were fixed using a method called mortise and tenon, whereby one plank locked into another without the need for stitching. Then in the first centuries of the current era, Mediterranean shipbuilders shifted to another shipbuilding method, still in use today,which consisted of building the frame first and then proceeding with the hull and the other components of the ship. This method was more systematic and dramatically shortened ship construction times. The ancient Romans built large merchant ships and warships whose size and technology were unequalled until the 16th century CE.</p><p>Warships were built to be lightweight and very speedy. They had to be able to sail near the coast, which is why they had no ballast or excess load and were built with a long, narrow hull. They did not sink when damaged and often would lie crippled on the sea’s surface following naval battles. They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels. Warships used both wind (sails) and human power (oarsmen) and were therefore very fast. Eventually, Rome’s navy became the largest and most powerful in the Mediterranean, and the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.</p><p>There were many kinds of warship. The ‘trireme&#39; was the dominant warship from the 7th to 4th century BCE. It had rowers in the top, middle and lower levels, and approximately 50 rowers in each bank. The rowers at the bottom had the most uncomfortable position as they were under the other rowers and were exposed to the water entering through the oar-holes. It is worth noting that contrary to popular perception, rowers were not slaves but mostly Roman citizens enrolled in the military. The trireme was superseded by larger ships with even more rowers.</p><p>Merchant ships were built to transport lots of cargo over long distances and at a reasonable cost. They had a wider hull,double planting and a solid interior for added stability. Unlike warships, their V-shaped hull was deep underwater,meaning that they could not sail too close to the coast. They usually had two huge side rudders located off the stern and controlled by a small tiller bar connected to a system of cables. They had from one to three masts with large square sails and a small triangular sail at the bow. Just like warships, merchant ships used oarsmen, but coordinating the hundreds of rowers in both types of ship was not an easy task. In order to assist them, music would be played on an instrument, and oars would then keep time with this.</p><p>The cargo on merchant ships included raw materials (e.g. iron bars, copper, marble and granite), and agricultural products (e.g. grain from Egypt’s Nile valley). During the Empire, Rome was a huge city by ancient standards of about one million inhabitants. Goods from all over the world would come to the city through the port of Pozzuoli situated west of the bay of Naples in Italy and through the gigantic port of Ostia situated at the mouth of the Tiber River. Large merchant ships would approach the destination port and, just like today, be intercepted by a number of towboats that would drag them to the quay.</p><p>The time of travel along the many sailing routes could vary widely. Navigation in ancient Rome did not rely on sophisticated instruments such as compasses but on experience, local knowledge and observation of natural phenomena.In conditions of good visibility, seamen in the Mediterranean often had the mainland or islands in sight, which greatly facilitated navigation. They sailed by noting their position relative to a succession of recognisable landmarks. When weather conditions were not good or where land was no longer visible, Roman mariners estimated directions from the pole star or, with less accuracy, from the Sun at noon. They also estimated directions relative to the wind and swell.Overall, shipping in ancient Roman times resembled shipping today with large vessels regularly crossing the seas and bringing supplies from their Empire.</p>",
+      "passageNo": 1,
+      "questionGroups": [
+        {
+          "id": "group-711d27fa-a289-49ee-9694-d1da27f2ad35",
+          "title": "Questions 1–5",
+          "questions": [
+            {
+              "id": "question-b9c37910-f461-4ab8-8974-72e19fda4488",
+              "number": 1,
+              "prompt": "The Romans’ shipbuilding skills were passed on to the Greeks and the Egyptians.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "TRUE_FALSE_NOT_GIVEN",
+              "explanation": "FALSE Định vị (đoạn 1): “The Romans... learned to build ships from the people that they conquered, namely the Greeks and the Egyptians.” Giải thích: Đề đảo ngược chiều: chính người La Mã học kỹ thuật từ người Hy Lạp và Ai Cập, chứ không phải truyền lại cho họ.",
+              "passageSpan": {
+                "end": 452,
+                "quote": "Shipbuilding today is based on science and ships are built using computers and sophisticated tools. Shipbuilding in ancient Rome, however, was more of an art relying on estimation, inherited techniques and personal experience. The Romans were not traditionally sailors but mostly land-based people, who learned to build ships from the people that they conquered, namely the Greeks and the Egyptians.",
+                "start": 53
+              },
+              "teacherNote": "GHI CHÚ RÀ SOÁT TOÀN ĐỀ: Chỉ bản nháp, chưa xuất bản. Tài liệu nguồn có 39 câu; thiếu câu 40 nếu cần full test IELTS 40 câu. Passage 3 gốc 14–26 đã chuẩn hóa thành 27–39. Câu 22: D — Tom Grimstead theo danh sách đề và phần đính chính trong key. Câu 24–25 chọn D/E, thứ tự bất kỳ. Thời lượng 60 phút là mặc định, nguồn chưa quy định. Nguồn: thư mục Drive FINAL TEST / FINAL TEST - FOUNDATION LR và tài liệu (KEYS) LR.\n\nCẬP NHẬT KIỂM THỬ LOCAL 11/12/2026: Reading đã chấm đủ 39/39 trên frontend local với dữ liệu đề thật; 5 câu Summary 31–35 nhập d/h/f/b/c có khoảng trắng đều đúng. Câu 24–25 chọn E rồi D được 2/2; đã có kiểm thử tự động cho D/E, E/D, D/A tính 1 điểm, sai và bỏ trống. Listening đã chấm lại đủ 40/40 trên local, gồm biến thể đáp án; đủ 40 lời giải và trích đoạn. Website production vẫn cần bản sửa preview. Theo yêu cầu mới, hoàn thiện local rồi deploy gộp một lần sau; hiện chưa deploy, giữ DRAFT cả hai đề, chưa xuất bản.",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-7143f7e7-f50d-401e-bae6-df75672bfddb",
+                  "end": 452,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Shipbuilding today is based on science and ships are built using computers and sophisticated tools. Shipbuilding in ancient Rome, however, was more of an art relying on estimation, inherited techniques and personal experience. The Romans were not traditionally sailors but mostly land-based people, who learned to build ships from the people that they conquered, namely the Greeks and the Egyptians.",
+                  "start": 53
+                }
+              ],
+              "correctAnswers": [
+                "FALSE"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-4bb2bc1c-2cd7-47b4-9349-13f587ea910e",
+              "number": 2,
+              "prompt": "Skilled craftsmen were needed for the mortise and tenon method of fixing planks.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "TRUE_FALSE_NOT_GIVEN",
+              "explanation": "NOT GIVEN Định vị (đoạn 2): “they were fixed using a method called mortise and tenon, whereby one plank locked into another without the need for stitching.” Giải thích: Bài chỉ mô tả cách làm, không nói gì về việc có cần thợ lành nghề hay không.",
+              "passageSpan": {
+                "end": 1516,
+                "quote": "There are a few surviving written documents that give descriptions and representations of ancient Roman ships, including the sails and rigging. Excavated vessels also provide some clues about ancient shipbuilding techniques. Studies of these have taught us that ancient Roman shipbuilders built the outer hull first, then proceeded with the frame and the rest of the ship. Planks used to build the outer hull were initially sewn together. Starting from the 6th century BCE, they were fixed using a method called mortise and tenon, whereby one plank locked into another without the need for stitching. Then in the first centuries of the current era, Mediterranean shipbuilders shifted to another shipbuilding method, still in use today,which consisted of building the frame first and then proceeding with the hull and the other components of the ship. This method was more systematic and dramatically shortened ship construction times. The ancient Romans built large merchant ships and warships whose size and technology were unequalled until the 16th century CE.",
+                "start": 454
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-957ec5c2-720a-4169-b231-e4fc32cf49a2",
+                  "end": 1516,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "There are a few surviving written documents that give descriptions and representations of ancient Roman ships, including the sails and rigging. Excavated vessels also provide some clues about ancient shipbuilding techniques. Studies of these have taught us that ancient Roman shipbuilders built the outer hull first, then proceeded with the frame and the rest of the ship. Planks used to build the outer hull were initially sewn together. Starting from the 6th century BCE, they were fixed using a method called mortise and tenon, whereby one plank locked into another without the need for stitching. Then in the first centuries of the current era, Mediterranean shipbuilders shifted to another shipbuilding method, still in use today,which consisted of building the frame first and then proceeding with the hull and the other components of the ship. This method was more systematic and dramatically shortened ship construction times. The ancient Romans built large merchant ships and warships whose size and technology were unequalled until the 16th century CE.",
+                  "start": 454
+                }
+              ],
+              "correctAnswers": [
+                "NOT_GIVEN"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-e80d5884-48f3-4f74-88f7-d6301d41414b",
+              "number": 3,
+              "prompt": "The later practice used by Mediterranean shipbuilders involved building the hull before the frame.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "TRUE_FALSE_NOT_GIVEN",
+              "explanation": "FALSE Định vị (đoạn 2): “another shipbuilding method... which consisted of building the frame first and then proceeding with the hull.” Giải thích: Phương pháp sau này là dựng khung trước rồi mới đến thân tàu, ngược với đề bài.",
+              "passageSpan": {
+                "end": 1516,
+                "quote": "There are a few surviving written documents that give descriptions and representations of ancient Roman ships, including the sails and rigging. Excavated vessels also provide some clues about ancient shipbuilding techniques. Studies of these have taught us that ancient Roman shipbuilders built the outer hull first, then proceeded with the frame and the rest of the ship. Planks used to build the outer hull were initially sewn together. Starting from the 6th century BCE, they were fixed using a method called mortise and tenon, whereby one plank locked into another without the need for stitching. Then in the first centuries of the current era, Mediterranean shipbuilders shifted to another shipbuilding method, still in use today,which consisted of building the frame first and then proceeding with the hull and the other components of the ship. This method was more systematic and dramatically shortened ship construction times. The ancient Romans built large merchant ships and warships whose size and technology were unequalled until the 16th century CE.",
+                "start": 454
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-40f8c90b-9c2e-443b-8da2-4222fd899eb6",
+                  "end": 1516,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "There are a few surviving written documents that give descriptions and representations of ancient Roman ships, including the sails and rigging. Excavated vessels also provide some clues about ancient shipbuilding techniques. Studies of these have taught us that ancient Roman shipbuilders built the outer hull first, then proceeded with the frame and the rest of the ship. Planks used to build the outer hull were initially sewn together. Starting from the 6th century BCE, they were fixed using a method called mortise and tenon, whereby one plank locked into another without the need for stitching. Then in the first centuries of the current era, Mediterranean shipbuilders shifted to another shipbuilding method, still in use today,which consisted of building the frame first and then proceeding with the hull and the other components of the ship. This method was more systematic and dramatically shortened ship construction times. The ancient Romans built large merchant ships and warships whose size and technology were unequalled until the 16th century CE.",
+                  "start": 454
+                }
+              ],
+              "correctAnswers": [
+                "FALSE"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-3c512e39-7aa4-4118-97dd-7d69a62ca034",
+              "number": 4,
+              "prompt": "The Romans called the Mediterranean Sea Mare Nostrum because they dominated its use.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "TRUE_FALSE_NOT_GIVEN",
+              "explanation": "TRUE Định vị (đoạn 3): “the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.” Giải thích: “had control” = “dominated its use”; “therefore” cho thấy quan hệ nguyên nhân.",
+              "passageSpan": {
+                "end": 2184,
+                "quote": "Warships were built to be lightweight and very speedy. They had to be able to sail near the coast, which is why they had no ballast or excess load and were built with a long, narrow hull. They did not sink when damaged and often would lie crippled on the sea’s surface following naval battles. They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels. Warships used both wind (sails) and human power (oarsmen) and were therefore very fast. Eventually, Rome’s navy became the largest and most powerful in the Mediterranean, and the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.",
+                "start": 1518
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-2ce22488-aa0a-4591-aec2-dfe426f65a99",
+                  "end": 2184,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Warships were built to be lightweight and very speedy. They had to be able to sail near the coast, which is why they had no ballast or excess load and were built with a long, narrow hull. They did not sink when damaged and often would lie crippled on the sea’s surface following naval battles. They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels. Warships used both wind (sails) and human power (oarsmen) and were therefore very fast. Eventually, Rome’s navy became the largest and most powerful in the Mediterranean, and the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.",
+                  "start": 1518
+                }
+              ],
+              "correctAnswers": [
+                "TRUE"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-98700abc-b64c-4a56-9f99-a83fb87745f0",
+              "number": 5,
+              "prompt": "Most rowers on ships were people from the Roman army.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "TRUE_FALSE_NOT_GIVEN",
+              "explanation": "TRUE Định vị (đoạn 4): “rowers were not slaves but mostly Roman citizens enrolled in the military.” Giải thích: “mostly Roman citizens enrolled in the military” = “people from the Roman army”. ________________",
+              "passageSpan": {
+                "end": 2740,
+                "quote": "There were many kinds of warship. The ‘trireme' was the dominant warship from the 7th to 4th century BCE. It had rowers in the top, middle and lower levels, and approximately 50 rowers in each bank. The rowers at the bottom had the most uncomfortable position as they were under the other rowers and were exposed to the water entering through the oar-holes. It is worth noting that contrary to popular perception, rowers were not slaves but mostly Roman citizens enrolled in the military. The trireme was superseded by larger ships with even more rowers.",
+                "start": 2186
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-9594c404-7417-4381-9522-06ef64937472",
+                  "end": 2740,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "There were many kinds of warship. The ‘trireme' was the dominant warship from the 7th to 4th century BCE. It had rowers in the top, middle and lower levels, and approximately 50 rowers in each bank. The rowers at the bottom had the most uncomfortable position as they were under the other rowers and were exposed to the water entering through the oar-holes. It is worth noting that contrary to popular perception, rowers were not slaves but mostly Roman citizens enrolled in the military. The trireme was superseded by larger ships with even more rowers.",
+                  "start": 2186
+                }
+              ],
+              "correctAnswers": [
+                "TRUE"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "TRUE_FALSE_NOT_GIVEN",
+          "isCollapsed": false,
+          "answerSource": "PASSAGE",
+          "instructions": "Do the following statements agree with the information given in the Reading Passage? In boxes on your answer sheet, write: TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+          "endQuestionNo": 5,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [],
+          "wordLimitRule": "",
+          "startQuestionNo": 1,
+          "allowOptionReused": false
+        },
+        {
+          "id": "group-09ad9095-3bfa-42b5-8426-85746e275c05",
+          "title": "Questions 6–13",
+          "questions": [
+            {
+              "id": "question-94d03b13-9bcd-4b02-84b7-ecd9d4c706c2",
+              "number": 6,
+              "prompt": "Warships were designed so that they were _____ and moved quickly. They often remained afloat after battles and were able to sail close to land as they lacked any additional weight. A battering ram made of [[2]] was included in the design for attacking and damaging the timber and oars of enemy ships. Warships, such as the ‘trireme’, had rowers on three different [[3]].",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "lightweight Định vị (đoạn 3): “Warships were built to be lightweight and very speedy.” Giải thích: “moved quickly” = “very speedy”, nên chỗ trống là “lightweight”.",
+              "passageSpan": {
+                "end": 2184,
+                "quote": "Warships were built to be lightweight and very speedy. They had to be able to sail near the coast, which is why they had no ballast or excess load and were built with a long, narrow hull. They did not sink when damaged and often would lie crippled on the sea’s surface following naval battles. They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels. Warships used both wind (sails) and human power (oarsmen) and were therefore very fast. Eventually, Rome’s navy became the largest and most powerful in the Mediterranean, and the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.",
+                "start": 1518
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-1d047fb7-1cd6-440a-a873-a434076a176a",
+                  "end": 2184,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Warships were built to be lightweight and very speedy. They had to be able to sail near the coast, which is why they had no ballast or excess load and were built with a long, narrow hull. They did not sink when damaged and often would lie crippled on the sea’s surface following naval battles. They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels. Warships used both wind (sails) and human power (oarsmen) and were therefore very fast. Eventually, Rome’s navy became the largest and most powerful in the Mediterranean, and the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.",
+                  "start": 1518
+                }
+              ],
+              "correctAnswers": [
+                "lightweight"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-c107fa4a-7d9c-452a-8f37-fad0aea69cc9",
+              "number": 7,
+              "prompt": "Warships were designed so that they were [[1]] and moved quickly. They often remained afloat after battles and were able to sail close to land as they lacked any additional weight. A battering ram made of _____ was included in the design for attacking and damaging the timber and oars of enemy ships. Warships, such as the ‘trireme’, had rowers on three different [[3]].",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "bronze Định vị (đoạn 3): “They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels.”",
+              "passageSpan": {
+                "end": 2184,
+                "quote": "Warships were built to be lightweight and very speedy. They had to be able to sail near the coast, which is why they had no ballast or excess load and were built with a long, narrow hull. They did not sink when damaged and often would lie crippled on the sea’s surface following naval battles. They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels. Warships used both wind (sails) and human power (oarsmen) and were therefore very fast. Eventually, Rome’s navy became the largest and most powerful in the Mediterranean, and the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.",
+                "start": 1518
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-2df8df9a-0096-439a-9444-b3471e74a7d8",
+                  "end": 2184,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Warships were built to be lightweight and very speedy. They had to be able to sail near the coast, which is why they had no ballast or excess load and were built with a long, narrow hull. They did not sink when damaged and often would lie crippled on the sea’s surface following naval battles. They had a bronze battering ram, which was used to pierce the timber hulls or break the oars of enemy vessels. Warships used both wind (sails) and human power (oarsmen) and were therefore very fast. Eventually, Rome’s navy became the largest and most powerful in the Mediterranean, and the Romans had control over what they therefore called Mare Nostrum meaning ‘our sea’.",
+                  "start": 1518
+                }
+              ],
+              "correctAnswers": [
+                "bronze"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-090113c9-62f4-4f06-bfbc-7de7effb46b4",
+              "number": 8,
+              "prompt": "Warships were designed so that they were [[1]] and moved quickly. They often remained afloat after battles and were able to sail close to land as they lacked any additional weight. A battering ram made of [[2]] was included in the design for attacking and damaging the timber and oars of enemy ships. Warships, such as the ‘trireme’, had rowers on three different _____.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "levels Định vị (đoạn 4): “It had rowers in the top, middle and lower levels.” Giải thích: “three different” = “top, middle and lower”. Lưu ý: đoạn văn cũng dùng “bank” (50 rowers in each bank), nhưng cụm “on three different ___” khớp với “levels” ở câu liền trước.",
+              "passageSpan": {
+                "end": 2740,
+                "quote": "There were many kinds of warship. The ‘trireme' was the dominant warship from the 7th to 4th century BCE. It had rowers in the top, middle and lower levels, and approximately 50 rowers in each bank. The rowers at the bottom had the most uncomfortable position as they were under the other rowers and were exposed to the water entering through the oar-holes. It is worth noting that contrary to popular perception, rowers were not slaves but mostly Roman citizens enrolled in the military. The trireme was superseded by larger ships with even more rowers.",
+                "start": 2186
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-528dc017-f227-49cd-819b-03909a92d85f",
+                  "end": 2740,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "There were many kinds of warship. The ‘trireme' was the dominant warship from the 7th to 4th century BCE. It had rowers in the top, middle and lower levels, and approximately 50 rowers in each bank. The rowers at the bottom had the most uncomfortable position as they were under the other rowers and were exposed to the water entering through the oar-holes. It is worth noting that contrary to popular perception, rowers were not slaves but mostly Roman citizens enrolled in the military. The trireme was superseded by larger ships with even more rowers.",
+                  "start": 2186
+                }
+              ],
+              "correctAnswers": [
+                "levels"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-a206d940-e37d-4ba1-b38e-cb6f5bc0fac8",
+              "number": 9,
+              "prompt": "Unlike warships, merchant ships had a broad _____ that lay far below the surface of the sea. Merchant ships were steered through the water with the help of large rudders and a tiller bar. They had both square and [[5]] sails. On merchant ships and warships, [[6]] was used to ensure rowers moved their oars in and out of the water at the same time.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "hull Định vị (đoạn 5): “They had a wider hull... their V-shaped hull was deep underwater.” Giải thích: “broad” = “wider”; “lay far below the surface” = “deep underwater”.",
+              "passageSpan": {
+                "end": 3501,
+                "quote": "Merchant ships were built to transport lots of cargo over long distances and at a reasonable cost. They had a wider hull,double planting and a solid interior for added stability. Unlike warships, their V-shaped hull was deep underwater,meaning that they could not sail too close to the coast. They usually had two huge side rudders located off the stern and controlled by a small tiller bar connected to a system of cables. They had from one to three masts with large square sails and a small triangular sail at the bow. Just like warships, merchant ships used oarsmen, but coordinating the hundreds of rowers in both types of ship was not an easy task. In order to assist them, music would be played on an instrument, and oars would then keep time with this.",
+                "start": 2742
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-369bc6de-656a-4bc9-896e-e938ee5a3739",
+                  "end": 3501,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Merchant ships were built to transport lots of cargo over long distances and at a reasonable cost. They had a wider hull,double planting and a solid interior for added stability. Unlike warships, their V-shaped hull was deep underwater,meaning that they could not sail too close to the coast. They usually had two huge side rudders located off the stern and controlled by a small tiller bar connected to a system of cables. They had from one to three masts with large square sails and a small triangular sail at the bow. Just like warships, merchant ships used oarsmen, but coordinating the hundreds of rowers in both types of ship was not an easy task. In order to assist them, music would be played on an instrument, and oars would then keep time with this.",
+                  "start": 2742
+                }
+              ],
+              "correctAnswers": [
+                "hull"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-68ba6a74-18ba-4266-9297-5d2cd0bf151f",
+              "number": 10,
+              "prompt": "Unlike warships, merchant ships had a broad [[4]] that lay far below the surface of the sea. Merchant ships were steered through the water with the help of large rudders and a tiller bar. They had both square and _____ sails. On merchant ships and warships, [[6]] was used to ensure rowers moved their oars in and out of the water at the same time.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "triangular Định vị (đoạn 5): “large square sails and a small triangular sail at the bow.”",
+              "passageSpan": {
+                "end": 3501,
+                "quote": "Merchant ships were built to transport lots of cargo over long distances and at a reasonable cost. They had a wider hull,double planting and a solid interior for added stability. Unlike warships, their V-shaped hull was deep underwater,meaning that they could not sail too close to the coast. They usually had two huge side rudders located off the stern and controlled by a small tiller bar connected to a system of cables. They had from one to three masts with large square sails and a small triangular sail at the bow. Just like warships, merchant ships used oarsmen, but coordinating the hundreds of rowers in both types of ship was not an easy task. In order to assist them, music would be played on an instrument, and oars would then keep time with this.",
+                "start": 2742
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-b7c105c6-b390-4c66-8d50-b037ef515b67",
+                  "end": 3501,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Merchant ships were built to transport lots of cargo over long distances and at a reasonable cost. They had a wider hull,double planting and a solid interior for added stability. Unlike warships, their V-shaped hull was deep underwater,meaning that they could not sail too close to the coast. They usually had two huge side rudders located off the stern and controlled by a small tiller bar connected to a system of cables. They had from one to three masts with large square sails and a small triangular sail at the bow. Just like warships, merchant ships used oarsmen, but coordinating the hundreds of rowers in both types of ship was not an easy task. In order to assist them, music would be played on an instrument, and oars would then keep time with this.",
+                  "start": 2742
+                }
+              ],
+              "correctAnswers": [
+                "triangular"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-6c1d0556-d186-4d46-81ce-e1d4cd1c7e83",
+              "number": 11,
+              "prompt": "Unlike warships, merchant ships had a broad [[4]] that lay far below the surface of the sea. Merchant ships were steered through the water with the help of large rudders and a tiller bar. They had both square and [[5]] sails. On merchant ships and warships, _____ was used to ensure rowers moved their oars in and out of the water at the same time.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "music Định vị (đoạn 5): “music would be played on an instrument, and oars would then keep time with this.” Giải thích: “ensure rowers moved their oars at the same time” = “keep time”.",
+              "passageSpan": {
+                "end": 3501,
+                "quote": "Merchant ships were built to transport lots of cargo over long distances and at a reasonable cost. They had a wider hull,double planting and a solid interior for added stability. Unlike warships, their V-shaped hull was deep underwater,meaning that they could not sail too close to the coast. They usually had two huge side rudders located off the stern and controlled by a small tiller bar connected to a system of cables. They had from one to three masts with large square sails and a small triangular sail at the bow. Just like warships, merchant ships used oarsmen, but coordinating the hundreds of rowers in both types of ship was not an easy task. In order to assist them, music would be played on an instrument, and oars would then keep time with this.",
+                "start": 2742
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-dbce58d7-d0b6-4661-8db6-02f33fac7986",
+                  "end": 3501,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Merchant ships were built to transport lots of cargo over long distances and at a reasonable cost. They had a wider hull,double planting and a solid interior for added stability. Unlike warships, their V-shaped hull was deep underwater,meaning that they could not sail too close to the coast. They usually had two huge side rudders located off the stern and controlled by a small tiller bar connected to a system of cables. They had from one to three masts with large square sails and a small triangular sail at the bow. Just like warships, merchant ships used oarsmen, but coordinating the hundreds of rowers in both types of ship was not an easy task. In order to assist them, music would be played on an instrument, and oars would then keep time with this.",
+                  "start": 2742
+                }
+              ],
+              "correctAnswers": [
+                "music"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-efc85440-6d94-4232-960c-f319731e2880",
+              "number": 12,
+              "prompt": "Quantities of agricultural goods such as _____ were transported by merchant ships to two main ports in Italy. The ships were pulled to the shore by [[8]]. When the weather was clear and they could see islands or land, sailors used landmarks that they knew to help them navigate their route.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "grain Định vị (đoạn 6): “agricultural products (e.g. grain from Egypt’s Nile valley).” Giải thích: Hai ví dụ khác (iron bars, copper, marble, granite) thuộc nhóm raw materials, không phải agricultural goods.",
+              "passageSpan": {
+                "end": 4118,
+                "quote": "The cargo on merchant ships included raw materials (e.g. iron bars, copper, marble and granite), and agricultural products (e.g. grain from Egypt’s Nile valley). During the Empire, Rome was a huge city by ancient standards of about one million inhabitants. Goods from all over the world would come to the city through the port of Pozzuoli situated west of the bay of Naples in Italy and through the gigantic port of Ostia situated at the mouth of the Tiber River. Large merchant ships would approach the destination port and, just like today, be intercepted by a number of towboats that would drag them to the quay.",
+                "start": 3503
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-5b57acc5-8d6a-487c-bebe-3d326fbc2bd2",
+                  "end": 4118,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The cargo on merchant ships included raw materials (e.g. iron bars, copper, marble and granite), and agricultural products (e.g. grain from Egypt’s Nile valley). During the Empire, Rome was a huge city by ancient standards of about one million inhabitants. Goods from all over the world would come to the city through the port of Pozzuoli situated west of the bay of Naples in Italy and through the gigantic port of Ostia situated at the mouth of the Tiber River. Large merchant ships would approach the destination port and, just like today, be intercepted by a number of towboats that would drag them to the quay.",
+                  "start": 3503
+                }
+              ],
+              "correctAnswers": [
+                "grain"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-c57626dc-da50-46ce-80c6-150aeaf3123c",
+              "number": 13,
+              "prompt": "Quantities of agricultural goods such as [[7]] were transported by merchant ships to two main ports in Italy. The ships were pulled to the shore by _____. When the weather was clear and they could see islands or land, sailors used landmarks that they knew to help them navigate their route.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "towboats Định vị (đoạn 6): “intercepted by a number of towboats that would drag them to the quay.” Giải thích: “pulled to the shore” = “drag them to the quay”.",
+              "passageSpan": {
+                "end": 4118,
+                "quote": "The cargo on merchant ships included raw materials (e.g. iron bars, copper, marble and granite), and agricultural products (e.g. grain from Egypt’s Nile valley). During the Empire, Rome was a huge city by ancient standards of about one million inhabitants. Goods from all over the world would come to the city through the port of Pozzuoli situated west of the bay of Naples in Italy and through the gigantic port of Ostia situated at the mouth of the Tiber River. Large merchant ships would approach the destination port and, just like today, be intercepted by a number of towboats that would drag them to the quay.",
+                "start": 3503
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-6684dc90-80d8-4772-9439-450120285691",
+                  "end": 4118,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The cargo on merchant ships included raw materials (e.g. iron bars, copper, marble and granite), and agricultural products (e.g. grain from Egypt’s Nile valley). During the Empire, Rome was a huge city by ancient standards of about one million inhabitants. Goods from all over the world would come to the city through the port of Pozzuoli situated west of the bay of Naples in Italy and through the gigantic port of Ostia situated at the mouth of the Tiber River. Large merchant ships would approach the destination port and, just like today, be intercepted by a number of towboats that would drag them to the quay.",
+                  "start": 3503
+                }
+              ],
+              "correctAnswers": [
+                "towboats"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "SUMMARY_COMPLETION",
+          "isCollapsed": false,
+          "answerSource": "PASSAGE",
+          "gapFillTitle": "Warships and merchant ships",
+          "instructions": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer. Warships and merchant ships",
+          "endQuestionNo": 13,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [],
+          "wordLimitRule": "ONE WORD ONLY",
+          "gapFillTemplate": "Warships were designed so that they were [[1]] and moved quickly. They often remained afloat after battles and were able to sail close to land as they lacked any additional weight. A battering ram made of [[2]] was included in the design for attacking and damaging the timber and oars of enemy ships. Warships, such as the ‘trireme’, had rowers on three different [[3]].\n\nUnlike warships, merchant ships had a broad [[4]] that lay far below the surface of the sea. Merchant ships were steered through the water with the help of large rudders and a tiller bar. They had both square and [[5]] sails. On merchant ships and warships, [[6]] was used to ensure rowers moved their oars in and out of the water at the same time.\n\nQuantities of agricultural goods such as [[7]] were transported by merchant ships to two main ports in Italy. The ships were pulled to the shore by [[8]]. When the weather was clear and they could see islands or land, sailors used landmarks that they knew to help them navigate their route.",
+          "startQuestionNo": 6,
+          "allowOptionReused": false
+        }
+      ],
+      "teacherAnnotations": []
+    },
+    {
+      "id": "passage-b8d17c01-b4f3-4c8c-8203-95941285138d",
+      "title": "CREATURE SLEEPS",
+      "content": "<p>READING PASSAGE 2<br>CREATURE SLEEPS</p><p>A<br>Almost every living creature sleeps. For humans, it is typically something we dislike doing when we are younger and, as we age, something we increasingly look forward to at the end of each day. On the one hand, it is something that we absolutely need to sustain our life and on the other, we tend to feel guilty if we spend more time in bed than we should. Sleep researcher Professor Stanley Limpton believes that 7 hours – the average amount of sleep most people get per night – is not enough. Limpton points out that the average person is now getting 2 hours less sleep than those who lived 100 years ago and contends that this lack of sleep is one of the main reasons so many people are often clumsy, unhappy, irritable and agitated. Other scientists share Limpton's thinking. Many other researchers feel that we are not getting enough sleep and the negative impacts are being regularly felt around the world in the workplace and in the home.</p><p>B<br>The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s. According to records, three volunteers were deprived of sleep for a total of 90 hours. Later on, in 1920 more experiments in sleep deprivation were conducted by scientists where several people were deprived of sleep for a period of 60 hours. The results of many sleep deprivation experiments have been recorded and conducted by American 'sleep scientist' Nathaniel Kleitman. Often referred to as 'the father of modern sleep research', Kleitman's work has formed the foundation for many areas of current sleep research. In one experiment, Kleitman examined thirty-five volunteers who had been awake for 60 hours and also conducted an experiment on himself, remaining awake for a total of 100 hours. It was revealed that people who are sleep-deprived for periods of more than 60 hours try to fall asleep in any environment and show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual. Having studied a group of 3 sleep deprived people, sleep researcher Dr. Tim Oswald, concluded that chronic sleep deprivation often leads to drastic consequences. Oswald's experiments reinstated the necessity of sleep for proper human functioning.</p><p>C<br>Studies of sleep patterns in some of the more remote areas of the world have also been a subject of interest amongst sleep researchers. It is well-known that during the summer months in both the Arctic and Antarctic Circles the phenomenon known as the midnight sun occurs. Given fair weather conditions, the sun is visible for a continuous 24 hours. One summer, Dr. Peter Suedfeld traveled to the Arctic and conducted a series of research projects. All participants were required to get rid of all clocks, watches and any other timekeeping devices and conduct work and sleep according to their own 'body clock'. Those involved in the experiment were required to note down when they had a nap and when they actually went to bed. The results were that most people slept around 10 hours per day and all participants reported feeling completely invigorated and refreshed.</p><p>D<br>The effect of sleep interruptions have also been a focal point of some sleep research. In urban societies, traffic and aircraft noise are often referred to as 'the bane of urban existence'. Tom Grimstead took people who were classified as 'good sleepers' from quiet neighbourhoods and introduced into their bedrooms and night the noise equivalents of a major urban road. An actimeter – a device which measures the amount of movement in sleep – was used to gauge the quality of the participant's sleep. The participants emerged from the experiment in a depressed-like state after four days. Grimstead reported that participants had depression and mood scores similar to people with clinical depression ... a reduction in certain performance tasks was also noted.</p><p>E<br>Another area of interest in the field of sleep study involves such famous people as Thomas Edison and Winston Churchill who, reportedly, were known to be and have been classified as short sleepers. A short sleeper is one who claims to be able to get by with only 4 or 5 hours of sleep per night. Dr David Joske, secretary of the British Sleep Association, believes that 'genetically short sleepers may have some natural resistance to the effects of sleep deprivation but it is not entirely certain why some people seem to require more and others less'. Determining what makes up the differences between short and long sleepers has been difficult for researchers. Says Joske, 'When we brought long and short sleepers into controlled environments which were dark and soundproof we found that all participants slept between nine and ten hours, which seemed to preclude the short sleeper category.'</p><p>F<br>A study in Norway was undertaken on a number of bus drivers. They were hooked up to various computers which monitored their states of being awake. The study revealed that bus drivers were asleep for as much as 25% of the time they were driving the bus. What the drivers were having was a series of 'micro-sleeps' – short periods of time of 10 to 20 seconds where they would be classified as being asleep. In the micro-sleep state, the individual may appear awake, even with their eyes open but in fact they are actually sleeping.</p>",
+      "passageNo": 2,
+      "questionGroups": [
+        {
+          "id": "group-2a1a0442-7ad4-4c80-8484-c5f2476019e4",
+          "title": "Questions 14–18",
+          "questions": [
+            {
+              "id": "question-39322a72-557a-4ae8-9f57-b01911b13989",
+              "number": 14,
+              "prompt": "Paragraph B —",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_HEADINGS",
+              "explanation": "Paragraph B → v (Monitoring the effects of sleep deprivation) Định vị: “The first experiments... on the effects of people not getting enough sleep”; “Kleitman examined thirty-five volunteers who had been awake for 60 hours”; “chronic sleep deprivation often leads to drastic consequences”. Giải thích: Cả đoạn nói về các thí nghiệm theo dõi tác động của việc bị tước đoạt giấc ngủ lên con người. Heading iv (past century) là bẫy: đoạn B có nhắc 1800s và 1920 nhưng ý chính không phải là dòng thời gian mà là tác động của việc thiếu ngủ.",
+              "passageSpan": {
+                "end": 2344,
+                "quote": "The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s. According to records, three volunteers were deprived of sleep for a total of 90 hours. Later on, in 1920 more experiments in sleep deprivation were conducted by scientists where several people were deprived of sleep for a period of 60 hours. The results of many sleep deprivation experiments have been recorded and conducted by American 'sleep scientist' Nathaniel Kleitman. Often referred to as 'the father of modern sleep research', Kleitman's work has formed the foundation for many areas of current sleep research. In one experiment, Kleitman examined thirty-five volunteers who had been awake for 60 hours and also conducted an experiment on himself, remaining awake for a total of 100 hours. It was revealed that people who are sleep-deprived for periods of more than 60 hours try to fall asleep in any environment and show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual. Having studied a group of 3 sleep deprived people, sleep researcher Dr. Tim Oswald, concluded that chronic sleep deprivation often leads to drastic consequences. Oswald's experiments reinstated the necessity of sleep for proper human functioning.",
+                "start": 986
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-68781d29-1854-4c85-9281-2aefb7dc3249",
+                  "end": 2344,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s. According to records, three volunteers were deprived of sleep for a total of 90 hours. Later on, in 1920 more experiments in sleep deprivation were conducted by scientists where several people were deprived of sleep for a period of 60 hours. The results of many sleep deprivation experiments have been recorded and conducted by American 'sleep scientist' Nathaniel Kleitman. Often referred to as 'the father of modern sleep research', Kleitman's work has formed the foundation for many areas of current sleep research. In one experiment, Kleitman examined thirty-five volunteers who had been awake for 60 hours and also conducted an experiment on himself, remaining awake for a total of 100 hours. It was revealed that people who are sleep-deprived for periods of more than 60 hours try to fall asleep in any environment and show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual. Having studied a group of 3 sleep deprived people, sleep researcher Dr. Tim Oswald, concluded that chronic sleep deprivation often leads to drastic consequences. Oswald's experiments reinstated the necessity of sleep for proper human functioning.",
+                  "start": 986
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-c0e01f8d-29fe-4c05-a1be-dc48318bf02e"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-70899c2c-b38b-4225-a54f-9ee68c9c82fc",
+              "number": 15,
+              "prompt": "Paragraph C —",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_HEADINGS",
+              "explanation": "Paragraph C → x (Sleep experiments in an isolated area) Định vị: “remote areas of the world”, “Dr. Peter Suedfeld traveled to the Arctic”. Giải thích: Thí nghiệm ở Bắc Cực (vùng xa xôi, biệt lập). Heading vi là bẫy: “Antarctic and Arctic sleep means quality sleep” – đoạn văn chỉ làm thí nghiệm ở Arctic (không phải Antarctic) và không kết luận chung rằng giấc ngủ ở hai vùng này có chất lượng tốt.",
+              "passageSpan": {
+                "end": 3215,
+                "quote": "Studies of sleep patterns in some of the more remote areas of the world have also been a subject of interest amongst sleep researchers. It is well-known that during the summer months in both the Arctic and Antarctic Circles the phenomenon known as the midnight sun occurs. Given fair weather conditions, the sun is visible for a continuous 24 hours. One summer, Dr. Peter Suedfeld traveled to the Arctic and conducted a series of research projects. All participants were required to get rid of all clocks, watches and any other timekeeping devices and conduct work and sleep according to their own 'body clock'. Those involved in the experiment were required to note down when they had a nap and when they actually went to bed. The results were that most people slept around 10 hours per day and all participants reported feeling completely invigorated and refreshed.",
+                "start": 2348
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-313780d3-ccc3-4a67-84a6-1127c5629100",
+                  "end": 3215,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Studies of sleep patterns in some of the more remote areas of the world have also been a subject of interest amongst sleep researchers. It is well-known that during the summer months in both the Arctic and Antarctic Circles the phenomenon known as the midnight sun occurs. Given fair weather conditions, the sun is visible for a continuous 24 hours. One summer, Dr. Peter Suedfeld traveled to the Arctic and conducted a series of research projects. All participants were required to get rid of all clocks, watches and any other timekeeping devices and conduct work and sleep according to their own 'body clock'. Those involved in the experiment were required to note down when they had a nap and when they actually went to bed. The results were that most people slept around 10 hours per day and all participants reported feeling completely invigorated and refreshed.",
+                  "start": 2348
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-4b42c27c-344c-4ee2-a828-1cf728049e18"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-f55acf7b-9d79-4cec-b4b2-377be6e2033c",
+              "number": 16,
+              "prompt": "Paragraph D —",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_HEADINGS",
+              "explanation": "Paragraph D → ix (The impact of noise on sleep) Định vị: “traffic and aircraft noise”, “noise equivalents of a major urban road”. Giải thích: Đoạn nói về ảnh hưởng của tiếng ồn lên giấc ngủ. Heading iii (Measuring sleep movement) là bẫy vì chỉ nhắc đến actimeter như một chi tiết nhỏ.",
+              "passageSpan": {
+                "end": 3980,
+                "quote": "The effect of sleep interruptions have also been a focal point of some sleep research. In urban societies, traffic and aircraft noise are often referred to as 'the bane of urban existence'. Tom Grimstead took people who were classified as 'good sleepers' from quiet neighbourhoods and introduced into their bedrooms and night the noise equivalents of a major urban road. An actimeter – a device which measures the amount of movement in sleep – was used to gauge the quality of the participant's sleep. The participants emerged from the experiment in a depressed-like state after four days. Grimstead reported that participants had depression and mood scores similar to people with clinical depression ... a reduction in certain performance tasks was also noted.",
+                "start": 3219
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-3e23ba37-369d-49c0-a9b3-bff07af337ee",
+                  "end": 3980,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The effect of sleep interruptions have also been a focal point of some sleep research. In urban societies, traffic and aircraft noise are often referred to as 'the bane of urban existence'. Tom Grimstead took people who were classified as 'good sleepers' from quiet neighbourhoods and introduced into their bedrooms and night the noise equivalents of a major urban road. An actimeter – a device which measures the amount of movement in sleep – was used to gauge the quality of the participant's sleep. The participants emerged from the experiment in a depressed-like state after four days. Grimstead reported that participants had depression and mood scores similar to people with clinical depression ... a reduction in certain performance tasks was also noted.",
+                  "start": 3219
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-68c729e3-ecd7-402b-bdd4-45747d49c7e5"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-51ce636b-0982-47c4-9280-c3ef6bc6b34e",
+              "number": 17,
+              "prompt": "Paragraph E —",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_HEADINGS",
+              "explanation": "Paragraph E → ii (Famous people, short sleepers) Định vị: “famous people as Thomas Edison and Winston Churchill... short sleepers”.",
+              "passageSpan": {
+                "end": 4878,
+                "quote": "Another area of interest in the field of sleep study involves such famous people as Thomas Edison and Winston Churchill who, reportedly, were known to be and have been classified as short sleepers. A short sleeper is one who claims to be able to get by with only 4 or 5 hours of sleep per night. Dr David Joske, secretary of the British Sleep Association, believes that 'genetically short sleepers may have some natural resistance to the effects of sleep deprivation but it is not entirely certain why some people seem to require more and others less'. Determining what makes up the differences between short and long sleepers has been difficult for researchers. Says Joske, 'When we brought long and short sleepers into controlled environments which were dark and soundproof we found that all participants slept between nine and ten hours, which seemed to preclude the short sleeper category.'",
+                "start": 3984
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-4e235b64-12f4-417f-8567-18306d4d5ebc",
+                  "end": 4878,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Another area of interest in the field of sleep study involves such famous people as Thomas Edison and Winston Churchill who, reportedly, were known to be and have been classified as short sleepers. A short sleeper is one who claims to be able to get by with only 4 or 5 hours of sleep per night. Dr David Joske, secretary of the British Sleep Association, believes that 'genetically short sleepers may have some natural resistance to the effects of sleep deprivation but it is not entirely certain why some people seem to require more and others less'. Determining what makes up the differences between short and long sleepers has been difficult for researchers. Says Joske, 'When we brought long and short sleepers into controlled environments which were dark and soundproof we found that all participants slept between nine and ten hours, which seemed to preclude the short sleeper category.'",
+                  "start": 3984
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-897170bb-3f0e-4d85-88bb-767583abb0e8"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-2979e042-b5e7-46ff-8d33-0631c5af4948",
+              "number": 18,
+              "prompt": "Paragraph F —",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_HEADINGS",
+              "explanation": "Paragraph F → i (Research into short periods of sleep) Định vị: “micro-sleeps – short periods of time of 10 to 20 seconds”. Giải thích: “short periods of sleep” = micro-sleeps. Heading vii không có đoạn nào khớp (thừa). (Các heading còn lại là thừa: iii, iv, vi, vii.)",
+              "passageSpan": {
+                "end": 5411,
+                "quote": "A study in Norway was undertaken on a number of bus drivers. They were hooked up to various computers which monitored their states of being awake. The study revealed that bus drivers were asleep for as much as 25% of the time they were driving the bus. What the drivers were having was a series of 'micro-sleeps' – short periods of time of 10 to 20 seconds where they would be classified as being asleep. In the micro-sleep state, the individual may appear awake, even with their eyes open but in fact they are actually sleeping.",
+                "start": 4882
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-bc903969-01fc-40f1-980f-2beb7b6921b1",
+                  "end": 5411,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "A study in Norway was undertaken on a number of bus drivers. They were hooked up to various computers which monitored their states of being awake. The study revealed that bus drivers were asleep for as much as 25% of the time they were driving the bus. What the drivers were having was a series of 'micro-sleeps' – short periods of time of 10 to 20 seconds where they would be classified as being asleep. In the micro-sleep state, the individual may appear awake, even with their eyes open but in fact they are actually sleeping.",
+                  "start": 4882
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-716b8dbc-b05a-49ca-ab4a-c61dda63ae32"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "MATCHING_HEADINGS",
+          "isCollapsed": false,
+          "answerSource": "OPTION_BANK",
+          "instructions": "The passage has 6 paragraphs, A-F. Choose the correct heading for each paragraph from the list of headings below. Write the correct number i-x in boxes 14-18 on your answer sheet. List of Headings i Research into short periods of sleep ii Famous people, short sleepers iii Measuring sleep movement iv Sleep experiments over the past century v Monitoring the effects of sleep deprivation vi Antarctic and Arctic sleep means quality sleep vii Challenging research in reduced normal sleeping hours viii Are we getting enough sleep? ix The impact of noise on sleep x Sleep experiments in an isolated area Example: Paragraph A — viii",
+          "endQuestionNo": 18,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [
+            {
+              "id": "shared-option-716b8dbc-b05a-49ca-ab4a-c61dda63ae32",
+              "code": "i",
+              "text": "Research into short periods of sleep"
+            },
+            {
+              "id": "shared-option-897170bb-3f0e-4d85-88bb-767583abb0e8",
+              "code": "ii",
+              "text": "Famous people, short sleepers"
+            },
+            {
+              "id": "shared-option-1394b1e1-8d5c-41f7-bfea-ab0a2536d2f0",
+              "code": "iii",
+              "text": "Measuring sleep movement"
+            },
+            {
+              "id": "shared-option-36bbd92c-c7d4-4740-beb9-61a88e4d58e1",
+              "code": "iv",
+              "text": "Sleep experiments over the past century"
+            },
+            {
+              "id": "shared-option-c0e01f8d-29fe-4c05-a1be-dc48318bf02e",
+              "code": "v",
+              "text": "Monitoring the effects of sleep deprivation"
+            },
+            {
+              "id": "shared-option-5c25977e-b8fb-45c3-986c-aad0866d5404",
+              "code": "vi",
+              "text": "Antarctic and Arctic sleep means quality sleep"
+            },
+            {
+              "id": "shared-option-fb639960-8cb0-4743-a30c-4f7fae5dac4e",
+              "code": "vii",
+              "text": "Challenging research in reduced normal sleeping hours"
+            },
+            {
+              "id": "shared-option-f6eeef20-fec2-4246-bb1a-9e7838cbbdc7",
+              "code": "viii",
+              "text": "Are we getting enough sleep?"
+            },
+            {
+              "id": "shared-option-68c729e3-ecd7-402b-bdd4-45747d49c7e5",
+              "code": "ix",
+              "text": "The impact of noise on sleep"
+            },
+            {
+              "id": "shared-option-4b42c27c-344c-4ee2-a828-1cf728049e18",
+              "code": "x",
+              "text": "Sleep experiments in an isolated area"
+            }
+          ],
+          "wordLimitRule": "",
+          "startQuestionNo": 14,
+          "allowOptionReused": false
+        },
+        {
+          "id": "group-0bf0ccc6-0956-4e0c-bc08-311044cba1d3",
+          "title": "Questions 19–23",
+          "questions": [
+            {
+              "id": "question-051d1f52-3f2b-49ce-ae95-2a1309b6171f",
+              "number": 19,
+              "prompt": "People need to increase their average amount of sleep.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_FEATURES",
+              "explanation": "B – Stanley Limpton Định vị (đoạn A): “7 hours... is not enough”; “the average person is now getting 2 hours less sleep”. Giải thích: “need to increase their average amount of sleep” = Limpton cho rằng 7 tiếng là không đủ.",
+              "passageSpan": {
+                "end": 982,
+                "quote": "Almost every living creature sleeps. For humans, it is typically something we dislike doing when we are younger and, as we age, something we increasingly look forward to at the end of each day. On the one hand, it is something that we absolutely need to sustain our life and on the other, we tend to feel guilty if we spend more time in bed than we should. Sleep researcher Professor Stanley Limpton believes that 7 hours – the average amount of sleep most people get per night – is not enough. Limpton points out that the average person is now getting 2 hours less sleep than those who lived 100 years ago and contends that this lack of sleep is one of the main reasons so many people are often clumsy, unhappy, irritable and agitated. Other scientists share Limpton's thinking. Many other researchers feel that we are not getting enough sleep and the negative impacts are being regularly felt around the world in the workplace and in the home.",
+                "start": 37
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-c6a93f91-7910-4357-9cd0-0af21f2d42cd",
+                  "end": 982,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Almost every living creature sleeps. For humans, it is typically something we dislike doing when we are younger and, as we age, something we increasingly look forward to at the end of each day. On the one hand, it is something that we absolutely need to sustain our life and on the other, we tend to feel guilty if we spend more time in bed than we should. Sleep researcher Professor Stanley Limpton believes that 7 hours – the average amount of sleep most people get per night – is not enough. Limpton points out that the average person is now getting 2 hours less sleep than those who lived 100 years ago and contends that this lack of sleep is one of the main reasons so many people are often clumsy, unhappy, irritable and agitated. Other scientists share Limpton's thinking. Many other researchers feel that we are not getting enough sleep and the negative impacts are being regularly felt around the world in the workplace and in the home.",
+                  "start": 37
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-fa2e3ae0-d3bd-4b6d-b040-8039fb5faf80"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-e3b07efe-3aae-4d7b-ab64-b3422d12ed30",
+              "number": 20,
+              "prompt": "Extended periods of no sleep causes serious health problems.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_FEATURES",
+              "explanation": "C – Tim Oswald Định vị (đoạn B): “chronic sleep deprivation often leads to drastic consequences”. Giải thích: “Extended periods of no sleep” = chronic sleep deprivation; “serious health problems” = drastic consequences.",
+              "passageSpan": {
+                "end": 2344,
+                "quote": "The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s. According to records, three volunteers were deprived of sleep for a total of 90 hours. Later on, in 1920 more experiments in sleep deprivation were conducted by scientists where several people were deprived of sleep for a period of 60 hours. The results of many sleep deprivation experiments have been recorded and conducted by American 'sleep scientist' Nathaniel Kleitman. Often referred to as 'the father of modern sleep research', Kleitman's work has formed the foundation for many areas of current sleep research. In one experiment, Kleitman examined thirty-five volunteers who had been awake for 60 hours and also conducted an experiment on himself, remaining awake for a total of 100 hours. It was revealed that people who are sleep-deprived for periods of more than 60 hours try to fall asleep in any environment and show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual. Having studied a group of 3 sleep deprived people, sleep researcher Dr. Tim Oswald, concluded that chronic sleep deprivation often leads to drastic consequences. Oswald's experiments reinstated the necessity of sleep for proper human functioning.",
+                "start": 986
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-745cdd30-0a5a-4f65-b27d-f8fdc7992a49",
+                  "end": 2344,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s. According to records, three volunteers were deprived of sleep for a total of 90 hours. Later on, in 1920 more experiments in sleep deprivation were conducted by scientists where several people were deprived of sleep for a period of 60 hours. The results of many sleep deprivation experiments have been recorded and conducted by American 'sleep scientist' Nathaniel Kleitman. Often referred to as 'the father of modern sleep research', Kleitman's work has formed the foundation for many areas of current sleep research. In one experiment, Kleitman examined thirty-five volunteers who had been awake for 60 hours and also conducted an experiment on himself, remaining awake for a total of 100 hours. It was revealed that people who are sleep-deprived for periods of more than 60 hours try to fall asleep in any environment and show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual. Having studied a group of 3 sleep deprived people, sleep researcher Dr. Tim Oswald, concluded that chronic sleep deprivation often leads to drastic consequences. Oswald's experiments reinstated the necessity of sleep for proper human functioning.",
+                  "start": 986
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-0781d18c-e3d1-4263-afe4-c3d77de277ef"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-dcb20152-7ffb-4285-aa8e-ce38bf0a7764",
+              "number": 21,
+              "prompt": "Some need more sleep and others seem to get by with less sleep.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_FEATURES",
+              "explanation": "A – David Joske Định vị (đoạn E): “it is not entirely certain why some people seem to require more and others less”. Giải thích: “Some need more sleep and others less” paraphrase gần như nguyên văn.",
+              "passageSpan": {
+                "end": 4878,
+                "quote": "Another area of interest in the field of sleep study involves such famous people as Thomas Edison and Winston Churchill who, reportedly, were known to be and have been classified as short sleepers. A short sleeper is one who claims to be able to get by with only 4 or 5 hours of sleep per night. Dr David Joske, secretary of the British Sleep Association, believes that 'genetically short sleepers may have some natural resistance to the effects of sleep deprivation but it is not entirely certain why some people seem to require more and others less'. Determining what makes up the differences between short and long sleepers has been difficult for researchers. Says Joske, 'When we brought long and short sleepers into controlled environments which were dark and soundproof we found that all participants slept between nine and ten hours, which seemed to preclude the short sleeper category.'",
+                "start": 3984
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-4f9110f9-2968-4e9b-befe-8daedba9da2f",
+                  "end": 4878,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Another area of interest in the field of sleep study involves such famous people as Thomas Edison and Winston Churchill who, reportedly, were known to be and have been classified as short sleepers. A short sleeper is one who claims to be able to get by with only 4 or 5 hours of sleep per night. Dr David Joske, secretary of the British Sleep Association, believes that 'genetically short sleepers may have some natural resistance to the effects of sleep deprivation but it is not entirely certain why some people seem to require more and others less'. Determining what makes up the differences between short and long sleepers has been difficult for researchers. Says Joske, 'When we brought long and short sleepers into controlled environments which were dark and soundproof we found that all participants slept between nine and ten hours, which seemed to preclude the short sleeper category.'",
+                  "start": 3984
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-03a78f18-1bd2-4d9f-a13f-c8ee9fd0d240"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-76b659cc-ea4c-41de-b8d6-894f2101ed59",
+              "number": 22,
+              "prompt": "The quality of sleep can be measured by an individual's sleep activity.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_FEATURES",
+              "explanation": "D — Tom Grimstead. Định vị (đoạn D): “Tom Grimstead took people who were classified as 'good sleepers' from quiet neighbourhoods and introduced into their bedrooms and night the noise equivalents of a major urban road.”; “An actimeter – a device which measures the amount of movement in sleep – was used to gauge the quality of the participant's sleep.” Giải thích: Tên Grimstead xác định người tiến hành thí nghiệm; câu tiếp theo nói actimeter đo chuyển động khi ngủ để đánh giá chất lượng giấc ngủ, khớp sleep activity → quality of sleep. Chọn D theo danh sách người trong đề; không chọn A (David Joske).",
+              "passageSpan": {
+                "id": "b42a8e70-ebaf-48d2-89e6-cff3f4eaa2b4",
+                "end": 3576,
+                "mode": "DIRECT_QUOTE",
+                "label": "Đoạn D — Người tiến hành: Tom Grimstead",
+                "quote": "Tom Grimstead took people who were classified as 'good sleepers' from quiet neighbourhoods and introduced into their bedrooms and night the noise equivalents of a major urban road.",
+                "start": 3396,
+                "prefix": "ise are often referred to as 'the bane of urban existence'. ",
+                "suffix": " An actimeter – a device which measures the amount of moveme",
+                "paragraphKey": null
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "b42a8e70-ebaf-48d2-89e6-cff3f4eaa2b4",
+                  "end": 3576,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn D — Người tiến hành: Tom Grimstead",
+                  "quote": "Tom Grimstead took people who were classified as 'good sleepers' from quiet neighbourhoods and introduced into their bedrooms and night the noise equivalents of a major urban road.",
+                  "start": 3396,
+                  "prefix": "ise are often referred to as 'the bane of urban existence'. ",
+                  "suffix": " An actimeter – a device which measures the amount of moveme",
+                  "paragraphKey": null
+                },
+                {
+                  "id": "61ef3bdc-98dc-5b1e-a705-b9baf275d6f9",
+                  "end": 3707,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn D — Actimeter đo chuyển động để đánh giá chất lượng ngủ",
+                  "quote": "An actimeter – a device which measures the amount of movement in sleep – was used to gauge the quality of the participant's sleep.",
+                  "start": 3577,
+                  "prefix": "ooms and night the noise equivalents of a major urban road. ",
+                  "suffix": " The participants emerged from the experiment in a depressed",
+                  "paragraphKey": null
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-838a791d-695c-40ea-bef8-289f6839b2d6"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-1e43e5d4-c24a-44e3-b1e3-d5f5d93f561f",
+              "number": 23,
+              "prompt": "Most people need to sleep the same number of hours.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MATCHING_FEATURES",
+              "explanation": "A – David Joske Định vị (đoạn E): “all participants slept between nine and ten hours, which seemed to preclude the short sleeper category”. Giải thích: “Most people need to sleep the same number of hours” = tất cả người tham gia ngủ 9–10 tiếng, tức không có “short sleeper”. (Bảng tóm tắt ở trên cho câu 22 ghi tạm là A; đáp án đúng theo nội dung là Grimstead, như đã giải thích.)",
+              "passageSpan": {
+                "end": 4878,
+                "quote": "Another area of interest in the field of sleep study involves such famous people as Thomas Edison and Winston Churchill who, reportedly, were known to be and have been classified as short sleepers. A short sleeper is one who claims to be able to get by with only 4 or 5 hours of sleep per night. Dr David Joske, secretary of the British Sleep Association, believes that 'genetically short sleepers may have some natural resistance to the effects of sleep deprivation but it is not entirely certain why some people seem to require more and others less'. Determining what makes up the differences between short and long sleepers has been difficult for researchers. Says Joske, 'When we brought long and short sleepers into controlled environments which were dark and soundproof we found that all participants slept between nine and ten hours, which seemed to preclude the short sleeper category.'",
+                "start": 3984
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-19896abc-9683-472e-8fff-9943d27756de",
+                  "end": 4878,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Another area of interest in the field of sleep study involves such famous people as Thomas Edison and Winston Churchill who, reportedly, were known to be and have been classified as short sleepers. A short sleeper is one who claims to be able to get by with only 4 or 5 hours of sleep per night. Dr David Joske, secretary of the British Sleep Association, believes that 'genetically short sleepers may have some natural resistance to the effects of sleep deprivation but it is not entirely certain why some people seem to require more and others less'. Determining what makes up the differences between short and long sleepers has been difficult for researchers. Says Joske, 'When we brought long and short sleepers into controlled environments which were dark and soundproof we found that all participants slept between nine and ten hours, which seemed to preclude the short sleeper category.'",
+                  "start": 3984
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-03a78f18-1bd2-4d9f-a13f-c8ee9fd0d240"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "MATCHING_FEATURES",
+          "isCollapsed": false,
+          "answerSource": "OPTION_BANK",
+          "instructions": "Look at the following list of statements (Questions 19-23) and the list of people below. Match each statement with the correct person. Write the correct letter A-D in boxes 19-23 on your answer sheet. NB You may use any letter more than once. List of Researchers A David Joske B Stanley Limpton C Tim Oswald D Tom Grimstead",
+          "endQuestionNo": 23,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [
+            {
+              "id": "shared-option-03a78f18-1bd2-4d9f-a13f-c8ee9fd0d240",
+              "code": "A",
+              "text": "David Joske"
+            },
+            {
+              "id": "shared-option-fa2e3ae0-d3bd-4b6d-b040-8039fb5faf80",
+              "code": "B",
+              "text": "Stanley Limpton"
+            },
+            {
+              "id": "shared-option-0781d18c-e3d1-4263-afe4-c3d77de277ef",
+              "code": "C",
+              "text": "Tim Oswald"
+            },
+            {
+              "id": "shared-option-838a791d-695c-40ea-bef8-289f6839b2d6",
+              "code": "D",
+              "text": "Tom Grimstead"
+            }
+          ],
+          "wordLimitRule": "",
+          "startQuestionNo": 19,
+          "allowOptionReused": true
+        },
+        {
+          "id": "group-c7f8ac9d-e880-49c4-94e1-21fb6478a180",
+          "title": "Questions 24–25",
+          "questions": [
+            {
+              "id": "question-b4e9493f-6c82-4757-9734-12071ceca9b4",
+              "number": 24,
+              "prompt": "Which TWO of these health issues are mentioned by the writer?",
+              "options": [
+                {
+                  "id": "option-b3c1063b-c29f-4501-9362-2a3eac5506b3",
+                  "text": "heart problems",
+                  "label": "A"
+                },
+                {
+                  "id": "option-c4ca6e26-a2ab-45f0-9d7f-83a81af97296",
+                  "text": "nervous disorders",
+                  "label": "B"
+                },
+                {
+                  "id": "option-b1ec5dcf-06cd-4607-8cb0-69d3ca37a8c9",
+                  "text": "dizziness",
+                  "label": "C"
+                },
+                {
+                  "id": "option-8717ee78-d4b0-4805-8836-1aef69a2a7d2",
+                  "text": "depression",
+                  "label": "D"
+                },
+                {
+                  "id": "option-aace77a0-8523-438e-a17c-637749a4449c",
+                  "text": "problems with mental state",
+                  "label": "E"
+                },
+                {
+                  "id": "option-19fa254b-aebf-4226-8876-fcef0396804c",
+                  "text": "increased blood pressure",
+                  "label": "F"
+                }
+              ],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MULTIPLE_ANSWERS",
+              "explanation": "D và E, thứ tự bất kỳ cho cả cặp 24–25. Định vị (đoạn D): “Grimstead reported that participants had depression and mood scores similar to people with clinical depression”. Định vị (đoạn B): “show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual.” Giải thích: depression khớp D; mental disturbances, hallucinations và mental decline là vấn đề trạng thái tinh thần, khớp E. Đoạn D là thí nghiệm giấc ngủ bị gián đoạn bởi tiếng ồn, còn đoạn B nói trực tiếp về thiếu ngủ kéo dài. Bài không nêu heart problems, dizziness hoặc increased blood pressure; không suy diễn mental disturbances thành chẩn đoán nervous disorders. Hai ô dùng cùng bộ D/E và không bắt buộc ô 24 phải là D, ô 25 phải là E.",
+              "passageSpan": {
+                "id": "74a999b5-0395-4283-98ea-b522c261c401",
+                "end": 3906,
+                "mode": "DIRECT_QUOTE",
+                "label": "Đoạn D — D: depression",
+                "quote": "Grimstead reported that participants had depression and mood scores similar to people with clinical depression",
+                "start": 3796,
+                "prefix": "m the experiment in a depressed-like state after four days. ",
+                "suffix": " ... a reduction in certain performance tasks was also noted",
+                "paragraphKey": null
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "74a999b5-0395-4283-98ea-b522c261c401",
+                  "end": 3906,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn D — D: depression",
+                  "quote": "Grimstead reported that participants had depression and mood scores similar to people with clinical depression",
+                  "start": 3796,
+                  "prefix": "m the experiment in a depressed-like state after four days. ",
+                  "suffix": " ... a reduction in certain performance tasks was also noted",
+                  "paragraphKey": null
+                },
+                {
+                  "id": "a0392f3c-9fb4-59e6-b955-41fe4b812445",
+                  "end": 2090,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn B — E: problems with mental state",
+                  "quote": "show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual.",
+                  "start": 1937,
+                  "prefix": "ore than 60 hours try to fall asleep in any environment and ",
+                  "suffix": " Having studied a group of 3 sleep deprived people, sleep re",
+                  "paragraphKey": null
+                }
+              ],
+              "correctAnswers": [
+                "option-8717ee78-d4b0-4805-8836-1aef69a2a7d2",
+                "option-aace77a0-8523-438e-a17c-637749a4449c"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-a863618e-0ea1-4864-a3ec-a261441cb475",
+              "number": 25,
+              "prompt": "Which TWO of these health issues are mentioned by the writer?",
+              "options": [
+                {
+                  "id": "option-b3c1063b-c29f-4501-9362-2a3eac5506b3",
+                  "text": "heart problems",
+                  "label": "A"
+                },
+                {
+                  "id": "option-c4ca6e26-a2ab-45f0-9d7f-83a81af97296",
+                  "text": "nervous disorders",
+                  "label": "B"
+                },
+                {
+                  "id": "option-b1ec5dcf-06cd-4607-8cb0-69d3ca37a8c9",
+                  "text": "dizziness",
+                  "label": "C"
+                },
+                {
+                  "id": "option-8717ee78-d4b0-4805-8836-1aef69a2a7d2",
+                  "text": "depression",
+                  "label": "D"
+                },
+                {
+                  "id": "option-aace77a0-8523-438e-a17c-637749a4449c",
+                  "text": "problems with mental state",
+                  "label": "E"
+                },
+                {
+                  "id": "option-19fa254b-aebf-4226-8876-fcef0396804c",
+                  "text": "increased blood pressure",
+                  "label": "F"
+                }
+              ],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MULTIPLE_ANSWERS",
+              "explanation": "D và E, thứ tự bất kỳ cho cả cặp 24–25. Định vị (đoạn D): “Grimstead reported that participants had depression and mood scores similar to people with clinical depression”. Định vị (đoạn B): “show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual.” Giải thích: depression khớp D; mental disturbances, hallucinations và mental decline là vấn đề trạng thái tinh thần, khớp E. Đoạn D là thí nghiệm giấc ngủ bị gián đoạn bởi tiếng ồn, còn đoạn B nói trực tiếp về thiếu ngủ kéo dài. Bài không nêu heart problems, dizziness hoặc increased blood pressure; không suy diễn mental disturbances thành chẩn đoán nervous disorders. Hai ô dùng cùng bộ D/E và không bắt buộc ô 24 phải là D, ô 25 phải là E.",
+              "passageSpan": {
+                "id": "ebe6be97-ebf3-4739-ba53-a8232b69f698",
+                "end": 3906,
+                "mode": "DIRECT_QUOTE",
+                "label": "Đoạn D — D: depression",
+                "quote": "Grimstead reported that participants had depression and mood scores similar to people with clinical depression",
+                "start": 3796,
+                "prefix": "m the experiment in a depressed-like state after four days. ",
+                "suffix": " ... a reduction in certain performance tasks was also noted",
+                "paragraphKey": null
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "ebe6be97-ebf3-4739-ba53-a8232b69f698",
+                  "end": 3906,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn D — D: depression",
+                  "quote": "Grimstead reported that participants had depression and mood scores similar to people with clinical depression",
+                  "start": 3796,
+                  "prefix": "m the experiment in a depressed-like state after four days. ",
+                  "suffix": " ... a reduction in certain performance tasks was also noted",
+                  "paragraphKey": null
+                },
+                {
+                  "id": "a214bf52-b921-5f82-a973-fbfce5b07342",
+                  "end": 2090,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn B — E: problems with mental state",
+                  "quote": "show signs of mental disturbances, visions and hallucinations. As the length of sleep deprivation increases, so does the mental decline in an individual.",
+                  "start": 1937,
+                  "prefix": "ore than 60 hours try to fall asleep in any environment and ",
+                  "suffix": " Having studied a group of 3 sleep deprived people, sleep re",
+                  "paragraphKey": null
+                }
+              ],
+              "correctAnswers": [
+                "option-8717ee78-d4b0-4805-8836-1aef69a2a7d2",
+                "option-aace77a0-8523-438e-a17c-637749a4449c"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "MULTIPLE_ANSWERS",
+          "isCollapsed": false,
+          "answerSource": "PASSAGE",
+          "instructions": "Choose TWO letters A-F. Write your answers in boxes 24–25. The two answers may be in either order.",
+          "endQuestionNo": 25,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [],
+          "wordLimitRule": "",
+          "startQuestionNo": 24,
+          "allowOptionReused": false,
+          "requiredAnswerCount": 2
+        },
+        {
+          "id": "group-e5d1aabb-ac53-4979-951a-f12fae8f20c8",
+          "title": "Questions 26–26",
+          "questions": [
+            {
+              "id": "question-cb9140fd-8ff7-4598-8a05-d59cf010e9e3",
+              "number": 26,
+              "prompt": "Which of the following is the most suitable title for Reading Passage 2?",
+              "options": [
+                {
+                  "id": "option-ab6159b5-51e3-4738-9780-7c8003fce7b0",
+                  "text": "The importance of sleep",
+                  "label": "A"
+                },
+                {
+                  "id": "option-9405004b-fcd5-4abe-afb1-4b829b24b69d",
+                  "text": "Studies in sleep",
+                  "label": "B"
+                },
+                {
+                  "id": "option-405c75bf-bff9-4198-829b-e41a8b41b7e3",
+                  "text": "How much sleep we need",
+                  "label": "C"
+                },
+                {
+                  "id": "option-ea96a9a4-f680-4f55-9916-97962f9ef97f",
+                  "text": "The effect of sleep patterns",
+                  "label": "D"
+                },
+                {
+                  "id": "option-d71face6-884c-4e8f-9a0b-9e1d6e411bf5",
+                  "text": "Modern perspectives on sleep",
+                  "label": "E"
+                }
+              ],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MULTIPLE_CHOICE",
+              "explanation": "B — Studies in sleep. Định vị trải trên các đoạn B–F: “The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s.”; “Studies of sleep patterns in some of the more remote areas of the world have also been a subject of interest amongst sleep researchers.”; “The effect of sleep interruptions have also been a focal point of some sleep research.”; “Determining what makes up the differences between short and long sleepers has been difficult for researchers.”; “A study in Norway was undertaken on a number of bus drivers.” Giải thích: Đây là câu chọn tiêu đề cho toàn bài, không thể kết luận chỉ từ đoạn B. Các trích dẫn lần lượt cho thấy nghiên cứu thiếu ngủ, giấc ngủ ở vùng xa, gián đoạn giấc ngủ, người ngủ ít/nhiều và micro-sleeps ở tài xế. Studies in sleep bao quát được các hướng nghiên cứu đó. A và C chỉ phản ánh một phần; D giới hạn vào ảnh hưởng của sleep patterns; E không phù hợp vì bài còn trình bày thí nghiệm từ cuối những năm 1800.",
+              "passageSpan": {
+                "id": "286ca9f5-6e6b-4ca4-990a-549ea1bb0d78",
+                "end": 1111,
+                "mode": "DIRECT_QUOTE",
+                "label": "Đoạn B — Thí nghiệm thiếu ngủ",
+                "quote": "The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s.",
+                "start": 979,
+                "prefix": "rly felt around the world in the workplace and in the home.B",
+                "suffix": " According to records, three volunteers were deprived of sle",
+                "paragraphKey": null
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "286ca9f5-6e6b-4ca4-990a-549ea1bb0d78",
+                  "end": 1111,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn B — Thí nghiệm thiếu ngủ",
+                  "quote": "The first experiments in recorded scientific history on the effects of people not getting enough sleep took place in the late 1800s.",
+                  "start": 979,
+                  "prefix": "rly felt around the world in the workplace and in the home.B",
+                  "suffix": " According to records, three volunteers were deprived of sle",
+                  "paragraphKey": null
+                },
+                {
+                  "id": "81af7025-966e-5bd0-b937-4a9fd70bb9ec",
+                  "end": 2473,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn C — Nghiên cứu giấc ngủ ở vùng xa",
+                  "quote": "Studies of sleep patterns in some of the more remote areas of the world have also been a subject of interest amongst sleep researchers.",
+                  "start": 2338,
+                  "prefix": "stated the necessity of sleep for proper human functioning.C",
+                  "suffix": " It is well-known that during the summer months in both the ",
+                  "paragraphKey": null
+                },
+                {
+                  "id": "2345de8d-f012-5d69-a31b-e885a46300d6",
+                  "end": 3292,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn D — Nghiên cứu giấc ngủ bị gián đoạn",
+                  "quote": "The effect of sleep interruptions have also been a focal point of some sleep research.",
+                  "start": 3206,
+                  "prefix": "ants reported feeling completely invigorated and refreshed.D",
+                  "suffix": " In urban societies, traffic and aircraft noise are often re",
+                  "paragraphKey": null
+                },
+                {
+                  "id": "d04f96aa-d98d-5d7b-a9fa-92fa504a331b",
+                  "end": 4630,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn E — Nghiên cứu người ngủ ít và ngủ nhiều",
+                  "quote": "Determining what makes up the differences between short and long sleepers has been difficult for researchers.",
+                  "start": 4521,
+                  "prefix": "tain why some people seem to require more and others less'. ",
+                  "suffix": " Says Joske, 'When we brought long and short sleepers into c",
+                  "paragraphKey": null
+                },
+                {
+                  "id": "89bb9fdf-dc2e-572f-a877-2e822c478590",
+                  "end": 4923,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Đoạn F — Nghiên cứu tài xế và micro-sleeps",
+                  "quote": "A study in Norway was undertaken on a number of bus drivers.",
+                  "start": 4863,
+                  "prefix": "ours, which seemed to preclude the short sleeper category.'F",
+                  "suffix": " They were hooked up to various computers which monitored th",
+                  "paragraphKey": null
+                }
+              ],
+              "correctAnswers": [
+                "option-9405004b-fcd5-4abe-afb1-4b829b24b69d"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "MULTIPLE_CHOICE",
+          "isCollapsed": false,
+          "answerSource": "PASSAGE",
+          "instructions": "Choose the correct letter, A-E. Write the correct letter in box 26 on your answer sheet.",
+          "endQuestionNo": 26,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [],
+          "wordLimitRule": "",
+          "startQuestionNo": 26,
+          "allowOptionReused": false
+        }
+      ],
+      "teacherAnnotations": []
+    },
+    {
+      "id": "passage-4aa6c355-fbea-47a5-ba46-347dd0f8de3a",
+      "title": "Changes in reading habits",
+      "content": "<p>READING PASSAGE 3<br/>Changes in reading habits</p><p>What are the implications of the way we read today?</p><p>Look around on your next plane trip. The iPad is the new pacifier for babies and toddlers. Younger school-aged children read stories on smartphones; older kids don’t read at all, but hunch over video games. Parents and other passengers read on tablets or skim a flotilla of email and news feeds. Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the expert adult.</p><p>As work in neurosciences indicates, the acquisition of literacy necessitated a new circuit in our species’ brain more than 6,000 years ago. That circuit evolved from a very simple mechanism for decoding basic information, like the number of goats in one’s herd, to the present, highly elaborated reading brain. My research depicts how the present reading brain enables the development of some of our most important intellectual and affective processes: internalized knowledge, analogical reasoning, and inference; perspective-taking and empathy; critical analysis and the generation of insight. Research surfacing in many parts of the world now cautions that each of these essential ‘deep reading’ processes may be under threat as we move into digital-based modes of reading.</p><p>This is not a simple, binary issue of print versus digital reading and technological innovation. As MIT scholar Sherry Turkle has written, we do not err as a society when we innovate but when we ignore what we disrupt or diminish while innovating. In this hinge moment between print and digital cultures, society needs to confront what is diminishing in the expert reading circuit, what our children and older students are not developing, and what we can do about it.</p><p>We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to develop. Further, it will adapt to that environment’s requirements — from different writing systems to the characteristics of whatever medium is used. If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit. As UCLA psychologist Patricia Greenfield writes, the result is that less attention and time will be allocated to slower, time-demanding deep reading processes.</p><p>Increasing reports from educators and from researchers in psychology and the humanities bear this out. English literature scholar and teacher Mark Edmundson describes how many college students actively avoid the classic literature of the 19th and 20th centuries in favour of something simpler as they no longer have the patience to read longer, denser, more difficult texts. We should be less concerned with students’ ‘cognitive impatience’, however, than by what may underlie it: the potential inability of large numbers of students to read with a level of critical analysis sufficient to comprehend the complexity of thought and argument found in more demanding texts.</p><p>Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students. In Stavanger, Norway, psychologist Anne Mangen and her colleagues studied how high school students comprehend the same material in different mediums. Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback. Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.</p><p>Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text. Many readers now use a pattern when reading in which they sample the first line and then word-spot through the rest of the text. When the reading brain skims like this, it reduces time allocated to deep reading processes. In other words, we don’t have time to grasp complexity, to understand another’s feelings, to perceive beauty, and to create thoughts of the reader’s own.</p><p>The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading. It is about how we all have begun to read on various mediums and how that changes not only what we read, but also the purposes for which we read. Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally. It affects our ability to navigate a constant bombardment of information. It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.</p><p>There’s an old rule in neuroscience that does not alter with age: use it or lose it. It is a very hopeful principle when applied to critical thought in the reading brain because it implies choice. The story of the changing reading brain is hardly finished. We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched. If we work to understand exactly what we will lose, alongside the extraordinary new capacities that the digital world has brought us, there is as much reason for excitement as caution.</p>",
+      "passageNo": 3,
+      "questionGroups": [
+        {
+          "id": "group-361ade1d-a79c-4e1a-9b26-e9e7fd6876dd",
+          "title": "Questions 27–30",
+          "questions": [
+            {
+              "id": "question-8d336b70-4727-46b5-a8fb-d7f59adcb940",
+              "number": 27,
+              "prompt": "What is the writer’s main point in the first paragraph?",
+              "options": [
+                {
+                  "id": "option-b66adca6-f356-4ec5-94d0-65574ff88570",
+                  "text": "Our use of technology is having a hidden effect on us.",
+                  "label": "A"
+                },
+                {
+                  "id": "option-614aa6fc-9b66-4899-9f21-04451f1c1f62",
+                  "text": "Technology can be used to help youngsters to read.",
+                  "label": "B"
+                },
+                {
+                  "id": "option-03e224d1-2639-4307-a35b-f748eaeacbeb",
+                  "text": "Travellers should be encouraged to use technology on planes.",
+                  "label": "C"
+                },
+                {
+                  "id": "option-af42bbeb-9ac1-46dd-ac44-8f255e1ff0aa",
+                  "text": "Playing games is a more popular use of technology than reading.",
+                  "label": "D"
+                }
+              ],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MULTIPLE_CHOICE",
+              "explanation": "A Định vị (đoạn 1): “Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit... is subtly, rapidly changing.” Giải thích: “invisible”, “unbeknown to most of us” = “hidden effect”. B, C, D chỉ là chi tiết minh họa hoặc không được nói đến.",
+              "passageSpan": {
+                "end": 674,
+                "quote": "Look around on your next plane trip. The iPad is the new pacifier for babies and toddlers. Younger school-aged children read stories on smartphones; older kids don’t read at all, but hunch over video games. Parents and other passengers read on tablets or skim a flotilla of email and news feeds. Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the expert adult.",
+                "start": 98
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-f832b106-0fe1-4294-94d8-8dd4e755551a",
+                  "end": 674,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Look around on your next plane trip. The iPad is the new pacifier for babies and toddlers. Younger school-aged children read stories on smartphones; older kids don’t read at all, but hunch over video games. Parents and other passengers read on tablets or skim a flotilla of email and news feeds. Unbeknown to most of us, an invisible, game-changing transformation links everyone in this picture: the neuronal circuit that underlies the brain’s ability to read is subtly, rapidly changing and this has implications for everyone from the pre-reading toddler to the expert adult.",
+                  "start": 98
+                }
+              ],
+              "correctAnswers": [
+                "option-b66adca6-f356-4ec5-94d0-65574ff88570"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-3edde60f-505b-4c84-a6fb-82f59e622855",
+              "number": 28,
+              "prompt": "What main point does Sherry Turkle make about innovation?",
+              "options": [
+                {
+                  "id": "option-ccd1c3aa-2038-400b-93ab-23fb46835833",
+                  "text": "Technological innovation has led to a reduction in print reading.",
+                  "label": "A"
+                },
+                {
+                  "id": "option-7b8023f4-8649-43a4-b981-d134ce449a42",
+                  "text": "We should pay attention to what might be lost when innovation occurs.",
+                  "label": "B"
+                },
+                {
+                  "id": "option-573ebff8-fb7a-4365-8b91-222f693419a0",
+                  "text": "We should encourage more young people to become involved in innovation.",
+                  "label": "C"
+                },
+                {
+                  "id": "option-247b2bb1-d57e-4925-ad4c-cf2b3e8f9568",
+                  "text": "There is a difference between developing products and developing ideas.",
+                  "label": "D"
+                }
+              ],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MULTIPLE_CHOICE",
+              "explanation": "B Định vị (đoạn 3): “we do not err as a society when we innovate but when we ignore what we disrupt or diminish while innovating.” Giải thích: “ignore what we disrupt or diminish” = “pay attention to what might be lost”. A sai vì bài nói rõ đây không phải vấn đề đơn giản giữa bản in và bản số.",
+              "passageSpan": {
+                "end": 1920,
+                "quote": "This is not a simple, binary issue of print versus digital reading and technological innovation. As MIT scholar Sherry Turkle has written, we do not err as a society when we innovate but when we ignore what we disrupt or diminish while innovating. In this hinge moment between print and digital cultures, society needs to confront what is diminishing in the expert reading circuit, what our children and older students are not developing, and what we can do about it.",
+                "start": 1453
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-329265a3-4e12-4568-ba28-bb2c6ed2c990",
+                  "end": 1920,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "This is not a simple, binary issue of print versus digital reading and technological innovation. As MIT scholar Sherry Turkle has written, we do not err as a society when we innovate but when we ignore what we disrupt or diminish while innovating. In this hinge moment between print and digital cultures, society needs to confront what is diminishing in the expert reading circuit, what our children and older students are not developing, and what we can do about it.",
+                  "start": 1453
+                }
+              ],
+              "correctAnswers": [
+                "option-7b8023f4-8649-43a4-b981-d134ce449a42"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-370622fd-69d1-47ec-ab46-bdb944ed74b0",
+              "number": 29,
+              "prompt": "What point is the writer making in the fourth paragraph?",
+              "options": [
+                {
+                  "id": "option-1e3f3772-d76f-47e9-b2d1-ab9a5fb7cd15",
+                  "text": "Humans have an inborn ability to read and write.",
+                  "label": "A"
+                },
+                {
+                  "id": "option-3830043b-3e3b-4a61-9809-bb11458664bc",
+                  "text": "Reading can be done using many different mediums.",
+                  "label": "B"
+                },
+                {
+                  "id": "option-3ed5dfc2-853e-4d68-acad-eee260d7ead8",
+                  "text": "Writing systems make unexpected demands on the brain.",
+                  "label": "C"
+                },
+                {
+                  "id": "option-67fbbd4e-a7d9-4df3-ad8d-dcca29b6c7e9",
+                  "text": "Some brain circuits adjust to whatever is required of them.",
+                  "label": "D"
+                }
+              ],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MULTIPLE_CHOICE",
+              "explanation": "D Định vị (đoạn 4): “the reading circuit is not given... through a genetic blueprint... it will adapt to that environment’s requirements.” Giải thích: “adapt to environment’s requirements” = “adjust to whatever is required”. A sai vì bài nói mạch đọc không có sẵn như thị giác hay ngôn ngữ. B quá chung chung, C không được nhắc (“unexpected demands”).",
+              "passageSpan": {
+                "end": 2579,
+                "quote": "We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to develop. Further, it will adapt to that environment’s requirements — from different writing systems to the characteristics of whatever medium is used. If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit. As UCLA psychologist Patricia Greenfield writes, the result is that less attention and time will be allocated to slower, time-demanding deep reading processes.",
+                "start": 1922
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-30a681be-0d18-4a36-aef0-c910d59651c8",
+                  "end": 2579,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "We know from research that the reading circuit is not given to human beings through a genetic blueprint like vision or language; it needs an environment to develop. Further, it will adapt to that environment’s requirements — from different writing systems to the characteristics of whatever medium is used. If the dominant medium advantages processes that are fast, multi-task oriented and well-suited for large volumes of information, like the current digital medium, so will the reading circuit. As UCLA psychologist Patricia Greenfield writes, the result is that less attention and time will be allocated to slower, time-demanding deep reading processes.",
+                  "start": 1922
+                }
+              ],
+              "correctAnswers": [
+                "option-67fbbd4e-a7d9-4df3-ad8d-dcca29b6c7e9"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-266aaf3a-f555-4dab-aa78-781ff8190bb4",
+              "number": 30,
+              "prompt": "According to Mark Edmundson, the attitude of college students",
+              "options": [
+                {
+                  "id": "option-92c225db-bc45-4a8c-b60c-b11c0a1156be",
+                  "text": "has changed the way he teaches.",
+                  "label": "A"
+                },
+                {
+                  "id": "option-03906769-bef1-4edd-9de0-81d3b309cf0c",
+                  "text": "has influenced what they select to read.",
+                  "label": "B"
+                },
+                {
+                  "id": "option-d5630283-7f24-4b55-a577-f531f31a22dd",
+                  "text": "does not worry him as much as it does others.",
+                  "label": "C"
+                },
+                {
+                  "id": "option-c2f479a4-d683-476d-9cef-d31dfd4db822",
+                  "text": "does not match the views of the general public.",
+                  "label": "D"
+                }
+              ],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "MULTIPLE_CHOICE",
+              "explanation": "B Định vị (đoạn 5): “many college students actively avoid the classic literature... in favour of something simpler as they no longer have the patience.” Giải thích: Thái độ thiếu kiên nhẫn của sinh viên ảnh hưởng đến việc họ chọn đọc gì. C là bẫy: người nói “less concerned with ‘cognitive impatience’” là tác giả, không phải Edmundson.",
+              "passageSpan": {
+                "end": 3251,
+                "quote": "Increasing reports from educators and from researchers in psychology and the humanities bear this out. English literature scholar and teacher Mark Edmundson describes how many college students actively avoid the classic literature of the 19th and 20th centuries in favour of something simpler as they no longer have the patience to read longer, denser, more difficult texts. We should be less concerned with students’ ‘cognitive impatience’, however, than by what may underlie it: the potential inability of large numbers of students to read with a level of critical analysis sufficient to comprehend the complexity of thought and argument found in more demanding texts.",
+                "start": 2581
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-489755e0-c17e-47d2-8252-a0723c757e6f",
+                  "end": 3251,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Increasing reports from educators and from researchers in psychology and the humanities bear this out. English literature scholar and teacher Mark Edmundson describes how many college students actively avoid the classic literature of the 19th and 20th centuries in favour of something simpler as they no longer have the patience to read longer, denser, more difficult texts. We should be less concerned with students’ ‘cognitive impatience’, however, than by what may underlie it: the potential inability of large numbers of students to read with a level of critical analysis sufficient to comprehend the complexity of thought and argument found in more demanding texts.",
+                  "start": 2581
+                }
+              ],
+              "correctAnswers": [
+                "option-03906769-bef1-4edd-9de0-81d3b309cf0c"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "MULTIPLE_CHOICE",
+          "isCollapsed": false,
+          "answerSource": "PASSAGE",
+          "instructions": "One Choice Choose the correct letter, A, B, C or D. Write the correct letter in boxes on your answer sheet.",
+          "endQuestionNo": 30,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [],
+          "wordLimitRule": "",
+          "startQuestionNo": 27,
+          "allowOptionReused": false
+        },
+        {
+          "id": "group-7ddeff63-7a8f-463b-b1d2-1d4b1bda4f86",
+          "title": "Questions 31–35",
+          "questions": [
+            {
+              "id": "question-fe0d1aff-2761-4587-8361-fae01f23cac4",
+              "number": 31,
+              "prompt": "There have been many studies on digital screen use, showing some _____ trends. Psychologist Anne Mangen gave high-school students a short story to read, half using digital and half using print mediums. Her team then used a question-and-answer technique to find out how [[2]] each group’s understanding of the plot was. The findings showed a clear pattern in the responses, with those who read screens finding the order of information [[3]] to recall.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "D – worrying Định vị (đoạn 6): “digital screen use may be causing a variety of troubling downstream effects.” Giải thích: “troubling” = “worrying”.",
+              "passageSpan": {
+                "end": 3962,
+                "quote": "Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students. In Stavanger, Norway, psychologist Anne Mangen and her colleagues studied how high school students comprehend the same material in different mediums. Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback. Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.",
+                "start": 3253
+              },
+              "teacherNote": "RÀ SOÁT TRƯỚC XUẤT BẢN — CÂU 31–35: Đáp án đã lưu theo Option bank: D, H, F, B, C (ID lựa chọn). Bản xem trước hiện dùng ô nhập văn bản nên gõ trực tiếp chữ cái bị chấm chưa đúng do so sánh với ID. Không đổi đáp án để né lỗi này; cần kiểm tra luồng làm bài/chấm điểm thực tế khi chuẩn bị xuất bản. Nguồn Passage 3 gốc câu 18–22, đã đổi thành 31–35.",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-832142f1-7a7b-497f-8d43-13bde8b30672",
+                  "end": 3962,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students. In Stavanger, Norway, psychologist Anne Mangen and her colleagues studied how high school students comprehend the same material in different mediums. Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback. Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.",
+                  "start": 3253
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-0e904de6-ce5c-43c8-ae10-cc9a227229d0"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-17f8009b-06b9-42bf-bace-d61e7c1997f6",
+              "number": 32,
+              "prompt": "There have been many studies on digital screen use, showing some [[1]] trends. Psychologist Anne Mangen gave high-school students a short story to read, half using digital and half using print mediums. Her team then used a question-and-answer technique to find out how _____ each group’s understanding of the plot was. The findings showed a clear pattern in the responses, with those who read screens finding the order of information [[3]] to recall.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "H – thorough Định vị (đoạn 6): “studied how high school students comprehend the same material”; “superior in their comprehension.” Giải thích: “find out how ___ each group’s understanding was” cần tính từ chỉ mức độ hiểu bài, nên chọn “thorough”.",
+              "passageSpan": {
+                "end": 3962,
+                "quote": "Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students. In Stavanger, Norway, psychologist Anne Mangen and her colleagues studied how high school students comprehend the same material in different mediums. Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback. Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.",
+                "start": 3253
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-ee4ba16c-4843-4cff-80ab-b524213492dd",
+                  "end": 3962,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students. In Stavanger, Norway, psychologist Anne Mangen and her colleagues studied how high school students comprehend the same material in different mediums. Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback. Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.",
+                  "start": 3253
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-1e15eb2d-8a65-42fe-9868-fbc46c783c70"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-7d0b2b71-2969-498b-9c21-0c765e2129a0",
+              "number": 33,
+              "prompt": "There have been many studies on digital screen use, showing some [[1]] trends. Psychologist Anne Mangen gave high-school students a short story to read, half using digital and half using print mediums. Her team then used a question-and-answer technique to find out how [[2]] each group’s understanding of the plot was. The findings showed a clear pattern in the responses, with those who read screens finding the order of information _____ to recall.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "F – hard Định vị (đoạn 6): “students who read on print were superior... particularly in their ability to sequence detail and reconstruct the plot in chronological order.” Giải thích: Nhóm đọc màn hình kém hơn ở việc sắp xếp thứ tự chi tiết, tức là thấy khó nhớ lại, nên chọn “hard”.",
+              "passageSpan": {
+                "end": 3962,
+                "quote": "Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students. In Stavanger, Norway, psychologist Anne Mangen and her colleagues studied how high school students comprehend the same material in different mediums. Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback. Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.",
+                "start": 3253
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-802bacd2-72d0-400b-88e1-92abe25f0a07",
+                  "end": 3962,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Multiple studies show that digital screen use may be causing a variety of troubling downstream effects on reading comprehension in older high school and college students. In Stavanger, Norway, psychologist Anne Mangen and her colleagues studied how high school students comprehend the same material in different mediums. Mangen’s group asked subjects questions about a short story whose plot had universal student appeal; half of the students read the story on a tablet, the other half in paperback. Results indicated that students who read on print were superior in their comprehension to screen-reading peers, particularly in their ability to sequence detail and reconstruct the plot in chronological order.",
+                  "start": 3253
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-ace326f3-f0db-4d0a-a6df-22b6783f6163"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-2baf1b51-f39e-4692-8c3f-96852b06ff79",
+              "number": 34,
+              "prompt": "Studies by Ziming Liu show that students are tending to read _____ words and phrases in a text to save time. This approach, she says, gives the reader a superficial understanding of the [[5]] content of material, leaving no time for thought.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "B – isolated Định vị (đoạn 7): “skimming, involving word-spotting”; “sample the first line and then word-spot through the rest.” Giải thích: Word-spotting là đọc rời rạc các từ, cụm từ, tức “isolated”. “Many” không hợp vì skimming là đọc ít đi để tiết kiệm thời gian.",
+              "passageSpan": {
+                "end": 4529,
+                "quote": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text. Many readers now use a pattern when reading in which they sample the first line and then word-spot through the rest of the text. When the reading brain skims like this, it reduces time allocated to deep reading processes. In other words, we don’t have time to grasp complexity, to understand another’s feelings, to perceive beauty, and to create thoughts of the reader’s own.",
+                "start": 3964
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-a46e6415-5edb-4a90-b35e-74fd992b8893",
+                  "end": 4529,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text. Many readers now use a pattern when reading in which they sample the first line and then word-spot through the rest of the text. When the reading brain skims like this, it reduces time allocated to deep reading processes. In other words, we don’t have time to grasp complexity, to understand another’s feelings, to perceive beauty, and to create thoughts of the reader’s own.",
+                  "start": 3964
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-5945e20d-3716-4a53-a9b9-922b0bc6aa88"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-345d4723-be47-4439-ac98-6a24876c0e1b",
+              "number": 35,
+              "prompt": "Studies by Ziming Liu show that students are tending to read [[4]] words and phrases in a text to save time. This approach, she says, gives the reader a superficial understanding of the _____ content of material, leaving no time for thought.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "SUMMARY_COMPLETION",
+              "explanation": "C – emotional Định vị (đoạn 7): “we don’t have time to grasp complexity, to understand another’s feelings, to perceive beauty.” Giải thích: “superficial understanding of the ___ content” ứng với việc không kịp hiểu cảm xúc của người khác, tức “emotional”. (Từ thừa: A fast, E many, G combined.)",
+              "passageSpan": {
+                "end": 4529,
+                "quote": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text. Many readers now use a pattern when reading in which they sample the first line and then word-spot through the rest of the text. When the reading brain skims like this, it reduces time allocated to deep reading processes. In other words, we don’t have time to grasp complexity, to understand another’s feelings, to perceive beauty, and to create thoughts of the reader’s own.",
+                "start": 3964
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-2a8e38af-b135-4388-8681-26562268e2e7",
+                  "end": 4529,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "Ziming Liu from San Jose State University has conducted a series of studies which indicate that the ‘new norm’ in reading is skimming, involving word-spotting and browsing through the text. Many readers now use a pattern when reading in which they sample the first line and then word-spot through the rest of the text. When the reading brain skims like this, it reduces time allocated to deep reading processes. In other words, we don’t have time to grasp complexity, to understand another’s feelings, to perceive beauty, and to create thoughts of the reader’s own.",
+                  "start": 3964
+                }
+              ],
+              "correctAnswers": [
+                "shared-option-ff39c9d1-94a6-4f68-8e78-39094547abaa"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "SUMMARY_COMPLETION",
+          "isCollapsed": false,
+          "answerSource": "OPTION_BANK",
+          "gapFillTitle": "Studies on digital screen use",
+          "instructions": "Complete the summary using the list of words, A–H, below. Write the correct letter, A–H, in boxes 31–35 on your answer sheet.",
+          "endQuestionNo": 35,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [
+            {
+              "id": "shared-option-d2510d7e-cc53-45c6-9125-cd0ad375b6e5",
+              "code": "A",
+              "text": "fast"
+            },
+            {
+              "id": "shared-option-5945e20d-3716-4a53-a9b9-922b0bc6aa88",
+              "code": "B",
+              "text": "isolated"
+            },
+            {
+              "id": "shared-option-ff39c9d1-94a6-4f68-8e78-39094547abaa",
+              "code": "C",
+              "text": "emotional"
+            },
+            {
+              "id": "shared-option-0e904de6-ce5c-43c8-ae10-cc9a227229d0",
+              "code": "D",
+              "text": "worrying"
+            },
+            {
+              "id": "shared-option-03ce825d-2ae6-426e-be64-8d8d1ce2fc97",
+              "code": "E",
+              "text": "many"
+            },
+            {
+              "id": "shared-option-ace326f3-f0db-4d0a-a6df-22b6783f6163",
+              "code": "F",
+              "text": "hard"
+            },
+            {
+              "id": "shared-option-e9a51709-a95b-4c40-b8d2-8717d8145049",
+              "code": "G",
+              "text": "combined"
+            },
+            {
+              "id": "shared-option-1e15eb2d-8a65-42fe-9868-fbc46c783c70",
+              "code": "H",
+              "text": "thorough"
+            }
+          ],
+          "wordLimitRule": "",
+          "gapFillTemplate": "There have been many studies on digital screen use, showing some [[1]] trends. Psychologist Anne Mangen gave high-school students a short story to read, half using digital and half using print mediums. Her team then used a question-and-answer technique to find out how [[2]] each group’s understanding of the plot was. The findings showed a clear pattern in the responses, with those who read screens finding the order of information [[3]] to recall.\n\nStudies by Ziming Liu show that students are tending to read [[4]] words and phrases in a text to save time. This approach, she says, gives the reader a superficial understanding of the [[5]] content of material, leaving no time for thought.",
+          "startQuestionNo": 31,
+          "allowOptionReused": false
+        },
+        {
+          "id": "group-69a7c52c-7334-4424-81d4-9c9e0a044040",
+          "title": "Questions 36–39",
+          "questions": [
+            {
+              "id": "question-6d403fc7-4983-4bce-827e-391b0a1030a3",
+              "number": 36,
+              "prompt": "The medium we use to read can affect our choice of reading content.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "YES_NO_NOT_GIVEN",
+              "explanation": "YES Định vị (đoạn 8): “how that changes not only what we read, but also the purposes for which we read.” Giải thích: “how we have begun to read on various mediums” ảnh hưởng đến “what we read” = “choice of reading content”.",
+              "passageSpan": {
+                "end": 5269,
+                "quote": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading. It is about how we all have begun to read on various mediums and how that changes not only what we read, but also the purposes for which we read. Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally. It affects our ability to navigate a constant bombardment of information. It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+                "start": 4531
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-a6a83d7d-46c2-4720-a5f0-64f152b1c621",
+                  "end": 5269,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading. It is about how we all have begun to read on various mediums and how that changes not only what we read, but also the purposes for which we read. Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally. It affects our ability to navigate a constant bombardment of information. It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+                  "start": 4531
+                }
+              ],
+              "correctAnswers": [
+                "YES"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-4b94fae6-fab1-4143-a761-394b060d2b24",
+              "number": 37,
+              "prompt": "Some age groups are more likely to lose their complex reading skills than others.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "YES_NO_NOT_GIVEN",
+              "explanation": "NO Định vị (đoạn 8): “Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally.” Giải thích: Tác giả nói mọi lứa tuổi bị ảnh hưởng như nhau, mâu thuẫn với “some age groups are more likely”.",
+              "passageSpan": {
+                "end": 5269,
+                "quote": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading. It is about how we all have begun to read on various mediums and how that changes not only what we read, but also the purposes for which we read. Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally. It affects our ability to navigate a constant bombardment of information. It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+                "start": 4531
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-af0724bd-b4c0-40cc-a897-7b37c22ca1fe",
+                  "end": 5269,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading. It is about how we all have begun to read on various mediums and how that changes not only what we read, but also the purposes for which we read. Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally. It affects our ability to navigate a constant bombardment of information. It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+                  "start": 4531
+                }
+              ],
+              "correctAnswers": [
+                "NO"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-2184e0c7-218b-4ba7-bd40-bfe7328f86f3",
+              "number": 38,
+              "prompt": "False information has become more widespread in today’s digital era.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "YES_NO_NOT_GIVEN",
+              "explanation": "NOT GIVEN Định vị (đoạn 8): “leaving us susceptible to false information and irrational ideas.” Giải thích: Tác giả chỉ nói chúng ta dễ bị tác động bởi thông tin sai, không nói thông tin sai đã lan rộng hơn trong thời đại số.",
+              "passageSpan": {
+                "end": 5269,
+                "quote": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading. It is about how we all have begun to read on various mediums and how that changes not only what we read, but also the purposes for which we read. Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally. It affects our ability to navigate a constant bombardment of information. It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+                "start": 4531
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-58a4bc4d-5551-4949-9b60-29f5214e15fb",
+                  "end": 5269,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "The possibility that critical analysis, empathy and other deep reading processes could become the unintended ‘collateral damage’ of our digital culture is not a straightforward binary issue about print versus digital reading. It is about how we all have begun to read on various mediums and how that changes not only what we read, but also the purposes for which we read. Nor is it only about the young. The subtle atrophy of critical analysis and empathy affects us all equally. It affects our ability to navigate a constant bombardment of information. It incentivizes a retreat to the most familiar stores of unchecked information, which require and receive no analysis, leaving us susceptible to false information and irrational ideas.",
+                  "start": 4531
+                }
+              ],
+              "correctAnswers": [
+                "NOT_GIVEN"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            },
+            {
+              "id": "question-0da44d26-f4f4-4a49-bef3-0a1cf91a9fca",
+              "number": 39,
+              "prompt": "We still have opportunities to rectify the problems that technology is presenting.",
+              "options": [],
+              "hasError": false,
+              "isComplete": true,
+              "typeFormat": "YES_NO_NOT_GIVEN",
+              "explanation": "YES Định vị (đoạn 9): “We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched.” Giải thích: “redress the changes” = “rectify the problems”; “before they become entrenched” = vẫn còn cơ hội.",
+              "passageSpan": {
+                "end": 5841,
+                "quote": "There’s an old rule in neuroscience that does not alter with age: use it or lose it. It is a very hopeful principle when applied to critical thought in the reading brain because it implies choice. The story of the changing reading brain is hardly finished. We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched. If we work to understand exactly what we will lose, alongside the extraordinary new capacities that the digital world has brought us, there is as much reason for excitement as caution.",
+                "start": 5271
+              },
+              "teacherNote": "",
+              "evidenceSpans": [
+                {
+                  "id": "evidence-b8381979-cd5a-45c4-a4c7-b98b0c8fa14b",
+                  "end": 5841,
+                  "mode": "DIRECT_QUOTE",
+                  "label": "Trích đoạn đáp án",
+                  "quote": "There’s an old rule in neuroscience that does not alter with age: use it or lose it. It is a very hopeful principle when applied to critical thought in the reading brain because it implies choice. The story of the changing reading brain is hardly finished. We possess both the science and the technology to identify and redress the changes in how we read before they become entrenched. If we work to understand exactly what we will lose, alongside the extraordinary new capacities that the digital world has brought us, there is as much reason for excitement as caution.",
+                  "start": 5271
+                }
+              ],
+              "correctAnswers": [
+                "YES"
+              ],
+              "reasoningSteps": [],
+              "acceptableAnswers": []
+            }
+          ],
+          "titleMode": "AUTO",
+          "typeFormat": "YES_NO_NOT_GIVEN",
+          "isCollapsed": false,
+          "answerSource": "PASSAGE",
+          "instructions": "Yes / No / Not Given Do the following statements agree with the claims of the writer in the Reading Passage? In boxes on your answer sheet, write: YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+          "endQuestionNo": 39,
+          "gapFillLayout": "PARAGRAPH",
+          "sharedOptions": [],
+          "wordLimitRule": "",
+          "startQuestionNo": 36,
+          "allowOptionReused": false
+        }
+      ],
+      "teacherAnnotations": []
+    }
+  ],
+  "coverImage": {
+    "altText": "",
+    "assetId": "63791e92-d6f0-4bec-965d-318efd13cbc7",
+    "fileUrl": "/admin/library/files/63791e92-d6f0-4bec-965d-318efd13cbc7/content",
+    "filename": "cam-16-test-3-reading-passage-1-roman-shipbuilding-and-navigation.jpg"
+  },
+  "createdFrom": "LOCAL_SMART_PARSER",
+  "authoringSkill": "READING",
+  "sectionsPreset": "FULL",
+  "aiImportMetadata": {
+    "provider": "OFFLINE_REGEX",
+    "sourceUrl": "https://docs.google.com/document/d/15hEoS9t4Dx_I_DeTTOwP5b2hVXrS4Evh7BhNl-W3lAA/edit",
+    "teacherInstructions": "GHI CHÚ RÀ SOÁT: Chỉ bản nháp, chưa xuất bản. Nguồn có 39 câu, không tự thêm câu 40. Passage 3 gốc 14–26 đã đổi thành 27–39. Câu 22 chọn D — Tom Grimstead theo danh sách đề và phần đính chính trong key. Câu 24–25 chọn D và E, thứ tự bất kỳ. Giữ đủ đề, lựa chọn, giới hạn từ, đáp án, giải thích và Evidence. Đề thiếu thông tin thời lượng riêng; 60 phút là mặc định Reading."
+  },
+  "expectedQuestions": 39
+}

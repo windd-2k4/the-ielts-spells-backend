@@ -10,8 +10,19 @@ import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -30,6 +41,8 @@ import java.util.Map;
 public class FileStorageService implements FileStorage {
     private final FileStorageProperties properties;
     private final RestClient httpClient;
+    private final S3Client r2Client;
+    private final S3Presigner r2Presigner;
 
     public FileStorageService(FileStorageProperties properties, RestClient.Builder restClientBuilder) {
         this.properties = properties;
@@ -42,6 +55,32 @@ public class FileStorageService implements FileStorage {
         this.httpClient = restClientBuilder
                 .requestFactory(factory)
                 .build();
+        if (hasR2Credentials(properties)) {
+            var credentials = StaticCredentialsProvider.create(AwsBasicCredentials.create(
+                    properties.getR2AccessKeyId(), properties.getR2SecretAccessKey()));
+            var endpoint = URI.create(properties.getR2Endpoint());
+            var region = Region.of(properties.getR2Region());
+            // R2 rejects the AWS Java SDK's default chunked upload encoding.
+            var s3Configuration = S3Configuration.builder()
+                    .pathStyleAccessEnabled(true)
+                    .chunkedEncodingEnabled(false)
+                    .build();
+            this.r2Client = S3Client.builder()
+                    .endpointOverride(endpoint)
+                    .region(region)
+                    .credentialsProvider(credentials)
+                    .serviceConfiguration(s3Configuration)
+                    .build();
+            this.r2Presigner = S3Presigner.builder()
+                    .endpointOverride(endpoint)
+                    .region(region)
+                    .credentialsProvider(credentials)
+                    .serviceConfiguration(s3Configuration)
+                    .build();
+        } else {
+            this.r2Client = null;
+            this.r2Presigner = null;
+        }
     }
 
     @Value("${app.supabase.url:}")
@@ -52,7 +91,7 @@ public class FileStorageService implements FileStorage {
 
     @Override
     public StoredFile store(String objectPath, MultipartFile file) {
-        return storeInBucket(properties.getSupabaseBucket(), objectPath, file);
+        return storeInBucket(defaultBucket(), objectPath, file);
     }
 
     @Override
@@ -62,7 +101,8 @@ public class FileStorageService implements FileStorage {
         return switch (provider) {
             case "LOCAL" -> storeLocal(objectPath, file);
             case "SUPABASE" -> storeSupabase(bucketName, objectPath, file);
-            default -> throw new BusinessRuleException("FILE_STORAGE_PROVIDER chỉ hỗ trợ LOCAL hoặc SUPABASE");
+            case "R2" -> storeR2(properties.getR2Bucket(), objectPath, file);
+            default -> throw new BusinessRuleException("FILE_STORAGE_PROVIDER chỉ hỗ trợ LOCAL, SUPABASE hoặc R2");
         };
     }
 
@@ -77,7 +117,8 @@ public class FileStorageService implements FileStorage {
         return switch (provider) {
             case "LOCAL" -> storeLocalBytes(objectPath, bytes);
             case "SUPABASE" -> storeSupabaseBytes(bucketName, objectPath, bytes, contentType);
-            default -> throw new BusinessRuleException("FILE_STORAGE_PROVIDER chỉ hỗ trợ LOCAL hoặc SUPABASE");
+            case "R2" -> storeR2Bytes(properties.getR2Bucket(), objectPath, bytes, contentType);
+            default -> throw new BusinessRuleException("FILE_STORAGE_PROVIDER chỉ hỗ trợ LOCAL, SUPABASE hoặc R2");
         };
     }
 
@@ -86,8 +127,22 @@ public class FileStorageService implements FileStorage {
     }
 
     public SignedFileUrl createSignedUrl(LearningResourceFile file, Duration lifetime) {
+        if ("R2".equalsIgnoreCase(file.getStorageProvider())) {
+            var presigner = requireR2Presigner();
+            var request = GetObjectRequest.builder()
+                    .bucket(effectiveBucket("R2", file.getBucketName()))
+                    .key(file.getObjectPath())
+                    .responseContentType(file.getMimeType())
+                    .build();
+            var presignRequest = GetObjectPresignRequest.builder()
+                    .signatureDuration(lifetime)
+                    .getObjectRequest(request)
+                    .build();
+            PresignedGetObjectRequest signed = presigner.presignGetObject(presignRequest);
+            return new SignedFileUrl(signed.url().toString(), OffsetDateTime.now().plus(lifetime));
+        }
         if (!"SUPABASE".equalsIgnoreCase(file.getStorageProvider())) {
-            throw new BusinessRuleException("Signed URL chỉ áp dụng cho tệp trên Supabase Storage");
+            throw new BusinessRuleException("Signed URL chỉ áp dụng cho tệp trên Supabase Storage hoặc R2");
         }
         var key = requireSupabaseKey();
         var response = httpClient.post()
@@ -108,7 +163,7 @@ public class FileStorageService implements FileStorage {
 
     @Override
     public InputStream openDefault(String objectPath) {
-        return openFromBucket(properties.getSupabaseBucket(), objectPath);
+        return openFromBucket(defaultBucket(), objectPath);
     }
 
     @Override
@@ -120,6 +175,7 @@ public class FileStorageService implements FileStorage {
         return switch (storageProvider.trim().toUpperCase(Locale.ROOT)) {
             case "LOCAL" -> openLocal(objectPath);
             case "SUPABASE" -> openSupabase(bucketName, objectPath);
+            case "R2" -> openR2(effectiveBucket("R2", bucketName), objectPath);
             default -> throw new BusinessRuleException("Không nhận diện được nơi lưu tệp");
         };
     }
@@ -140,10 +196,89 @@ public class FileStorageService implements FileStorage {
                 if (status >= 300 && status != 404) {
                     throw new BusinessRuleException("Không thể xóa tệp trên Supabase Storage");
                 }
+                return;
             }
-        } catch (IOException | RestClientException exception) {
+            if ("R2".equalsIgnoreCase(file.getStorageProvider())) {
+                requireR2Client().deleteObject(DeleteObjectRequest.builder()
+                        .bucket(effectiveBucket("R2", file.getBucketName()))
+                        .key(file.getObjectPath())
+                        .build());
+            }
+        } catch (IOException | RuntimeException exception) {
             throw new BusinessRuleException("Không thể xóa tệp lưu trữ: " + exception.getMessage());
         }
+    }
+
+    private StoredFile storeR2(String bucketName, String objectPath, MultipartFile file) {
+        try {
+            byte[] bytes = file.getBytes();
+            requireR2Client().putObject(PutObjectRequest.builder()
+                            .bucket(bucketName)
+                            .key(objectPath)
+                            .contentType(contentType(file))
+                            .build(),
+                    RequestBody.fromBytes(bytes));
+            return new StoredFile("R2", bucketName, objectPath);
+        } catch (IOException | RuntimeException exception) {
+            throw new BusinessRuleException("Không thể tải tệp lên Cloudflare R2: " + exception.getMessage());
+        }
+    }
+
+    private StoredFile storeR2Bytes(String bucketName, String objectPath, byte[] bytes, String contentType) {
+        try {
+            requireR2Client().putObject(PutObjectRequest.builder()
+                            .bucket(bucketName)
+                            .key(objectPath)
+                            .contentType(contentType == null || contentType.isBlank()
+                                    ? "application/octet-stream" : contentType)
+                            .build(),
+                    RequestBody.fromBytes(bytes));
+            return new StoredFile("R2", bucketName, objectPath);
+        } catch (RuntimeException exception) {
+            throw new BusinessRuleException("Không thể tải tệp lên Cloudflare R2: " + exception.getMessage());
+        }
+    }
+
+    private InputStream openR2(String bucketName, String objectPath) {
+        try {
+            return requireR2Client().getObject(GetObjectRequest.builder()
+                    .bucket(bucketName)
+                    .key(objectPath)
+                    .build());
+        } catch (RuntimeException exception) {
+            throw new BusinessRuleException("Không thể tải tệp từ Cloudflare R2: " + exception.getMessage());
+        }
+    }
+
+    private String defaultBucket() {
+        return "R2".equalsIgnoreCase(properties.getProvider())
+                ? properties.getR2Bucket() : properties.getSupabaseBucket();
+    }
+
+    private String effectiveBucket(String provider, String bucketName) {
+        return bucketName == null || bucketName.isBlank()
+                ? ("R2".equalsIgnoreCase(provider) ? properties.getR2Bucket() : properties.getSupabaseBucket())
+                : bucketName;
+    }
+
+    private static boolean hasR2Credentials(FileStorageProperties properties) {
+        return properties.getR2Endpoint() != null && !properties.getR2Endpoint().isBlank()
+                && properties.getR2AccessKeyId() != null && !properties.getR2AccessKeyId().isBlank()
+                && properties.getR2SecretAccessKey() != null && !properties.getR2SecretAccessKey().isBlank();
+    }
+
+    private S3Client requireR2Client() {
+        if (r2Client == null) {
+            throw new BusinessRuleException("Chưa cấu hình R2_ENDPOINT, R2_ACCESS_KEY_ID và R2_SECRET_ACCESS_KEY");
+        }
+        return r2Client;
+    }
+
+    private S3Presigner requireR2Presigner() {
+        if (r2Presigner == null) {
+            throw new BusinessRuleException("Chưa cấu hình R2_ENDPOINT, R2_ACCESS_KEY_ID và R2_SECRET_ACCESS_KEY");
+        }
+        return r2Presigner;
     }
 
     private StoredFile storeLocal(String objectPath, MultipartFile file) {

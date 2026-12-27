@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -39,9 +40,15 @@ public class TestBankApplicationService {
     private final TestDraftValidationService validationService;
     private final ReadingVersionMaterializer readingVersionMaterializer;
     private final ApplicationEventPublisher events;
+    private final TestCollectionCoverService collectionCovers;
 
     public PageResponse<TestBankSummaryResponse> list(String query, SkillType skill, String status,
                                                String testType, String format, int page, int size) {
+        return list(query, skill, status, testType, format, null, page, size);
+    }
+
+    public PageResponse<TestBankSummaryResponse> list(String query, SkillType skill, String status,
+                                               String testType, String format, String collection, int page, int size) {
         int safeSize = Math.min(Math.max(size, 1), 24);
         int safePage = Math.max(page, 0);
         var where = new StringBuilder(" where 1=1");
@@ -65,6 +72,10 @@ public class TestBankApplicationService {
         if (status != null && !status.isBlank()) {
             where.append(" and t.status = cast(? as public.publish_status)"); args.add(toDatabaseStatus(status));
         } else where.append(" and t.status <> 'ARCHIVED'");
+        if (collection != null && !collection.isBlank() && !"ALL".equalsIgnoreCase(collection)) {
+            where.append(" and ").append(TestCatalogCollectionSql.expression("t", "t")).append(" = ?");
+            args.add(collectionCovers.collection(collection));
+        }
         var total = jdbc.queryForObject("select count(*) from public.tests t" + where, Long.class, args.toArray());
         var dataArgs = new ArrayList<>(args); dataArgs.add(safeSize); dataArgs.add(safePage * safeSize);
         var content = jdbc.query(summarySelectSql() + where + " order by t.updated_at desc limit ? offset ?", this::mapSummary, dataArgs.toArray());
@@ -85,12 +96,13 @@ public class TestBankApplicationService {
         UUID id = UUID.randomUUID();
         jdbc.update("""
                 insert into public.tests(id, title, description, duration_minutes, status, created_by,
-                  primary_skill, test_type, version, tags, builder_content)
-                values (?, ?, ?, ?, 'DRAFT', ?, cast(? as public.skill_type), ?, ?, cast(? as jsonb), cast(? as jsonb))
+                  primary_skill, test_type, version, tags, builder_content, catalog_collection)
+                values (?, ?, ?, ?, 'DRAFT', ?, cast(? as public.skill_type), ?, ?, cast(? as jsonb), cast(? as jsonb), ?)
                 """, id, request.title().trim(), blank(request.description()), duration(request), actor,
                 request.skill().name(), allowed(request.testType(), TYPES), blankOr(request.version(), "v1.0"),
                 json(request.tags() == null ? List.of() : request.tags()),
-                json(request.builderContent() == null ? Map.of() : request.builderContent()));
+                json(request.builderContent() == null ? Map.of() : request.builderContent()),
+                collectionOrNull(request.collection()));
         return get(id);
     }
 
@@ -103,15 +115,45 @@ public class TestBankApplicationService {
         int updated = jdbc.update("""
                 update public.tests set title=?, description=?, duration_minutes=?,
                   primary_skill=cast(? as public.skill_type), test_type=?,
-                  tags=cast(? as jsonb), builder_content=cast(? as jsonb),
+                  tags=cast(? as jsonb), builder_content=cast(? as jsonb), catalog_collection=coalesce(?, catalog_collection),
                   draft_revision=draft_revision+1, updated_at=now()
                 where id=? and draft_revision=?
                 """, request.title().trim(), blank(request.description()), duration(request),
                 request.skill().name(), allowed(request.testType(), TYPES),
                 json(request.tags() == null ? List.of() : request.tags()),
-                json(request.builderContent() == null ? Map.of() : request.builderContent()), id, expectedRevision);
+                json(request.builderContent() == null ? Map.of() : request.builderContent()),
+                collectionOrNull(request.collection()), id, expectedRevision);
         if (updated == 0) throw staleDraft();
         return get(id);
+    }
+
+    @Transactional
+    public TestBankResponse setCollection(UUID id, String collection) {
+        get(id);
+        jdbc.update("update public.tests set catalog_collection=?, updated_at=now() where id=?",
+                collectionCovers.collection(collection), id);
+        return get(id);
+    }
+
+    @Transactional
+    public int moveTestsToCollection(String collection, List<UUID> testIds) {
+        String code = collectionCovers.collection(collection);
+        if (testIds == null || testIds.isEmpty() || testIds.size() > 100
+                || testIds.stream().anyMatch(java.util.Objects::isNull)
+                || testIds.stream().distinct().count() != testIds.size())
+            throw new BusinessRuleException("Chọn từ 1 đến 100 đề khác nhau");
+        String placeholders = String.join(",", Collections.nCopies(testIds.size(), "?"));
+        var parameters = new ArrayList<Object>();
+        parameters.add(code);
+        parameters.addAll(testIds);
+        int updated = jdbc.update("update public.tests set catalog_collection=?, updated_at=now() where id in ("
+                + placeholders + ")", parameters.toArray());
+        if (updated != testIds.size()) throw new ResourceNotFoundException("Một số đề đã chọn không còn tồn tại");
+        return updated;
+    }
+
+    private String collectionOrNull(String collection) {
+        return collection == null || collection.isBlank() ? null : collectionCovers.collection(collection);
     }
 
     @Transactional
@@ -206,8 +248,8 @@ public class TestBankApplicationService {
     }
 
     private String selectSql() {
-        return """
-                select t.*, coalesce(p.full_name, p.email, 'Không xác định') creator_name,
+        return "select t.*, " + TestCatalogCollectionSql.expression("t", "t") + " resolved_collection, " + """
+                  coalesce(p.full_name, p.email, 'Không xác định') creator_name,
                   published.id published_version_id, published.version_number published_version_number,
                   published.version_label published_version_label, published.published_at published_at_version,
                   coalesce(publisher.full_name, publisher.email, 'Không xác định') published_by,
@@ -222,8 +264,8 @@ public class TestBankApplicationService {
     }
 
     private String summarySelectSql() {
-        return """
-                select t.id, t.code, t.title, t.description, t.primary_skill, t.test_type,
+        return "select " + TestCatalogCollectionSql.expression("t", "t") + " resolved_collection, " + """
+                  t.id, t.code, t.title, t.description, t.primary_skill, t.test_type,
                   t.duration_minutes, t.version, t.status, t.tags::text tags, t.created_at,
                   t.updated_at, t.draft_revision,
                   coalesce(nullif(t.builder_content ->> 'sectionsPreset', ''),
@@ -294,7 +336,7 @@ public class TestBankApplicationService {
                 readMap(rs.getString("writing_task_image")), rs.getInt("course_count"),
                 rs.getString("creator_name"), rs.getObject("created_at", java.time.OffsetDateTime.class),
                 rs.getObject("updated_at", java.time.OffsetDateTime.class), rs.getInt("draft_revision"),
-                publishedVersion(rs));
+                publishedVersion(rs), rs.getString("resolved_collection"));
     }
 
     private TestBankResponse map(ResultSet rs, int ignored) throws SQLException {
@@ -312,7 +354,7 @@ public class TestBankApplicationService {
                 rs.getInt("course_count"), rs.getString("creator_name"),
                 rs.getObject("created_at", java.time.OffsetDateTime.class),
                 rs.getObject("updated_at", java.time.OffsetDateTime.class), builderContent,
-                rs.getInt("draft_revision"), publishedVersion(rs));
+                rs.getInt("draft_revision"), publishedVersion(rs), rs.getString("resolved_collection"));
     }
 
     private void validate(TestBankRequest request) {

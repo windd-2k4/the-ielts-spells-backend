@@ -49,6 +49,7 @@ public interface StudentProfileRepository extends JpaRepository<StudentProfile, 
                      p.email,
                      p.phone,
                      p.avatar_path,
+                     p.created_at as joined_at_time,
                      sp.current_band,
                      sp.target_band,
                      p.is_active as profile_active,
@@ -89,7 +90,8 @@ public interface StudentProfileRepository extends JpaRepository<StudentProfile, 
                    d.current_band as "currentBand", d.target_band as "targetBand", d.profile_active as "active",
                    d.lifecycle_status as "lifecycleStatus", d.current_course_id as "currentCourseId",
                    d.current_course_code as "currentCourseCode", d.current_course_name as "currentCourseName",
-                   d.enrollment_count as "enrollmentCount", d.joined_at as "joinedAt"
+                   d.enrollment_count as "enrollmentCount", d.joined_at as "joinedAt",
+                   d.joined_at_time as "joinedAtTime"
             from student_directory d
             where (cast(:active as boolean) is null or d.profile_active = :active)
               and (cast(:lifecycle as text) is null or d.lifecycle_status = :lifecycle)
@@ -98,7 +100,11 @@ public interface StudentProfileRepository extends JpaRepository<StudentProfile, 
                 or lower(coalesce(d.email, '')) like lower(concat('%', :query, '%'))
                 or lower(d.student_code) like lower(concat('%', :query, '%'))
                 or (:phoneQuery <> '' and regexp_replace(coalesce(d.phone, ''), '[^0-9+]', '', 'g') like concat('%', :phoneQuery, '%')))
-            order by lower(d.full_name), d.student_code
+            order by
+              case when :directorySort = 'JOINED_ASC' then d.joined_at_time end asc nulls last,
+              case when :directorySort = 'JOINED_DESC' then d.joined_at_time end desc nulls last,
+              case when :directorySort = 'NAME_ASC' then lower(d.full_name) end asc nulls last,
+              d.user_id
             """, countQuery = """
             with student_directory as (
               select sp.user_id, sp.student_code, p.full_name, p.email, p.phone, p.is_active as profile_active,
@@ -126,5 +132,6 @@ public interface StudentProfileRepository extends JpaRepository<StudentProfile, 
                                                       @Param("phoneQuery") String phoneQuery,
                                                       @Param("active") Boolean active,
                                                       @Param("lifecycle") String lifecycle,
+                                                      @Param("directorySort") String directorySort,
                                                       Pageable pageable);
 }

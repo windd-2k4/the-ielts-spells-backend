@@ -2,6 +2,7 @@ package com.theieltsspells.identity.application.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Instant;
 import java.util.UUID;
 
 public record StudentSearchResponse(
@@ -19,5 +20,6 @@ public record StudentSearchResponse(
         String currentCourseCode,
         String currentCourseName,
         long enrollmentCount,
-        LocalDate joinedAt
+        LocalDate joinedAt,
+        Instant joinedAtTime
 ) {}

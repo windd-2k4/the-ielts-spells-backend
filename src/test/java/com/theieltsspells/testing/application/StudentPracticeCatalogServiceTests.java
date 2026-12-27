@@ -10,11 +10,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class StudentPracticeCatalogServiceTests {
 
-    private final StudentPracticeCatalogService service = new StudentPracticeCatalogService(null, null);
+    private final StudentPracticeCatalogService service = new StudentPracticeCatalogService(null, null, null);
 
     @Test
     void detectsListeningAuthoringTypesUnderCatalogCategories() {
-        var catalog = new StudentPracticeCatalogService(null, new com.fasterxml.jackson.databind.ObjectMapper());
+        var catalog = new StudentPracticeCatalogService(null, new com.fasterxml.jackson.databind.ObjectMapper(), null);
         var content = Map.<String, Object>of("parts", List.of(Map.of("questionGroups", List.of(
                 Map.of("typeFormat", "NOTE_COMPLETION"), Map.of("typeFormat", "TABLE_COMPLETION"),
                 Map.of("typeFormat", "DIAGRAM_LABELING"), Map.of("typeFormat", "MATCHING_FEATURES")))));

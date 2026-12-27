@@ -109,6 +109,37 @@ class PersonalAiTransportTests {
         assertThat(body.path("timestamp").asText()).isNotBlank();
     }
 
+    @Test void acceptsHttpsOnlyFromExplicitImmediateProxyWithoutRewritingRequest() throws Exception {
+        var environment=new MockEnvironment().withProperty("AI_PERSONAL_TRUSTED_PROXY_ADDRESSES","172.18.0.1");
+        environment.setActiveProfiles("production");
+        var request=localRequest();request.setRemoteAddr("172.18.0.1");request.addHeader("X-Forwarded-Proto","https");
+        var response=new MockHttpServletResponse();var chain=new MockFilterChain();
+        filter(environment).doFilter(request,response,chain);
+        assertThat(chain.getRequest()).isSameAs(request);
+        assertThat(request.isSecure()).isFalse();
+        assertThat(response.getHeader("Cache-Control")).isEqualTo("no-store");
+    }
+
+    @Test void spoofedForwardedAddressCannotImpersonateConfiguredProxy() throws Exception {
+        var environment=new MockEnvironment().withProperty("AI_PERSONAL_TRUSTED_PROXY_ADDRESSES","172.18.0.1");
+        var request=localRequest();request.setRemoteAddr("192.0.2.5");
+        request.addHeader("X-Forwarded-For","172.18.0.1");request.addHeader("X-Forwarded-Proto","https");
+        assertBlocked(environment,request);
+    }
+
+    @Test void trustedProxyStillRejectsMissingHttpAndAmbiguousProtocols() throws Exception {
+        var environment=new MockEnvironment().withProperty("AI_PERSONAL_TRUSTED_PROXY_ADDRESSES","172.18.0.1");
+        for(String protocol:new String[]{"", "http", "https,http", "https, https"}) {
+            var request=localRequest();request.setRemoteAddr("172.18.0.1");
+            if(!protocol.isEmpty())request.addHeader("X-Forwarded-Proto",protocol);
+            request.addHeader("Forwarded","proto=https");
+            assertBlocked(environment,request);
+        }
+        var duplicate=localRequest();duplicate.setRemoteAddr("172.18.0.1");
+        duplicate.addHeader("X-Forwarded-Proto","https");duplicate.addHeader("X-Forwarded-Proto","https");
+        assertBlocked(environment,duplicate);
+    }
+
     private static MockHttpServletRequest localRequest() {
         return new MockHttpServletRequest("GET","/api/v1/student/ai/tutor/options");
     }

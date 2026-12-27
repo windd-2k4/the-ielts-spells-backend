@@ -22,6 +22,7 @@
         <spring-modulith.version>1.4.12</spring-modulith.version>
         <springdoc.version>2.8.9</springdoc.version>
         <testcontainers.version>1.21.4</testcontainers.version>
+        <aws-sdk.version>2.31.77</aws-sdk.version>
     </properties>
 
     <dependencyManagement>
@@ -37,6 +38,22 @@
     </dependencyManagement>
 
     <dependencies>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>${aws-sdk.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>ssm</artifactId>
+            <version>${aws-sdk.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>url-connection-client</artifactId>
+            <version>${aws-sdk.version}</version>
+            <scope>runtime</scope>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>

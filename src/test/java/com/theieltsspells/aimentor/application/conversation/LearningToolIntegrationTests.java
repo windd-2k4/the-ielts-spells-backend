@@ -31,6 +31,7 @@ class LearningToolIntegrationTests extends AdaptiveTutorIntegrationTests {
     @Autowired LearningToolRegistry registry;
     @Autowired LearningToolInvoker toolInvoker;
     @Autowired com.theieltsspells.testing.application.StudentReadingDeliveryService readingDelivery;
+    @Autowired com.theieltsspells.testing.application.PracticeBankAccessService practiceBankAccessService;
     @Autowired com.theieltsspells.testing.PlacementAttemptAccess placement;
     @Autowired StudentVocabularyApplicationService notebook;
     @Autowired VocabularyStudyService study;
@@ -285,6 +286,10 @@ class LearningToolIntegrationTests extends AdaptiveTutorIntegrationTests {
     }
     @Test void toolCreatedMicroPracticeUsesActualHumanSubmissionPipelineAndCannotBePlacementOrFullResume() throws Exception {
         var f=learned();practiceVersion=f.reading().version();var p=propose("QA_PRACTICE I want a practice");var result=confirm(p.action());assertThat(result.status()).isEqualTo("SUCCEEDED");
+        var accessCode=practiceBankAccessService.create(
+                new com.theieltsspells.testing.application.dto.PracticeBankAccessDtos.CreateCodeRequest(
+                        "Tutor integration", "INTERNAL", null, 1), a);
+        practiceBankAccessService.redeem(accessCode.code(), a);
         UUID id=result.resourceId();assertThatThrownBy(()->placement.requireOwned(id,a,practiceVersion,"READING")).isInstanceOf(com.theieltsspells.shared.application.ResourceNotFoundException.class);
         readingDelivery.resumeAttempt(id,a,"PRACTICE");readingDelivery.saveResponses(id,new com.theieltsspells.testing.application.dto.SaveReadingResponsesRequest(List.of(
                 new com.theieltsspells.testing.application.dto.SaveReadingResponseItem("q1",json.valueToTree(Map.of("value","TRUE")),1),new com.theieltsspells.testing.application.dto.SaveReadingResponseItem("q2",json.valueToTree(Map.of("value","FALSE")),1))),a);

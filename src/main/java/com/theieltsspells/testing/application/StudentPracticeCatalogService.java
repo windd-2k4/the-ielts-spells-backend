@@ -49,6 +49,7 @@ public class StudentPracticeCatalogService {
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
+    private final TestCollectionCoverService collectionCovers;
 
     public PageResponse<StudentPracticeCatalogItemResponse> list(
             UUID studentId,
@@ -60,6 +61,13 @@ public class StudentPracticeCatalogService {
             String progress,
             int page,
             int size
+    ) {
+        return list(studentId, skill, query, testType, format, questionTypes, progress, page, size, "ALL");
+    }
+
+    public PageResponse<StudentPracticeCatalogItemResponse> list(
+            UUID studentId, SkillType skill, String query, String testType, String format,
+            String questionTypes, String progress, int page, int size, String collection
     ) {
         if (skill == null || !IELTS_SKILLS.contains(skill)) {
             throw new BusinessRuleException("Vui lòng chọn một trong bốn kỹ năng IELTS");
@@ -77,6 +85,13 @@ public class StudentPracticeCatalogService {
                 """);
         var args = new ArrayList<Object>();
         args.add(skill.name());
+
+        String catalogCollection = TestCatalogCollectionSql.expression("test", "version");
+        if (collection != null && !collection.isBlank() && !"ALL".equalsIgnoreCase(collection)
+                && !"ALL_TESTS".equalsIgnoreCase(collection)) {
+            where.append(" and ").append(catalogCollection).append(" = ?");
+            args.add(collectionCovers.collection(collection));
+        }
 
         if (query != null && !query.isBlank()) {
             where.append(" and (lower(version.title) like ? or lower(test.code) like ? or lower(coalesce(version.description, '')) like ?)");

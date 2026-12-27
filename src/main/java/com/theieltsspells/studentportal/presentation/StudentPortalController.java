@@ -71,6 +71,14 @@ public class StudentPortalController {
     private final ProfileAvatarApplicationService avatarService;
     private final PublicApiUrlBuilder publicApiUrlBuilder;
 
+    @PostMapping("/visit")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
+    @Operation(summary = "Ghi nhận lần truy cập gần nhất của học viên hiện tại")
+    public ResponseEntity<Void> visit(@AuthenticationPrincipal Jwt jwt) {
+        service.recordVisit(studentId(jwt));
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/overview")
     @PreAuthorize("@permissionPolicy.has(authentication, 'identity.profile.self.read')")
     @Operation(summary = "Lấy dữ liệu tổng hợp thật cho góc học tập")

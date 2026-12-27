@@ -50,10 +50,20 @@ class AttemptAnnotationsIntegrationTests {
     @Autowired JdbcTemplate jdbc;
     @Autowired StudentAttemptAnnotationService service;
     @Autowired StudentReadingDeliveryService reading;
+    @Autowired PracticeBankAccessService practiceBankAccessService;
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
     UUID student, other;
-    @BeforeEach void seed() { student = person(); other = person(); }
+    @BeforeEach void seed() {
+        student = person();
+        other = person();
+        for (UUID account : List.of(student, other)) {
+            var code = practiceBankAccessService.create(
+                    new com.theieltsspells.testing.application.dto.PracticeBankAccessDtos.CreateCodeRequest(
+                            "Attempt integration", "INTERNAL", null, 1), account);
+            practiceBankAccessService.redeem(code.code(), account);
+        }
+    }
     UUID person() {
         UUID id = UUID.randomUUID();
         jdbc.update("insert into auth.users(id) values(?)", id);

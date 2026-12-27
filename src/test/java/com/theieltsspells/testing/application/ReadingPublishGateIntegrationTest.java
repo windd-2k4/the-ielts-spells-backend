@@ -86,6 +86,9 @@ class ReadingPublishGateIntegrationTest {
     private StudentReadingDeliveryService studentDeliveryService;
 
     @Autowired
+    private PracticeBankAccessService practiceBankAccessService;
+
+    @Autowired
     private TestAssignmentApplicationService assignmentService;
 
     @SpyBean
@@ -195,6 +198,40 @@ class ReadingPublishGateIntegrationTest {
     }
 
     @Test
+    void republishingDraftWithSameEvidenceIdCreatesDistinctVersionRows() {
+        UUID draftEvidenceId = UUID.randomUUID();
+        var builderContent = createValidReadingBuilderContent(1, 5);
+        @SuppressWarnings("unchecked")
+        var questions = (List<Map<String, Object>>) ((List<Map<String, Object>>) passages(builderContent)
+                .getFirst().get("questionGroups")).getFirst().get("questions");
+        questions.getFirst().put("evidenceSpans", List.of(Map.of(
+                "id", draftEvidenceId.toString(),
+                "start", 0,
+                "end", 4,
+                "quote", "This",
+                "mode", "DIRECT_QUOTE"
+        )));
+
+        var created = createSingleReading("Repeated evidence draft ID", builderContent);
+        var first = testBankService.changeStatus(
+                created.id(), "PUBLISHED", created.draftRevision(), actorId, true);
+        var revision = testBankService.createRevision(
+                created.id(), first.draftRevision(), actorId, true);
+        var second = testBankService.changeStatus(
+                created.id(), "PUBLISHED", revision.draftRevision(), actorId, true);
+
+        var evidenceIds = jdbc.queryForList("""
+                select evidence.id from public.test_version_question_evidence evidence
+                join public.test_versions version on version.id = evidence.test_version_id
+                where version.test_id = ? order by version.version_number
+                """, UUID.class, created.id());
+        assertEquals(2, evidenceIds.size());
+        assertNotEquals(evidenceIds.get(0), evidenceIds.get(1));
+        assertNotEquals(draftEvidenceId, evidenceIds.get(0));
+        assertNotEquals(draftEvidenceId, evidenceIds.get(1));
+    }
+
+    @Test
     void materializesStructuredSolutionsAndMultipleEvidenceForStudentDelivery() {
         UUID directEvidenceId = UUID.randomUUID();
         UUID noDirectEvidenceId = UUID.randomUUID();
@@ -260,6 +297,7 @@ class ReadingPublishGateIntegrationTest {
                 studentId, "solution-" + studentId + "@example.test", "Solution Student");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)",
                 studentId, "SS-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
         var attempt = studentDeliveryService.startOrResumeSelfPractice(versionId, studentId);
         var result = studentDeliveryService.submit(attempt.attemptId(), studentId);
         var question = result.questions().stream()
@@ -274,11 +312,12 @@ class ReadingPublishGateIntegrationTest {
         assertEquals("<p><strong>flexibility</strong> means adaptability.</p>", question.solution().vocabularyNotes());
         assertEquals("https://example.test/lessons/reading-flexibility", question.solution().relatedLessonUrl());
         assertEquals(2, question.evidenceSpans().size());
-        assertEquals(directEvidenceId, question.evidenceSpans().getFirst().id());
+        assertNotEquals(directEvidenceId, question.evidenceSpans().getFirst().id());
         assertEquals("DIRECT_QUOTE", question.evidenceSpans().getFirst().mode().name());
         assertEquals("Bằng chứng chính", question.evidenceSpan().label());
         assertEquals("DIRECT_QUOTE", question.evidenceSpan().mode().name());
-        assertEquals(noDirectEvidenceId, question.evidenceSpans().get(1).id());
+        assertNotEquals(noDirectEvidenceId, question.evidenceSpans().get(1).id());
+        assertNotEquals(question.evidenceSpans().getFirst().id(), question.evidenceSpans().get(1).id());
         assertNull(question.evidenceSpans().get(1).start());
         assertNull(question.evidenceSpans().get(1).end());
 
@@ -511,6 +550,7 @@ class ReadingPublishGateIntegrationTest {
                 studentId, "student-" + studentId + "@example.test", "Reading Student");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)",
                 studentId, "ST-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
 
         var v1Content = createValidReadingBuilderContent(1, 5);
         var created = createSingleReading("Pinned Reading v1", v1Content);
@@ -594,6 +634,7 @@ class ReadingPublishGateIntegrationTest {
                 studentId, "self-practice-" + studentId + "@example.test", "Self Practice Student");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)",
                 studentId, "SP-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
 
         var draftOnly = createSingleReading("Draft must stay hidden", createValidReadingBuilderContent(1, 5));
         var publishable = createSingleReading("Published self practice", createValidReadingBuilderContent(1, 5));
@@ -636,6 +677,7 @@ class ReadingPublishGateIntegrationTest {
                 studentId, "paused-practice-" + studentId + "@example.test", "Paused Practice Student");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)",
                 studentId, "PP-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
         var test = createSingleReading("Pausable self practice", createValidReadingBuilderContent(1, 5));
         var published = testBankService.changeStatus(test.id(), "PUBLISHED", test.draftRevision(), actorId, true);
         var attempt = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
@@ -691,6 +733,7 @@ class ReadingPublishGateIntegrationTest {
         UUID studentId = UUID.randomUUID();
         jdbc.update("insert into public.profiles (id, email, full_name) values (?, ?, ?)", studentId, studentId + "@example.test", "Review QA");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)", studentId, "REV-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
         var attempt = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
         assertEquals("full.mp3", attempt.sections().get(1).get("audioUrl"));
         assertFalse(attempt.sections().get(1).containsKey("reviewAudio"));
@@ -708,6 +751,7 @@ class ReadingPublishGateIntegrationTest {
         UUID studentId = UUID.randomUUID();
         jdbc.update("insert into public.profiles(id, email, full_name) values (?, ?, ?)", studentId, studentId + "@example.test", "Paused duration QA");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)", studentId, "PD-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
         var test = createSingleReading("Paused duration", createValidReadingBuilderContent(1, 3));
         var published = testBankService.changeStatus(test.id(), "PUBLISHED", test.draftRevision(), actorId, true);
         var attempt = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
@@ -723,6 +767,7 @@ class ReadingPublishGateIntegrationTest {
                 studentId, studentId + "@example.test", "Exam timer QA");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)",
                 studentId, "ET-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
         var test = createSingleReading("Exam timer", createValidReadingBuilderContent(1, 5));
         var published = testBankService.changeStatus(test.id(), "PUBLISHED", test.draftRevision(), actorId, true);
         var first = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
@@ -762,6 +807,7 @@ class ReadingPublishGateIntegrationTest {
         UUID studentId = UUID.randomUUID();
         jdbc.update("insert into public.profiles(id, email, full_name) values (?, ?, ?)", studentId, studentId + "@example.test", "Partial QA");
         jdbc.update("insert into public.student_profiles(user_id, student_code) values (?, ?)", studentId, "PA-" + studentId.toString().substring(0, 8));
+        grantPractice(studentId);
         var attempt = studentDeliveryService.startOrResumeSelfPractice(published.publishedVersion().id(), studentId);
         var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
         var answer = mapper.valueToTree(Map.of("values", List.of("option-D", "option-E", "option-F")));
@@ -772,6 +818,13 @@ class ReadingPublishGateIntegrationTest {
         assertEquals(1, result.incorrectCount());
         assertEquals(0, result.unansweredCount());
         assertEquals(4, result.questions().getFirst().evidenceSpans().getFirst().end());
+    }
+
+    private void grantPractice(UUID studentId) {
+        var code = practiceBankAccessService.create(
+                new com.theieltsspells.testing.application.dto.PracticeBankAccessDtos.CreateCodeRequest(
+                        "Reading integration", "INTERNAL", null, 1), actorId);
+        practiceBankAccessService.redeem(code.code(), studentId);
     }
 
     private TestBankResponse createSingleReading(String title, Map<String, Object> content) {

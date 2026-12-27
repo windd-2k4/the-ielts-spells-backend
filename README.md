@@ -399,6 +399,15 @@ Spring Boot tự đọc file `.env` ở thư mục gốc qua `application.yml`.
 | `PUBLIC_API_BASE_URL` | URL công khai tùy chọn của API dùng cho ảnh đại diện; gồm `/api/v1`. Nếu bỏ trống, backend trả đường dẫn tương đối ổn định. | `http://localhost:8080/api/v1` |
 | `CORS_ALLOWED_ORIGINS` | Origin frontend được phép gọi API | `http://localhost:3000,http://localhost:5174` |
 
+### Egress của Supabase trên trang quản trị
+
+Thẻ Egress gọi `GET /api/v1/admin/dashboard/egress` khi mở trang, làm mới tổng quan hoặc bấm thẻ. Chỉ admin được gọi. Khai báo hai biến ở backend rồi khởi động lại dịch vụ.
+
+- `SUPABASE_ORG_SLUG` lấy từ phần nằm giữa `/org/` và `/usage` trong địa chỉ trang Usage của tổ chức.
+- `SUPABASE_MANAGEMENT_TOKEN` là [token quản lý](https://supabase.com/dashboard/account/tokens) giới hạn ở tổ chức đó, có quyền đọc `billing_read`. Không dùng khóa dự án, không lưu token trên frontend hoặc trong Git.
+
+Backend chỉ đọc [kỳ và hạn mức](https://supabase.com/docs/reference/api/v2-get-organization-billing-subscription) cùng [lượng Egress đã dùng](https://supabase.com/docs/reference/api/v2-get-organization-usage-meter) của toàn tổ chức theo biến thể `uncached`. Hai API v2 đang ở giai đoạn Alpha. Thời gian hiển thị là lúc tải dữ liệu. Khi thiếu cấu hình (503) hoặc Supabase không trả dữ liệu hợp lệ (502), các chỉ số còn lại vẫn hoạt động.
+
 ### Supabase Auth
 
 | Biến | Ý nghĩa |
@@ -421,12 +430,17 @@ Supabase Dashboard > Authentication > Hooks. Endpoint xác thực
 
 | Biến | Ý nghĩa |
 | --- | --- |
-| `FILE_STORAGE_PROVIDER` | `LOCAL` hoặc provider Supabase được hỗ trợ |
+| `FILE_STORAGE_PROVIDER` | `LOCAL`, `SUPABASE` hoặc `R2`; file cũ vẫn được đọc theo `storage_provider` đã lưu |
 | `FILE_STORAGE_LOCAL_DIRECTORY` | Thư mục lưu file khi chạy local |
 | `FILE_STORAGE_MAX_UPLOAD_BYTES` | Giới hạn upload do ứng dụng kiểm tra |
 | `FILE_STORAGE_MAX_FILE_SIZE` | Giới hạn multipart cho một file |
 | `FILE_STORAGE_MAX_REQUEST_SIZE` | Giới hạn toàn request multipart |
 | `SUPABASE_STORAGE_BUCKET` | Bucket khi dùng Supabase Storage |
+| `R2_ENDPOINT`, `R2_REGION`, `R2_BUCKET_NAME` | Endpoint Cloudflare R2, vùng ký S3 (`auto`) và bucket |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Credential R2; chỉ đặt trong môi trường server nếu không dùng SSM |
+| `R2_SSM_REGION`, `R2_ACCESS_KEY_ID_PARAMETER`, `R2_SECRET_ACCESS_KEY_PARAMETER` | Khi chọn `R2` và credential chưa đặt, backend đọc hai `SecureString` qua IAM role. Role cần `ssm:GetParameter` đúng hai path và `kms:Decrypt` khi gọi qua SSM. Mặc định là `ap-southeast-1` và `/the-ielts-spells/prod/R2_ACCESS_KEY_ID`, `/the-ielts-spells/prod/R2_SECRET_ACCESS_KEY`. |
+
+Các file đang mang metadata `SUPABASE` tiếp tục được đọc từ Supabase; chỉ upload mới chuyển sang R2 sau khi đặt `FILE_STORAGE_PROVIDER=R2`. Trước khi bật trên production, áp dụng migration `V156__allow_r2_learning_resource_files.sql` bằng quy trình release hiện hành. Giữ bucket R2 private; backend trả signed URL ngắn hạn cho file R2.
 
 ### Lời mời nhân sự và email
 

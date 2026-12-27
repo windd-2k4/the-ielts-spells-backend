@@ -4,9 +4,14 @@ import com.theieltsspells.shared.persistence.enums.SkillType;
 import com.theieltsspells.shared.security.PermissionPolicy;
 import com.theieltsspells.shared.web.PageResponse;
 import com.theieltsspells.testing.application.TestBankApplicationService;
+import com.theieltsspells.testing.application.TestCollectionCoverService;
+import com.theieltsspells.testing.application.dto.TestCollectionCoverResponse;
+import com.theieltsspells.testing.application.dto.CreateTestCollectionRequest;
+import com.theieltsspells.testing.application.dto.MoveTestsToCollectionRequest;
 import com.theieltsspells.testing.application.dto.TestBankRequest;
 import com.theieltsspells.testing.application.dto.TestBankResponse;
 import com.theieltsspells.testing.application.dto.TestBankSummaryResponse;
+import com.theieltsspells.testing.application.dto.TestCollectionRequest;
 import com.theieltsspells.testing.application.dto.TestRevisionRequest;
 import com.theieltsspells.testing.application.dto.TestStatusRequest;
 import com.theieltsspells.testing.application.dto.TestValidationResponse;
@@ -19,11 +24,13 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import java.net.URI;
 import java.util.UUID;
 
@@ -34,6 +41,7 @@ import java.util.UUID;
 @SecurityRequirement(name = "bearerAuth")
 public class TestBankAdminController {
     private final TestBankApplicationService service;
+    private final TestCollectionCoverService collectionCovers;
     private final AiTestParserService aiParserService;
     private final PermissionPolicy permissionPolicy;
 
@@ -42,11 +50,35 @@ public class TestBankAdminController {
     public PageResponse<TestBankSummaryResponse> list(@RequestParam(required = false) String query,
             @RequestParam(required = false) SkillType skill,
             @RequestParam(required = false) String status, @RequestParam(required = false) String testType,
-            @RequestParam(required = false) String format, @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "24") int size) { return service.list(query, skill, status, testType, format, page, size); }
+            @RequestParam(required = false) String format, @RequestParam(required = false) String collection,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "24") int size) { return service.list(query, skill, status, testType, format, collection, page, size); }
     @GetMapping("/{id}")
     @PreAuthorize("@permissionPolicy.canViewTestBank(authentication)")
     public TestBankResponse get(@PathVariable UUID id) { return service.get(id); }
+    @PatchMapping("/{id}/collection")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'test.publish')")
+    public TestBankResponse setCollection(@PathVariable UUID id, @Valid @RequestBody TestCollectionRequest request) {
+        return service.setCollection(id, request.collection());
+    }
+    @PutMapping(value = "/collections/{collection}/cover", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("@permissionPolicy.has(authentication, 'test.publish')")
+    public TestCollectionCoverResponse uploadCollectionCover(@PathVariable String collection,
+            @RequestParam("file") MultipartFile file) {
+        return collectionCovers.upload(collection, file);
+    }
+    @PostMapping("/collections")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'test.publish')")
+    public ResponseEntity<TestCollectionCoverResponse> createCollection(@Valid @RequestBody CreateTestCollectionRequest request) {
+        var result = collectionCovers.create(request.name());
+        return ResponseEntity.created(URI.create("/api/v1/practice-collections/" + result.collection())).body(result);
+    }
+    @PatchMapping("/collections/{collection}/tests")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'test.publish')")
+    public java.util.Map<String, Integer> moveTestsToCollection(@PathVariable String collection,
+            @Valid @RequestBody MoveTestsToCollectionRequest request) {
+        return java.util.Map.of("updated", service.moveTestsToCollection(collection, request.testIds()));
+    }
     @PostMapping
     @PreAuthorize("@permissionPolicy.has(authentication, 'test.draft.create')")
     public ResponseEntity<TestBankResponse> create(@Valid @RequestBody TestBankRequest request,

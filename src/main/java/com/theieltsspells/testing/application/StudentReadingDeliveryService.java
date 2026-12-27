@@ -48,6 +48,7 @@ public class StudentReadingDeliveryService {
     private final AcademicMembershipService memberships;
     private final ReadingVersionMaterializer readingVersionMaterializer;
     private final ApplicationEventPublisher events;
+    private final PracticeBankAccessService practiceAccess;
     private final ReadingAutoGrader grader = new ReadingAutoGrader();
 
     public List<StudentReadingAssignmentResponse> listAssignments(UUID studentId, String skill) {
@@ -103,6 +104,7 @@ public class StudentReadingDeliveryService {
     }
 
     public List<StudentReadingCatalogItemResponse> listPublishedTests(UUID studentId) {
+        practiceAccess.requireAccess(studentId);
         return jdbc.query("""
                 select test.id test_id, version.id test_version_id, test.code, version.title,
                   version.description, version.test_type, version.duration_minutes,
@@ -196,6 +198,16 @@ public class StudentReadingDeliveryService {
     @Transactional
     public StudentReadingAttemptResponse startOrResumeSelfPractice(UUID testVersionId, UUID studentId,
                                                                    boolean restart) {
+        return startOrResumeSelfPractice(testVersionId, studentId, restart, null);
+    }
+
+    @Transactional
+    public StudentReadingAttemptResponse startOrResumeSelfPractice(UUID testVersionId, UUID studentId,
+                                                                   boolean restart, Integer durationMinutes) {
+        if (durationMinutes != null && (durationMinutes < 5 || durationMinutes > 120 || durationMinutes % 5 != 0)) {
+            throw new BusinessRuleException("Thời gian luyện tập phải từ 5 đến 120 phút, theo bước 5 phút");
+        }
+        practiceAccess.requireAccess(studentId);
         var versions = jdbc.query("""
                 select version.id test_version_id, version.title, version.description,
                   version.duration_minutes, version.primary_skill, version.builder_content::text builder_content
@@ -220,10 +232,13 @@ public class StudentReadingDeliveryService {
                   and attempt_origin = 'SELF_PRACTICE' and adaptive_recommendation_id is null and metadata->>'tutorProposalId' is null and status = 'IN_PROGRESS'
                 order by started_at desc limit 1
                 """, (rs, ignored) -> rs.getObject("id", UUID.class), testVersionId, studentId);
+        Integer previousDuration = null;
         if (!active.isEmpty()) {
             if (!restart) {
                 return attemptPayload(loadAttempt(active.getFirst(), studentId, false));
             }
+            previousDuration = jdbc.queryForObject("select (metadata->>'practiceDurationSeconds')::integer / 60 from public.test_attempts where id = ?",
+                    Integer.class, active.getFirst());
             finalizeAttempt(loadAttempt(active.getFirst(), studentId, true), "EXPIRED");
         }
 
@@ -232,16 +247,18 @@ public class StudentReadingDeliveryService {
                 where test_version_id = ? and student_id = ? and attempt_origin = 'SELF_PRACTICE' and adaptive_recommendation_id is null and metadata->>'tutorProposalId' is null
                 """, Integer.class, testVersionId, studentId);
         var now = now();
-        var expiresAt = now.plusMinutes(Math.max(1, version.durationMinutes()));
+        int selectedMinutes = durationMinutes != null ? durationMinutes
+                : previousDuration != null ? previousDuration : Math.max(1, version.durationMinutes());
+        var expiresAt = now.plusMinutes(selectedMinutes);
         short attemptNo = (short) Math.min(Short.MAX_VALUE, (used == null ? 0 : used) + 1);
         UUID attemptId = jdbc.queryForObject("""
                 insert into public.test_attempts(
                   test_assignment_id, test_version_id, student_id, attempt_no, status,
-                  started_at, expires_at, last_saved_at, attempt_origin, paused_remaining_seconds
-                ) values (null, ?, ?, ?, 'IN_PROGRESS', ?, ?, ?, 'SELF_PRACTICE', ?)
+                  started_at, expires_at, last_saved_at, attempt_origin, paused_remaining_seconds, metadata
+                ) values (null, ?, ?, ?, 'IN_PROGRESS', ?, ?, ?, 'SELF_PRACTICE', ?, cast(? as jsonb))
                 returning id
                 """, UUID.class, version.id(), studentId, attemptNo, now, expiresAt, now,
-                Math.max(1, version.durationMinutes()) * 60L);
+                selectedMinutes * 60L, json(Map.of("practiceDurationSeconds", selectedMinutes * 60)));
         return attemptPayload(loadAttempt(attemptId, studentId, false));
     }
 
@@ -906,11 +923,16 @@ public class StudentReadingDeliveryService {
     private List<ReadingAutoGrader.QuestionDefinition> definitions(UUID versionId) {
         var optionCodes = new LinkedHashMap<String, Map<String, String>>();
         jdbc.query("""
-                select q.question_key, o.option_key, o.option_code
+                select q.question_key, o.option_key,
+                  case when q.type_format = 'MULTIPLE_ANSWERS'
+                    then coalesce(nullif(o.option_code, ''), o.content)
+                    else o.option_code end option_code
                 from public.test_version_questions q
                 join public.test_version_question_options o on o.test_version_id = q.test_version_id
-                  and (o.question_id = q.id or (o.question_id is null and o.group_id = q.group_id))
-                where q.test_version_id = ? and o.option_code is not null
+                  and o.group_id = q.group_id
+                  and (q.type_format = 'MULTIPLE_ANSWERS' or o.question_id = q.id or o.question_id is null)
+                where q.test_version_id = ?
+                  and (q.type_format = 'MULTIPLE_ANSWERS' or o.option_code is not null)
                 """, rs -> {
             optionCodes.computeIfAbsent(rs.getString("question_key"), ignored -> new LinkedHashMap<>())
                     .put(rs.getString("option_key"), rs.getString("option_code"));
@@ -1094,6 +1116,9 @@ public class StudentReadingDeliveryService {
             throw new ResourceNotFoundException("Không tìm thấy lượt làm bài");
         }
         assertReadingAssignment(attempt);
+        if ("SELF_PRACTICE".equals(attempt.origin()) && "IN_PROGRESS".equals(attempt.status())) {
+            practiceAccess.requireAccess(studentId);
+        }
         if ("ASSIGNMENT".equals(attempt.origin()) && attempt.courseId() == null) {
             SystemTestAssignmentService.assertAccess(jdbc, attempt.assignmentId(), studentId);
         } else if ("ASSIGNMENT".equals(attempt.origin())
@@ -1146,7 +1171,7 @@ public class StudentReadingDeliveryService {
                   assignment.opens_at, assignment.closes_at,
                   coalesce(assignment.max_attempts, 32767) max_attempts,
                   case when assignment.audience='SYSTEM' then 'EXAM' else coalesce(assignment.mode::text, attempt.metadata->>'timerMode', 'PRACTICE') end mode,
-                  coalesce(assignment.duration_seconds, (attempt.metadata->>'adaptiveDurationSeconds')::integer, (attempt.metadata->>'listeningDurationSeconds')::integer) duration_seconds,
+                  coalesce(assignment.duration_seconds, (attempt.metadata->>'adaptiveDurationSeconds')::integer, (attempt.metadata->>'listeningDurationSeconds')::integer, (attempt.metadata->>'practiceDurationSeconds')::integer) duration_seconds,
                   coalesce(assignment.show_result_after_submit, true) show_result_after_submit,
                   assignment.archived_at,
                   version.title, version.description, version.duration_minutes, version.primary_skill

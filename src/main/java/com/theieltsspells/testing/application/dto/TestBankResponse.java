@@ -12,5 +12,16 @@ public record TestBankResponse(
         int totalQuestions, int durationMinutes, String version, String status,
         List<String> tags, int referencedCoursesCount, String createdBy,
         OffsetDateTime createdAt, OffsetDateTime updatedAt, Map<String, Object> builderContent,
-        int draftRevision, TestVersionResponse publishedVersion
-) {}
+        int draftRevision, TestVersionResponse publishedVersion, String collection
+) {
+    public TestBankResponse(UUID id, String code, String title, String description,
+                            SkillType skill, String testType, int sectionsCount,
+                            int totalQuestions, int durationMinutes, String version, String status,
+                            List<String> tags, int referencedCoursesCount, String createdBy,
+                            OffsetDateTime createdAt, OffsetDateTime updatedAt, Map<String, Object> builderContent,
+                            int draftRevision, TestVersionResponse publishedVersion) {
+        this(id, code, title, description, skill, testType, sectionsCount, totalQuestions,
+                durationMinutes, version, status, tags, referencedCoursesCount, createdBy,
+                createdAt, updatedAt, builderContent, draftRevision, publishedVersion, "FREE");
+    }
+}

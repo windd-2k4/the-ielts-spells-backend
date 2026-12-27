@@ -45,8 +45,9 @@ public class StudentWritingTestController {
     @PostMapping("/catalog/{testVersionId}/attempts")
     public StudentWritingAttemptResponse startSelfPractice(@PathVariable UUID testVersionId,
                                                            @RequestParam(defaultValue = "false") boolean restart,
+                                                           @RequestParam(required = false) Integer durationMinutes,
                                                            @AuthenticationPrincipal Jwt jwt) {
-        return service.startOrResumeSelfPractice(testVersionId, studentId(jwt), restart);
+        return service.startOrResumeSelfPractice(testVersionId, studentId(jwt), restart, durationMinutes);
     }
 
     @PostMapping("/assignments/{assignmentId}/attempts")

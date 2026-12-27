@@ -1,0 +1,1868 @@
+[
+  {
+    "id": "87e375b2-f917-4eeb-8fcb-c3633ce9b713",
+    "title": "Rivermead School: facilities open to the public",
+    "revision": 2,
+    "builderContent": {
+      "parts": [
+        {
+          "id": "listening-part-c494e7de-0592-4f17-8ee2-03a8a9970cdf",
+          "title": "Listening Part 2",
+          "partNo": 2,
+          "questionGroups": [
+            {
+              "id": "group-9639fde9-09fc-4ded-b36a-6a8b250ce6f1",
+              "title": "Questions 1–4",
+              "questions": [
+                {
+                  "id": "question-839ec234-67dc-4304-836d-c0a5264cfbbf",
+                  "number": 1,
+                  "prompt": "What is the main aim of the school's new theatre?",
+                  "options": [
+                    {
+                      "id": "option-4e0ffbcd-e94f-4045-a53b-cead61ae5b86",
+                      "text": "to gain an international reputation",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-a3cb8836-ba8a-4a4b-943a-663806948f3d",
+                      "text": "to give local people access to good performances",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-0e28c0df-5071-41d5-be53-9636c4d2a902",
+                      "text": "to provide support for talented amateur actors",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-a3cb8836-ba8a-4a4b-943a-663806948f3d"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-25030376-d557-491b-b49b-6c088882ac95",
+                  "number": 2,
+                  "prompt": "The first season's theatre programme will include",
+                  "options": [
+                    {
+                      "id": "option-3ec900cf-3b82-4105-a007-1cd2e35d0f49",
+                      "text": "plays by modern writers.",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-bf0f3a77-eb15-4c2b-886c-13022708f7dd",
+                      "text": "displays by Chinese acrobats.",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-e7fe49d1-4b86-4b24-87e5-ad395b2fe22a",
+                      "text": "concerts performed by schoolchildren.",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-3ec900cf-3b82-4105-a007-1cd2e35d0f49"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-4fed1f40-6b55-40df-828b-c16503d98dd2",
+                  "number": 3,
+                  "prompt": "Most of theatre's funding will come from",
+                  "options": [
+                    {
+                      "id": "option-556c63b6-058b-4669-987c-19c533ef8675",
+                      "text": "sponsors.",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-f48c848a-703a-4e69-adda-a8c65f7f14b5",
+                      "text": "government grants.",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-c1c2c45f-fb3f-4f17-984f-e6a466403d6c",
+                      "text": "ticket sales.",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-c1c2c45f-fb3f-4f17-984f-e6a466403d6c"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-4ee52ce0-3b89-46bf-b1ae-f4e1095339f0",
+                  "number": 4,
+                  "prompt": "Which facility at the school is open to the public on a limited basis only?",
+                  "options": [
+                    {
+                      "id": "option-497f39e0-cb00-4434-857b-c8596f3c68d0",
+                      "text": "the sports hall",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-00c09df9-e44c-4189-876c-772fa57a25a4",
+                      "text": "the museum",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-0e37a608-3d61-411d-a333-c85015165d97",
+                      "text": "the cafeteria",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-497f39e0-cb00-4434-857b-c8596f3c68d0"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "MULTIPLE_CHOICE",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Choose the correct letter, A, B, C or D.",
+              "endQuestionNo": 4,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "",
+              "startQuestionNo": 1,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": null,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            }
+          ],
+          "transcriptHtml": "",
+          "audioDurationSeconds": 0
+        }
+      ],
+      "format": "SECTION_2",
+      "audioMode": "PER_PART",
+      "createdFrom": "LOCAL_SMART_PARSER",
+      "authoringSkill": "LISTENING",
+      "sectionsPreset": "SECTION_2",
+      "aiImportMetadata": {
+        "provider": "OFFLINE_REGEX",
+        "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+      }
+    }
+  },
+  {
+    "id": "58a10817-7fbc-47f1-bb30-1c08bf0aaef9",
+    "title": "Bibliostack",
+    "revision": 2,
+    "builderContent": {
+      "parts": [
+        {
+          "id": "listening-part-f395bdda-52eb-4aef-b009-2d6e22b40a46",
+          "title": "Listening Part 2",
+          "partNo": 2,
+          "questionGroups": [
+            {
+              "id": "group-281d9305-6a9d-4776-b5a6-b09a30296a9c",
+              "title": "Questions 1–5",
+              "questions": [
+                {
+                  "id": "question-ffa2df4d-766d-4d2c-9b12-819760497b1e",
+                  "number": 1,
+                  "prompt": "Label the map: seating area",
+                  "options": [
+                    {
+                      "id": "option-89facbb4-77f1-4273-9a9e-9ce5835725fe",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-519a53ad-e087-4cc0-9ed8-9be557536789",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-383a488e-798d-4d23-93ec-52acf2a10ce3",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-c9ef5823-05ad-4ce7-ab6d-1c06db913662",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-74704d85-05d3-48ff-920f-839200aec006",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-93c494d7-a077-4e3b-be0d-11a97df80d20",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-9b1c57d8-4b52-4a5c-b488-fba7bef9495d",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-a0dc17c3-dac5-48ca-83c6-09463be549a8",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-383a488e-798d-4d23-93ec-52acf2a10ce3"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-fb9c9fed-7089-4aae-9197-412a26112667",
+                  "number": 2,
+                  "prompt": "Label the map: cushions",
+                  "options": [
+                    {
+                      "id": "option-03ed766f-7369-4058-8024-f1014344feaf",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-cdc4411c-24b3-493f-95e3-df3f6582e2d5",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-7f826fc1-0eb8-4668-b406-90c8f0bd9a72",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-91fcdf96-4963-4b29-a851-2495bf9251bb",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-01f6f358-5c7e-4d7b-9460-564182d380c4",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-3659163f-ac41-4555-9e10-70b2328e04a5",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-caab3e9c-0656-47e9-9846-c870db5d2372",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-9e6a623c-5f36-481d-9457-4c74dfd3e893",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-3659163f-ac41-4555-9e10-70b2328e04a5"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-5f1101de-18e0-4ea4-824c-3df90560aa5b",
+                  "number": 3,
+                  "prompt": "Label the map: computer bench",
+                  "options": [
+                    {
+                      "id": "option-71941519-e26a-4fbe-8d36-bc8594be929d",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-84bd566a-e745-4eda-9760-d03e09e12c54",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-3e45f5b0-d55b-496d-83ed-7728751fa404",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-2af3f277-5ef9-445f-969c-8fecb2b369d5",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-3cdfc43e-4e83-4427-ab99-1fe447f617ca",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-67d2b5d9-2dd6-4de1-95fa-266aba2b3846",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-ae9584f9-325e-4b9c-89a9-57964d631374",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-d3a227bc-62eb-4df9-8fec-95f627cc67f8",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-2af3f277-5ef9-445f-969c-8fecb2b369d5"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-c17aff60-06fa-4ba9-a3a8-09646daee661",
+                  "number": 4,
+                  "prompt": "Label the map: cafe bar",
+                  "options": [
+                    {
+                      "id": "option-e6bbbfef-b212-4a0e-975b-d509fb2a63b7",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-0744843d-d162-4530-bc23-1f8870db79c9",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-b5ba3bf4-420c-4d5c-80c1-c1798858d91a",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-0f9ddc5e-5d1d-419c-baf1-5b9527bdd716",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-26bf6935-e1ad-40df-9ae8-090fce418fe0",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-fd0c47d5-74a8-4cf1-8b70-c2c008eff1a5",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-d66e0784-8509-46e1-a6fe-766bacf5a087",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-5e7060a4-0c67-44bf-bf31-187f2c9678a1",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-e6bbbfef-b212-4a0e-975b-d509fb2a63b7"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-5b6d1391-e52c-48b1-8cb9-34b24bcc0b52",
+                  "number": 5,
+                  "prompt": "Label the map: newspapers",
+                  "options": [
+                    {
+                      "id": "option-bfb5d2ee-1a6d-4615-acb4-c08ab51c878f",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-0c7cb645-18a7-47f3-bcd8-7626bf638671",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-8e0e1c4b-dbff-46fe-b16e-898b44ea0e48",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-1968842b-8977-4cb4-824f-1fe921479429",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-f9abb4e5-fc43-4cc1-abb9-303ec726365b",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-a094783f-aecb-4c8b-a162-acc406721454",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-88ed15ad-1eb7-487a-8e98-d8d01b139975",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-eb9ef2b9-2236-4e7c-b0cd-05d4a11bc4a1",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-eb9ef2b9-2236-4e7c-b0cd-05d4a11bc4a1"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "DIAGRAM_LABELING",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Complete the task below using words from the passage.",
+              "endQuestionNo": 5,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "startQuestionNo": 1,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": null,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            }
+          ],
+          "transcriptHtml": "",
+          "audioDurationSeconds": 0
+        }
+      ],
+      "format": "SECTION_2",
+      "audioMode": "PER_PART",
+      "createdFrom": "LOCAL_SMART_PARSER",
+      "authoringSkill": "LISTENING",
+      "sectionsPreset": "SECTION_2",
+      "aiImportMetadata": {
+        "provider": "OFFLINE_REGEX",
+        "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+      }
+    }
+  },
+  {
+    "id": "60a89979-de58-4a15-8e7c-05497fdf3c25",
+    "title": "Summer Sports Camp: talk to job applicants",
+    "revision": 3,
+    "builderContent": {
+      "parts": [
+        {
+          "id": "listening-part-181a0788-711d-41bc-ab1f-04e0a71242c8",
+          "title": "Listening Part 2",
+          "partNo": 2,
+          "questionGroups": [
+            {
+              "id": "group-e17ef80e-9c3a-458e-9b70-073bf5308fe4",
+              "title": "Questions 1–6",
+              "questions": [
+                {
+                  "id": "question-550f6d73-4360-4abb-8c33-f319fc771fe4",
+                  "number": 1,
+                  "prompt": "The speaker is happy to answer questions during his talk about",
+                  "options": [
+                    {
+                      "id": "option-72f4eea4-cad8-4434-8f57-feeb3a0f66de",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-19b83a6d-e54b-4239-9d67-52f2bf9f2259",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-82c3c116-62ff-408b-a0ed-5714fc071c86",
+                      "text": "C",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-72f4eea4-cad8-4434-8f57-feeb3a0f66de"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-e8205c3b-cf27-497f-886a-0f647d3f14f3",
+                  "number": 2,
+                  "prompt": "Why do parents send children again and again?",
+                  "options": [
+                    {
+                      "id": "option-fb411d1d-a798-4ad1-b3f0-72adb1842df6",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-5180dba7-6f37-4245-b5a6-b8b426b018d0",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-869e2d8a-2cc6-4135-b6cb-0b7273898028",
+                      "text": "C",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-869e2d8a-2cc6-4135-b6cb-0b7273898028"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-c5c16f33-5b3d-4e6d-a7b3-44b0be63681c",
+                  "number": 3,
+                  "prompt": "One special thing about the camp is",
+                  "options": [
+                    {
+                      "id": "option-7bb58760-0c8d-40da-afd7-e0b026b36865",
+                      "text": "the number of international students",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-85d2e61e-2a77-4bd7-80fe-85dc7a92f63b",
+                      "text": "the preparation for professional sports",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-97cebb6c-0b97-4492-810c-fa653d93f7e2",
+                      "text": "the inclusion of non-sports activities",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-97cebb6c-0b97-4492-810c-fa653d93f7e2"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-e3c60d86-61ff-4b40-bd7b-6bc55fa4159c",
+                  "number": 4,
+                  "prompt": "This year the camp needs people who",
+                  "options": [
+                    {
+                      "id": "option-6c6094bd-8b31-423c-a505-59e5e38a146c",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-a9436873-c0b2-44de-80ed-d63e7e2c888b",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-8df91d46-e9d4-44f8-a847-8ec3886afdb6",
+                      "text": "C",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-8df91d46-e9d4-44f8-a847-8ec3886afdb6"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-cbaefc4e-3e48-478d-b000-79a2fe07e512",
+                  "number": 5,
+                  "prompt": "The new camera person should have",
+                  "options": [
+                    {
+                      "id": "option-48babd85-941c-46ed-aa96-46e599a73fe1",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-24d91696-2c24-41fc-a561-f735910da634",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-b92d4669-4e73-4dc1-ac73-3f311ca2930c",
+                      "text": "C",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-48babd85-941c-46ed-aa96-46e599a73fe1"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-824a9591-717b-44a7-accb-69b78a5cfcbf",
+                  "number": 6,
+                  "prompt": "Which statement about working conditions is correct?",
+                  "options": [
+                    {
+                      "id": "option-2c2695e8-299e-4a21-9434-f629a322aa38",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-321d0d76-a2a8-45e4-89a3-d23174584aab",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-4a524031-e262-49ea-894b-a54971370b0e",
+                      "text": "C",
+                      "label": "C"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_CHOICE",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-4a524031-e262-49ea-894b-a54971370b0e"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "MULTIPLE_CHOICE",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Choose the correct letter, A, B, C or D.",
+              "endQuestionNo": 6,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "",
+              "startQuestionNo": 1,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": null,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            },
+            {
+              "id": "group-d4a0e199-1b1e-4a91-8f66-18cd81cc943c",
+              "title": "Questions 7–8",
+              "questions": [
+                {
+                  "id": "question-f3cbf4e7-b7b6-460b-9fd8-c1754dfbf51c",
+                  "number": 7,
+                  "prompt": "Which TWO benefits are free?",
+                  "options": [
+                    {
+                      "id": "option-ec092c6a-330b-4c6a-a8c8-67f2e6c4e3a4",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-2fec8024-c0d3-46d0-9e77-d839188da093",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-c4c58850-a82d-4eac-9562-894c19c07271",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-95cf60ed-9b76-4fdd-a370-8085361158bd",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-2ba15840-bf29-4473-895f-24e94675ab47",
+                      "text": "E",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-2fec8024-c0d3-46d0-9e77-d839188da093",
+                    "option-c4c58850-a82d-4eac-9562-894c19c07271"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-d8addb21-534a-435c-9748-4335c92d74dd",
+                  "number": 8,
+                  "prompt": "Which TWO benefits are free?",
+                  "options": [
+                    {
+                      "id": "option-5c82358b-f6b1-44f8-9587-98a9ae6353ab",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-9b4cf6a4-cf62-45cd-b331-c50d6fb20b7f",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-8a89a0a5-696d-473a-9393-7dd9190d1b8d",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-4291f02c-49fb-495b-aacd-549904519880",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-f2a8e9b8-d4a3-4e19-bc9c-f2f52bc09a7c",
+                      "text": "E",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-9b4cf6a4-cf62-45cd-b331-c50d6fb20b7f",
+                    "option-8a89a0a5-696d-473a-9393-7dd9190d1b8d"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "MULTIPLE_ANSWERS",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Choose the correct letters.",
+              "endQuestionNo": 8,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "",
+              "startQuestionNo": 7,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": 2,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            },
+            {
+              "id": "group-ad9a30d8-bc23-4335-abde-c257c253c051",
+              "title": "Questions 9–10",
+              "questions": [
+                {
+                  "id": "question-a5162dfa-28ca-4836-b508-c8373cea263a",
+                  "number": 9,
+                  "prompt": "Which TWO things do applicants need?",
+                  "options": [
+                    {
+                      "id": "option-7eb524d3-77ba-4445-819d-7086edf9caaf",
+                      "text": "experience of working with children",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-a6c4ce05-1985-4827-b3ad-3f9413e744c3",
+                      "text": "an ability to make decisions on their own",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-7f2fe0eb-2934-4bae-a474-d9e69853fcb9",
+                      "text": "a friendly personality",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-3a17301c-a07a-4b09-822d-00f329ecf7ee",
+                      "text": "relevant qualifications",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-2bb09891-534a-4839-8572-86343a68c0ba",
+                      "text": "to be over a certain age",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-7f2fe0eb-2934-4bae-a474-d9e69853fcb9",
+                    "option-2bb09891-534a-4839-8572-86343a68c0ba"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-8359c8e4-b5da-4ed0-921c-aaa5f74fe784",
+                  "number": 10,
+                  "prompt": "Which TWO things do applicants need?",
+                  "options": [
+                    {
+                      "id": "option-13160202-67b5-4770-8171-7157424753e2",
+                      "text": "experience of working with children",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-c46fca28-15a1-46a6-806c-97a0741ab0d4",
+                      "text": "an ability to make decisions on their own",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-2d98d5c2-426f-47cf-ac4a-42a7ebbcbb38",
+                      "text": "a friendly personality",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-aa843c75-0427-4892-ae00-aafe564ae86f",
+                      "text": "relevant qualifications",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-71e3f13b-c247-4adc-926e-1926333df269",
+                      "text": "to be over a certain age",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-2d98d5c2-426f-47cf-ac4a-42a7ebbcbb38",
+                    "option-71e3f13b-c247-4adc-926e-1926333df269"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "MULTIPLE_ANSWERS",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Choose the correct letters.",
+              "endQuestionNo": 10,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "",
+              "startQuestionNo": 9,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": 2,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            }
+          ],
+          "transcriptHtml": "",
+          "audioDurationSeconds": 0
+        }
+      ],
+      "format": "SECTION_2",
+      "audioMode": "PER_PART",
+      "createdFrom": "LOCAL_SMART_PARSER",
+      "authoringSkill": "LISTENING",
+      "sectionsPreset": "SECTION_2",
+      "aiImportMetadata": {
+        "provider": "OFFLINE_REGEX",
+        "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+      }
+    }
+  },
+  {
+    "id": "debafe29-ce55-4f30-b795-51dd6381e045",
+    "title": "Information Day: Training courses for workers in the hospitality industry",
+    "revision": 4,
+    "builderContent": {
+      "parts": [
+        {
+          "id": "listening-part-9f037af5-61be-4abf-ba70-c2a9077ae8d4",
+          "title": "Listening Part 2",
+          "partNo": 2,
+          "questionGroups": [
+            {
+              "id": "group-bad67965-02a6-4eb7-8310-10a3a22d16e9",
+              "title": "Questions 1–5",
+              "questions": [
+                {
+                  "id": "question-b5e6ad13-efdb-4917-aa25-8fa2c5c9f430",
+                  "number": 1,
+                  "prompt": "Label the map: restaurant service",
+                  "options": [
+                    {
+                      "id": "option-49752312-4fcc-4489-85df-77dcd54d0d14",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-6e1e3e78-c6ad-4efd-be43-37ad56fd2bb6",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-81aa87d3-8f02-4516-b637-3592c2ecb6a3",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-271d80fd-7264-4f16-ac26-73f1074ff68b",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-3af82693-7a41-4259-b1f9-07994dc2be03",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-acb0c6ff-55da-4431-b376-2442d76e46a8",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-956b33a8-4a0d-4552-a410-5d6d79c77700",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-ac9f4d78-9779-4883-8974-dbae344d9b9e",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-81aa87d3-8f02-4516-b637-3592c2ecb6a3"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-05090125-2e02-4ae7-840f-4d7d686426c2",
+                  "number": 2,
+                  "prompt": "Label the map: kitchen hands",
+                  "options": [
+                    {
+                      "id": "option-47f1f1ae-9396-4a32-a387-b9110cee69e3",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-9dba5302-4c8f-4b0e-b809-2f6ed9971079",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-02f3f92e-3e5c-443a-b5cf-548f9d8eca4c",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-90eb63a0-75f9-4f4e-b397-47ba945fdf10",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-fef2a82b-e53f-4c18-b91b-7a771960aad8",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-353d8472-2550-4658-9322-ff85df7811da",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-fabb954b-b63b-40af-8a42-00982d4cc596",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-002132a2-47b0-45de-b959-a684a4f266ce",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-9dba5302-4c8f-4b0e-b809-2f6ed9971079"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-2dafb1c6-723e-44cf-a379-a9879a05a4ec",
+                  "number": 3,
+                  "prompt": "Label the map: porters cleaners dishwashers",
+                  "options": [
+                    {
+                      "id": "option-b01ecf13-b602-4ea0-82b4-4203d2006cb5",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-39f4aa6f-06ad-4bdb-a846-f8eb4779d47f",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-e8dae739-1860-4efa-bd99-673ea0f1c36b",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-86a724e6-498c-4da5-a4c8-c7a4766e3b4e",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-59b702c7-42b6-4081-adc1-9b87315a2b99",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-eb6fecb4-f232-422a-9627-8d1a9e7a21d2",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-7cc3b310-fbd6-4268-b52d-cd3314e7c4fa",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-729d1f11-7dcb-4279-8d9c-e4e08d06eb51",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-59b702c7-42b6-4081-adc1-9b87315a2b99"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-c6259a76-0986-4a89-831e-77cebc3443cb",
+                  "number": 4,
+                  "prompt": "Label the map: receptionists",
+                  "options": [
+                    {
+                      "id": "option-8780f6cd-2faa-4144-8715-9e823df13869",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-951a36c2-2044-45ec-9a6d-0465e5a9c819",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-9772b5a8-a977-4b98-bb3c-917f6ba5e8e3",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-86cb8ece-6a57-40df-b3fc-5202c1360171",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-14f865cd-264e-4689-88e6-4ebdd4791c6f",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-f025a131-27c0-4738-bb75-b4d44472e6ba",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-d754740b-65a2-43be-ac6c-8b7e9d6fcf47",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-73ebb0fb-f55d-4031-9202-0c7702542d73",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-f025a131-27c0-4738-bb75-b4d44472e6ba"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-ca3e3f43-4b5b-40c6-b978-eb8b33047544",
+                  "number": 5,
+                  "prompt": "Label the map: interview skills",
+                  "options": [
+                    {
+                      "id": "option-09795e6e-cc66-4393-a906-93f4cb31eb29",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-ff6fbcf6-1655-448c-a21c-355cb5009cf1",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-498289f1-aee2-4d44-80c6-f8337327f135",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-13b5f507-dc5e-4bd5-bb5d-41eabfde00a2",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-254bdc29-2aba-403c-8e6c-7d7ef0a3b664",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-e591ebc5-e5ac-4a9b-9d06-9dad270f97da",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-430b23fb-b241-46cd-916d-c90a97b0dc0c",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-a45c1e2a-8124-41ab-bee5-dd695abf3176",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I\nJ. J",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "J"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "DIAGRAM_LABELING",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Complete the task below using words from the passage.",
+              "endQuestionNo": 5,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "startQuestionNo": 1,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": null,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            }
+          ],
+          "transcriptHtml": "",
+          "audioDurationSeconds": 0
+        }
+      ],
+      "format": "SECTION_2",
+      "audioMode": "PER_PART",
+      "createdFrom": "LOCAL_SMART_PARSER",
+      "authoringSkill": "LISTENING",
+      "sectionsPreset": "SECTION_2",
+      "aiImportMetadata": {
+        "provider": "OFFLINE_REGEX",
+        "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+      }
+    }
+  },
+  {
+    "id": "bf118e00-5036-401f-a816-74f8b5cb810a",
+    "title": "Plan of Community Centre",
+    "revision": 3,
+    "builderContent": {
+      "parts": [
+        {
+          "id": "listening-part-7e7736b6-7802-49b4-8b23-eb49fcc58056",
+          "title": "Listening Part 2",
+          "partNo": 2,
+          "questionGroups": [
+            {
+              "id": "group-80e26ef7-1920-408a-9945-01814f1190fd",
+              "title": "Questions 1–2",
+              "questions": [
+                {
+                  "id": "question-ecdbe866-9365-4982-81d2-99aed4a1500f",
+                  "number": 1,
+                  "prompt": "Which TWO items will participants receive at check-in?",
+                  "options": [
+                    {
+                      "id": "option-cf8ab27e-313a-4bb0-805f-b5c103e63820",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-372c959d-5a56-48c4-8e6e-eed0d9bf7479",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-06d9cdfb-a258-4601-9b4f-6d57a18e329a",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-16cb6c13-fc8c-4b07-befb-86623edad48a",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-10e860b8-5f6a-49db-8811-d9db7a23f234",
+                      "text": "E",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-cf8ab27e-313a-4bb0-805f-b5c103e63820",
+                    "option-16cb6c13-fc8c-4b07-befb-86623edad48a"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-d64c2f5c-25b2-4db1-8c9e-02fe88e48ad4",
+                  "number": 2,
+                  "prompt": "Which TWO items will participants receive at check-in?",
+                  "options": [
+                    {
+                      "id": "option-af5431ba-3b4c-48e7-8bab-582ee9fafd27",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-f2acd18c-99f4-4ad9-9bf0-549ec67017f6",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-55cd1d58-121c-416d-bd7f-b03eb91d5a73",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-11470b81-dd4a-43d8-82c5-c65ac130d88f",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-3e5a3fa3-edf6-48a4-9558-1c8d7017969c",
+                      "text": "E",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-af5431ba-3b4c-48e7-8bab-582ee9fafd27",
+                    "option-11470b81-dd4a-43d8-82c5-c65ac130d88f"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "MULTIPLE_ANSWERS",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Choose the correct letters.",
+              "endQuestionNo": 2,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "",
+              "startQuestionNo": 1,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": 2,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            },
+            {
+              "id": "group-7b49b96e-b8e6-4e18-b7f8-09baf517531c",
+              "title": "Questions 3–4",
+              "questions": [
+                {
+                  "id": "question-6cfda337-baa4-4c56-aca5-447929679fea",
+                  "number": 3,
+                  "prompt": "Which TWO activities are hosted first afternoon/evening?",
+                  "options": [
+                    {
+                      "id": "option-0e3aed9f-7e55-4054-8124-285588f87f5f",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-bad548ab-8df8-4457-a22d-fa08b1ce33dc",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-e40b7292-1765-43d1-a003-08dbf53e71f7",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-834e6aa3-79ee-489e-b158-ba9301723efd",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-df6064a0-68ba-44ba-be1d-7882391f481a",
+                      "text": "E",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-e40b7292-1765-43d1-a003-08dbf53e71f7",
+                    "option-834e6aa3-79ee-489e-b158-ba9301723efd"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-fdd73526-a30e-4975-988a-15db66ef4534",
+                  "number": 4,
+                  "prompt": "Which TWO activities are hosted first afternoon/evening?",
+                  "options": [
+                    {
+                      "id": "option-39630430-c5cf-47ce-b93d-984b9010ed28",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-746d9460-8f12-4c84-8418-f06e85b5b38e",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-7766c93d-87f3-403c-be25-3359e012965e",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-88c43de8-f082-4dc3-96e9-c2577889d2b6",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-1698f6f2-fe6b-4575-a0e4-a91d42aac10f",
+                      "text": "E",
+                      "label": "E"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "MULTIPLE_ANSWERS",
+                  "explanation": "",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-7766c93d-87f3-403c-be25-3359e012965e",
+                    "option-88c43de8-f082-4dc3-96e9-c2577889d2b6"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "MULTIPLE_ANSWERS",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Choose the correct letters.",
+              "endQuestionNo": 4,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "",
+              "startQuestionNo": 3,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": 2,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            },
+            {
+              "id": "group-9c022253-865e-4606-af64-7d4a184294fa",
+              "title": "Questions 5–10",
+              "questions": [
+                {
+                  "id": "question-5c63c9c9-d01f-4141-94b5-ed2e18faccdf",
+                  "number": 5,
+                  "prompt": "Label the map: shower room",
+                  "options": [
+                    {
+                      "id": "option-9b76e3be-51c5-454d-b18f-e8354792b874",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-cf07578c-ced3-48f1-8c32-e8db6b075f50",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-770ba992-fe77-4349-8a0a-40b9b56426c7",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-782185ae-fe17-4b0e-bb7f-b9f798aae879",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-46158a11-7821-4856-8e02-dd9029bca6ea",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-879e645c-eedf-44af-aad1-f60bdab91373",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-5e4290bd-1408-4c4f-a295-cbc00b34df50",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-693ba3d7-ec7f-46cf-8a7e-f8d9e2ec7418",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-770ba992-fe77-4349-8a0a-40b9b56426c7"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-4560354b-5e2d-4682-b863-20c2e58beda9",
+                  "number": 6,
+                  "prompt": "Label the map: bunkroom",
+                  "options": [
+                    {
+                      "id": "option-1561835a-a140-46f1-9249-98f93015aca0",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-ec01eb6b-354f-4c2a-a556-4421208058cb",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-d8625e75-0b20-4d08-b09b-9e2573ef91fe",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-fe7ecbc4-2443-42e8-889b-67609a3e6f22",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-680619d9-f138-4600-aff4-26943c7b8c1a",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-2d4cc9f8-2da0-42b3-b558-ac732d1488cf",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-71eb0967-d7a4-4796-a5b7-e2f4672e85dc",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-e645c5f5-00a4-4511-bb8f-23edcf984114",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-680619d9-f138-4600-aff4-26943c7b8c1a"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-29fede38-a8b4-47f3-b04a-1efbc3e98c92",
+                  "number": 7,
+                  "prompt": "Label the map: games room",
+                  "options": [
+                    {
+                      "id": "option-0cf4a042-10b2-417e-9505-7a1530fe43aa",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-b39a4677-67d6-4379-b06d-5fc7a7ed66bd",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-3ea4da63-1b0d-4add-99fb-d9ba16bcd5fa",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-449deaaf-7308-4663-872b-e5a787655cec",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-b5ccbe63-59c2-42b4-a935-a6fa627b016a",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-15336690-58fd-4463-9228-05f9f4f80153",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-5742b4bd-6e33-4efd-82e7-da3a50d2049f",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-a4dd24e5-1ad1-4427-bbd3-80844c433166",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "I"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-cde99c76-964a-4fd3-a15a-ff9126614e1f",
+                  "number": 8,
+                  "prompt": "Label the map: reception",
+                  "options": [
+                    {
+                      "id": "option-fb8ece7f-31ee-458a-8914-9ad905d4f35b",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-261982c7-aefe-44ce-bae2-d50c7d640c72",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-9dc53559-a784-40f1-9ff8-fe3f9f3d4f52",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-cb817cd4-628e-48c2-bb4c-9c4f26f290b4",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-7bba3616-d9c8-450d-b133-3601b0647d72",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-e80ddf73-5a1c-4eb1-8ee9-673ed582c3dc",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-649157fa-f1f2-457b-94bf-e5b1328ced96",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-fcc5a084-dcf4-447b-b8b7-f1f7ea793526",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-e80ddf73-5a1c-4eb1-8ee9-673ed582c3dc"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-d4796844-4398-4bb7-9655-ea3f614a4121",
+                  "number": 9,
+                  "prompt": "Label the map: medical centre",
+                  "options": [
+                    {
+                      "id": "option-0435afbb-dab6-43a7-9803-626f86d3941f",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-7972b3e1-9d44-48cb-bc50-76a08b5072b4",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-868c82ca-fe11-4fcc-a93c-47ec1d53da99",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-7a0f3e7a-4498-4203-900e-ccbdfc9fab5f",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-454f2b47-3224-4bd1-924c-8cad8ee5228b",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-b82dbcda-45ea-46e0-9426-fa1fd8554a05",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-7a1abee1-fcdb-4fa8-88ec-d95cd8034fce",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-90f5b93b-8ca5-47b8-9e0a-da03e08909b4",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-7a0f3e7a-4498-4203-900e-ccbdfc9fab5f"
+                  ],
+                  "acceptableAnswers": []
+                },
+                {
+                  "id": "question-5593b0a1-35f1-4b59-af37-40c8d8b23d1a",
+                  "number": 10,
+                  "prompt": "Label the map: store",
+                  "options": [
+                    {
+                      "id": "option-cae90e40-31c6-4aa6-a2db-a441ccaee1f5",
+                      "text": "A",
+                      "label": "A"
+                    },
+                    {
+                      "id": "option-4f4cb979-85f3-4f51-a5a5-fb3db973d9e4",
+                      "text": "B",
+                      "label": "B"
+                    },
+                    {
+                      "id": "option-fcdd88b7-2875-432a-b827-0c8c69378367",
+                      "text": "C",
+                      "label": "C"
+                    },
+                    {
+                      "id": "option-0967677c-b084-4ed9-8728-f89db2112d9e",
+                      "text": "D",
+                      "label": "D"
+                    },
+                    {
+                      "id": "option-2a2c0a25-aa74-4748-bbc4-98f5e90cb1d0",
+                      "text": "E",
+                      "label": "E"
+                    },
+                    {
+                      "id": "option-34197fc0-bc8a-491e-8808-0688042fd1af",
+                      "text": "F",
+                      "label": "F"
+                    },
+                    {
+                      "id": "option-f761d6c8-8e31-4d1f-9211-9b2e9d933e39",
+                      "text": "G",
+                      "label": "G"
+                    },
+                    {
+                      "id": "option-f6eadb13-1534-4acd-b0c4-3e2b462f94f9",
+                      "text": "H",
+                      "label": "H"
+                    }
+                  ],
+                  "hasError": false,
+                  "isComplete": true,
+                  "typeFormat": "DIAGRAM_LABELING",
+                  "explanation": "I. I",
+                  "teacherNote": "",
+                  "correctAnswers": [
+                    "option-4f4cb979-85f3-4f51-a5a5-fb3db973d9e4"
+                  ],
+                  "acceptableAnswers": []
+                }
+              ],
+              "titleMode": "AUTO",
+              "typeFormat": "DIAGRAM_LABELING",
+              "isCollapsed": false,
+              "answerSource": "PASSAGE",
+              "instructions": "Complete the task below using words from the passage.",
+              "endQuestionNo": 10,
+              "gapFillLayout": "PARAGRAPH",
+              "sharedOptions": [],
+              "wordLimitRule": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "startQuestionNo": 5,
+              "allowOptionReused": false,
+              "questionTimestamps": {},
+              "requiredAnswerCount": null,
+              "questionEvidenceQuotes": {},
+              "questionReviewTimestamps": {}
+            }
+          ],
+          "transcriptHtml": "",
+          "audioDurationSeconds": 0
+        }
+      ],
+      "format": "SECTION_2",
+      "audioMode": "PER_PART",
+      "createdFrom": "LOCAL_SMART_PARSER",
+      "authoringSkill": "LISTENING",
+      "sectionsPreset": "SECTION_2",
+      "aiImportMetadata": {
+        "provider": "OFFLINE_REGEX",
+        "teacherInstructions": "Đáp án nằm ở cuối tài liệu."
+      }
+    }
+  }
+]

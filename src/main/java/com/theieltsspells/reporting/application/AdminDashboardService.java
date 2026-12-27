@@ -38,7 +38,7 @@ public class AdminDashboardService {
         var kpis = computeExecutiveKpis(rangeDays, courseId, !"all".equalsIgnoreCase(timeRange));
 
         // 3. Action Items (Ranked by priority: HIGH -> MEDIUM -> LOW)
-        var actionItems = computeActionItems(courseId);
+        var actionItems = computeActionItems(courseId, (long) kpis.pendingGradingCount().value());
 
         // 4. Learning Trend Points for interactive Line Chart
         var trend = computeLearningTrend(rangeDays, courseId);
@@ -145,22 +145,28 @@ public class AdminDashboardService {
     }
 
     private ExecutiveKpis computeExecutiveKpis(int rangeDays, UUID courseId, boolean comparePrevious) {
-        double activeStudentsCount = count("""
-                select count(distinct student_id)
-                from public.enrollments
-                where status = 'ACTIVE'
-                  and (cast(? as uuid) is null or course_id = cast(? as uuid))
-                """, courseId, courseId);
-        Double previousActiveStudents = null;
-        Double activeChangePercent = null;
+        // System-wide rolling window, independent of chart range and enrollment.
+        long activeStudentsCount = count("""
+                with activity(student_id, occurred_at) as (
+                  select student_id, last_seen_at from public.student_portal_visits
+                  union all select student_id, last_seen_at from public.student_presence
+                  union all select student_id, created_at from public.student_mobile_activities
+                  union all select student_id, greatest(started_at, last_saved_at, submitted_at) from public.test_attempts
+                  union all select student_id, submitted_at from public.submissions
+                  union all select student_id, reviewed_at from public.student_vocabulary_reviews
+                  union all select student_id, created_at from public.student_vocabulary
+                  union all select user_id, redeemed_at from public.practice_bank_access_grants
+                  union all select owner_id, created_at from public.ai_generations
+                )
+                select count(distinct activity.student_id)
+                from activity
+                join public.student_profiles student on student.user_id = activity.student_id
+                join public.profiles profile on profile.id = student.user_id and profile.is_active
+                where occurred_at > now() - interval '168 hours' and occurred_at <= now()
+                """);
         KpiMetric activeStudents = new KpiMetric(
-                activeStudentsCount,
-                String.format("%.0f", activeStudentsCount),
-                previousActiveStudents,
-                activeChangePercent,
-                changeType(activeChangePercent),
-                "Số học viên có lượt ghi danh đang hoạt động",
-                "/students?tab=students"
+                activeStudentsCount, Long.toString(activeStudentsCount), null, null, "STABLE",
+                "Có hoạt động trong 7 ngày qua trên toàn hệ thống", "/students?tab=students"
         );
 
         double pendingLeadsCount = count("""
@@ -217,31 +223,35 @@ public class AdminDashboardService {
                 courseId == null ? "/courses" : "/courses/" + courseId + "?tab=attendance"
         );
 
-        double pendingWriting = count("""
-                select count(*)
-                from public.writing_evaluations evaluation
-                left join public.test_attempt_responses response on response.id = evaluation.test_attempt_response_id
-                left join public.test_attempts attempt on attempt.id = response.attempt_id
+        // Mirror the marking queues, counting a submitted test once even with both Writing tasks pending.
+        long totalPendingGrading = count("""
+                with pending as (
+                  select response.attempt_id
+                  from public.writing_evaluations evaluation
+                  join public.test_attempt_responses response on response.id = evaluation.test_attempt_response_id
+                  where evaluation.teacher_status = 'AVAILABLE'
+                  union
+                  select attempt_id from public.speaking_evaluations
+                  where question_key = '__ATTEMPT__' and teacher_status = 'AVAILABLE'
+                )
+                select count(*) from pending
+                join public.test_attempts attempt on attempt.id = pending.attempt_id
                 left join public.test_assignments assignment on assignment.id = attempt.test_assignment_id
-                where evaluation.status in ('AI_COMPLETED', 'QUEUED', 'PROCESSING')
+                where attempt.status in ('SUBMITTED', 'GRADED')
                   and (cast(? as uuid) is null or assignment.course_id = cast(? as uuid))
+                  and (attempt.attempt_origin = 'SELF_PRACTICE' or not exists (
+                    select 1 from public.test_attempts newer
+                    where newer.test_assignment_id = attempt.test_assignment_id
+                      and newer.student_id = attempt.student_id and newer.attempt_no > attempt.attempt_no
+                  ))
                 """, courseId, courseId);
-        double pendingReviews = count("""
-                select count(*)
-                from public.teacher_activity_reviews review
-                join public.test_attempts attempt on attempt.id = review.attempt_id
-                left join public.test_assignments assignment on assignment.id = attempt.test_assignment_id
-                where review.status in ('PENDING', 'REVISION_REQUESTED')
-                  and (cast(? as uuid) is null or assignment.course_id = cast(? as uuid))
-                """, courseId, courseId);
-        double totalPendingGrading = pendingWriting + pendingReviews;
         KpiMetric pendingGrading = new KpiMetric(
                 totalPendingGrading,
-                String.format("%.0f bài", totalPendingGrading),
+                totalPendingGrading + " bài",
                 null,
                 null,
                 "STABLE",
-                "Bài Writing hoặc Speaking đang chờ hệ thống xử lý hay giáo viên duyệt",
+                "Lượt nộp Writing và Speaking chưa được giáo viên chấm",
                 "/writing-evaluations"
         );
 
@@ -264,7 +274,7 @@ public class AdminDashboardService {
                 pendingGrading, overdueInvoices);
     }
 
-    private List<ActionItem> computeActionItems(UUID courseId) {
+    private List<ActionItem> computeActionItems(UUID courseId, long pendingGrading) {
         List<ActionItem> items = new ArrayList<>();
 
         long newLeadsCount = count("""
@@ -281,19 +291,10 @@ public class AdminDashboardService {
             ));
         }
 
-        long pendingGrading = count("""
-                select count(*)
-                from public.writing_evaluations evaluation
-                left join public.test_attempt_responses response on response.id = evaluation.test_attempt_response_id
-                left join public.test_attempts attempt on attempt.id = response.attempt_id
-                left join public.test_assignments assignment on assignment.id = attempt.test_assignment_id
-                where evaluation.status in ('AI_COMPLETED', 'QUEUED', 'PROCESSING')
-                  and (cast(? as uuid) is null or assignment.course_id = cast(? as uuid))
-                """, courseId, courseId);
         if (pendingGrading > 0) {
             items.add(new ActionItem(
-                    "act-grading", "PENDING_GRADING", pendingGrading + " bài Writing đang chờ xử lý",
-                    "Bài làm chưa hoàn tất quy trình đánh giá hoặc chưa được giáo viên duyệt.",
+                    "act-grading", "PENDING_GRADING", pendingGrading + " bài Writing và Speaking chờ chấm",
+                    "Bài đã nộp và chờ giáo viên chấm.",
                     Math.toIntExact(pendingGrading), "HIGH", "Hôm nay", "Kiểm tra bài",
                     "/writing-evaluations"
             ));

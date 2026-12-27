@@ -1,0 +1,202 @@
+{
+  "Vacuum cleaner": {
+    "parts": [
+      {
+        "id": "listening-part-ab70dc7d-4811-44c4-b449-878a6fbd7dd0",
+        "title": "Listening Part 2",
+        "partNo": 2,
+        "audioUrl": "/admin/library/files/22850dae-eaed-4ea8-bf9e-f6df6322592e/content",
+        "audioFilename": "Vacuum-cleaner.mp3",
+        "questionGroups": [
+          {
+            "id": "group-55c89c85-c739-409d-ad18-d5b8dd245d6a",
+            "title": "Questions 1–5",
+            "questions": [
+              {
+                "id": "question-f92fcf74-b8ac-4cec-86e2-d848f9dd35d4",
+                "number": 1,
+                "prompt": "When did James Brown start collecting vacuum cleaners?",
+                "options": [
+                  {
+                    "id": "option-c90da501-ec87-4885-9350-90c6e39d00a0",
+                    "text": "4 years old",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-274f2f84-adb8-47e4-91b9-42b9df8f2939",
+                    "text": "8 years old",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-35ef6813-9da2-479d-ba5f-81c395757246",
+                    "text": "30 years old",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-274f2f84-adb8-47e4-91b9-42b9df8f2939"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-b728e176-5e6f-4362-9f91-f0b57b1580d0",
+                "number": 2,
+                "prompt": "James can listen to a vacuum cleaner and identify",
+                "options": [
+                  {
+                    "id": "option-bcffaa85-d924-4d49-88b4-32e8a772c524",
+                    "text": "which company made it",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-fca834aa-bf43-4f01-bec9-7eb5908adbf2",
+                    "text": "what problem it might have",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-69a8ec6b-5e92-46e9-883c-36a84a766147",
+                    "text": "the age of the battery life",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-bcffaa85-d924-4d49-88b4-32e8a772c524"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-2c316e2e-c546-4a2c-a400-60f1a582ea41",
+                "number": 3,
+                "prompt": "Before the 1950s, vacuum cleaners cost",
+                "options": [
+                  {
+                    "id": "option-9bd5852b-3a14-4738-8900-233c9daf1bf1",
+                    "text": "the same price as an average car",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-b72d5d31-ff1b-4ef0-9134-e4b499e8660c",
+                    "text": "almost a whole year's salary",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-86d2da5f-2701-4408-b57a-f177dd5748d4",
+                    "text": "about three months' wages",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-86d2da5f-2701-4408-b57a-f177dd5748d4"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-64305c3e-52b0-41a9-97ba-c300e3fbb30c",
+                "number": 4,
+                "prompt": "Why did James make a trip to the USA a few years ago?",
+                "options": [
+                  {
+                    "id": "option-377d06f0-a409-443d-aaf5-ce8501861ecb",
+                    "text": "to win an award in Texas",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-d1bf35f3-a9b7-4429-a55f-293949279324",
+                    "text": "to visit the Kirby Factory",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-3b9e3e75-c5e2-41ca-b460-c1c8ceeef263",
+                    "text": "to meet some vacuum collectors",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-d1bf35f3-a9b7-4429-a55f-293949279324"
+                ],
+                "acceptableAnswers": []
+              },
+              {
+                "id": "question-ecdb3643-9c2b-46b2-88f8-57c7d3395260",
+                "number": 5,
+                "prompt": "On what day is the vacuum cleaner museum open late?",
+                "options": [
+                  {
+                    "id": "option-b17e3806-0c8b-4adb-b302-fd704d544b3a",
+                    "text": "Tuesday to Saturday",
+                    "label": "A"
+                  },
+                  {
+                    "id": "option-0caca645-1829-4779-921b-1d3993ed893a",
+                    "text": "Monday",
+                    "label": "B"
+                  },
+                  {
+                    "id": "option-bd97749c-93c3-4416-bea0-6ab4532b4eeb",
+                    "text": "Thursday",
+                    "label": "C"
+                  }
+                ],
+                "hasError": false,
+                "isComplete": true,
+                "typeFormat": "MULTIPLE_CHOICE",
+                "explanation": "",
+                "teacherNote": "",
+                "correctAnswers": [
+                  "option-bd97749c-93c3-4416-bea0-6ab4532b4eeb"
+                ],
+                "acceptableAnswers": []
+              }
+            ],
+            "titleMode": "AUTO",
+            "typeFormat": "MULTIPLE_CHOICE",
+            "isCollapsed": false,
+            "answerSource": "PASSAGE",
+            "instructions": "Choose the correct letter, A, B, C or D.",
+            "endQuestionNo": 5,
+            "gapFillLayout": "PARAGRAPH",
+            "sharedOptions": [],
+            "wordLimitRule": "",
+            "startQuestionNo": 1,
+            "allowOptionReused": false,
+            "questionTimestamps": {},
+            "requiredAnswerCount": null,
+            "questionEvidenceQuotes": {},
+            "questionReviewTimestamps": {}
+          }
+        ],
+        "transcriptHtml": "",
+        "audioDurationSeconds": 435.33932
+      }
+    ],
+    "format": "SECTION_2",
+    "audioMode": "PER_PART",
+    "createdFrom": "LOCAL_SMART_PARSER",
+    "authoringSkill": "LISTENING",
+    "sectionsPreset": "SECTION_2",
+    "aiImportMetadata": {
+      "provider": "OFFLINE_REGEX",
+      "teacherInstructions": "Giữ nguyên câu 11–15, chuyển lựa chọn A/B/C đúng thứ tự; đáp án nằm cuối văn bản."
+    }
+  }
+}

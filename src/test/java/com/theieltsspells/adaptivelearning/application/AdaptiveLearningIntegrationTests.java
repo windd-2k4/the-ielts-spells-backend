@@ -56,6 +56,7 @@ class AdaptiveLearningIntegrationTests {
     @Autowired com.theieltsspells.studentportal.application.StudentPlacementService placementService;
     @Autowired com.theieltsspells.studentportal.application.StudentLearningGapService gapService;
     @Autowired MasteryPolicies masteryPolicies;
+    @Autowired com.theieltsspells.testing.application.PracticeBankAccessService practiceBankAccessService;
     @org.springframework.boot.test.mock.mockito.SpyBean AdaptiveEvidenceProjection evidenceProjection;
     UUID learner;
 
@@ -189,6 +190,10 @@ class AdaptiveLearningIntegrationTests {
 
     @BeforeEach void setUp() {
         learner=UUID.randomUUID(); seedReadingVersion();
+        var accessCode = practiceBankAccessService.create(
+                new com.theieltsspells.testing.application.dto.PracticeBankAccessDtos.CreateCodeRequest(
+                        "Adaptive integration", "INTERNAL", null, 1), learner);
+        practiceBankAccessService.redeem(accessCode.code(), learner);
         UUID open=seedReadingVersion("[\"SENTENCE_COMPLETION\"]");
         jdbc.update("update test_version_questions set type_format='SENTENCE_COMPLETION',correct_answers='[\"word\"]' where test_version_id=?",open);
         jdbc.update("update test_version_question_groups set type_format='SENTENCE_COMPLETION' where test_version_id=?",open);
