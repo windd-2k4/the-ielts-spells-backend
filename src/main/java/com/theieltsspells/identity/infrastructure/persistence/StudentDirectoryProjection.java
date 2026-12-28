@@ -22,4 +22,7 @@ public interface StudentDirectoryProjection {
     Long getEnrollmentCount();
     LocalDate getJoinedAt();
     Instant getJoinedAtTime();
+    Instant getLastSeenAt();
+    long getSubmittedCount();
+    String getCodeStatus();
 }

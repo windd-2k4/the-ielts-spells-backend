@@ -32,19 +32,25 @@ class StudentQueryServiceTest {
         when(student.getLifecycleStatus()).thenReturn("ACTIVE");
         when(student.getEnrollmentCount()).thenReturn(1L);
         var joinedAtTime = Instant.parse("2026-12-24T09:45:30Z");
+        when(student.getSubmittedCount()).thenReturn(12L);
+        when(student.getCodeStatus()).thenReturn("USED");
+        when(student.getLastSeenAt()).thenReturn(joinedAtTime);
         when(student.getJoinedAtTime()).thenReturn(joinedAtTime);
-        when(repository.searchDirectory("0346 953", "0346953", null, null, "JOINED_DESC", pageable))
+        when(repository.searchDirectory("0346 953", "0346953", null, null, null, null, "JOINED_DESC", pageable))
                 .thenReturn(new PageImpl<>(List.of(student), pageable, 1));
 
-        var result = new StudentQueryService(repository).search(" 0346 953 ", null, null, StudentDirectorySort.JOINED_DESC, pageable);
+        var result = new StudentQueryService(repository).search(" 0346 953 ", null, null, null, null, StudentDirectorySort.JOINED_DESC, pageable);
 
         assertThat(result.getContent()).singleElement().satisfies(item -> {
             assertThat(item.id()).isEqualTo(id);
             assertThat(item.fullName()).isEqualTo("Nguyễn Minh Anh");
             assertThat(item.studentCode()).isEqualTo("JUNE2-022");
             assertThat(item.lifecycleStatus().name()).isEqualTo("ACTIVE");
+            assertThat(item.submittedCount()).isEqualTo(12);
+            assertThat(item.codeStatus()).isEqualTo("USED");
+            assertThat(item.lastSeenAt()).isEqualTo(joinedAtTime);
             assertThat(item.joinedAtTime()).isEqualTo(joinedAtTime);
         });
-        verify(repository).searchDirectory("0346 953", "0346953", null, null, "JOINED_DESC", pageable);
+        verify(repository).searchDirectory("0346 953", "0346953", null, null, null, null, "JOINED_DESC", pageable);
     }
 }

@@ -21,5 +21,8 @@ public record StudentSearchResponse(
         String currentCourseName,
         long enrollmentCount,
         LocalDate joinedAt,
-        Instant joinedAtTime
+        Instant joinedAtTime,
+        Instant lastSeenAt,
+        long submittedCount,
+        String codeStatus
 ) {}

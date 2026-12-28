@@ -41,6 +41,24 @@ class StudentAccessIntegrationTests {
         jdbc.update("insert into public.student_profiles(user_id,student_code) values(?,?)",student,"PLAN-"+student);
     }
     org.springframework.test.web.servlet.request.RequestPostProcessor role(String role) { return jwt().jwt(j->j.subject(("student".equals(role)?student:admin).toString())).authorities(new SimpleGrantedAuthority(role)); }
+    @Test void directoryActivity() throws Exception {
+        var code = UUID.randomUUID();
+        jdbc.update("insert into public.student_portal_visits(student_id,last_seen_at) values (?,now())",student);
+        jdbc.update("insert into public.practice_bank_access_codes(id,code_hash,code_prefix,class_name,kind,max_users) values (?,?,'TEST','Test','INTERNAL',2)",code,code.toString());
+        jdbc.update("insert into public.practice_bank_access_grants(code_id,user_id) values (?,?)",code,student);
+        String path = "/api/v1/admin/students?q=PLAN-" + student + "&size=1&order=ATTEMPTS_DESC";
+        mvc.perform(get(path + "&recency=ONLINE&codeStatus=USED").with(role("admin")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].submittedCount").value(0))
+                .andExpect(jsonPath("$.content[0].lastSeenAt").isNotEmpty())
+                .andExpect(jsonPath("$.content[0].codeStatus").value("USED"));
+        jdbc.update("update public.practice_bank_access_grants set revoked_at=now() where code_id=?",code);
+        mvc.perform(get(path + "&codeStatus=REVOKED").with(role("admin")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].codeStatus").value("REVOKED"));
+        mvc.perform(get(path + "&codeStatus=UNUSED").with(role("admin")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.content").isEmpty());
+    }
+
     void pro(int limit) {service.update(student,new StudentPlanService.Update(StudentPlanService.Plan.PRO,limit,service.get(student).revision()),admin);}
     @Test void basicDefaultsToNoPremiumAiAndOnlyAdminCanChangePlan() throws Exception {
         var view=service.get(student);assertThat(view.plan()).isEqualTo(StudentPlanService.Plan.BASIC);assertThat(view.weeklyLimit()).isEqualTo(7);

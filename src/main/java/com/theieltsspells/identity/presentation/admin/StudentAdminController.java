@@ -3,6 +3,8 @@ package com.theieltsspells.identity.presentation.admin;
 import com.theieltsspells.identity.application.StudentQueryService;
 import com.theieltsspells.identity.application.dto.StudentDetailResponse;
 import com.theieltsspells.identity.application.dto.StudentDirectorySort;
+import com.theieltsspells.identity.application.dto.StudentRecency;
+import com.theieltsspells.identity.application.dto.PracticeCodeStatus;
 import com.theieltsspells.identity.application.dto.StudentLifecycleStatus;
 import com.theieltsspells.identity.application.dto.StudentSearchResponse;
 import com.theieltsspells.identity.application.dto.UpdateStudentRequest;
@@ -34,9 +36,11 @@ public class StudentAdminController {
             @RequestParam(defaultValue = "") String q,
             @RequestParam(required = false) Boolean active,
             @RequestParam(required = false) StudentLifecycleStatus lifecycle,
+            @RequestParam(required = false) StudentRecency recency,
+            @RequestParam(required = false) PracticeCodeStatus codeStatus,
             @RequestParam(defaultValue = "JOINED_DESC") StudentDirectorySort order,
             @PageableDefault(size = 20) Pageable pageable) {
-        return PageResponse.from(service.search(q, active, lifecycle, order, pageable));
+        return PageResponse.from(service.search(q, active, lifecycle, recency, codeStatus, order, pageable));
     }
 
     @GetMapping("/{id}")

@@ -2,6 +2,8 @@ package com.theieltsspells.identity.application;
 
 import com.theieltsspells.identity.application.dto.StudentDetailResponse;
 import com.theieltsspells.identity.application.dto.StudentDirectorySort;
+import com.theieltsspells.identity.application.dto.StudentRecency;
+import com.theieltsspells.identity.application.dto.PracticeCodeStatus;
 import com.theieltsspells.identity.application.dto.StudentLifecycleStatus;
 import com.theieltsspells.identity.application.dto.StudentSearchResponse;
 import com.theieltsspells.identity.application.dto.UpdateStudentRequest;
@@ -25,17 +27,21 @@ public class StudentQueryService {
     private final StudentProfileRepository repository;
 
     public Page<StudentSearchResponse> search(String rawQuery, Boolean active, StudentLifecycleStatus lifecycle,
+                                              StudentRecency recency, PracticeCodeStatus codeStatus,
                                               StudentDirectorySort directorySort, Pageable pageable) {
         String query = rawQuery == null ? "" : rawQuery.trim();
         String phoneQuery = query.replaceAll("[^0-9+]", "");
         String lifecycleValue = lifecycle == null ? null : lifecycle.name();
-        return repository.searchDirectory(query, phoneQuery, active, lifecycleValue, directorySort.name(), pageable).map(row ->
+        return repository.searchDirectory(query, phoneQuery, active, lifecycleValue,
+                recency == null ? null : recency.name(), codeStatus == null ? null : codeStatus.name(),
+                directorySort.name(), pageable).map(row ->
                 new StudentSearchResponse(
                         row.getId(), row.getStudentCode(), row.getFullName(), row.getEmail(), row.getPhone(),
                         row.getAvatarPath(), row.getCurrentBand(), row.getTargetBand(), Boolean.TRUE.equals(row.getActive()),
                         StudentLifecycleStatus.valueOf(row.getLifecycleStatus()), row.getCurrentCourseId(),
                         row.getCurrentCourseCode(), row.getCurrentCourseName(),
-                        row.getEnrollmentCount() == null ? 0 : row.getEnrollmentCount(), row.getJoinedAt(), row.getJoinedAtTime()));
+                        row.getEnrollmentCount() == null ? 0 : row.getEnrollmentCount(), row.getJoinedAt(), row.getJoinedAtTime(),
+                        row.getLastSeenAt(), row.getSubmittedCount(), row.getCodeStatus()));
     }
 
     public StudentDetailResponse get(UUID id) {
