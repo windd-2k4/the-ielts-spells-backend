@@ -9,6 +9,7 @@ import com.theieltsspells.shared.persistence.enums.SkillType;
 import com.theieltsspells.shared.web.PageResponse;
 import com.theieltsspells.testing.application.dto.*;
 import com.theieltsspells.testing.application.crawl.CrawlBatchResult;
+import com.theieltsspells.testing.application.crawl.CrawlDiscoverBatchResult;
 import com.theieltsspells.testing.application.crawl.CrawledTestDocument;
 import com.theieltsspells.testing.application.crawl.OpenSourceTestCrawler;
 import lombok.RequiredArgsConstructor;
@@ -16,15 +17,20 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.net.URI;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
 import java.util.*;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class CrawlHubApplicationService {
+
+    private static final Set<String> ALLOWED_CRAWLER_TYPES = Set.of("scrapy", "playwright", "rss", "github", "api");
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
@@ -48,18 +54,19 @@ public class CrawlHubApplicationService {
 
     @Transactional
     public CrawlSourceDto createSource(SaveCrawlSourceRequest request) {
+        NormalizedSourceInput normalized = validateAndNormalizeSource(request);
         UUID id = jdbc.queryForObject("""
                 insert into public.crawl_sources (name, source_url, crawler_type, target_skill, config, schedule_cron, is_active)
                 values (?, ?, ?, cast(? as public.skill_type), cast(? as jsonb), ?, ?)
                 returning id
                 """, UUID.class,
-                request.name().trim(),
-                request.sourceUrl().trim(),
-                request.crawlerType() != null ? request.crawlerType() : "scrapy",
+                normalized.name(),
+                normalized.sourceUrl(),
+                normalized.crawlerType(),
                 request.targetSkill().name(),
-                json(request.config() != null ? request.config() : Map.of()),
-                request.scheduleCron(),
-                request.isActive() != null ? request.isActive() : true
+                json(normalized.config()),
+                normalized.scheduleCron(),
+                normalized.isActive()
         );
         return getSource(id);
     }
@@ -67,19 +74,20 @@ public class CrawlHubApplicationService {
     @Transactional
     public CrawlSourceDto updateSource(UUID id, SaveCrawlSourceRequest request) {
         getSource(id); // Check existence
+        NormalizedSourceInput normalized = validateAndNormalizeSource(request);
         jdbc.update("""
                 update public.crawl_sources
                 set name = ?, source_url = ?, crawler_type = ?, target_skill = cast(? as public.skill_type),
                     config = cast(? as jsonb), schedule_cron = ?, is_active = ?, updated_at = now()
                 where id = ?
                 """,
-                request.name().trim(),
-                request.sourceUrl().trim(),
-                request.crawlerType() != null ? request.crawlerType() : "scrapy",
+                normalized.name(),
+                normalized.sourceUrl(),
+                normalized.crawlerType(),
                 request.targetSkill().name(),
-                json(request.config() != null ? request.config() : Map.of()),
-                request.scheduleCron(),
-                request.isActive() != null ? request.isActive() : true,
+                json(normalized.config()),
+                normalized.scheduleCron(),
+                normalized.isActive(),
                 id
         );
         return getSource(id);
@@ -87,7 +95,176 @@ public class CrawlHubApplicationService {
 
     @Transactional
     public void deleteSource(UUID id) {
+        getSource(id);
         jdbc.update("delete from public.crawl_sources where id = ?", id);
+    }
+
+    public CrawlDiscoverResponse previewDiscoverSource(SaveCrawlSourceRequest request, int page) {
+        NormalizedSourceInput normalized = validateAndNormalizeSource(request);
+        OffsetDateTime now = OffsetDateTime.now();
+        CrawlSourceDto transientSource = new CrawlSourceDto(
+                null,
+                normalized.name(),
+                normalized.sourceUrl(),
+                normalized.crawlerType(),
+                request.targetSkill(),
+                normalized.config(),
+                normalized.scheduleCron(),
+                normalized.isActive(),
+                null,
+                "idle",
+                0,
+                now,
+                now
+        );
+        try {
+            CrawlDiscoverBatchResult result = openSourceTestCrawler.discover(transientSource, page, Set.of());
+            return new CrawlDiscoverResponse(
+                    null,
+                    normalized.name(),
+                    result.page(),
+                    result.hasMorePages(),
+                    result.items()
+            );
+        } catch (BusinessRuleException exception) {
+            throw exception;
+        } catch (RuntimeException exception) {
+            throw new BusinessRuleException("Kiểm tra nguồn thất bại: " + rootMessage(exception));
+        }
+    }
+
+    private NormalizedSourceInput validateAndNormalizeSource(SaveCrawlSourceRequest request) {
+        String name = request.name() == null ? "" : request.name().trim();
+        if (name.isBlank()) {
+            throw new BusinessRuleException("Tên nguồn crawl không được để trống");
+        }
+        String rawUrl = request.sourceUrl() == null ? "" : request.sourceUrl().trim();
+        URI parsedUri;
+        try {
+            parsedUri = URI.create(rawUrl);
+        } catch (IllegalArgumentException exception) {
+            throw new BusinessRuleException("URL nguồn crawl không hợp lệ");
+        }
+        String scheme = parsedUri.getScheme() == null ? "" : parsedUri.getScheme().toLowerCase(Locale.ROOT);
+        if ((!"http".equals(scheme) && !"https".equals(scheme)) || parsedUri.getHost() == null || parsedUri.getHost().isBlank()) {
+            throw new BusinessRuleException("URL nguồn crawl phải bắt đầu bằng http:// hoặc https:// và có tên miền hợp lệ");
+        }
+
+        String crawlerType = request.crawlerType() == null || request.crawlerType().isBlank()
+                ? "api"
+                : request.crawlerType().trim().toLowerCase(Locale.ROOT);
+        if (!ALLOWED_CRAWLER_TYPES.contains(crawlerType)) {
+            throw new BusinessRuleException("Loại engine không hợp lệ. Chỉ hỗ trợ: " + String.join(", ", ALLOWED_CRAWLER_TYPES));
+        }
+
+        Map<String, Object> sanitizedConfig = new LinkedHashMap<>();
+        if (request.config() != null) {
+            request.config().forEach((key, value) -> {
+                if (key == null || key.isBlank() || value == null) {
+                    return;
+                }
+                if (value instanceof String str) {
+                    String trimmed = str.trim();
+                    if (!trimmed.isEmpty()) {
+                        sanitizedConfig.put(key, trimmed);
+                    }
+                } else {
+                    sanitizedConfig.put(key, value);
+                }
+            });
+        }
+        if (sanitizedConfig.get("detailUrlRegex") instanceof String regex && !regex.isBlank()) {
+            try {
+                Pattern.compile(regex);
+            } catch (PatternSyntaxException exception) {
+                throw new BusinessRuleException("Regex URL chi tiết không hợp lệ: " + exception.getDescription());
+            }
+        }
+
+        String scheduleCron = request.scheduleCron() == null || request.scheduleCron().isBlank()
+                ? null
+                : request.scheduleCron().trim();
+        boolean isActive = request.isActive() == null || request.isActive();
+
+        return new NormalizedSourceInput(name, parsedUri.toString(), crawlerType, sanitizedConfig, scheduleCron, isActive);
+    }
+
+    private record NormalizedSourceInput(
+            String name,
+            String sourceUrl,
+            String crawlerType,
+            Map<String, Object> config,
+            String scheduleCron,
+            boolean isActive
+    ) {}
+
+    public CrawlDiscoverResponse discoverSourceItems(UUID sourceId, int page) {
+        var source = getSource(sourceId);
+        if (!source.isActive()) {
+            throw new BusinessRuleException("Nguồn crawl đang bị tắt");
+        }
+        try {
+            Set<String> knownSourceTestIds = loadKnownSourceTestIds(sourceId);
+            CrawlDiscoverBatchResult result = openSourceTestCrawler.discover(source, page, knownSourceTestIds);
+            return new CrawlDiscoverResponse(
+                    source.id(),
+                    source.name(),
+                    result.page(),
+                    result.hasMorePages(),
+                    result.items()
+            );
+        } catch (BusinessRuleException exception) {
+            throw exception;
+        } catch (RuntimeException exception) {
+            throw new BusinessRuleException("Quét danh sách bài từ nguồn thất bại: " + rootMessage(exception));
+        }
+    }
+
+    @Transactional(noRollbackFor = BusinessRuleException.class)
+    public CrawlSelectedResponse crawlSelectedItems(UUID sourceId, List<String> urls) {
+        if (urls == null || urls.isEmpty()) {
+            throw new BusinessRuleException("Vui lòng chọn ít nhất một bài để crawl");
+        }
+        var source = getSource(sourceId);
+        if (!source.isActive()) {
+            throw new BusinessRuleException("Nguồn crawl đang bị tắt");
+        }
+
+        jdbc.update("update public.crawl_sources set last_status = 'running', last_crawled_at = now() where id = ?", sourceId);
+        try {
+            Set<String> knownSourceTestIds = loadKnownSourceTestIds(sourceId);
+            CrawlBatchResult crawlResult = openSourceTestCrawler.crawlSelected(source, urls, knownSourceTestIds);
+            if (crawlResult.documents().isEmpty()
+                    && crawlResult.skippedKnownCount() == 0
+                    && crawlResult.skippedIncompleteCount() > 0) {
+                markCrawlFailed(sourceId);
+                String detail = crawlResult.warnings().isEmpty()
+                        ? "Không tìm thấy đề đủ nội dung"
+                        : crawlResult.warnings().getFirst();
+                throw new BusinessRuleException(detail);
+            }
+
+            int inserted = insertCrawledDocuments(sourceId, source, crawlResult.documents());
+            jdbc.update("""
+                    update public.crawl_sources
+                    set total_crawled = total_crawled + ?, last_status = 'success', updated_at = now()
+                    where id = ?
+                    """, inserted, sourceId);
+
+            return new CrawlSelectedResponse(
+                    getSource(sourceId),
+                    urls.size(),
+                    inserted,
+                    crawlResult.skippedKnownCount(),
+                    crawlResult.skippedIncompleteCount(),
+                    crawlResult.warnings()
+            );
+        } catch (BusinessRuleException exception) {
+            throw exception;
+        } catch (RuntimeException exception) {
+            markCrawlFailed(sourceId);
+            throw new BusinessRuleException("Crawl các bài đã chọn thất bại: " + rootMessage(exception));
+        }
     }
 
     @Transactional(noRollbackFor = BusinessRuleException.class)
@@ -99,11 +276,7 @@ public class CrawlHubApplicationService {
 
         jdbc.update("update public.crawl_sources set last_status = 'running', last_crawled_at = now() where id = ?", sourceId);
         try {
-            Set<String> knownSourceTestIds = new HashSet<>(jdbc.queryForList("""
-                    select source_test_id
-                    from public.raw_crawled_tests
-                    where source_id = ? and source_test_id is not null
-                    """, String.class, sourceId));
+            Set<String> knownSourceTestIds = loadKnownSourceTestIds(sourceId);
 
             CrawlBatchResult crawlResult = openSourceTestCrawler.crawl(source, knownSourceTestIds);
             if (crawlResult.documents().isEmpty()
@@ -122,32 +295,7 @@ public class CrawlHubApplicationService {
                 throw new BusinessRuleException("Không phát hiện được liên kết đề chi tiết từ nguồn crawl");
             }
 
-            int inserted = 0;
-            for (CrawledTestDocument document : crawlResult.documents()) {
-                Map<String, Object> rawPayload = new LinkedHashMap<>();
-                rawPayload.put("extracted_text", document.extractedText());
-                rawPayload.put("html", document.html());
-                rawPayload.put("canonical_url", document.sourceUrl());
-                rawPayload.put("question_count", document.questionCount());
-                rawPayload.put("content_hash", document.contentHash());
-                rawPayload.put("metadata", document.metadata());
-                rawPayload.put("crawled_at", OffsetDateTime.now().toString());
-                rawPayload.put("crawler_type", source.crawlerType());
-
-                inserted += jdbc.update("""
-                        insert into public.raw_crawled_tests
-                            (source_id, source_test_id, title, skill, source_url, raw_payload, status)
-                        values (?, ?, ?, cast(? as public.skill_type), ?, cast(? as jsonb), 'pending')
-                        on conflict (source_id, source_test_id) where source_test_id is not null do nothing
-                        """,
-                        sourceId,
-                        document.sourceTestId(),
-                        document.title(),
-                        source.targetSkill().name(),
-                        document.sourceUrl(),
-                        json(rawPayload)
-                );
-            }
+            int inserted = insertCrawledDocuments(sourceId, source, crawlResult.documents());
 
             jdbc.update("""
                     update public.crawl_sources
@@ -161,6 +309,44 @@ public class CrawlHubApplicationService {
             markCrawlFailed(sourceId);
             throw new BusinessRuleException("Crawl nguồn thất bại: " + rootMessage(exception));
         }
+    }
+
+    private Set<String> loadKnownSourceTestIds(UUID sourceId) {
+        return new HashSet<>(jdbc.queryForList("""
+                select source_test_id
+                from public.raw_crawled_tests
+                where source_id = ? and source_test_id is not null
+                """, String.class, sourceId));
+    }
+
+    private int insertCrawledDocuments(UUID sourceId, CrawlSourceDto source, List<CrawledTestDocument> documents) {
+        int inserted = 0;
+        for (CrawledTestDocument document : documents) {
+            Map<String, Object> rawPayload = new LinkedHashMap<>();
+            rawPayload.put("extracted_text", document.extractedText());
+            rawPayload.put("html", document.html());
+            rawPayload.put("canonical_url", document.sourceUrl());
+            rawPayload.put("question_count", document.questionCount());
+            rawPayload.put("content_hash", document.contentHash());
+            rawPayload.put("metadata", document.metadata());
+            rawPayload.put("crawled_at", OffsetDateTime.now().toString());
+            rawPayload.put("crawler_type", source.crawlerType());
+
+            inserted += jdbc.update("""
+                    insert into public.raw_crawled_tests
+                        (source_id, source_test_id, title, skill, source_url, raw_payload, status)
+                    values (?, ?, ?, cast(? as public.skill_type), ?, cast(? as jsonb), 'pending')
+                    on conflict (source_id, source_test_id) where source_test_id is not null do nothing
+                    """,
+                    sourceId,
+                    document.sourceTestId(),
+                    document.title(),
+                    source.targetSkill().name(),
+                    document.sourceUrl(),
+                    json(rawPayload)
+            );
+        }
+        return inserted;
     }
 
     private void markCrawlFailed(UUID sourceId) {

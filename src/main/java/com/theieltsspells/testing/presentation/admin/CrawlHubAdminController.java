@@ -64,10 +64,37 @@ public class CrawlHubAdminController {
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping("/sources/preview-discover")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'test.draft.create')")
+    public CrawlDiscoverResponse previewDiscoverSource(
+            @Valid @RequestBody SaveCrawlSourceRequest request,
+            @RequestParam(defaultValue = "1") int page
+    ) {
+        return crawlHubService.previewDiscoverSource(request, page);
+    }
+
     @PostMapping("/sources/{id}/trigger")
     @PreAuthorize("@permissionPolicy.has(authentication, 'test.draft.create')")
     public CrawlSourceDto triggerCrawl(@PathVariable UUID id) {
         return crawlHubService.triggerCrawl(id);
+    }
+
+    @GetMapping("/sources/{id}/discover")
+    @PreAuthorize("@permissionPolicy.canViewTestBank(authentication)")
+    public CrawlDiscoverResponse discoverSourceItems(
+            @PathVariable UUID id,
+            @RequestParam(defaultValue = "1") int page
+    ) {
+        return crawlHubService.discoverSourceItems(id, page);
+    }
+
+    @PostMapping("/sources/{id}/crawl-selected")
+    @PreAuthorize("@permissionPolicy.has(authentication, 'test.draft.create')")
+    public CrawlSelectedResponse crawlSelectedItems(
+            @PathVariable UUID id,
+            @Valid @RequestBody CrawlSelectedRequest request
+    ) {
+        return crawlHubService.crawlSelectedItems(id, request.urls());
     }
 
     // -------------------------------------------------------------------------

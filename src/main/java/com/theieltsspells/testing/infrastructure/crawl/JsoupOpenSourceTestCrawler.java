@@ -1,7 +1,9 @@
 package com.theieltsspells.testing.infrastructure.crawl;
 
 import com.theieltsspells.testing.application.crawl.CrawlBatchResult;
+import com.theieltsspells.testing.application.crawl.CrawlDiscoverBatchResult;
 import com.theieltsspells.testing.application.crawl.CrawledTestDocument;
+import com.theieltsspells.testing.application.crawl.DiscoveredCrawlCandidate;
 import com.theieltsspells.testing.application.crawl.OpenSourceTestCrawler;
 import com.theieltsspells.testing.application.dto.CrawlSourceDto;
 import com.theieltsspells.shared.persistence.enums.SkillType;
@@ -36,6 +38,10 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
             ".ads", ".formatbar", ".workspace", ".splitter", ".splitter-horizontal",
             "button", "input", "select", "textarea");
 
+    private static final Set<String> GENERIC_LINK_LABELS = Set.of(
+            "test", "practice", "start", "start test", "take test", "do test", "read more", "view", "open", "reading", "listening"
+    );
+
     private final CrawlPageFetcher pageFetcher;
 
     @Override
@@ -67,18 +73,8 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
                 FetchedPage listingPage = pageFetcher.fetch(listingUri);
                 Document listing = Jsoup.parse(listingPage.body(), listingPage.uri().toString());
                 for (Element link : listing.select(configuration.detailLinkSelector())) {
-                    String href = link.attr("abs:href");
-                    if (href.isBlank()) {
-                        continue;
-                    }
-                    URI detailUri;
-                    try {
-                        detailUri = canonicalize(URI.create(href));
-                    } catch (IllegalArgumentException ignored) {
-                        continue;
-                    }
-                    if (!sameHost(sourceUri, detailUri)
-                            || !configuration.detailUrlPattern().matcher(detailUri.getPath()).matches()) {
+                    URI detailUri = resolveMatchingDetailUri(link, sourceUri, configuration);
+                    if (detailUri == null) {
                         continue;
                     }
                     String sourceTestId = stableId(detailUri.toString());
@@ -97,6 +93,103 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
             }
         }
 
+        return extractDocuments(candidates, configuration, discoveredIds.size(), skippedKnown);
+    }
+
+    @Override
+    public CrawlDiscoverBatchResult discover(CrawlSourceDto source, int page, Set<String> knownSourceTestIds) {
+        int safePage = Math.max(1, page);
+        URI sourceUri = parseUri(source.sourceUrl());
+        CrawlConfiguration configuration = CrawlConfiguration.from(source, sourceUri);
+        Set<String> knownIds = knownSourceTestIds == null ? Set.of() : knownSourceTestIds;
+
+        if (configuration.detailUrlPattern().matcher(sourceUri.getPath()).matches()) {
+            URI canonical = canonicalize(sourceUri);
+            String sourceTestId = stableId(canonical.toString());
+            String title = source.name() != null && !source.name().isBlank()
+                    ? source.name().trim()
+                    : humanizeSlug(canonical.getPath());
+            return new CrawlDiscoverBatchResult(
+                    1,
+                    false,
+                    List.of(new DiscoveredCrawlCandidate(sourceTestId, title, canonical.toString(), knownIds.contains(sourceTestId)))
+            );
+        }
+
+        URI listingUri = safePage == 1 || configuration.pageParameter() == null
+                ? sourceUri
+                : withPage(sourceUri, configuration.pageParameter(), safePage);
+        FetchedPage listingPage = pageFetcher.fetch(listingUri);
+        Document listing = Jsoup.parse(listingPage.body(), listingPage.uri().toString());
+
+        Map<String, DiscoveredCrawlCandidate> candidates = new LinkedHashMap<>();
+        for (Element link : listing.select(configuration.detailLinkSelector())) {
+            URI detailUri = resolveMatchingDetailUri(link, sourceUri, configuration);
+            if (detailUri == null) {
+                continue;
+            }
+            String sourceTestId = stableId(detailUri.toString());
+            String title = extractCandidateTitle(link, detailUri);
+            DiscoveredCrawlCandidate existing = candidates.get(sourceTestId);
+            if (existing == null || (isFallbackTitle(existing.title(), detailUri) && !isFallbackTitle(title, detailUri))) {
+                candidates.put(sourceTestId, new DiscoveredCrawlCandidate(
+                        sourceTestId,
+                        title,
+                        detailUri.toString(),
+                        knownIds.contains(sourceTestId)
+                ));
+            }
+        }
+
+        boolean hasMorePages = configuration.pageParameter() != null
+                && !candidates.isEmpty()
+                && (hasNextPageLink(listing, configuration.pageParameter(), safePage + 1)
+                || safePage < configuration.maxListingPages());
+
+        return new CrawlDiscoverBatchResult(safePage, hasMorePages, List.copyOf(candidates.values()));
+    }
+
+    @Override
+    public CrawlBatchResult crawlSelected(CrawlSourceDto source, List<String> selectedUrls, Set<String> knownSourceTestIds) {
+        if (selectedUrls == null || selectedUrls.isEmpty()) {
+            return new CrawlBatchResult(List.of(), 0, 0, 0, List.of());
+        }
+        URI sourceUri = parseUri(source.sourceUrl());
+        CrawlConfiguration configuration = CrawlConfiguration.from(source, sourceUri);
+        Set<String> knownIds = knownSourceTestIds == null ? Set.of() : knownSourceTestIds;
+
+        LinkedHashMap<String, URI> candidates = new LinkedHashMap<>();
+        Set<String> discoveredIds = new HashSet<>();
+        int skippedKnown = 0;
+
+        for (String rawUrl : selectedUrls) {
+            if (rawUrl == null || rawUrl.isBlank()) {
+                continue;
+            }
+            URI detailUri = parseUri(rawUrl);
+            if (!sameHost(sourceUri, detailUri)) {
+                throw new IllegalArgumentException("URL bài viết không thuộc cùng domain với nguồn crawl: " + detailUri.getHost());
+            }
+            String sourceTestId = stableId(detailUri.toString());
+            if (!discoveredIds.add(sourceTestId)) {
+                continue;
+            }
+            if (knownIds.contains(sourceTestId)) {
+                skippedKnown++;
+                continue;
+            }
+            candidates.put(sourceTestId, detailUri);
+        }
+
+        return extractDocuments(candidates, configuration, discoveredIds.size(), skippedKnown);
+    }
+
+    private CrawlBatchResult extractDocuments(
+            Map<String, URI> candidates,
+            CrawlConfiguration configuration,
+            int discoveredCount,
+            int skippedKnown
+    ) {
         List<CrawledTestDocument> documents = new ArrayList<>();
         List<String> warnings = new ArrayList<>();
         int skippedIncomplete = 0;
@@ -120,11 +213,65 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
 
         return new CrawlBatchResult(
                 documents,
-                discoveredIds.size(),
+                discoveredCount,
                 skippedKnown,
                 skippedIncomplete,
                 warnings
         );
+    }
+
+    private URI resolveMatchingDetailUri(Element link, URI sourceUri, CrawlConfiguration configuration) {
+        String href = link.attr("abs:href");
+        if (href.isBlank()) {
+            return null;
+        }
+        URI detailUri;
+        try {
+            detailUri = canonicalize(URI.create(href));
+        } catch (IllegalArgumentException ignored) {
+            return null;
+        }
+        if (!sameHost(sourceUri, detailUri)
+                || !configuration.detailUrlPattern().matcher(detailUri.getPath()).matches()) {
+            return null;
+        }
+        return detailUri;
+    }
+
+    private String extractCandidateTitle(Element link, URI detailUri) {
+        String text = link.text().replaceAll("\\s+", " ").trim();
+        if (!text.isBlank() && !GENERIC_LINK_LABELS.contains(text.toLowerCase(Locale.ROOT))) {
+            return text;
+        }
+        String attrTitle = link.attr("title").replaceAll("\\s+", " ").trim();
+        if (!attrTitle.isBlank() && !GENERIC_LINK_LABELS.contains(attrTitle.toLowerCase(Locale.ROOT))) {
+            return attrTitle;
+        }
+        return humanizeSlug(detailUri.getPath());
+    }
+
+    private boolean isFallbackTitle(String title, URI detailUri) {
+        return title.equals(humanizeSlug(detailUri.getPath()));
+    }
+
+    private String humanizeSlug(String path) {
+        String slug = path == null ? "" : path.replaceAll(".*/", "").replace('-', ' ').trim();
+        if (slug.isBlank()) {
+            return "Untitled test";
+        }
+        return Character.toUpperCase(slug.charAt(0)) + slug.substring(1);
+    }
+
+    private boolean hasNextPageLink(Document listing, String pageParameter, int nextPage) {
+        String encodedParam = URLEncoder.encode(pageParameter, StandardCharsets.UTF_8);
+        String needle = encodedParam + "=" + nextPage;
+        for (Element link : listing.select("a[href]")) {
+            String href = link.attr("href");
+            if (href.contains(needle)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private CrawledTestDocument extract(String sourceTestId, URI detailUri, CrawlConfiguration configuration) {

@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class JsoupOpenSourceTestCrawlerTests {
 
@@ -92,6 +93,71 @@ class JsoupOpenSourceTestCrawlerTests {
         assertThat(secondRun.documents()).isEmpty();
         assertThat(secondRun.skippedKnownCount()).isEqualTo(1);
         assertThat(fetchCounts.get(detailUri.toString())).isEqualTo(1);
+    }
+
+    @Test
+    void discoversListingItemsWithAlreadyCrawledFlagsAndCrawlsOnlySelectedUrls() {
+        URI page1Uri = URI.create("https://mini-ielts.com/reading");
+        URI page2Uri = URI.create("https://mini-ielts.com/reading?page=2");
+        URI firstUri = URI.create("https://mini-ielts.com/1518/reading/australian-artist-margaret-preston");
+        URI secondUri = URI.create("https://mini-ielts.com/1520/reading/urban-farming-future");
+        Map<String, Integer> fetchCounts = new HashMap<>();
+
+        JsoupOpenSourceTestCrawler crawler = new JsoupOpenSourceTestCrawler(uri -> {
+            fetchCounts.merge(uri.toString(), 1, Integer::sum);
+            if (uri.equals(page1Uri)) {
+                return page(uri, """
+                        <html><body>
+                          <a href="/1518/reading/australian-artist-margaret-preston">Australian artist Margaret Preston</a>
+                          <a href="/1520/reading/urban-farming-future">Test</a>
+                          <a href="/reading?page=2">Next</a>
+                        </body></html>
+                        """);
+            }
+            if (uri.equals(page2Uri)) {
+                return page(uri, """
+                        <html><body>
+                          <a href="/1521/reading/deep-sea-exploration">Deep Sea Exploration</a>
+                        </body></html>
+                        """);
+            }
+            if (uri.equals(secondUri)) {
+                return page(uri, completeTestHtml());
+            }
+            throw new IllegalArgumentException("Unexpected URI " + uri);
+        });
+
+        CrawlSourceDto source = source(Map.of(
+                "maxListingPages", 1,
+                "minTextLength", 500,
+                "minQuestionCount", 3,
+                "minQuestionTextLength", 50
+        ));
+
+        var initialDiscover = crawler.discover(source, 1, Set.of());
+        assertThat(initialDiscover.page()).isEqualTo(1);
+        assertThat(initialDiscover.hasMorePages()).isTrue();
+        assertThat(initialDiscover.items()).hasSize(2);
+        assertThat(initialDiscover.items().get(0).title()).isEqualTo("Australian artist Margaret Preston");
+        assertThat(initialDiscover.items().get(1).title()).isEqualTo("Urban farming future");
+        assertThat(initialDiscover.items()).allMatch(item -> !item.alreadyCrawled());
+
+        String knownId = initialDiscover.items().get(0).sourceTestId();
+        var page2Discover = crawler.discover(source, 2, Set.of(knownId));
+        assertThat(page2Discover.page()).isEqualTo(2);
+        assertThat(page2Discover.items()).singleElement().satisfies(item -> {
+            assertThat(item.title()).isEqualTo("Deep Sea Exploration");
+            assertThat(item.alreadyCrawled()).isFalse();
+        });
+
+        var selectedResult = crawler.crawlSelected(source, java.util.List.of(secondUri.toString()), Set.of(knownId));
+        assertThat(selectedResult.documents()).hasSize(1);
+        assertThat(selectedResult.documents().getFirst().sourceUrl()).isEqualTo(secondUri.toString());
+        assertThat(fetchCounts).doesNotContainKey(firstUri.toString());
+
+        assertThatThrownBy(() -> crawler.crawlSelected(source, java.util.List.of("https://evil.example.com/1/reading/x"), Set.of()))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("cùng domain");
     }
 
     private static CrawlSourceDto source(Map<String, Object> config) {
