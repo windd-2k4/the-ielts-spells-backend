@@ -154,6 +154,9 @@ app:
     feature-extractor-version: ${AI_SPEAKING_EXAMINER_FEATURE_EXTRACTOR_VERSION:unconfigured}
   speech:
     provider: ${SPEECH_PROVIDER:speaches}
+    groq-base-url: ${GROQ_SPEECH_BASE_URL:https://api.groq.com/openai}
+    groq-api-key: ${GROQ_API_KEY:}
+    groq-stt-model: ${GROQ_STT_MODEL:whisper-large-v3-turbo}
     base-url: ${SPEECH_SERVICE_BASE_URL:http://localhost:8000}
     stt-model: ${SPEECH_STT_MODEL:Systran/faster-distil-whisper-small.en}
     tts-model: ${SPEECH_TTS_MODEL:speaches-ai/Kokoro-82M-v1.0-ONNX}

@@ -13,6 +13,9 @@ import java.time.Duration;
 @ConfigurationProperties(prefix = "app.speech")
 public class SpeechRuntimeProperties {
     private String provider = "speaches";
+    private String groqBaseUrl = "https://api.groq.com/openai";
+    private String groqApiKey = "";
+    private String groqSttModel = "whisper-large-v3-turbo";
     private String baseUrl = "http://localhost:8000";
     private String sttModel = "Systran/faster-distil-whisper-small.en";
     private String ttsModel = "speaches-ai/Kokoro-82M-v1.0-ONNX";
