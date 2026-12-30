@@ -6,7 +6,9 @@ import org.junit.jupiter.api.Test;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -211,6 +213,31 @@ class JsoupOpenSourceTestCrawlerTests {
             assertThat(doc.sourceUrl()).isEqualTo(detailUri.toString());
             assertThat(doc.title()).isEqualTo("Australian artist Margaret Preston");
         });
+    }
+
+    @Test
+    void productionFetcherRoutesPlaywrightSourcesThroughRenderer() {
+        URI listingUri = URI.create("https://1.1.1.1/reading");
+        List<URI> renderedUris = new ArrayList<>();
+        PlaywrightPageRenderer renderer = new PlaywrightPageRenderer() {
+            @Override
+            public FetchedPage render(URI uri) {
+                renderedUris.add(uri);
+                return page(uri, "<a href=\"/sample/test\">Sample test</a>");
+            }
+        };
+        CrawlSourceDto source = new CrawlSourceDto(
+                UUID.randomUUID(), "Rendered source", listingUri.toString(), "playwright",
+                SkillType.READING, Map.of("detailUrlRegex", "^/[^/?#]+/test$"),
+                null, true, null, null, 0, null, null
+        );
+
+        var discovered = new JsoupOpenSourceTestCrawler(new JdkCrawlPageFetcher(renderer))
+                .discover(source, 1, Set.of());
+
+        assertThat(renderedUris).containsExactly(listingUri);
+        assertThat(discovered.items()).singleElement()
+                .satisfies(item -> assertThat(item.sourceUrl()).isEqualTo("https://1.1.1.1/sample/test"));
     }
 
     private static CrawlSourceDto source(Map<String, Object> config) {

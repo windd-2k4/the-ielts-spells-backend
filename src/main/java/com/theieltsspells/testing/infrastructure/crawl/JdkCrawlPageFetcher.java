@@ -1,5 +1,6 @@
 package com.theieltsspells.testing.infrastructure.crawl;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -18,7 +19,23 @@ public class JdkCrawlPageFetcher implements CrawlPageFetcher {
     private static final int MAX_REDIRECTS = 5;
     private static final int MAX_RESPONSE_BYTES = 5 * 1024 * 1024;
 
+    private final PlaywrightPageRenderer playwrightPageRenderer;
     private volatile HttpClient httpClient;
+
+    public JdkCrawlPageFetcher() {
+        this(new PlaywrightPageRenderer());
+    }
+
+    @Autowired
+    public JdkCrawlPageFetcher(PlaywrightPageRenderer playwrightPageRenderer) {
+        this.playwrightPageRenderer = playwrightPageRenderer;
+    }
+
+    @Override
+    public FetchedPage fetchRendered(URI uri) {
+        validatePublicHttpUri(uri);
+        return playwrightPageRenderer.render(uri);
+    }
 
     @Override
     public FetchedPage fetch(URI uri) {
