@@ -84,7 +84,7 @@ public class JdkCrawlPageFetcher implements CrawlPageFetcher {
                 || normalized.contains("text/plain");
     }
 
-    private void validatePublicHttpUri(URI uri) {
+    static void validatePublicHttpUri(URI uri) {
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
         if (!("http".equals(scheme) || "https".equals(scheme)) || uri.getHost() == null || uri.getUserInfo() != null) {
             throw new IllegalArgumentException("Nguồn crawl phải là URL HTTP(S) công khai hợp lệ");
@@ -111,7 +111,7 @@ public class JdkCrawlPageFetcher implements CrawlPageFetcher {
         }
     }
 
-    private boolean isUniqueLocalIpv6(byte[] bytes) {
+    private static boolean isUniqueLocalIpv6(byte[] bytes) {
         return bytes.length == 16 && (bytes[0] & 0xfe) == 0xfc;
     }
 }

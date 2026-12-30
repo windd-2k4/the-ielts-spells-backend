@@ -70,7 +70,7 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
                 URI listingUri = pageOffset == 0 && startPage == 1
                         ? sourceUri
                         : withPage(sourceUri, configuration.pageParameter(), startPage + pageOffset);
-                FetchedPage listingPage = pageFetcher.fetch(listingUri);
+                FetchedPage listingPage = fetchPage(listingUri, source);
                 Document listing = Jsoup.parse(listingPage.body(), listingPage.uri().toString());
                 for (Element link : listing.select(configuration.detailLinkSelector())) {
                     URI detailUri = resolveMatchingDetailUri(link, sourceUri, configuration);
@@ -93,7 +93,7 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
             }
         }
 
-        return extractDocuments(candidates, configuration, discoveredIds.size(), skippedKnown);
+        return extractDocuments(source, candidates, configuration, discoveredIds.size(), skippedKnown);
     }
 
     @Override
@@ -119,7 +119,7 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
         URI listingUri = safePage == 1 || configuration.pageParameter() == null
                 ? sourceUri
                 : withPage(sourceUri, configuration.pageParameter(), safePage);
-        FetchedPage listingPage = pageFetcher.fetch(listingUri);
+        FetchedPage listingPage = fetchPage(listingUri, source);
         Document listing = Jsoup.parse(listingPage.body(), listingPage.uri().toString());
 
         Map<String, DiscoveredCrawlCandidate> candidates = new LinkedHashMap<>();
@@ -181,10 +181,18 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
             candidates.put(sourceTestId, detailUri);
         }
 
-        return extractDocuments(candidates, configuration, discoveredIds.size(), skippedKnown);
+        return extractDocuments(source, candidates, configuration, discoveredIds.size(), skippedKnown);
+    }
+
+    private FetchedPage fetchPage(URI uri, CrawlSourceDto source) {
+        if (source != null && "playwright".equalsIgnoreCase(source.crawlerType())) {
+            return pageFetcher.fetchRendered(uri);
+        }
+        return pageFetcher.fetch(uri);
     }
 
     private CrawlBatchResult extractDocuments(
+            CrawlSourceDto source,
             Map<String, URI> candidates,
             CrawlConfiguration configuration,
             int discoveredCount,
@@ -196,7 +204,7 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
 
         for (Map.Entry<String, URI> candidate : candidates.entrySet()) {
             try {
-                CrawledTestDocument document = extract(candidate.getKey(), candidate.getValue(), configuration);
+                CrawledTestDocument document = extract(source, candidate.getKey(), candidate.getValue(), configuration);
                 if (document.extractedText().length() < configuration.minTextLength()
                         || document.questionCount() < configuration.minQuestionCount()) {
                     skippedIncomplete++;
@@ -255,7 +263,11 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
     }
 
     private String humanizeSlug(String path) {
-        String slug = path == null ? "" : path.replaceAll(".*/", "").replace('-', ' ').trim();
+        if (path == null || path.isBlank()) {
+            return "Untitled test";
+        }
+        String normalized = path.endsWith("/test") ? path.substring(0, path.length() - "/test".length()) : path;
+        String slug = normalized.replaceAll(".*/", "").replace('-', ' ').trim();
         if (slug.isBlank()) {
             return "Untitled test";
         }
@@ -274,8 +286,8 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
         return false;
     }
 
-    private CrawledTestDocument extract(String sourceTestId, URI detailUri, CrawlConfiguration configuration) {
-        FetchedPage page = pageFetcher.fetch(detailUri);
+    private CrawledTestDocument extract(CrawlSourceDto source, String sourceTestId, URI detailUri, CrawlConfiguration configuration) {
+        FetchedPage page = fetchPage(detailUri, source);
         Document document = Jsoup.parse(page.body(), page.uri().toString());
         Elements selectedRoots = document.select(configuration.contentSelector());
         List<Element> roots = selectedRoots.stream()
@@ -524,13 +536,13 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
             String skill = source.targetSkill().name().toLowerCase(Locale.ROOT);
             boolean miniIeltsReading = miniIelts && source.targetSkill() == SkillType.READING;
             String defaultDetailPattern = miniIelts
-                    ? "^/\\d+/" + Pattern.quote(skill) + "/[^/?#]+$"
+                    ? "^/(?:\\d+/" + Pattern.quote(skill) + "/[^/?#]+|[^/?#]+/test)$"
                     : "(?i)^/.*/?" + Pattern.quote(skill) + "/[^/?#]+$";
             String defaultContentSelector = miniIeltsReading
-                    ? ".readingPassage, .exam-content"
+                    ? ".readingPassage, .exam-content, main, article"
                     : "article, main, .entry-content, .post-content, .test-container";
             String defaultQuestionSelector = miniIeltsReading ? ".exam-content" : null;
-            String defaultTitleSelector = miniIeltsReading ? ".readingPassage h2" : "h1, article h2, main h2";
+            String defaultTitleSelector = miniIeltsReading ? ".readingPassage h2, h1, main h2" : "h1, article h2, main h2";
             return new CrawlConfiguration(
                     integer(config, "maxItemsPerRun", 10, 1, 25),
                     integer(config, "maxListingPages", miniIelts ? 5 : 1, 1, 10),
