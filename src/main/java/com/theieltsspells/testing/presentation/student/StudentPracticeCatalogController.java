@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/student/practice-tests")
@@ -32,6 +33,16 @@ public class StudentPracticeCatalogController {
     private final StudentPracticeCatalogService service;
     private final PracticeBankAccessService practiceAccess;
     private final PermissionPolicy permissionPolicy;
+
+    @GetMapping("/sessions")
+    public List<StudentPracticeCatalogService.IntensiveSessionSummary> sessions(
+            @RequestParam SkillType skill,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        UUID userId = UUID.fromString(jwt.getSubject());
+        practiceAccess.requireAccess(userId);
+        return service.intensiveSessions(skill);
+    }
 
     @GetMapping
     public PageResponse<StudentPracticeCatalogItemResponse> list(

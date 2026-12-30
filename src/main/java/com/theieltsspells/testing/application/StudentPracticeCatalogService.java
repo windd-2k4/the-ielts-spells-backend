@@ -26,6 +26,22 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class StudentPracticeCatalogService {
+    public record IntensiveSessionSummary(int number, long count) { }
+    private static final Map<String, Integer> LEGACY_READING_SESSIONS = Map.of(
+            "The Impact of the Potato", 1, "A Survivor’s Story", 1, "The Tuatara of New Zealand", 1,
+            "The history of the guitar", 1, "A Brief History of Humans and Food", 2,
+            "Fishbourne Roman Palace", 2, "Ahead of Its Time", 2, "Carnivorous plant", 2);
+    private static final Map<String, Integer> LEGACY_LISTENING_SESSIONS = Map.ofEntries(
+            Map.entry("Vacuum cleaner", 1), Map.entry("Rivermead School: facilities open to the public", 1),
+            Map.entry("A tour guide from Travel-lite Travel Agency", 1), Map.entry("Presentation on Foot Injuries among Sports Players", 1),
+            Map.entry("Summer Sports Camp: talk to job applicants", 1), Map.entry("Queensland Festival", 1),
+            Map.entry("The scholarships offered by the hospitality industry in Scotland", 1),
+            Map.entry("Bibliostack", 2), Map.entry("Sports Information for Parents", 2),
+            Map.entry("Forest Lake Campsite", 2), Map.entry("Starting work at Hollies supermarket", 2),
+            Map.entry("Bankside Cultural Complex", 2), Map.entry("Linwood Apartment Complex", 2),
+            Map.entry("Information for Volunteers at Clifton Bird Park", 2),
+            Map.entry("Plan of Community Centre", 2),
+            Map.entry("Information Day: Training courses for workers in the hospitality industry", 2));
     private static final int CATALOG_DESCRIPTION_MAX_LENGTH = 160;
     private static final Set<SkillType> IELTS_SKILLS = Set.of(
             SkillType.READING, SkillType.LISTENING, SkillType.WRITING, SkillType.SPEAKING
@@ -50,6 +66,28 @@ public class StudentPracticeCatalogService {
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
     private final TestCollectionCoverService collectionCovers;
+
+    public List<IntensiveSessionSummary> intensiveSessions(SkillType skill) {
+        if (skill != SkillType.READING && skill != SkillType.LISTENING) return List.of();
+        String sql = """
+                select version.title
+                from public.tests test
+                join public.test_versions version on version.id = test.current_published_version_id
+                where test.status = 'PUBLISHED' and version.primary_skill = cast(? as public.skill_type)
+                  and %s = 'INTENSIVE'
+                order by version.title
+                """.formatted(TestCatalogCollectionSql.expression("test", "version"));
+        Map<String, Integer> legacy = skill == SkillType.READING ? LEGACY_READING_SESSIONS : LEGACY_LISTENING_SESSIONS;
+        Map<Integer, Long> counts = new java.util.TreeMap<>();
+        jdbc.query(sql, rs -> {
+            String title = rs.getString("title");
+            var match = java.util.regex.Pattern.compile("^[RL]([0-9]+)(?:_T[0-9]+)?_").matcher(title);
+            Integer number = match.find() ? Integer.parseInt(match.group(1)) : legacy.get(title);
+            if (number != null && (skill == SkillType.READING ? title.startsWith("R") || legacy.containsKey(title)
+                    : title.startsWith("L") || legacy.containsKey(title))) counts.merge(number, 1L, Long::sum);
+        }, skill.name());
+        return counts.entrySet().stream().map(entry -> new IntensiveSessionSummary(entry.getKey(), entry.getValue())).toList();
+    }
 
     public PageResponse<StudentPracticeCatalogItemResponse> list(
             UUID studentId,
