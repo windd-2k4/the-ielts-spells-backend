@@ -7,9 +7,10 @@ public final class AiProvider {
     public static final AiProvider OPENAI = new AiProvider("OPENAI");
     public static final AiProvider ANTHROPIC = new AiProvider("ANTHROPIC");
     public static final AiProvider OPENROUTER = new AiProvider("OPENROUTER");
+    public static final AiProvider BEEKNOEE = new AiProvider("BEEKNOEE");
     private final String name;
     private AiProvider(String name) { this.name = name; }
-    public static AiProvider[] values() { return new AiProvider[]{NVIDIA, GEMINI, OPENAI, ANTHROPIC, OPENROUTER}; }
+    public static AiProvider[] values() { return new AiProvider[]{NVIDIA, GEMINI, OPENAI, ANTHROPIC, OPENROUTER, BEEKNOEE}; }
     @com.fasterxml.jackson.annotation.JsonCreator(mode = com.fasterxml.jackson.annotation.JsonCreator.Mode.DELEGATING)
     public static AiProvider valueOf(String value) {
         for (var provider : values()) if (provider.name.equals(value)) return provider;
