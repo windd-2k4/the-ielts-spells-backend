@@ -444,6 +444,11 @@ public class CrawlHubApplicationService {
 
     @Transactional
     public RawCrawledTestDto parseRawTest(UUID id, AiParserProvider provider, String teacherInstructions) {
+        return parseRawTest(id, provider, teacherInstructions, null);
+    }
+
+    @Transactional
+    public RawCrawledTestDto parseRawTest(UUID id, AiParserProvider provider, String teacherInstructions, UUID actor) {
         var rawTest = getRawTest(id);
         String extractedText = "";
 
@@ -455,6 +460,10 @@ public class CrawlHubApplicationService {
             extractedText = rawTest.title();
         }
 
+        String effectiveInstructions = (teacherInstructions != null && !teacherInstructions.isBlank())
+                ? teacherInstructions
+                : "Trích xuất đầy đủ passage, từng nhóm câu hỏi, đáp án đúng từ Answer Key, viết giải thích chi tiết bằng tiếng Việt và trích dẫn nguyên văn bằng chứng (evidenceQuote) từ passage cho mỗi câu hỏi.";
+
         AiTestParseRequest parseRequest = new AiTestParseRequest(
                 extractedText,
                 rawTest.skill(),
@@ -462,10 +471,13 @@ public class CrawlHubApplicationService {
                 rawTest.title(),
                 rawTest.sourceUrl(),
                 provider != null ? provider : AiParserProvider.AUTO,
-                teacherInstructions
+                effectiveInstructions
         );
 
-        AiTestParseResponse parseResponse = aiParserService.parse(parseRequest);
+        AiTestParseResponse parseResponse = actor != null
+                ? aiParserService.parse(actor, parseRequest)
+                : aiParserService.parse(parseRequest);
+        requireCompleteQuestionSet(rawTest.skill(), rawTest.rawPayload(), parseResponse.questionCount());
 
         // Convert parsed structure to JSON map
         Map<String, Object> parsedStructure = objectMapper.convertValue(parseResponse, new TypeReference<>() {});
@@ -483,9 +495,17 @@ public class CrawlHubApplicationService {
     public RawCrawledTestDto importRawTestToTestBank(UUID id, UUID actor) {
         var rawTest = getRawTest(id);
         if (rawTest.parsedStructure() == null || rawTest.parsedStructure().isEmpty()) {
-            // Auto parse if not parsed yet
-            rawTest = parseRawTest(id, AiParserProvider.OFFLINE_REGEX, "Import tự động từ Crawl Hub");
+            // Auto parse with AI (falls back to offline regex automatically if AI is unavailable)
+            rawTest = parseRawTest(
+                    id,
+                    AiParserProvider.AUTO,
+                    "Import tự động từ Crawl Hub: trích xuất đầy đủ passage, câu hỏi, đáp án đúng từ Answer Key, giải thích chi tiết bằng tiếng Việt và bằng chứng trích dẫn từ passage.",
+                    actor
+            );
         }
+        Object parsedCount = rawTest.parsedStructure().get("questionCount");
+        requireCompleteQuestionSet(rawTest.skill(), rawTest.rawPayload(),
+                parsedCount instanceof Number number ? number.intValue() : 0);
 
         @SuppressWarnings("unchecked")
         Map<String, Object> builderContent = (Map<String, Object>) rawTest.parsedStructure().get("builderContent");
@@ -512,6 +532,17 @@ public class CrawlHubApplicationService {
                 """, createdTest.id(), id);
 
         return getRawTest(id);
+    }
+
+    static void requireCompleteQuestionSet(SkillType skill, Map<String, Object> rawPayload, int parsedCount) {
+        if (skill != SkillType.READING && skill != SkillType.LISTENING) return;
+        Object sourceCount = rawPayload == null ? null : rawPayload.get("question_count");
+        if (!(sourceCount instanceof Number number) || number.intValue() <= 0) return;
+        int expected = number.intValue();
+        if (parsedCount < expected) {
+            throw new BusinessRuleException("Bài nguồn có " + expected + " câu nhưng mới phân tách được "
+                    + parsedCount + " câu. Hãy kiểm tra dữ liệu gốc và phân tách lại trước khi lưu bản nháp.");
+        }
     }
 
     @Transactional

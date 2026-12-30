@@ -24,6 +24,20 @@ import static org.mockito.Mockito.when;
 
 class CrawlHubApplicationServiceTests {
 
+    @Test
+    void refusesToImportWhenParserOmitsQuestionsFoundInSource() {
+        Map<String, Object> source = Map.of("question_count", 14);
+
+        assertThatThrownBy(() -> CrawlHubApplicationService.requireCompleteQuestionSet(
+                SkillType.READING, source, 11))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessageContaining("14 câu")
+                .hasMessageContaining("11 câu");
+
+        CrawlHubApplicationService.requireCompleteQuestionSet(SkillType.READING, source, 14);
+        CrawlHubApplicationService.requireCompleteQuestionSet(SkillType.WRITING, source, 1);
+    }
+
     private final JdbcTemplate jdbc = mock(JdbcTemplate.class);
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final AiTestParserService aiParserService = mock(AiTestParserService.class);

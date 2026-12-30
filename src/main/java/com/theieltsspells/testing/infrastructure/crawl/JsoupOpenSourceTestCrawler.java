@@ -287,8 +287,10 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
     }
 
     private CrawledTestDocument extract(CrawlSourceDto source, String sourceTestId, URI detailUri, CrawlConfiguration configuration) {
-        FetchedPage page = fetchPage(detailUri, source);
+        URI fetchUri = resolveExtractUri(detailUri);
+        FetchedPage page = fetchPage(fetchUri, source);
         Document document = Jsoup.parse(page.body(), page.uri().toString());
+        document.select(".login-wrapper").remove();
         Elements selectedRoots = document.select(configuration.contentSelector());
         List<Element> roots = selectedRoots.stream()
                 .filter(element -> element.parents().stream().noneMatch(selectedRoots::contains))
@@ -332,9 +334,12 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
         }
 
         String extractedText = normalizeLines(text.toString());
+        if (isMiniIeltsHost(page.uri()) && page.uri().getPath() != null && page.uri().getPath().endsWith("/solution")) {
+            extractedText = cleanMiniIeltsSolutionText(extractedText);
+        }
         int questionCount = detectQuestionCount(extractedText);
-        String title = extractTitle(document, configuration.titleSelector(), detailUri);
-        String canonicalUrl = canonicalize(page.uri()).toString();
+        String title = extractTitle(document, configuration.titleSelector(), detailUri, extractedText);
+        String canonicalUrl = canonicalize(detailUri).toString();
         Map<String, Object> metadata = new LinkedHashMap<>();
         metadata.put("question_count", questionCount);
         metadata.put("question_text_length", questionTextLength);
@@ -356,15 +361,80 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
         );
     }
 
-    private String extractTitle(Document document, String titleSelector, URI detailUri) {
+    private URI resolveExtractUri(URI detailUri) {
+        if (isMiniIeltsHost(detailUri) && detailUri.getPath() != null && detailUri.getPath().endsWith("/test")) {
+            String solutionPath = detailUri.getPath().substring(0, detailUri.getPath().length() - "/test".length()) + "/solution";
+            try {
+                return new URI(detailUri.getScheme(), null, detailUri.getHost(), detailUri.getPort(),
+                        solutionPath, detailUri.getRawQuery(), null);
+            } catch (Exception ignored) {
+                return detailUri;
+            }
+        }
+        return detailUri;
+    }
+
+    private static boolean isMiniIeltsHost(URI uri) {
+        if (uri == null || uri.getHost() == null) {
+            return false;
+        }
+        String host = uri.getHost().toLowerCase(Locale.ROOT);
+        return host.equals("mini-ielts.com") || host.endsWith(".mini-ielts.com");
+    }
+
+    private String cleanMiniIeltsSolutionText(String rawText) {
+        List<String> lines = Arrays.asList(rawText.split("\\R"));
+        List<String> out = new ArrayList<>();
+        boolean inAnswerKey = false;
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i).trim();
+            if (line.equalsIgnoreCase("Other IELTS Reading Tests")
+                    || line.equalsIgnoreCase("Other IELTS Listening Tests")
+                    || line.equalsIgnoreCase("Login to Mini-IELTS")) {
+                break;
+            }
+            if (line.equalsIgnoreCase("Share:") || line.equalsIgnoreCase("Copy URL")) {
+                continue;
+            }
+            if (line.equalsIgnoreCase("ANSWER KEY")) {
+                inAnswerKey = true;
+                out.add("Answer Key:");
+                continue;
+            }
+            if (line.equalsIgnoreCase("EXAM REVIEW")) {
+                inAnswerKey = false;
+                continue;
+            }
+            if (inAnswerKey && line.matches("\\d{1,2}") && i + 1 < lines.size()) {
+                String answer = lines.get(++i).trim();
+                out.add(line + ": " + answer);
+                continue;
+            }
+            out.add(line);
+        }
+        return String.join("\n", out);
+    }
+
+    private String extractTitle(Document document, String titleSelector, URI detailUri, String extractedText) {
+        if (extractedText != null) {
+            for (String line : extractedText.split("\\R")) {
+                String trimmed = line.trim();
+                if (trimmed.regionMatches(true, 0, "Test name:", 0, "Test name:".length())) {
+                    String parsed = trimmed.substring("Test name:".length()).trim();
+                    if (!parsed.isBlank()) {
+                        return parsed;
+                    }
+                }
+            }
+        }
         Element titleElement = document.selectFirst(titleSelector);
         String title = titleElement == null ? "" : titleElement.text().trim();
-        if (title.isBlank()) {
+        if (title.isBlank() || title.equalsIgnoreCase("Solution") || title.equalsIgnoreCase("ANSWER KEY")) {
             Element openGraphTitle = document.selectFirst("meta[property=og:title]");
             title = openGraphTitle == null ? document.title() : openGraphTitle.attr("content").trim();
         }
-        if (title.isBlank()) {
-            title = detailUri.getPath().replaceAll(".*/", "").replace('-', ' ');
+        if (title.isBlank() || title.toLowerCase(Locale.ROOT).contains("free ielts practice tests")) {
+            title = humanizeSlug(detailUri.getPath());
         }
         return title.replaceFirst("(?i)\\s*[-|]\\s*(IELTS|mini IELTS).*$", "").trim();
     }
@@ -541,7 +611,7 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
             String defaultContentSelector = miniIeltsReading
                     ? ".readingPassage, .exam-content, main, article"
                     : "article, main, .entry-content, .post-content, .test-container";
-            String defaultQuestionSelector = miniIeltsReading ? ".exam-content" : null;
+            String defaultQuestionSelector = null;
             String defaultTitleSelector = miniIeltsReading ? ".readingPassage h2, h1, main h2" : "h1, article h2, main h2";
             return new CrawlConfiguration(
                     integer(config, "maxItemsPerRun", 10, 1, 25),

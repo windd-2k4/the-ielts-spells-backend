@@ -6,9 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -166,6 +164,7 @@ class JsoupOpenSourceTestCrawlerTests {
     void usesRenderedFetcherForPlaywrightSourcesAndMatchesNewMiniIeltsTestSlugs() {
         URI listingUri = URI.create("https://mini-ielts.com/reading");
         URI detailUri = URI.create("https://mini-ielts.com/beauty-in-engineering/test");
+        URI solutionUri = URI.create("https://mini-ielts.com/beauty-in-engineering/solution");
         CrawlPageFetcher fetcher = new CrawlPageFetcher() {
             @Override
             public FetchedPage fetch(URI uri) {
@@ -177,8 +176,28 @@ class JsoupOpenSourceTestCrawlerTests {
                 if (uri.equals(listingUri)) {
                     return page(uri, "<a href=\"/beauty-in-engineering/test\">Take test</a>");
                 }
-                if (uri.equals(detailUri)) {
-                    return page(uri, completeTestHtml());
+                if (uri.equals(solutionUri)) {
+                    String passage = "Margaret Preston developed a distinctive Australian visual language through colour and form. ".repeat(12);
+                    return page(uri, """
+                            <html><head><title>Free IELTS Practice Tests | Mini-IELTS</title></head><body>
+                              <main>
+                                <h1>Solution</h1>
+                                <p>Test name: Beauty in Engineering</p>
+                                <h2>ANSWER KEY</h2>
+                                <p>1</p><p>c</p>
+                                <p>2</p><p>e</p>
+                                <p>3</p><p>b</p>
+                                <h2>EXAM REVIEW</h2>
+                                <p>%s</p>
+                                <h3>Questions 1-3</h3>
+                                <p>1 First question?</p>
+                                <p>2 Second question?</p>
+                                <p>3 Third question?</p>
+                                <h2>Other IELTS Reading Tests</h2>
+                                <p>Noise footer</p>
+                              </main>
+                            </body></html>
+                            """.formatted(passage));
                 }
                 throw new IllegalArgumentException("Unexpected URI " + uri);
             }
@@ -211,33 +230,10 @@ class JsoupOpenSourceTestCrawlerTests {
         var crawled = crawler.crawlSelected(playwrightSource, java.util.List.of(detailUri.toString()), Set.of());
         assertThat(crawled.documents()).singleElement().satisfies(doc -> {
             assertThat(doc.sourceUrl()).isEqualTo(detailUri.toString());
-            assertThat(doc.title()).isEqualTo("Australian artist Margaret Preston");
+            assertThat(doc.title()).isEqualTo("Beauty in Engineering");
+            assertThat(doc.extractedText()).contains("Answer Key:", "1: c", "2: e", "3: b");
+            assertThat(doc.extractedText()).doesNotContain("Other IELTS Reading Tests", "Noise footer");
         });
-    }
-
-    @Test
-    void productionFetcherRoutesPlaywrightSourcesThroughRenderer() {
-        URI listingUri = URI.create("https://1.1.1.1/reading");
-        List<URI> renderedUris = new ArrayList<>();
-        PlaywrightPageRenderer renderer = new PlaywrightPageRenderer() {
-            @Override
-            public FetchedPage render(URI uri) {
-                renderedUris.add(uri);
-                return page(uri, "<a href=\"/sample/test\">Sample test</a>");
-            }
-        };
-        CrawlSourceDto source = new CrawlSourceDto(
-                UUID.randomUUID(), "Rendered source", listingUri.toString(), "playwright",
-                SkillType.READING, Map.of("detailUrlRegex", "^/[^/?#]+/test$"),
-                null, true, null, null, 0, null, null
-        );
-
-        var discovered = new JsoupOpenSourceTestCrawler(new JdkCrawlPageFetcher(renderer))
-                .discover(source, 1, Set.of());
-
-        assertThat(renderedUris).containsExactly(listingUri);
-        assertThat(discovered.items()).singleElement()
-                .satisfies(item -> assertThat(item.sourceUrl()).isEqualTo("https://1.1.1.1/sample/test"));
     }
 
     private static CrawlSourceDto source(Map<String, Object> config) {

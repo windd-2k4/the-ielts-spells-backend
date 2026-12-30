@@ -714,16 +714,20 @@ public class AiTestParserService {
         String upper = text.toUpperCase(Locale.ROOT).replace('–', '-').replace('—', '-');
         if (upper.contains("LIST OF HEADINGS") || upper.contains("MATCHING HEADINGS") || upper.contains("CORRECT HEADING")) return "MATCHING_HEADINGS";
         if (upper.contains("WHICH PARAGRAPH") || upper.contains("CONTAINS THE FOLLOWING INFORMATION")) return "MATCHING_INFORMATION";
-        if (upper.contains("MATCH EACH") && (upper.contains("PERSON") || upper.contains("FEATURE") || upper.contains("RESEARCHER") || upper.contains("CATEGORY"))) return "MATCHING_FEATURES";
+        if ((upper.contains("MATCH ") || upper.contains("CLASSIFY"))
+                && (upper.contains("PERSON") || upper.contains("PEOPLE") || upper.contains("FEATURE")
+                || upper.contains("RESEARCHER") || upper.contains("CATEGORY") || upper.contains("LIST OF"))) {
+            return "MATCHING_FEATURES";
+        }
         if (upper.contains("SENTENCE ENDINGS") || upper.contains("CORRECT ENDING")) return "MATCHING_SENTENCE_ENDINGS";
         if (upper.contains("TRUE") && upper.contains("FALSE") && upper.contains("NOT GIVEN")) return "TRUE_FALSE_NOT_GIVEN";
         if (upper.contains("YES") && upper.contains("NO") && upper.contains("NOT GIVEN")) return "YES_NO_NOT_GIVEN";
         if (upper.contains("FLOW-CHART") || upper.contains("FLOW CHART")) return "FLOW_CHART_COMPLETION";
         if (upper.contains("DIAGRAM") && (upper.contains("LABEL") || upper.contains("COMPLETE"))) return "DIAGRAM_LABELING";
-        if (upper.contains("COMPLETE THE TABLE") || upper.contains("TABLE BELOW")) return "TABLE_COMPLETION";
-        if (upper.contains("COMPLETE THE NOTES") || upper.contains("NOTES BELOW")) return "NOTE_COMPLETION";
-        if (upper.contains("COMPLETE THE SUMMARY") || upper.contains("SUMMARY BELOW")) return "SUMMARY_COMPLETION";
-        if (upper.contains("COMPLETE THE SENTENCES") || upper.contains("SENTENCES BELOW")) return "SENTENCE_COMPLETION";
+        if (upper.contains("COMPLETE THE TABLE") || upper.contains("COMPLETE THE FOLLOWING TABLE") || upper.contains("TABLE BELOW")) return "TABLE_COMPLETION";
+        if (upper.contains("COMPLETE THE NOTES") || upper.contains("COMPLETE THE FOLLOWING NOTES") || upper.contains("NOTES BELOW")) return "NOTE_COMPLETION";
+        if (upper.contains("COMPLETE THE SUMMARY") || upper.contains("COMPLETE THE FOLLOWING SUMMARY") || upper.contains("SUMMARY BELOW")) return "SUMMARY_COMPLETION";
+        if (upper.contains("COMPLETE THE SENTENCES") || upper.contains("COMPLETE THE FOLLOWING SENTENCES") || upper.contains("SENTENCES BELOW")) return "SENTENCE_COMPLETION";
         if (upper.contains("CHOOSE TWO") || upper.contains("CHOOSE THREE") || upper.contains("CORRECT LETTERS")) return "MULTIPLE_ANSWERS";
         if (upper.contains("MULTIPLE CHOICE") || upper.contains("CHOOSE THE CORRECT LETTER") || hasChoiceOptions(text)) return "MULTIPLE_CHOICE";
         if (upper.contains("SHORT ANSWER") || upper.contains("ANSWER THE QUESTIONS")) return "SHORT_ANSWER";

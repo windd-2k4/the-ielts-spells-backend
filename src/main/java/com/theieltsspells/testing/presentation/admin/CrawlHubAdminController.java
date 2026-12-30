@@ -131,9 +131,11 @@ public class CrawlHubAdminController {
     public RawCrawledTestDto parseRawTest(
             @PathVariable UUID id,
             @RequestParam(required = false) AiParserProvider provider,
-            @RequestParam(required = false) String teacherInstructions
+            @RequestParam(required = false) String teacherInstructions,
+            @AuthenticationPrincipal Jwt jwt
     ) {
-        return crawlHubService.parseRawTest(id, provider, teacherInstructions);
+        UUID actor = jwt != null && jwt.getSubject() != null ? UUID.fromString(jwt.getSubject()) : null;
+        return crawlHubService.parseRawTest(id, provider, teacherInstructions, actor);
     }
 
     @PostMapping("/raw-tests/{id}/import")
