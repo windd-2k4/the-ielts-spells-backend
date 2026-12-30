@@ -15,6 +15,7 @@ import com.theieltsspells.testing.application.dto.AiTestParseResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -30,6 +31,8 @@ import java.util.regex.Pattern;
 @Slf4j
 @Service
 public class AiTestParserService {
+    // Keep synchronous provider routing below the gateway idle timeout so the offline fallback can respond.
+    private static final Duration MAX_SYNCHRONOUS_IMPORT_TIMEOUT = Duration.ofSeconds(45);
 
     private static final Set<String> QUESTION_TYPES = Set.of(
             "MULTIPLE_CHOICE", "MULTIPLE_ANSWERS", "FILL_IN_BLANK", "SHORT_ANSWER",
@@ -120,7 +123,7 @@ public class AiTestParserService {
                 0.1,
                 "application/json",
                 true,
-                aiProviderRouter.timeoutFor(AiTaskType.IMPORT)
+                synchronousImportTimeout(aiProviderRouter.timeoutFor(AiTaskType.IMPORT))
         );
         try {
             if(access!=null) {
@@ -144,6 +147,15 @@ public class AiTestParserService {
         }
         warnings.add("Không có AI provider khả dụng hoặc kết quả AI không đạt kiểm định; đã dùng bộ phân tách offline.");
         return parseLocally(request, rawText, skill, format, warnings);
+    }
+
+    static Duration synchronousImportTimeout(Duration configuredTimeout) {
+        if (configuredTimeout == null || configuredTimeout.isZero() || configuredTimeout.isNegative()) {
+            throw new IllegalArgumentException("AI import timeout must be positive");
+        }
+        return configuredTimeout.compareTo(MAX_SYNCHRONOUS_IMPORT_TIMEOUT) > 0
+                ? MAX_SYNCHRONOUS_IMPORT_TIMEOUT
+                : configuredTimeout;
     }
 
     void applyNvidiaModelOptions(Map<String, Object> body, String model) {

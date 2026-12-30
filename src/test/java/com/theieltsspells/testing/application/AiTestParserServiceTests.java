@@ -6,6 +6,7 @@ import com.theieltsspells.testing.application.dto.AiParserProvider;
 import com.theieltsspells.testing.application.dto.AiTestParseRequest;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,21 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class AiTestParserServiceTests {
 
     private final AiTestParserService service = new AiTestParserService(new ObjectMapper(), null);
+
+    @Test
+    void synchronousImportTimeoutIsCappedBelowGatewayIdleTimeout() {
+        assertThat(AiTestParserService.synchronousImportTimeout(Duration.ofSeconds(120)))
+                .isEqualTo(Duration.ofSeconds(45));
+        assertThat(AiTestParserService.synchronousImportTimeout(Duration.ofSeconds(20)))
+                .isEqualTo(Duration.ofSeconds(20));
+    }
+
+    @Test
+    void synchronousImportTimeoutMustBePositive() {
+        assertThatThrownBy(() -> AiTestParserService.synchronousImportTimeout(Duration.ZERO))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("AI import timeout must be positive");
+    }
 
     @Test
     void offlineParserGroupsClassifiesAndNumbersReadingQuestions() {
