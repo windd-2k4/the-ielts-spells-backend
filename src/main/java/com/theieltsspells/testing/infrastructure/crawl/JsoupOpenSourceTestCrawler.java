@@ -333,6 +333,12 @@ public class JsoupOpenSourceTestCrawler implements OpenSourceTestCrawler {
             }
         }
 
+        // Listening players may be siblings of the selected exam content.
+        for (Element player : document.select("audio, [data-audio-url]")) {
+            if (roots.stream().noneMatch(root -> root == player || player.parents().contains(root))) {
+                html.append(player.outerHtml());
+            }
+        }
         String extractedText = normalizeLines(text.toString());
         if (isMiniIeltsHost(page.uri()) && page.uri().getPath() != null && page.uri().getPath().endsWith("/solution")) {
             extractedText = cleanMiniIeltsSolutionText(extractedText);

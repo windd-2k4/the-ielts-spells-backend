@@ -480,7 +480,10 @@ public class CrawlHubApplicationService {
         requireCompleteQuestionSet(rawTest.skill(), rawTest.rawPayload(), parseResponse.questionCount());
 
         // Convert parsed structure to JSON map
-        Map<String, Object> parsedStructure = objectMapper.convertValue(parseResponse, new TypeReference<>() {});
+        com.fasterxml.jackson.databind.node.ObjectNode parsedStructure = objectMapper.valueToTree(parseResponse);
+        if (rawTest.rawPayload().get("html") instanceof String html && !html.isBlank()) {
+            CrawlSourceFidelity.apply(parsedStructure, html, rawTest.sourceUrl());
+        }
 
         jdbc.update("""
                 update public.raw_crawled_tests
@@ -539,7 +542,7 @@ public class CrawlHubApplicationService {
         Object sourceCount = rawPayload == null ? null : rawPayload.get("question_count");
         if (!(sourceCount instanceof Number number) || number.intValue() <= 0) return;
         int expected = number.intValue();
-        if (parsedCount < expected) {
+        if (parsedCount != expected) {
             throw new BusinessRuleException("Bài nguồn có " + expected + " câu nhưng mới phân tách được "
                     + parsedCount + " câu. Hãy kiểm tra dữ liệu gốc và phân tách lại trước khi lưu bản nháp.");
         }
